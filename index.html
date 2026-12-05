@@ -76,7 +76,7 @@
         }
         .top-btn:hover { border-color: var(--primary); }
 
-        /* ✨ تأثيرات CSS بصرية حصرية للبث المباشر (LIVE) */
+        /* شارة البث المباشر (LIVE) المتحركة */
         #liveConcaveBox {
             position: fixed;
             top: 15px;
@@ -312,13 +312,13 @@
             text-align: center;
         }
 
-        /* تصميم الأزرار الأفقي الفخم والنظيف */
+        /* تصميم الأزرار الأفقي الفخم والمرتب بـ CSS نقي */
         .admin-accordion-btn {
             width: 100%;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 16px 20px;
+            padding: 16px 18px;
             border-radius: 16px;
             font-weight: 700;
             font-size: 0.95rem;
@@ -329,17 +329,17 @@
             margin-bottom: 12px;
             box-shadow: var(--shadow);
             outline: none;
-            gap: 10px;
+            gap: 12px;
             text-align: right;
         }
-        .admin-accordion-btn:active { transform: scale(0.99); }
+        .admin-accordion-btn:active { transform: scale(0.98); }
 
         .admin-btn-content {
             display: flex;
             align-items: center;
             gap: 10px;
             flex: 1;
-            overflow: hidden;
+            min-width: 0;
         }
 
         .admin-btn-title {
@@ -348,42 +348,46 @@
             text-overflow: ellipsis;
             color: var(--primary);
             font-weight: 700;
+            font-size: 0.9rem;
+            flex: 1;
         }
 
         .owner-badge {
             background: linear-gradient(135deg, #b91c1c, #991b1b);
             color: white;
             font-size: 0.65rem;
-            padding: 3px 8px;
+            padding: 2px 8px;
             border-radius: 20px;
             font-weight: 600;
-            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.3);
+            box-shadow: 0 2px 5px rgba(185, 28, 28, 0.3);
             white-space: nowrap;
-            display: inline-flex;
-            align-items: center;
+            flex-shrink: 0;
         }
 
         .accordion-arrow {
             font-size: 0.75rem;
             color: var(--text-muted);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
         }
 
         .admin-accordion-btn.active .accordion-arrow { transform: rotate(180deg); }
 
         .admin-accordion-content {
             display: none;
-            padding: 20px;
+            padding: 18px;
             background: var(--bg-color);
             border: 1px solid var(--border-color);
             border-radius: 14px;
+            margin-top: -6px;
             margin-bottom: 16px;
-            box-shadow: var(--shadow);
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
+            animation: slideDown 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
         }
-        .admin-accordion-content.show { display: block; animation: fadeIn 0.3s ease; }
+        .admin-accordion-content.show { display: block; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -616,7 +620,7 @@
 </head>
 <body data-theme="light">
 
-    <!-- شكل الـ CSS المخصص للبث المباشر -->
+    <!-- عنصر البث المباشر المطور بـ CSS -->
     <div id="liveConcaveBox">
         <span class="live-dot"></span> LIVE
     </div>
@@ -741,7 +745,7 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 👑 أقسام المالك بتصميم أفقي نظيف وخالٍ من الحشو -->
+                    <!-- 👑 أقسام المالك بتصميم أفقي مرتب ومنعزل -->
                     <div id="ownerOnlySections" style="display:none;">
                         
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accManageAdmins')">
