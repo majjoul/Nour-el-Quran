@@ -4,31 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>نور القرآن: التطبيق المتكامل</title>
-    <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم وقراءته بتصميم عصري متكامل.">
+    <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم وقراءته بتصميم بني دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-color: #f8fafc;
+            --bg-color: #fcf8f2;
             --card-bg: #ffffff;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --primary: #059669;
-            --primary-light: #f0fdf4;
-            --border-color: #e2e8f0;
-            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+            --text-main: #3d2c1d;
+            --text-muted: #8c7355;
+            --primary: #784826;
+            --primary-light: #f4ede2;
+            --border-color: #e6d7c3;
+            --shadow: 0 4px 20px -2px rgba(120, 72, 38, 0.05);
         }
 
         [data-theme="dark"] {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary: #10b981;
-            --primary-light: #064e3b;
-            --border-color: #334155;
+            --bg-color: #1a1410;
+            --card-bg: #2a221b;
+            --text-main: #f5eedc;
+            --text-muted: #b39b7d;
+            --primary: #c28859;
+            --primary-light: #3d2c1d;
+            --border-color: #443528;
             --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
         }
 
@@ -51,7 +51,6 @@
             padding: 25px 20px;
             text-align: center;
             border-bottom: 1px solid var(--border-color);
-            position: relative;
         }
 
         header h1 {
@@ -78,6 +77,39 @@
 
         .page-section.active-page {
             display: block;
+        }
+
+        /* بطاقة الترحيب العلوية (تشبه تصميم المصحف في الصورة) */
+        .quran-hero-card {
+            background: linear-gradient(135deg, #f4ede2 0%, #ebdcc8 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        [data-theme="dark"] .quran-hero-card {
+            background: linear-gradient(135deg, #3d2c1d 0%, #2a221b 100%);
+        }
+
+        .hero-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .hero-icon {
+            font-size: 2.5rem;
         }
 
         .info-grid {
@@ -211,7 +243,6 @@
             border-color: var(--primary);
         }
 
-        /* قوائم الصفحات العادية (المفضلة والمصحف) */
         .card-list {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -238,13 +269,12 @@
             border-radius: 8px;
         }
 
-        /* رسالة الخطأ أو التنبيه */
         .error-toast {
             position: fixed;
             top: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: #ef4444;
+            background: #b91c1c;
             color: white;
             padding: 10px 20px;
             border-radius: 8px;
@@ -366,7 +396,7 @@
             color: var(--primary);
         }
 
-        /* شريط التنقل السفلي */
+        /* شريط التنقل السفلي البني الدافئ */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -414,14 +444,23 @@
     <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل ملف الصوت. تحقق من اتصالك بالإنترنت.</div>
 
     <header>
-        <h1 id="headerTitle">نور القرآن</h1>
-        <p id="headerSubtitle">استماع للقرآن الكريم بأصوات نخبة من القراء</p>
+        <h1>نور القرآن</h1>
+        <p>استماع وقراءة القرآن الكريم</p>
     </header>
 
     <div class="container">
         
         <!-- صفحة الرئيسية -->
         <div id="pageHome" class="page-section active-page">
+            
+            <div class="quran-hero-card">
+                <div>
+                    <div class="hero-title">نور القرآن الكريم</div>
+                    <div class="hero-subtitle">استمع لأجمل التلاوات الخاشعة</div>
+                </div>
+                <div class="hero-icon">📖</div>
+            </div>
+
             <div class="info-grid">
                 <div class="selected-info-card">
                     <div class="info-title">القارئ الحالي</div>
@@ -481,7 +520,7 @@
         <div id="pageSettings" class="page-section">
             <div class="card-list" style="padding: 25px; line-height: 1.8;">
                 <h2 style="color: var(--primary); margin-bottom: 10px;">عن تطبيق نور القرآن</h2>
-                <p style="color: var(--text-muted); margin-bottom: 20px;">منصة ويب مجانية تتيح لك الاستماع للقرآن الكريم بأصوات نخبة من القراء بجودة عالية، وتصميم نقي وهادئ.</p>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">منصة ويب مجانية تتيح لك الاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ ومريح للعين.</p>
                 
                 <h3 style="margin-bottom: 10px; font-size: 1.1rem;">الإعدادات</h3>
                 <button onclick="toggleTheme()" class="dropdown-btn" style="margin-top: 10px; justify-content: center; gap: 10px;">
@@ -518,7 +557,7 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي الفعلي -->
+    <!-- شريط التنقل السفلي -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchPage('home', event)">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -581,7 +620,6 @@
         const playPauseIcon = document.getElementById('playPauseIcon');
         const errorToast = document.getElementById('errorToast');
 
-        // التنقل بين الصفحات
         function switchPage(pageId, event) {
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
@@ -656,7 +694,7 @@
                     item.innerHTML = `
                         <span onclick="playSurah(${index})" style="flex:1;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">(${index + 1})</span></span>
                         <span onclick="event.stopPropagation(); toggleFavorite(${index})" style="padding: 0 8px; display:flex; align-items:center; cursor:pointer;" title="إضافة للمفضلة">
-                            <svg style="width:18px; height:18px; fill:${isFav ? '#f43f5e' : '#cbd5e1'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            <svg style="width:18px; height:18px; fill:${isFav ? '#784826' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         </span>
                     `;
                     container.appendChild(item);
@@ -672,9 +710,9 @@
                 const item = document.createElement('div');
                 item.className = 'list-item';
                 item.innerHTML = `
-                    <span onclick="playSurah(${index})" style="flex:1; font-weight: 500;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">الرقم (${index + 1})</span></span>
+                    <span onclick="playSurah(${index})" style="flex:1; font-weight: 500;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">(${index + 1})</span></span>
                     <span onclick="event.stopPropagation(); toggleFavorite(${index})" style="padding: 0 8px; cursor:pointer;">
-                        <svg style="width:18px; height:18px; fill:${isFav ? '#f43f5e' : '#cbd5e1'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <svg style="width:18px; height:18px; fill:${isFav ? '#784826' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </span>
                 `;
                 container.appendChild(item);
@@ -808,7 +846,6 @@
             return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
         }
 
-        // استرجاع آخر سورة مع التحقق من صحة الرقم
         const savedLastSurah = localStorage.getItem('last_surah');
         if (savedLastSurah !== null && !isNaN(savedLastSurah)) {
             let parsedIndex = parseInt(savedLastSurah);
