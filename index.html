@@ -388,7 +388,6 @@
             display: none;
         }
 
-        /* لوحة الإدارة وتسجيل بالاسم وكلمة المرور الموحدة */
         .admin-login-box {
             text-align: center;
             padding: 20px 0;
@@ -537,6 +536,24 @@
             margin-bottom: 10px;
             font-size: 0.95rem;
             outline: none;
+        }
+
+        .logs-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        .logs-table th, .logs-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: right;
+        }
+
+        .logs-table th {
+            background: var(--primary-light);
+            color: var(--primary);
         }
 
         .audio-player-bar {
@@ -706,12 +723,11 @@
             <button class="top-btn" onclick="goToAdminPage()">🔒 الإدارة</button>
         </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 19.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 20.0</p>
     </header>
 
     <div class="container">
         
-        <!-- صفحة الرئيسية -->
         <div id="pageHome" class="page-section active-page">
             <div class="quran-hero-card">
                 <div>
@@ -754,13 +770,11 @@
             </div>
         </div>
 
-        <!-- صفحة فهرس السور -->
         <div id="pageQuran" class="page-section">
             <h2 style="margin-bottom: 15px; color: var(--primary);">فهرس السور (114 سورة)</h2>
             <div class="card-list" id="fullSurahsList"></div>
         </div>
 
-        <!-- صفحة المفضلة -->
         <div id="pageFavorites" class="page-section">
             <h2 style="margin-bottom: 15px; color: var(--primary);">السور المفضلة</h2>
             <div class="card-list" id="favoritesListContainer">
@@ -768,7 +782,6 @@
             </div>
         </div>
 
-        <!-- صفحة عن التطبيق -->
         <div id="pageSettings" class="page-section">
             <div class="card-list" style="line-height: 1.8; margin-bottom: 20px;">
                 <h2 style="color: var(--primary); margin-bottom: 10px;">عن تطبيق Nour el Quran</h2>
@@ -797,7 +810,6 @@
             </div>
         </div>
 
-        <!-- صفحة حسابي للمشرفين (تظهر اسم المشرف الحالي) -->
         <div id="pageAccount" class="page-section">
             <div class="card-list" style="text-align: center; padding: 30px;">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">👤 حساب المشرف الحالي</h2>
@@ -806,12 +818,10 @@
             </div>
         </div>
 
-        <!-- صفحة لوحة الإدارة (الباسورد الموحد + إدخال اسم المشرف) -->
         <div id="pageAdmin" class="page-section">
             <div class="card-list">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
                 
-                <!-- صندوق تسجيل الدخول المحدث (الاسم + الباسورد) -->
                 <div class="admin-login-box" id="adminLoginBox">
                     <p style="color: var(--text-muted); margin-bottom: 15px;">أدخل اسمك وكلمة المرور الخاصة بالإدارة:</p>
                     <input type="text" id="adminNameInput" class="admin-input" placeholder="اسمك الصريح (مثلاً: أحمد)..."><br>
@@ -879,13 +889,23 @@
                     <div class="admin-accordion-content" id="accInbox">
                         <div id="suggestionsInboxList">جاري التحميل...</div>
                     </div>
+
+                    <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accLogs')">
+                        <span>📜 سجل نشاطات وزوار الإدارة</span> <span>▼</span>
+                    </button>
+                    <div class="admin-accordion-content" id="accLogs">
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">تعرف على من دخل الإدارة ووقت دخوله وماذا فعل بالضبط:</p>
+                        <div id="adminLogsContainer" style="overflow-x: auto;">
+                            جاري تحميل السجلات...
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- مشغل الصوت -->
     <div class="audio-player-bar">
         <div class="now-playing-info" id="nowPlayingText">اختر سورة لبدء الاستماع</div>
         <div class="player-timeline-container">
@@ -906,7 +926,6 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchPage('home', event)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></button>
         <button class="nav-item" onclick="switchPage('quran', event)"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span>فهرس السور</span></button>
@@ -971,7 +990,6 @@
             if (!isShown) content.classList.add('show');
         }
 
-        // التحقق من الجلسة المخزنة بالاسم
         function checkAdminSession() {
             const savedAdminName = localStorage.getItem('nour_admin_name');
             const accountInfoBox = document.getElementById('accountInfoBox');
@@ -988,6 +1006,7 @@
                 if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${savedAdminName}) - لوحة التحكم جاهزة.`;
                 populateAdminBroadcastSelects();
                 fetchSuggestionsFromSupabase();
+                fetchAdminLogs();
             } else {
                 if(accountInfoBox) accountInfoBox.innerHTML = 'أنت غير مسجل الدخول كمسؤول حالياً.';
                 if(logoutBtn) logoutBtn.style.display = 'none';
@@ -997,20 +1016,79 @@
         }
         checkAdminSession();
 
-        function checkAdminPassword() {
+        async function logAdminAction(actionText) {
+            const adminName = localStorage.getItem('nour_admin_name') || 'مشرف مجهول';
+            try {
+                await supabaseClient.from('admin_logs').insert([{
+                    admin_name: adminName,
+                    action_desc: actionText
+                }]);
+            } catch (e) {}
+        }
+
+        async function checkAdminPassword() {
             const nameInput = document.getElementById('adminNameInput').value.trim();
             const passInput = document.getElementById('adminPassInput').value;
 
-            if (!nameInput) {
-                alert('الرجاء كتابة اسمك أولاً!');
-                return;
-            }
+            if (!nameInput) { alert('الرجاء كتابة اسمك أولاً!'); return; }
             if (passInput === ADMIN_SECRET_PASS) {
                 localStorage.setItem('nour_admin_name', nameInput);
+                
+                await supabaseClient.from('admin_logs').insert([{
+                    admin_name: nameInput,
+                    action_desc: 'زائر سطحي (دخل اللوحة ولم يقم بأي إجراء بعد)'
+                }]);
+
                 alert(`أهلاً بك يا ${nameInput}! تم تسجيل الدخول بنجاح.`);
                 checkAdminSession();
             } else {
                 alert('كلمة المرور غير صحيحة!');
+            }
+        }
+
+        async function fetchAdminLogs() {
+            const container = document.getElementById('adminLogsContainer');
+            if (!container) return;
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from('admin_logs')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(20);
+
+                if (error || !data || data.length === 0) {
+                    container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:10px;">لا توجد سجلات حتى الآن</div>';
+                    return;
+                }
+
+                let html = `
+                    <table class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>اسم المشرف</th>
+                                <th>الوقت والتاريخ</th>
+                                <th>الإجراء / النشاط</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                data.forEach(log => {
+                    const dateFormatted = new Date(log.created_at).toLocaleString('ar-SA');
+                    html += `
+                        <tr>
+                            <td><strong>${log.admin_name}</strong></td>
+                            <td style="font-size:0.75rem; color:var(--text-muted);">${dateFormatted}</td>
+                            <td>${log.action_desc}</td>
+                        </tr>
+                    `;
+                });
+
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+            } catch (e) {
+                container.innerHTML = '<div style="text-align:center; color:#b91c1c;">خطأ في تحميل السجلات</div>';
             }
         }
 
@@ -1131,24 +1209,24 @@
         }
 
         async function startGlobalAudioBroadcast() {
-            const adminName = localStorage.getItem('nour_admin_name') || 'مشرف';
             const reciterId = document.getElementById('broadcastReciterSelect').value;
             const surahIndex = document.getElementById('broadcastSurahSelect').value;
-            const payloadData = JSON.stringify({ active: true, admin: adminName, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), currentTime: audioPlayer.currentTime || 0, volume: audioPlayer.volume || 1 });
+            const payloadData = JSON.stringify({ active: true, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), currentTime: audioPlayer.currentTime || 0, volume: audioPlayer.volume || 1 });
 
             try {
                 await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
-                alert(`تم بدء البث بواسطة (${adminName}) بنجاح! 🔴`);
+                await logAdminAction(`بدء بث مباشر: سورة ${surahNames[surahIndex]}`);
+                alert('تم بدء البث المباشر للجميع بنجاح! 🔴');
             } catch (e) { alert('تعذر بدء البث.'); }
         }
 
         async function stopGlobalAudioBroadcast() {
-            const adminName = localStorage.getItem('nour_admin_name') || 'مشرف';
-            const payloadData = JSON.stringify({ active: false, admin: adminName });
+            const payloadData = JSON.stringify({ active: false });
             try {
                 await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
                 audioPlayer.pause();
                 document.getElementById('liveConcaveBox').style.display = 'none';
+                await logAdminAction('إيقاف البث الحي');
                 alert('تم إيقاف البث الحي بنجاح.');
             } catch (e) { alert('تعذر إيقاف البث.'); }
         }
@@ -1160,6 +1238,7 @@
             const surahIndex = document.getElementById('broadcastSurahSelect').value;
             const payloadData = JSON.stringify({ active: true, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), currentTime: audioPlayer.currentTime || 0, volume: newVol });
             await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
+            await logAdminAction(`تعديل مستوى صوت البث إلى ${Math.round(newVol * 100)}%`);
         }
 
         async function fetchSuggestionsFromSupabase() {
@@ -1187,6 +1266,7 @@
         async function deleteSuggestion(id) {
             if (!confirm('هل أنت متأكد من الحذف؟')) return;
             await supabaseClient.from('suggestions').delete().eq('id', id);
+            await logAdminAction(`حذف مقترح رقم #${id}`);
             fetchSuggestionsFromSupabase();
         }
 
@@ -1202,18 +1282,21 @@
         async function setAppPrimaryColor(primaryHex, lightHex) {
             await supabaseClient.from('app_settings').upsert({ key: 'primary_color_hex', value: JSON.stringify({ primary: primaryHex, light: lightHex }) });
             applyCustomColors(primaryHex, lightHex);
+            await logAdminAction(`تغيير لون التطبيق الأساسي إلى (${primaryHex})`);
         }
 
         async function setGlobalTheme(themeMode) {
             await supabaseClient.from('app_settings').upsert({ key: 'global_theme', value: themeMode });
             document.body.setAttribute('data-theme', themeMode);
+            await logAdminAction(`تغيير الوضع العام إلى (${themeMode})`);
         }
 
         async function sendBroadcastMessage() {
-            const adminName = localStorage.getItem('nour_admin_name') || 'مشرف';
             const text = document.getElementById('broadcastText').value.trim();
             if (!text) return;
+            const adminName = localStorage.getItem('nour_admin_name') || 'مشرف';
             await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: `${adminName}: ${text}` });
+            await logAdminAction(`إرسال رسالة عاجلة: "${text}"`);
             alert('تم نشر الرسالة لجميع الزوار!');
             document.getElementById('broadcastText').value = '';
         }
@@ -1245,7 +1328,11 @@
             if (pageId === 'favorites') { document.getElementById('pageFavorites').classList.add('active-page'); renderFavoritesPage(); }
             if (pageId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
             if (pageId === 'account') { document.getElementById('pageAccount').classList.add('active-page'); checkAdminSession(); }
-            if (pageId === 'admin') { document.getElementById('pageAdmin').classList.add('active-page'); checkAdminSession(); }
+            if (pageId === 'admin') { 
+                document.getElementById('pageAdmin').classList.add('active-page'); 
+                checkAdminSession(); 
+                fetchAdminLogs();
+            }
 
             if (eventTarget) eventTarget.classList.add('active');
         }
