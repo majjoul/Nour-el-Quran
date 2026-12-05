@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nour el Quran</title>
     <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم دافئ وراقي.">
+    
+    <!-- كود إثبات الملكية لجوجل Search Console -->
+    <meta name="google-site-verification" content="NayGzNf83VwJIT7VfpUUPZxUe_Cxga26qpfMW4Tu9jA">
+
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -1123,7 +1127,6 @@
         }
         fetchAppSettings();
 
-        // نظام Realtime اللحظي
         supabaseClient
             .channel('public:app_settings')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
@@ -1159,7 +1162,6 @@
             }, 5000);
         }
 
-        // تشغيل البث المباشر مع مزامنة الثانية الدقيقة للزوار
         function playLiveBroadcastAudio(reciterId, surahIndex, targetTime) {
             const foundReciter = reciters.find(r => r.id === parseInt(reciterId));
             if (!foundReciter || surahIndex < 0 || surahIndex >= surahNames.length) return;
@@ -1172,7 +1174,6 @@
             const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
             const targetAudioSrc = `${currentReciter.server}${formattedNumber}.mp3`;
 
-            // إظهار مؤشر البث الحي الحقيقي LIVE
             document.getElementById('liveBroadcastIndicator').style.display = 'flex';
 
             if (audioPlayer.src !== targetAudioSrc) {
@@ -1185,7 +1186,6 @@
                 }
             };
 
-            // إذا كان الملف محملاً مسبقاً، نقفز للثانية مباشرة
             if (audioPlayer.readyState >= 1) {
                 if (targetTime > 0 && targetTime < audioPlayer.duration) {
                     audioPlayer.currentTime = targetTime;
@@ -1197,12 +1197,10 @@
             }).catch(() => {});
         }
 
-        // بدء البث وإرسال الثانية الحالية للمدير مع الأوامر
         async function startGlobalAudioBroadcast() {
             const reciterId = document.getElementById('broadcastReciterSelect').value;
             const surahIndex = document.getElementById('broadcastSurahSelect').value;
 
-            // إذا كان المدير يشغل نفس السورة حالياً، نأخذ وقت التشغيل الحالي لديه، وإلا نبدأ من الصفر
             let currentPlaybackTime = 0;
             const targetFormat = String(parseInt(surahIndex) + 1).padStart(3, '0');
             const intendedSrc = `${reciters.find(r => r.id == reciterId).server}${targetFormat}.mp3`;
@@ -1576,7 +1574,6 @@
                 return;
             }
 
-            // عند الاستخدام الشخصي، نلغي مؤشر البث الحي الجماعي
             document.getElementById('liveBroadcastIndicator').style.display = 'none';
 
             currentSurahIndex = index;
