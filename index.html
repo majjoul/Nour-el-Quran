@@ -302,32 +302,65 @@
             text-align: center;
         }
 
+        /* 👑 تحسين فخم للأزرار لضمان عدم التداخل */
         .admin-accordion-btn {
             width: 100%;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            color: var(--primary);
-            padding: 16px 20px;
-            border-radius: 14px;
+            color: var(--text-main);
+            padding: 18px 20px;
+            border-radius: 16px;
             font-weight: 700;
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
             box-shadow: var(--shadow);
             outline: none;
+            gap: 10px;
+            text-align: right;
+        }
+        .admin-accordion-btn:active { transform: scale(0.99); }
+
+        .admin-btn-content {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .admin-btn-title {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: var(--primary);
+            font-weight: 700;
         }
 
         .owner-badge {
-            background: #b91c1c;
+            background: linear-gradient(135deg, #b91c1c, #991b1b);
             color: white;
-            font-size: 0.7rem;
-            padding: 2px 8px;
-            border-radius: 8px;
-            margin-right: 6px;
+            font-size: 0.65rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            box-shadow: 0 2px 6px rgba(185, 28, 28, 0.3);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
         }
+
+        .accordion-arrow {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .admin-accordion-btn.active .accordion-arrow { transform: rotate(180deg); }
 
         .admin-accordion-content {
             display: none;
@@ -698,11 +731,16 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 👑 أقسام حصرية للمالك (Owner Only) -->
+                    <!-- 👑 أقسام حصرية للمالك (Owner Only) مصممة بشكل فخم ومنسق أفقيًا -->
                     <div id="ownerOnlySections" style="display:none;">
                         
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accManageAdmins')">
-                            <span>👑 إدارة المشرفين والصلاحيات <span class="owner-badge">للمالك فقط</span></span> <span>▼</span>
+                            <div class="admin-btn-content">
+                                <span>👑</span>
+                                <span class="admin-btn-title">إدارة المشرفين والصلاحيات</span>
+                                <span class="owner-badge">للمالك فقط</span>
+                            </div>
+                            <span class="accordion-arrow">▼</span>
                         </button>
                         <div class="admin-accordion-content" id="accManageAdmins">
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد (يجب أن يكون مسجلاً في التطبيق أولاً):</p>
@@ -716,7 +754,12 @@
                         </div>
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accSchedule')">
-                            <span>⏰ جدولة البث التلقائي <span class="owner-badge">للمالك فقط</span></span> <span>▼</span>
+                            <div class="admin-btn-content">
+                                <span>⏰</span>
+                                <span class="admin-btn-title">جدولة البث التلقائي</span>
+                                <span class="owner-badge">للمالك فقط</span>
+                            </div>
+                            <span class="accordion-arrow">▼</span>
                         </button>
                         <div class="admin-accordion-content" id="accSchedule">
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">حدد وقتاً ليبدأ فيه البث المباشر تلقائياً لجميع المستخدمين:</p>
@@ -728,7 +771,12 @@
                         </div>
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accTheme')">
-                            <span>🌓 الوضع العام (ليلي / نهاري) <span class="owner-badge">للمالك فقط</span></span> <span>▼</span>
+                            <div class="admin-btn-content">
+                                <span>🌓</span>
+                                <span class="admin-btn-title">الوضع العام (ليلي / نهاري)</span>
+                                <span class="owner-badge">للمالك فقط</span>
+                            </div>
+                            <span class="accordion-arrow">▼</span>
                         </button>
                         <div class="admin-accordion-content" id="accTheme">
                             <div style="display: flex; gap: 10px;">
@@ -738,7 +786,12 @@
                         </div>
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accLive')">
-                            <span>🎧 إدارة البث الصوتي المباشر الفوري <span class="owner-badge">للمالك فقط</span></span> <span>▼</span>
+                            <div class="admin-btn-content">
+                                <span>🎧</span>
+                                <span class="admin-btn-title">إدارة البث الصوتي المباشر الفوري</span>
+                                <span class="owner-badge">للمالك فقط</span>
+                            </div>
+                            <span class="accordion-arrow">▼</span>
                         </button>
                         <div class="admin-accordion-content" id="accLive">
                             <div style="margin-bottom: 12px;">
@@ -758,7 +811,12 @@
                         </div>
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accColors')">
-                            <span>🎨 ألوان التطبيق الأساسية <span class="owner-badge">للمالك فقط</span></span> <span>▼</span>
+                            <div class="admin-btn-content">
+                                <span>🎨</span>
+                                <span class="admin-btn-title">ألوان التطبيق الأساسية</span>
+                                <span class="owner-badge">للمالك فقط</span>
+                            </div>
+                            <span class="accordion-arrow">▼</span>
                         </button>
                         <div class="admin-accordion-content" id="accColors">
                             <div class="color-palette-grid">
@@ -775,14 +833,22 @@
 
                     <!-- 📢 أقسام متاحة للمالك والمشرفين -->
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accStats')">
-                        <span>📊 إحصائيات الاستماع (آخر 30 يوم)</span> <span>▼</span>
+                        <div class="admin-btn-content">
+                            <span>📊</span>
+                            <span class="admin-btn-title">إحصائيات الاستماع (آخر 30 يوم)</span>
+                        </div>
+                        <span class="accordion-arrow">▼</span>
                     </button>
                     <div class="admin-accordion-content" id="accStats">
                         <div id="playStatsContainer">جاري تحميل الإحصائيات...</div>
                     </div>
 
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accBroadcast')">
-                        <span>📢 إرسال رسالة عاجلة للمستخدمين</span> <span>▼</span>
+                        <div class="admin-btn-content">
+                            <span>📢</span>
+                            <span class="admin-btn-title">إرسال رسالة عاجلة للمستخدمين</span>
+                        </div>
+                        <span class="accordion-arrow">▼</span>
                     </button>
                     <div class="admin-accordion-content" id="accBroadcast">
                         <input type="text" id="broadcastText" class="broadcast-input" placeholder="اكتب التنبيه هنا...">
@@ -790,14 +856,22 @@
                     </div>
 
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accInbox')">
-                        <span>📥 مقترحات الزوار (<span id="suggestionsCount">0</span>)</span> <span>▼</span>
+                        <div class="admin-btn-content">
+                            <span>📥</span>
+                            <span class="admin-btn-title">مقترحات الزوار (<span id="suggestionsCount">0</span>)</span>
+                        </div>
+                        <span class="accordion-arrow">▼</span>
                     </button>
                     <div class="admin-accordion-content" id="accInbox">
                         <div id="suggestionsInboxList">جاري التحميل...</div>
                     </div>
 
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accLogs')">
-                        <span>📜 سجل نشاطات وزوار الإدارة</span> <span>▼</span>
+                        <div class="admin-btn-content">
+                            <span>📜</span>
+                            <span class="admin-btn-title">سجل نشاطات وزوار الإدارة</span>
+                        </div>
+                        <span class="accordion-arrow">▼</span>
                     </button>
                     <div class="admin-accordion-content" id="accLogs">
                         <div id="adminLogsContainer" style="overflow-x: auto;">جاري تحميل السجلات...</div>
@@ -896,9 +970,8 @@
         let selectedRating = 5;
         let sleepTimeoutId = null;
         let currentAdminName = null;
-        let currentAdminRole = null; // 'owner' أو 'mod'
+        let currentAdminRole = null;
 
-        // جلب القراء من قاعدة البيانات
         async function loadRecitersFromDB() {
             try {
                 const { data } = await supabaseClient.from('reciters').select('*').order('sort', { ascending: true });
@@ -935,7 +1008,6 @@
                 if(panelContent) panelContent.style.display = 'block';
                 if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${currentAdminName}) | رتبتك: ${roleLabel}`;
                 
-                // إظهار أزرار المالك للمالك فقط!
                 if (ownerSections) {
                     ownerSections.style.display = (currentAdminRole === 'owner') ? 'block' : 'none';
                 }
@@ -1014,7 +1086,6 @@
             checkAdminSession();
         }
 
-        // --- دوال المالك الحصرية (Owner Functions) ---
         async function fetchAdminsList() {
             const container = document.getElementById('adminsListContainer');
             if (!container) return;
@@ -1513,7 +1584,6 @@
             audioPlayer.play().catch(() => {});
             document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — ${currentReciter.name}`;
             
-            // تسجيل الاستماع في جدول الإحصائيات plays
             supabaseClient.from('plays').insert([{ surah: index, reciter: currentReciter.id }]).then(() => {});
 
             if ('mediaSession' in navigator) {
