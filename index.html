@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن: الإصدار 9.0 المتكامل للاستماع</title>
+    <title>Nour el Quran</title>
     <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     
@@ -66,7 +66,6 @@
             color: var(--text-muted);
         }
 
-        /* زر التقييم العلوي السريع */
         .top-rate-btn {
             position: absolute;
             top: 20px;
@@ -293,7 +292,6 @@
             border-radius: 8px;
         }
 
-        /* تنسيق النجوم */
         .rating-stars {
             display: flex;
             gap: 10px;
@@ -416,7 +414,6 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
-        /* مشغل الصوت السفلي */
         .audio-player-bar {
             position: fixed;
             bottom: 65px;
@@ -541,7 +538,6 @@
             cursor: pointer;
         }
 
-        /* شريط التنقل السفلي */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -593,7 +589,7 @@
             ⭐ التقييم
         </button>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 9.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 10.0</p>
     </header>
 
     <div class="container">
@@ -667,7 +663,7 @@
         <!-- صفحة عن التطبيق والمقترحات والتقييمات الواردة -->
         <div id="pageSettings" class="page-section">
             <div class="card-list" style="line-height: 1.8; margin-bottom: 20px;">
-                <h2 style="color: var(--primary); margin-bottom: 10px;">عن تطبيق نور القرآن</h2>
+                <h2 style="color: var(--primary); margin-bottom: 10px;">عن تطبيق Nour el Quran</h2>
                 <p style="color: var(--text-muted); margin-bottom: 15px;">منصة ويب مجانية مخصصة للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ ومريح للعين.</p>
                 <button onclick="toggleTheme()" class="dropdown-btn" style="justify-content: center; gap: 10px;" aria-label="تبديل الوضع الليلي">
                     <span>🌙 تبديل الوضع (ليلي / نهاري)</span>
@@ -807,7 +803,6 @@
         let selectedRating = 5;
         let sleepTimerTimeout = null;
 
-        // حماية شاملة لعمليات التخزين المحلي باستخدام try/catch
         try {
             const savedFav = localStorage.getItem('quran_favorites');
             if (savedFav) {
@@ -840,7 +835,6 @@
             }
         } catch (e) {}
 
-        // إدارة التقييم بالنجوم
         const stars = document.querySelectorAll('.rating-stars .star');
         stars.forEach(star => {
             star.onclick = function() {
@@ -990,7 +984,6 @@
                     renderReciters();
                     document.getElementById('recitersDropdown').classList.remove('show');
                     if (currentSurahIndex !== null) {
-                        // عند تغيير القارئ يتم تنبيه المستخدم صراحة بأن السورة ستُعاد من البداية
                         playSurah(currentSurahIndex);
                     }
                 };
@@ -1077,7 +1070,6 @@
             renderFavoritesPage();
         }
 
-        // دالة موحدة لمعالجة وإظهار الأخطاء لمنع التكرار
         function showError() {
             errorToast.style.display = 'block';
             document.getElementById('nowPlayingText').textContent = 'تعذر تشغيل الصوت، تحقق من الاتصال';
@@ -1099,6 +1091,17 @@
             audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
             
             document.getElementById('nowPlayingText').textContent = `جاري التحميل: سورة ${surahNames[index]}...`;
+
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: `سورة ${surahNames[index]}`,
+                    artist: `القارئ: ${currentReciter.name}`,
+                    album: 'Nour el Quran',
+                    artwork: [
+                        { src: 'https://cdn-icons-png.flaticon.com/512/4358/4358665.png', sizes: '512x512', type: 'image/png' }
+                    ]
+                });
+            }
 
             audioPlayer.play().then(() => {
                 errorToast.style.display = 'none';
@@ -1185,7 +1188,6 @@
             }
         };
 
-        // اعتماد دالة الخطأ الموحدة
         audioPlayer.onerror = function() {
             showError();
         };
@@ -1198,7 +1200,6 @@
             }
         };
 
-        // إصلاح خطأ شريط التقدم (استخدام audioPlayer بدل audio غير المعرف)
         progressBar.oninput = function() {
             if (audioPlayer.duration) {
                 audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
@@ -1211,7 +1212,6 @@
             return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
         }
 
-        // استرجاع آخر سورة مع الحماية الكاملة
         try {
             const savedLastSurah = localStorage.getItem('last_surah');
             if (savedLastSurah !== null && !isNaN(savedLastSurah)) {
@@ -1226,7 +1226,6 @@
             }
         } catch (e) {}
 
-        // تهيئة الواجهة
         document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
         renderReciters();
         renderSurahs();
