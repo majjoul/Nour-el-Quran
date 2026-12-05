@@ -3,31 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن: الرئيسية - استماع وتلاوات خاشعة</title>
-    <meta name="description" content="تطبيق نور القرآن لتلاوة واستماع القرآن الكريم بأصوات نخبة من القراء بجودة عالية وتصميم أبيض نقي.">
+    <title>نور القرآن: استماع للقرآن الكريم</title>
+    <meta name="description" content="تطبيق نور القرآن للاستماع للقرآن الكريم بأصوات القراء بتصميم نقي وبسيط.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "نور القرآن",
-      "description": "منصة الاستماع للقرآن الكريم بأصوات نخبة من القراء"
-    }
-    </script>
-
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --bg-color: #ffffff;
-            --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --primary: #059669;
             --primary-light: #f0fdf4;
-            --gold: #d97706;
-            --gold-light: #fffbeb;
             --border-color: #e2e8f0;
             --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
         }
@@ -42,12 +30,11 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            padding-bottom: 160px;
+            padding-bottom: 150px;
         }
 
         header {
             background: #ffffff;
-            color: var(--text-main);
             padding: 30px 20px;
             text-align: center;
             border-bottom: 1px solid var(--border-color);
@@ -55,25 +42,25 @@
 
         header h1 {
             font-family: 'Amiri', serif;
-            font-size: 2.4rem;
+            font-size: 2.3rem;
             color: var(--primary);
-            margin-bottom: 6px;
+            margin-bottom: 5px;
         }
 
         header p {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
         }
 
         .container {
-            max-width: 850px;
-            margin: 25px auto;
+            max-width: 800px;
+            margin: 30px auto;
             padding: 0 20px;
         }
 
         .dropdown-container {
             position: relative;
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
 
         .dropdown-btn {
@@ -81,7 +68,7 @@
             background: #ffffff;
             border: 1px solid var(--border-color);
             padding: 16px 20px;
-            border-radius: 14px;
+            border-radius: 12px;
             font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-main);
@@ -97,42 +84,32 @@
             border-color: var(--primary);
         }
 
-        .dropdown-btn svg.icon-left {
-            width: 20px;
-            height: 20px;
+        .dropdown-btn svg {
+            width: 18px;
+            height: 18px;
             fill: var(--primary);
         }
 
         .dropdown-btn svg.arrow {
-            width: 16px;
-            height: 16px;
             fill: var(--text-muted);
-        }
-
-        .famous-btn {
-            border-color: var(--gold);
-            background: #ffffff;
-            color: var(--gold);
-        }
-
-        .famous-btn svg.icon-left {
-            fill: var(--gold);
+            width: 14px;
+            height: 14px;
         }
 
         .dropdown-content {
             display: none;
             position: absolute;
-            top: calc(100% + 8px);
+            top: calc(100 + 8px);
             left: 0;
             right: 0;
             background: #ffffff;
             border: 1px solid var(--border-color);
-            border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
             z-index: 100;
-            max-height: 320px;
+            max-height: 280px;
             overflow-y: auto;
-            padding: 8px;
+            padding: 6px;
         }
 
         .dropdown-content.show {
@@ -141,7 +118,7 @@
 
         .dropdown-item {
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 0.95rem;
             display: flex;
@@ -161,37 +138,10 @@
             font-weight: 700;
         }
 
-        .famous-item {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 4px;
-            border-bottom: 1px solid var(--border-color);
-            border-radius: 8px;
-        }
-
-        .famous-item:last-child {
-            border-bottom: none;
-        }
-
-        .famous-item:hover {
-            background: var(--gold-light);
-            color: var(--gold);
-        }
-
-        .famous-title {
-            font-weight: 700;
-            font-size: 1rem;
-        }
-
-        .famous-desc {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
         .search-box {
             width: 100%;
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 8px;
             border: 1px solid var(--border-color);
             background: #ffffff;
             color: var(--text-main);
@@ -208,9 +158,9 @@
             background: #ffffff;
             border: 1px solid var(--border-color);
             padding: 18px 20px;
-            border-radius: 16px;
+            border-radius: 12px;
             box-shadow: var(--shadow);
-            margin-bottom: 22px;
+            margin-bottom: 25px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -236,7 +186,7 @@
             background: #ffffff;
             color: var(--text-main);
             padding: 15px 20px;
-            box-shadow: 0 -6px 20px rgba(0,0,0,0.05);
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -293,8 +243,8 @@
             background: #ffffff;
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -316,23 +266,15 @@
         }
 
         .control-btn.main-play {
-            width: 50px;
-            height: 50px;
+            width: 46px;
+            height: 46px;
             background: var(--primary);
             color: white;
             border-color: var(--primary);
         }
 
         .control-btn.main-play svg {
-            width: 22px;
-            height: 22px;
             fill: white;
-        }
-
-        .control-btn.active-loop {
-            background: var(--primary-light);
-            border-color: var(--primary);
-            color: var(--primary);
         }
     </style>
 </head>
@@ -340,41 +282,27 @@
 
     <header>
         <h1>نور القرآن</h1>
-        <p>تلاوات خاشعة بأصوات نخبة من القراء</p>
+        <p>استماع للقرآن الكريم</p>
     </header>
 
     <div class="container">
         
         <div class="selected-info-card">
             <div>
-                <div class="info-title">القارئ الحالي</div>
+                <div class="info-title">القارئ</div>
                 <div class="info-value" id="currentReciterDisplay">محمد اللحيدان</div>
             </div>
             <div style="text-align: left;">
-                <div class="info-title">السورة الحالية</div>
+                <div class="info-title">السورة</div>
                 <div class="info-value" id="currentSurahDisplay">لم يتم الاختيار</div>
-            </div>
-        </div>
-
-        <!-- زر النبرة النادرة -->
-        <div class="dropdown-container">
-            <button class="dropdown-btn famous-btn" onclick="toggleDropdown('famousDropdown')">
-                <span style="display:flex; align-items:center; gap:10px;">
-                    <svg class="icon-left" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    النبرة النادرة (أشهر تلاوات الشيوخ)
-                </span>
-                <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </button>
-            <div class="dropdown-content" id="famousDropdown">
-                <div id="famousListContainer"></div>
             </div>
         </div>
 
         <!-- قائمة القراء -->
         <div class="dropdown-container">
             <button class="dropdown-btn" onclick="toggleDropdown('recitersDropdown')">
-                <span style="display:flex; align-items:center; gap:10px;">
-                    <svg class="icon-left" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5 5s-5-2.24-5-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.19 2.45 5.82 5.5 6.28V21h2v-2.84c3.05-.46 5.5-3.09 5.5-6.28 0-.49-.41-.88-.9-.88z"/></svg>
+                <span style="display:flex; align-items:center; gap:8px;">
+                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5 5s-5-2.24-5-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.19 2.45 5.82 5.5 6.28V21h2v-2.84c3.05-.46 5.5-3.09 5.5-6.28 0-.49-.41-.88-.9-.88z"/></svg>
                     اختر القارئ
                 </span>
                 <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
@@ -387,29 +315,15 @@
         <!-- قائمة السور -->
         <div class="dropdown-container">
             <button class="dropdown-btn" onclick="toggleDropdown('surahsDropdown')">
-                <span style="display:flex; align-items:center; gap:10px;">
-                    <svg class="icon-left" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                <span style="display:flex; align-items:center; gap:8px;">
+                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
                     اختر السورة
                 </span>
                 <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
             </button>
-            <div class="dropdown-content" id="surahsDropdown" style="padding: 12px;">
+            <div class="dropdown-content" id="surahsDropdown" style="padding: 10px;">
                 <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
                 <div id="surahsListContainer"></div>
-            </div>
-        </div>
-
-        <!-- قائمة المفضلة -->
-        <div class="dropdown-container">
-            <button class="dropdown-btn" onclick="toggleDropdown('favoritesDropdown')" style="border-color: #f43f5e; color: #f43f5e;">
-                <span style="display:flex; align-items:center; gap:10px;">
-                    <svg class="icon-left" style="fill: #f43f5e;" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    السور المفضلة
-                </span>
-                <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </button>
-            <div class="dropdown-content" id="favoritesDropdown">
-                <div id="favoritesListContainer" style="padding: 10px; color: var(--text-muted); text-align: center;">لا توجد سور في المفضلة حالياً</div>
             </div>
         </div>
 
@@ -426,9 +340,6 @@
         </div>
 
         <div class="player-controls">
-            <button class="control-btn" id="loopBtn" onclick="toggleLoop()" title="تكرار السورة">
-                <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
-            </button>
             <button class="control-btn" onclick="playNextSurah()" title="السورة التالية">
                 <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
@@ -442,17 +353,17 @@
 
     <script>
         const reciters = [
-            { id: 1, name: "محمد اللحيدان", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/lhdan/" },
-            { id: 2, name: "ياسر الدوسري", style: "حفص عن عاصم", server: "https://server11.mp3quran.net/yasser/" },
-            { id: 3, name: "محمد أيوب", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/ayyub/" },
-            { id: 4, name: "عادل العتيبي", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/otibi/" },
-            { id: 5, name: "ماهر المعيقلي", style: "حفص عن عاصم", server: "https://server12.mp3quran.net/maher/" },
-            { id: 6, name: "مشاري العفاسي", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/afs/" },
-            { id: 7, name: "ناصر القطامي", style: "حفص عن عاصم", server: "https://server6.mp3quran.net/qtm/" },
-            { id: 8, name: "سعود الشريم", style: "حفص عن عاصم", server: "https://server7.mp3quran.net/shur/" },
-            { id: 9, name: "سعد الغامدي", style: "حفص عن عاصم", server: "https://server7.mp3quran.net/s_gmd/" },
-            { id: 10, name: "هزاع البلوشي", style: "تلاوة خاشعة", server: "https://server11.mp3quran.net/hazza/" },
-            { id: 11, name: "إسلام صبحي", style: "تلاوة هادئة", server: "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/" }
+            { id: 1, name: "محمد اللحيدان", server: "https://server8.mp3quran.net/lhdan/" },
+            { id: 2, name: "ياسر الدوسري", server: "https://server11.mp3quran.net/yasser/" },
+            { id: 3, name: "محمد أيوب", server: "https://server8.mp3quran.net/ayyub/" },
+            { id: 4, name: "عادل العتيبي", server: "https://server8.mp3quran.net/otibi/" },
+            { id: 5, name: "ماهر المعيقلي", server: "https://server12.mp3quran.net/maher/" },
+            { id: 6, name: "مشاري العفاسي", server: "https://server8.mp3quran.net/afs/" },
+            { id: 7, name: "ناصر القطامي", server: "https://server6.mp3quran.net/qtm/" },
+            { id: 8, name: "سعود الشريم", server: "https://server7.mp3quran.net/shur/" },
+            { id: 9, name: "سعد الغامدي", server: "https://server7.mp3quran.net/s_gmd/" },
+            { id: 10, name: "هزاع البلوشي", server: "https://server11.mp3quran.net/hazza/" },
+            { id: 11, name: "إسلام صبحي", server: "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/" }
         ];
 
         const surahNames = [
@@ -470,29 +381,13 @@
             "المسد","الإخلاص","الفلق","الناس"
         ];
 
-        const famousRecitations = [
-            { reciterId: 1, surahIndex: 52, title: "محمد اللحيدان — سورة النجم", desc: "الأداء الحجازي الخاشع الأبرز للشيخ" },
-            { reciterId: 2, surahIndex: 22, title: "ياسر الدوسري — سورة المؤمنون", desc: "التلاوة الأشهر والأكثر خشوعاً" },
-            { reciterId: 5, surahIndex: 17, title: "ماهر المعيقلي — سورة الكهف", desc: "التلاوة الأبرز والأكثر استماعاً للشيخ" },
-            { reciterId: 3, surahIndex: 35, title: "محمد أيوب — سورة يس", desc: "الختمة المكية/المدنية الخالدة" },
-            { reciterId: 7, surahIndex: 18, title: "ناصر القطامي — سورة مريم", desc: "من أروع وأشهر تلاواته المؤثرة" },
-            { reciterId: 6, surahIndex: 54, title: "مشاري العفاسي — سورة الرحمن", desc: "التلاوة الكلاسيكية المميزة بصوته" },
-            { reciterId: 8, surahIndex: 66, title: "سعود الشريم — سورة الملك", desc: "نبرة الحرم المكي الخاشعة" },
-            { reciterId: 9, surahIndex: 66, title: "سعد الغامدي — سورة الملك", desc: "الأداء الروحي الهادئ والشجي" },
-            { reciterId: 10, surahIndex: 77, title: "هزاع البلوشي — سورة المرسلات", desc: "من التلاوات البارزة والهادئة للشيخ" },
-            { reciterId: 11, surahIndex: 11, title: "إسلام صبحي — سورة يوسف", desc: "التلاوة التي اشتهر بها ولامست قلوب الملايين" }
-        ];
-
         let currentReciter = reciters[0];
         let currentSurahIndex = null;
-        let isLooping = false;
-        let favorites = JSON.parse(localStorage.getItem('quran_favorites')) || [];
 
         const audioPlayer = document.getElementById('audioPlayer');
         const progressBar = document.getElementById('progressBar');
         const currentTimeEl = document.getElementById('currentTime');
         const durationTimeEl = document.getElementById('durationTime');
-        const playPauseBtn = document.getElementById('playPauseBtn');
         const playPauseIcon = document.getElementById('playPauseIcon');
 
         function toggleDropdown(dropdownId) {
@@ -511,37 +406,13 @@
             }
         }
 
-        function renderFamous() {
-            const container = document.getElementById('famousListContainer');
-            container.innerHTML = '';
-            famousRecitations.forEach(item => {
-                const div = document.createElement('div');
-                div.className = 'dropdown-item famous-item';
-                div.innerHTML = `
-                    <div class="famous-title">${item.title}</div>
-                    <div class="famous-desc">${item.desc}</div>
-                `;
-                div.onclick = () => {
-                    const selectedReciter = reciters.find(r => r.id === item.reciterId);
-                    if (selectedReciter) {
-                        currentReciter = selectedReciter;
-                        document.getElementById('currentReciterDisplay').textContent = selectedReciter.name;
-                        renderReciters();
-                    }
-                    playSurah(item.surahIndex);
-                    document.getElementById('famousDropdown').classList.remove('show');
-                };
-                container.appendChild(div);
-            });
-        }
-
         function renderReciters() {
             const container = document.getElementById('recitersListContainer');
             container.innerHTML = '';
             reciters.forEach(reciter => {
                 const item = document.createElement('div');
                 item.className = `dropdown-item ${reciter.id === currentReciter.id ? 'active' : ''}`;
-                item.innerHTML = `<span>${reciter.name}</span> <span style="font-size:0.8rem; color:var(--text-muted);">${reciter.style}</span>`;
+                item.textContent = reciter.name;
                 item.onclick = () => {
                     currentReciter = reciter;
                     document.getElementById('currentReciterDisplay').textContent = reciter.name;
@@ -558,53 +429,20 @@
             container.innerHTML = '';
             surahNames.forEach((name, index) => {
                 if (name.includes(filter.trim())) {
-                    const isFav = favorites.includes(index);
                     const item = document.createElement('div');
                     item.className = `dropdown-item ${currentSurahIndex === index ? 'active' : ''}`;
-                    item.innerHTML = `
-                        <span onclick="playSurah(${index})" style="flex:1;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">(${index + 1})</span></span>
-                        <span onclick="event.stopPropagation(); toggleFavorite(${index})" style="padding: 0 8px; display:flex; align-items:center;">
-                            <svg style="width:18px; height:18px; fill:${isFav ? '#f43f5e' : 'var(--text-muted)'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        </span>
-                    `;
+                    item.textContent = `سورة ${name}`;
+                    item.onclick = () => {
+                        playSurah(index);
+                        document.getElementById('surahsDropdown').classList.remove('show');
+                    };
                     container.appendChild(item);
                 }
             });
-            renderFavorites();
         }
 
         function filterSurahs() {
             renderSurahs(document.getElementById('searchInput').value);
-        }
-
-        function toggleFavorite(index) {
-            const favIndex = favorites.indexOf(index);
-            if (favIndex > -1) {
-                favorites.splice(favIndex, 1);
-            } else {
-                favorites.push(index);
-            }
-            localStorage.setItem('quran_favorites', JSON.stringify(favorites));
-            renderSurahs(document.getElementById('searchInput').value);
-        }
-
-        function renderFavorites() {
-            const container = document.getElementById('favoritesListContainer');
-            if (favorites.length === 0) {
-                container.innerHTML = '<div style="padding:10px; color:var(--text-muted); text-align:center;">لا توجد سور في المفضلة حالياً</div>';
-                return;
-            }
-            container.innerHTML = '';
-            favorites.forEach(index => {
-                const item = document.createElement('div');
-                item.className = 'dropdown-item';
-                item.innerHTML = `<span>سورة ${surahNames[index]}</span> <span style="font-size:0.8rem; color:var(--primary);">تشغيل</span>`;
-                item.onclick = () => {
-                    playSurah(index);
-                    document.getElementById('favoritesDropdown').classList.remove('show');
-                };
-                container.appendChild(item);
-            });
         }
 
         function playSurah(index) {
@@ -612,9 +450,7 @@
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[index]}`;
             
             const formattedNumber = String(index + 1).padStart(3, '0');
-            const audioUrl = `${currentReciter.server}${formattedNumber}.mp3`;
-            
-            audioPlayer.src = audioUrl;
+            audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
             audioPlayer.play();
             playPauseIcon.setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
             
@@ -643,28 +479,13 @@
             playSurah(nextIndex);
         }
 
-        function toggleLoop() {
-            isLooping = !isLooping;
-            const loopBtn = document.getElementById('loopBtn');
-            if (isLooping) {
-                loopBtn.classList.add('active-loop');
-            } else {
-                loopBtn.classList.remove('active-loop');
-            }
-        }
-
         audioPlayer.onended = function() {
-            if (isLooping && currentSurahIndex !== null) {
-                audioPlayer.play();
-            } else {
-                playNextSurah();
-            }
+            playNextSurah();
         };
 
         audioPlayer.ontimeupdate = function() {
             if (audioPlayer.duration) {
-                const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-                progressBar.value = progress;
+                progressBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
                 currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
                 durationTimeEl.textContent = formatTime(audioPlayer.duration);
             }
@@ -682,7 +503,6 @@
             return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
         }
 
-        renderFamous();
         renderReciters();
         renderSurahs();
     </script>
