@@ -96,7 +96,7 @@
             border-color: var(--primary);
         }
 
-        /* تنبيه رسالة الإدارة العاجلة في الأعلى بدون إيموجي مكبر */
+        /* تنبيه رسالة الإدارة العاجلة في الأعلى */
         #adminBroadcastBanner {
             position: fixed;
             top: 0;
@@ -234,7 +234,6 @@
             height: 14px;
         }
 
-        /* تحسين وتخصيص القوائم المنسدلة لتتناسب مع ثيم التطبيق بالكامل */
         .dropdown-content {
             display: none;
             position: absolute;
@@ -390,7 +389,7 @@
             display: none;
         }
 
-        /* لوحة الإدارة الفاخرة */
+        /* لوحة الإدارة الفاخرة والأزرار المرتبة */
         .admin-login-box {
             text-align: center;
             padding: 20px 0;
@@ -427,7 +426,7 @@
         .color-palette-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
+            gap: 8px;
             margin-bottom: 15px;
         }
 
@@ -438,20 +437,20 @@
         }
 
         .color-chip {
-            padding: 10px;
-            border-radius: 10px;
-            border: 2px solid var(--border-color);
-            font-size: 0.8rem;
+            padding: 8px 6px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.75rem;
             font-weight: 700;
             cursor: pointer;
             text-align: center;
             color: #fff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
         .color-chip:hover {
             opacity: 0.9;
-            transform: scale(1.03);
+            transform: scale(1.02);
         }
 
         .inbox-card {
@@ -699,7 +698,7 @@
 </head>
 <body data-theme="light">
 
-    <!-- شريط رسالة المدير العاجلة بدون إيموجي مكبر -->
+    <!-- شريط رسالة المدير العاجلة -->
     <div id="adminBroadcastBanner"></div>
 
     <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل التلاوة. تحقق من اتصالك بالإنترنت.</div>
@@ -714,7 +713,7 @@
             </button>
         </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 14.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 16.0</p>
     </header>
 
     <div class="container">
@@ -817,7 +816,7 @@
             </div>
         </div>
 
-        <!-- صفحة لوحة الإدارة الفاخرة -->
+        <!-- صفحة لوحة الإدارة الفاخرة مع خاصية البث الصوتي -->
         <div id="pageAdmin" class="page-section">
             <div class="card-list">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
@@ -829,7 +828,7 @@
                     <button class="submit-btn" style="width: auto; display: inline-block; padding: 10px 28px;" onclick="checkAdminPassword()">تسجيل الدخول</button>
                 </div>
 
-                <!-- محتوى لوحة التحكم (يظهر بعد كلمة المرور الصحيحة) -->
+                <!-- محتوى لوحة التحكم -->
                 <div class="admin-panel-content" id="adminPanelContent">
                     
                     <!-- 1. التحكم السريع بالوضع الليلي والنهاري -->
@@ -837,12 +836,34 @@
                         <div class="admin-section-title">🌓 الوضع العام (ليلي / نهاري)</div>
                         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">بدل الوضع لجميع مستخدمي التطبيق فوراً:</p>
                         <div style="display: flex; gap: 10px;">
-                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">☀️ الوضع النهاري</button>
-                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc; border: 1px solid #443528;" onclick="setGlobalTheme('dark')">🌙 الوضع الليلي</button>
+                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color); padding: 10px;" onclick="setGlobalTheme('light')">☀️ النهاري</button>
+                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc; border: 1px solid #443528; padding: 10px;" onclick="setGlobalTheme('dark')">🌙 الليلي</button>
                         </div>
                     </div>
 
-                    <!-- 2. إرسال رسالة عاجلة للمستخدمين -->
+                    <!-- 2. خاصية البث الصوتي المباشر للجميع -->
+                    <div class="admin-setting-group">
+                        <div class="admin-section-title">🎧 البث الصوتي المباشر للجميع</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر سورة وقارئاً ليتم تشغيلها تلقائياً عند جميع مستخدمي التطبيق في نفس اللحظة:</p>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">اختر القارئ للبث:</label>
+                            <select id="broadcastReciterSelect" class="search-box" style="margin-top: 4px;">
+                                <!-- يمتلئ تلقائياً بالكود -->
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 10px;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">اختر السورة للبث:</label>
+                            <select id="broadcastSurahSelect" class="search-box" style="margin-top: 4px;">
+                                <!-- يمتلئ تلقائياً بالكود -->
+                            </select>
+                        </div>
+
+                        <button class="submit-btn" onclick="startGlobalAudioBroadcast()">🔊 بدء البث لجميع المستخدمين الآن</button>
+                    </div>
+
+                    <!-- 3. إرسال رسالة عاجلة للمستخدمين -->
                     <div class="admin-setting-group">
                         <div class="admin-section-title">📢 إرسال رسالة عاجلة للمستخدمين</div>
                         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">اكتب نصاً ليظهر لجميع زوار التطبيق لمدة 5 ثوانٍ ثم يختفي:</p>
@@ -850,10 +871,10 @@
                         <button class="submit-btn" onclick="sendBroadcastMessage()">نشر الرسالة الآن</button>
                     </div>
 
-                    <!-- 3. لوحة التحكم بألوان التطبيق (10 ألوان) -->
+                    <!-- 4. لوحة تلوين التطبيق -->
                     <div class="admin-setting-group">
-                        <div class="admin-section-title">🎨 تلوين التطبيق لجميع المستخدمين</div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر اللون الأساسي للتطبيق:</p>
+                        <div class="admin-section-title">🎨 ألوان التطبيق (اختر لوناً أساسياً)</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر اللون ليتم تطبيقه فوراً على كل الأجهزة:</p>
                         <div class="color-palette-grid">
                             <div class="color-chip" style="background: #784826;" onclick="setAppPrimaryColor('#784826', '#f4ede2')">بني دافئ</div>
                             <div class="color-chip" style="background: #1b4332;" onclick="setAppPrimaryColor('#1b4332', '#d8f3dc')">أخضر</div>
@@ -862,13 +883,13 @@
                             <div class="color-chip" style="background: #1d3557;" onclick="setAppPrimaryColor('#1d3557', '#e2eafc')">أزرق</div>
                             <div class="color-chip" style="background: #c65d09;" onclick="setAppPrimaryColor('#c65d09', '#faedcd')">برتقالي</div>
                             <div class="color-chip" style="background: #212529;" onclick="setAppPrimaryColor('#212529', '#e9ecef')">أسود</div>
-                            <div class="color-chip" style="background: #495057; border: 1px solid #fff;" onclick="setAppPrimaryColor('#495057', '#f8f9fa')">أبيض</div>
+                            <div class="color-chip" style="background: #495057;" onclick="setAppPrimaryColor('#495057', '#f8f9fa')">أبيض</div>
                             <div class="color-chip" style="background: #4a154b;" onclick="setAppPrimaryColor('#4a154b', '#f3e8f4')">بنفسجي</div>
                             <div class="color-chip" style="background: #6c757d;" onclick="setAppPrimaryColor('#6c757d', '#e2e3e5')">رمادي</div>
                         </div>
                     </div>
 
-                    <!-- 4. صندوق مقترحات وتقييمات الزوار -->
+                    <!-- 5. صندوق مقترحات وتقييمات الزوار -->
                     <div class="admin-setting-group">
                         <div class="inbox-title" style="margin-bottom: 10px;">
                             <span class="admin-section-title" style="margin:0;">📥 مقترحات وتقييمات الزوار</span>
@@ -1012,6 +1033,29 @@
             document.documentElement.style.setProperty('--primary-light', light);
         }
 
+        // تعبئة قوائم البث الصوتي في لوحة الإدارة تلقائياً
+        function populateAdminBroadcastSelects() {
+            const reciterSelect = document.getElementById('broadcastReciterSelect');
+            const surahSelect = document.getElementById('broadcastSurahSelect');
+            if (!reciterSelect || !surahSelect) return;
+
+            reciterSelect.innerHTML = '';
+            reciters.forEach(r => {
+                const opt = document.createElement('option');
+                opt.value = r.id;
+                opt.textContent = r.name;
+                reciterSelect.appendChild(opt);
+            });
+
+            surahSelect.innerHTML = '';
+            surahNames.forEach((name, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.textContent = `سورة ${name}`;
+                surahSelect.appendChild(opt);
+            });
+        }
+
         // جلب الإعدادات العامة من Supabase
         async function fetchAppSettings() {
             try {
@@ -1033,13 +1077,19 @@
                         if (item.key === 'broadcast_msg' && item.value) {
                             showBroadcastBanner(item.value);
                         }
+                        if (item.key === 'global_audio_broadcast' && item.value) {
+                            try {
+                                const broadcastData = JSON.parse(item.value);
+                                playBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex);
+                            } catch(e) {}
+                        }
                     });
                 }
             } catch (e) {}
         }
         fetchAppSettings();
 
-        // نظام Realtime اللحظي
+        // نظام Realtime اللحظي لتحديث كل شيء فوراً
         supabaseClient
             .channel('public:app_settings')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
@@ -1056,17 +1106,58 @@
                     if (payload.new.key === 'broadcast_msg' && payload.new.value) {
                         showBroadcastBanner(payload.new.value);
                     }
+                    if (payload.new.key === 'global_audio_broadcast' && payload.new.value) {
+                        try {
+                            const broadcastData = JSON.parse(payload.new.value);
+                            playBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex);
+                        } catch(e) {}
+                    }
                 }
             })
             .subscribe();
 
         function showBroadcastBanner(text) {
             const banner = document.getElementById('adminBroadcastBanner');
-            banner.textContent = text; // بدون إيموجي مكبر
+            banner.textContent = text;
             banner.style.display = 'block';
             setTimeout(() => {
                 banner.style.display = 'none';
-            }, 5000); // يختفي بعد 5 ثوانٍ
+            }, 5000);
+        }
+
+        // تنفيذ التشغيل الجماعي للجميع
+        function playBroadcastAudio(reciterId, surahIndex) {
+            const foundReciter = reciters.find(r => r.id === parseInt(reciterId));
+            if (!foundReciter || surahIndex < 0 || surahIndex >= surahNames.length) return;
+
+            currentReciter = foundReciter;
+            currentSurahIndex = parseInt(surahIndex);
+            document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
+            document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
+
+            const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
+            audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
+            
+            audioPlayer.play().then(() => {
+                document.getElementById('nowPlayingText').textContent = `🎙️ بث مباشر من الإدارة: سورة ${surahNames[currentSurahIndex]} — بصوت الشيخ ${currentReciter.name}`;
+            }).catch(() => {});
+        }
+
+        // إرسال أمر البث المباشر للسحابة
+        async function startGlobalAudioBroadcast() {
+            const reciterId = document.getElementById('broadcastReciterSelect').value;
+            const surahIndex = document.getElementById('broadcastSurahSelect').value;
+
+            const payloadData = JSON.stringify({ reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex) });
+            try {
+                await supabaseClient
+                    .from('app_settings')
+                    .upsert({ key: 'global_audio_broadcast', value: payloadData });
+                
+                alert('تم بدء البث الصوتي بنجاح لجميع مستخدمي التطبيق حول العالم! 🔊');
+            } catch (e) {
+                alert('تعذر بدء البث، تحقق من اتصالك.');
+            }
         }
 
         try {
@@ -1132,6 +1223,7 @@
                 document.getElementById('adminLoginBox').style.display = 'none';
                 document.getElementById('adminPanelContent').style.display = 'block';
                 fetchSuggestionsFromSupabase();
+                populateAdminBroadcastSelects();
             } else {
                 alert('كلمة المرور غير صحيحة!');
             }
