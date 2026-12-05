@@ -96,6 +96,43 @@
             border-color: var(--primary);
         }
 
+        /* شريط البث الحي المباشر (LIVE) مع نقطة حمراء تنبض */
+        #liveBroadcastIndicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #b91c1c;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideDown 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: inline-block;
+            animation: pulseDot 1.2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+
         /* تنبيه رسالة الإدارة العاجلة في الأعلى */
         #adminBroadcastBanner {
             position: fixed;
@@ -108,10 +145,9 @@
             padding: 12px;
             font-weight: 700;
             font-size: 1rem;
-            z-index: 9999;
+            z-index: 9998;
             display: none;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            animation: slideDown 0.3s ease;
         }
 
         @keyframes slideDown {
@@ -389,7 +425,7 @@
             display: none;
         }
 
-        /* لوحة الإدارة الفاخرة والأزرار المرتبة */
+        /* لوحة الإدارة الفاخرة */
         .admin-login-box {
             text-align: center;
             padding: 20px 0;
@@ -698,6 +734,11 @@
 </head>
 <body data-theme="light">
 
+    <!-- مؤشر البث الحي المباشر (LIVE) -->
+    <div id="liveBroadcastIndicator">
+        <span class="live-dot"></span> بث مباشر حي (LIVE)
+    </div>
+
     <!-- شريط رسالة المدير العاجلة -->
     <div id="adminBroadcastBanner"></div>
 
@@ -713,7 +754,7 @@
             </button>
         </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 16.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 17.0</p>
     </header>
 
     <div class="container">
@@ -816,7 +857,7 @@
             </div>
         </div>
 
-        <!-- صفحة لوحة الإدارة الفاخرة مع خاصية البث الصوتي -->
+        <!-- صفحة لوحة الإدارة الفاخرة -->
         <div id="pageAdmin" class="page-section">
             <div class="card-list">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
@@ -841,26 +882,22 @@
                         </div>
                     </div>
 
-                    <!-- 2. خاصية البث الصوتي المباشر للجميع -->
+                    <!-- 2. خاصية البث الصوتي المباشر للجميع مع مزامنة الوقت الحقيقي -->
                     <div class="admin-setting-group">
-                        <div class="admin-section-title">🎧 البث الصوتي المباشر للجميع</div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر سورة وقارئاً ليتم تشغيلها تلقائياً عند جميع مستخدمي التطبيق في نفس اللحظة:</p>
+                        <div class="admin-section-title">🎧 البث الصوتي المباشر للجميع (Live Sync)</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر السورة لتنبث فوراً ومن نفس الثانية عند جميع الزوار:</p>
                         
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 0.8rem; color: var(--text-muted);">اختر القارئ للبث:</label>
-                            <select id="broadcastReciterSelect" class="search-box" style="margin-top: 4px;">
-                                <!-- يمتلئ تلقائياً بالكود -->
-                            </select>
+                            <select id="broadcastReciterSelect" class="search-box" style="margin-top: 4px;"></select>
                         </div>
 
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 0.8rem; color: var(--text-muted);">اختر السورة للبث:</label>
-                            <select id="broadcastSurahSelect" class="search-box" style="margin-top: 4px;">
-                                <!-- يمتلئ تلقائياً بالكود -->
-                            </select>
+                            <select id="broadcastSurahSelect" class="search-box" style="margin-top: 4px;"></select>
                         </div>
 
-                        <button class="submit-btn" onclick="startGlobalAudioBroadcast()">🔊 بدء البث لجميع المستخدمين الآن</button>
+                        <button class="submit-btn" onclick="startGlobalAudioBroadcast()">🔴 بدء وبث التلاوة مباشرة للجميع</button>
                     </div>
 
                     <!-- 3. إرسال رسالة عاجلة للمستخدمين -->
@@ -966,7 +1003,6 @@
     <audio id="audioPlayer" preload="none"></audio>
 
     <script>
-        // إعدادات اتصال Supabase السحابي
         const SUPABASE_URL = 'https://fcxztqcmjpqzdqecncxu.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_wRBmejnEW8wnua4-jPXVDg_MmmHL2n4';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -1033,7 +1069,6 @@
             document.documentElement.style.setProperty('--primary-light', light);
         }
 
-        // تعبئة قوائم البث الصوتي في لوحة الإدارة تلقائياً
         function populateAdminBroadcastSelects() {
             const reciterSelect = document.getElementById('broadcastReciterSelect');
             const surahSelect = document.getElementById('broadcastSurahSelect');
@@ -1056,7 +1091,6 @@
             });
         }
 
-        // جلب الإعدادات العامة من Supabase
         async function fetchAppSettings() {
             try {
                 const { data, error } = await supabaseClient
@@ -1080,7 +1114,7 @@
                         if (item.key === 'global_audio_broadcast' && item.value) {
                             try {
                                 const broadcastData = JSON.parse(item.value);
-                                playBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex);
+                                playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, broadcastData.currentTime || 0);
                             } catch(e) {}
                         }
                     });
@@ -1089,7 +1123,7 @@
         }
         fetchAppSettings();
 
-        // نظام Realtime اللحظي لتحديث كل شيء فوراً
+        // نظام Realtime اللحظي
         supabaseClient
             .channel('public:app_settings')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
@@ -1109,7 +1143,7 @@
                     if (payload.new.key === 'global_audio_broadcast' && payload.new.value) {
                         try {
                             const broadcastData = JSON.parse(payload.new.value);
-                            playBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex);
+                            playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, broadcastData.currentTime || 0);
                         } catch(e) {}
                     }
                 }
@@ -1125,8 +1159,8 @@
             }, 5000);
         }
 
-        // تنفيذ التشغيل الجماعي للجميع
-        function playBroadcastAudio(reciterId, surahIndex) {
+        // تشغيل البث المباشر مع مزامنة الثانية الدقيقة للزوار
+        function playLiveBroadcastAudio(reciterId, surahIndex, targetTime) {
             const foundReciter = reciters.find(r => r.id === parseInt(reciterId));
             if (!foundReciter || surahIndex < 0 || surahIndex >= surahNames.length) return;
 
@@ -1136,25 +1170,59 @@
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
 
             const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
-            audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
-            
+            const targetAudioSrc = `${currentReciter.server}${formattedNumber}.mp3`;
+
+            // إظهار مؤشر البث الحي الحقيقي LIVE
+            document.getElementById('liveBroadcastIndicator').style.display = 'flex';
+
+            if (audioPlayer.src !== targetAudioSrc) {
+                audioPlayer.src = targetAudioSrc;
+            }
+
+            audioPlayer.onloadedmetadata = function() {
+                if (targetTime > 0 && targetTime < audioPlayer.duration) {
+                    audioPlayer.currentTime = targetTime;
+                }
+            };
+
+            // إذا كان الملف محملاً مسبقاً، نقفز للثانية مباشرة
+            if (audioPlayer.readyState >= 1) {
+                if (targetTime > 0 && targetTime < audioPlayer.duration) {
+                    audioPlayer.currentTime = targetTime;
+                }
+            }
+
             audioPlayer.play().then(() => {
-                document.getElementById('nowPlayingText').textContent = `🎙️ بث مباشر من الإدارة: سورة ${surahNames[currentSurahIndex]} — بصوت الشيخ ${currentReciter.name}`;
+                document.getElementById('nowPlayingText').textContent = `🔴 بث مباشر: سورة ${surahNames[currentSurahIndex]} — الشيخ ${currentReciter.name}`;
             }).catch(() => {});
         }
 
-        // إرسال أمر البث المباشر للسحابة
+        // بدء البث وإرسال الثانية الحالية للمدير مع الأوامر
         async function startGlobalAudioBroadcast() {
             const reciterId = document.getElementById('broadcastReciterSelect').value;
             const surahIndex = document.getElementById('broadcastSurahSelect').value;
 
-            const payloadData = JSON.stringify({ reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex) });
+            // إذا كان المدير يشغل نفس السورة حالياً، نأخذ وقت التشغيل الحالي لديه، وإلا نبدأ من الصفر
+            let currentPlaybackTime = 0;
+            const targetFormat = String(parseInt(surahIndex) + 1).padStart(3, '0');
+            const intendedSrc = `${reciters.find(r => r.id == reciterId).server}${targetFormat}.mp3`;
+
+            if (audioPlayer.src === intendedSrc && !isNaN(audioPlayer.currentTime)) {
+                currentPlaybackTime = audioPlayer.currentTime;
+            }
+
+            const payloadData = JSON.stringify({ 
+                reciterId: parseInt(reciterId), 
+                surahIndex: parseInt(surahIndex),
+                currentTime: currentPlaybackTime 
+            });
+
             try {
                 await supabaseClient
                     .from('app_settings')
                     .upsert({ key: 'global_audio_broadcast', value: payloadData });
                 
-                alert('تم بدء البث الصوتي بنجاح لجميع مستخدمي التطبيق حول العالم! 🔊');
+                alert('تم بدء البث المباشر (Live) ومزامنة الوقت لجميع المستخدمين بنجاح! 🔴');
             } catch (e) {
                 alert('تعذر بدء البث، تحقق من اتصالك.');
             }
@@ -1507,6 +1575,9 @@
             if (!Number.isInteger(index) || index < 0 || index >= surahNames.length) {
                 return;
             }
+
+            // عند الاستخدام الشخصي، نلغي مؤشر البث الحي الجماعي
+            document.getElementById('liveBroadcastIndicator').style.display = 'none';
 
             currentSurahIndex = index;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[index]}`;
