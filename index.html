@@ -311,133 +311,71 @@
             text-align: center;
         }
 
-        /* 👑 تصميم أزرار الإدارة الاحترافية بدون إيموجي أو نصوص ومميزة لكل زر */
-        .admin-accordion-btn {
-            width: 100%;
-            background: var(--card-bg);
+        /* 👑 نظام التبويبات الجديد للوحة الإدارة (شبكة أزرار علوية مدمجة بدون قوائم طويلة) */
+        .admin-tabs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        @media(max-width: 600px) {
+            .admin-tabs-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .admin-tab-btn {
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 16px 18px;
-            border-radius: 16px;
+            color: var(--text-muted);
+            padding: 12px;
+            border-radius: 12px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             cursor: pointer;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow);
             outline: none;
-            gap: 12px;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
         }
-        .admin-accordion-btn:active { transform: scale(0.98); }
-
-        .admin-btn-content {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            flex: 1;
-            min-width: 0;
-        }
-
-        .css-admin-icon {
-            width: 32px;
-            height: 32px;
-            border-radius: 10px;
+        .admin-tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+        .admin-tab-btn.active-tab {
             background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 4px 12px rgba(120,72,38,0.1);
+        }
+
+        /* حاوية الأيقونة المصممة بـ CSS بدقة لكل زر تبويب */
+        .css-admin-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
             position: relative;
         }
 
-        .icon-shield::before {
-            content: '';
-            width: 12px;
-            height: 14px;
-            border: 2px solid var(--primary);
-            border-bottom-left-radius: 6px;
-            border-bottom-right-radius: 6px;
-        }
+        .icon-shield::before { content: ''; width: 10px; height: 12px; border: 2px solid currentColor; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+        .icon-clock::before { content: ''; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
+        .icon-theme::before { content: ''; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; box-shadow: -3px 0 0 0 currentColor; }
+        .icon-mic::before { content: ''; width: 6px; height: 10px; border: 2px solid currentColor; border-radius: 3px; }
+        .icon-palette::before { content: ''; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; background: radial-gradient(circle, var(--text-muted) 30%, transparent 31%); }
+        .icon-chart::before { content: ''; width: 10px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; box-shadow: 3px -2px 0 currentColor, 6px -4px 0 currentColor; }
+        .icon-megaphone::before { content: ''; width: 8px; height: 8px; background: currentColor; transform: skewX(-15deg); }
+        .icon-inbox::before { content: ''; width: 12px; height: 8px; border: 2px solid currentColor; border-radius: 2px; }
 
-        .icon-clock::before {
-            content: '';
-            width: 14px;
-            height: 14px;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
+        .admin-tab-content-pane {
+            display: none;
+            padding: 15px 0;
+            animation: fadeIn 0.25s ease forwards;
         }
-        .icon-clock::after {
-            content: '';
-            position: absolute;
-            top: 7px;
-            width: 2px;
-            height: 6px;
-            background: var(--primary);
-            border-radius: 2px;
-        }
+        .admin-tab-content-pane.active-pane { display: block; }
 
-        .icon-theme::before {
-            content: '';
-            width: 14px;
-            height: 14px;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            box-shadow: -3px 0 0 0 var(--primary);
-        }
-
-        .icon-mic::before {
-            content: '';
-            width: 8px;
-            height: 14px;
-            border: 2px solid var(--primary);
-            border-radius: 4px;
-        }
-        .icon-mic::after {
-            content: '';
-            position: absolute;
-            bottom: 6px;
-            width: 12px;
-            height: 8px;
-            border: 2px solid var(--primary);
-            border-top: none;
-            border-bottom-left-radius: 8px;
-            border-bottom-right-radius: 8px;
-        }
-
-        .icon-palette::before {
-            content: '';
-            width: 14px;
-            height: 14px;
-            border: 2px solid var(--primary);
-            border-radius: 50%;
-            background: radial-gradient(circle, var(--text-muted) 30%, transparent 31%);
-        }
-
-        .icon-chart::before {
-            content: '';
-            width: 12px;
-            height: 10px;
-            border-left: 2px solid var(--primary);
-            border-bottom: 2px solid var(--primary);
-            box-shadow: 4px -3px 0 var(--primary), 8px -6px 0 var(--primary);
-        }
-
-        .icon-megaphone::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 1px;
-            transform: skewX(-15deg);
-        }
-
-        .icon-inbox::before {
-            content: '';
-            width: 14px;
-            height: 10px;
-            border: 2px solid var(--primary);
-            border-radius: 3px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .owner-badge {
@@ -449,40 +387,8 @@
             font-weight: 600;
             box-shadow: 0 2px 5px rgba(185, 28, 28, 0.3);
             white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .accordion-arrow {
-            width: 8px;
-            height: 8px;
-            border-left: 2px solid var(--text-muted);
-            border-bottom: 2px solid var(--text-muted);
-            transform: rotate(-45deg);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            flex-shrink: 0;
-            margin-left: 4px;
-        }
-
-        .admin-accordion-btn.active .accordion-arrow {
-            transform: rotate(135deg);
-        }
-
-        .admin-accordion-content {
-            display: none;
-            padding: 18px;
-            background: var(--bg-color);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            margin-top: -6px;
-            margin-bottom: 16px;
-            box-shadow: inset 0 2px 8px rgba(0,0,0,0.03);
-            animation: slideDown 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        }
-        .admin-accordion-content.show { display: block; }
-
-        @keyframes slideDown {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: translateY(0); }
+            display: inline-block;
+            margin-bottom: 12px;
         }
 
         .admin-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
@@ -838,138 +744,96 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <div id="ownerOnlySections" style="display:none;">
+                    <!-- 🎛️ شريط تبويبات الإدارة المدمجة (بدون قوائم طويلة) -->
+                    <div class="admin-tabs-grid" id="adminTabsGrid">
+                        <!-- أقسام المالك -->
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('adminsTab', this)" title="إدارة المشرفين"><div class="css-admin-icon icon-shield"></div></button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('scheduleTab', this)" title="جدولة البث"><div class="css-admin-icon icon-clock"></div></button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('themeTab', this)" title="الوضع العام"><div class="css-admin-icon icon-theme"></div></button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('liveTab', this)" title="البث المباشر"><div class="css-admin-icon icon-mic"></div></button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('colorsTab', this)" title="ألوان التطبيق"><div class="css-admin-icon icon-palette"></div></button>
                         
-                        <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accManageAdmins')">
-                            <div class="admin-btn-content">
-                                <div class="css-admin-icon icon-shield"></div>
-                                <span class="owner-badge">مالك</span>
-                            </div>
-                            <div class="accordion-arrow"></div>
-                        </button>
-                        <div class="admin-accordion-content" id="accManageAdmins">
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد (يجب أن يكون مسجلاً في التطبيق أولاً):</p>
-                            <input type="email" id="newAdminEmail" class="broadcast-input" placeholder="بريد المشرف الإلكتروني..." dir="ltr">
-                            <select id="newAdminRole" class="search-box">
-                                <option value="mod">مشرف (Mod)</option>
-                                <option value="owner">مالك (Owner)</option>
-                            </select>
-                            <button class="submit-btn" onclick="addNewAdmin()" style="margin-bottom: 15px;">➕ إضافة / تحديث الصلاحية</button>
-                            <div id="adminsListContainer">جاري تحميل قائمة المشرفين...</div>
-                        </div>
-
-                        <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accSchedule')">
-                            <div class="admin-btn-content">
-                                <div class="css-admin-icon icon-clock"></div>
-                                <span class="owner-badge">مالك</span>
-                            </div>
-                            <div class="accordion-arrow"></div>
-                        </button>
-                        <div class="admin-accordion-content" id="accSchedule">
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">حدد وقتاً ليبدأ فيه البث المباشر تلقائياً لجميع المستخدمين:</p>
-                            <select id="schedReciterSelect" class="search-box"></select>
-                            <select id="schedSurahSelect" class="search-box"></select>
-                            <input type="datetime-local" id="schedTimeInput" class="broadcast-input" dir="ltr">
-                            <button class="submit-btn" onclick="scheduleBroadcast()" style="margin-bottom: 15px;">📅 جدولة البث الآن</button>
-                            <div id="scheduledListContainer">جاري تحميل الجدول...</div>
-                        </div>
-
-                        <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accTheme')">
-                            <div class="admin-btn-content">
-                                <div class="css-admin-icon icon-theme"></div>
-                                <span class="owner-badge">مالك</span>
-                            </div>
-                            <div class="accordion-arrow"></div>
-                        </button>
-                        <div class="admin-accordion-content" id="accTheme">
-                            <div style="display: flex; gap: 10px;">
-                                <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">☀️ النهاري</button>
-                                <button class="submit-btn" style="background: #1a1410; color: #f5eedc;" onclick="setGlobalTheme('dark')">🌙 الليلي</button>
-                            </div>
-                        </div>
-
-                        <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accLive')">
-                            <div class="admin-btn-content">
-                                <div class="css-admin-icon icon-mic"></div>
-                                <span class="owner-badge">مالك</span>
-                            </div>
-                            <div class="accordion-arrow"></div>
-                        </button>
-                        <div class="admin-accordion-content" id="accLive">
-                            <div style="margin-bottom: 12px;">
-                                <label style="font-size: 0.8rem; color: var(--text-muted);">اختر القارئ:</label>
-                                <select id="broadcastReciterSelect" class="search-box" style="margin-top: 4px;"></select>
-                            </div>
-                            <div style="margin-bottom: 12px;">
-                                <label style="font-size: 0.8rem; color: var(--text-muted);">اختر السورة:</label>
-                                <select id="broadcastSurahSelect" class="search-box" style="margin-top: 4px;"></select>
-                            </div>
-                            <div class="admin-action-grid">
-                                <button class="admin-action-btn btn-start-broadcast" onclick="startGlobalAudioBroadcast()">🔴 بدء البث</button>
-                                <button class="admin-action-btn btn-stop-broadcast" onclick="stopGlobalAudioBroadcast()">⏹️ إيقاف البث</button>
-                                <button class="admin-action-btn btn-vol-up" onclick="adjustGlobalVolume(0.1)">🔊 رفع الصوت</button>
-                                <button class="admin-action-btn btn-vol-down" onclick="adjustGlobalVolume(-0.1)">🔉 خفض الصوت</button>
-                            </div>
-                        </div>
-
-                        <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accColors')">
-                            <div class="admin-btn-content">
-                                <div class="css-admin-icon icon-palette"></div>
-                                <span class="owner-badge">مالك</span>
-                            </div>
-                            <div class="accordion-arrow"></div>
-                        </button>
-                        <div class="admin-accordion-content" id="accColors">
-                            <div class="color-palette-grid">
-                                <div class="color-chip" style="background: #784826;" onclick="setAppPrimaryColor('#784826', '#f4ede2')">بني</div>
-                                <div class="color-chip" style="background: #1b4332;" onclick="setAppPrimaryColor('#1b4332', '#d8f3dc')">أخضر</div>
-                                <div class="color-chip" style="background: #7b1113;" onclick="setAppPrimaryColor('#7b1113', '#fde2e2')">أحمر</div>
-                                <div class="color-chip" style="background: #b5830d;" onclick="setAppPrimaryColor('#b5830d', '#fef9e7')">أصفر</div>
-                                <div class="color-chip" style="background: #1d3557;" onclick="setAppPrimaryColor('#1d3557', '#e2eafc')">أزرق</div>
-                            </div>
-                        </div>
-
+                        <!-- أقسام المشرفين والمالك -->
+                        <button class="admin-tab-btn active-tab" onclick="switchAdminTab('statsTab', this)" title="الإحصائيات"><div class="css-admin-icon icon-chart"></div></button>
+                        <button class="admin-tab-btn" onclick="switchAdminTab('broadcastTab', this)" title="الرسائل العاجلة"><div class="css-admin-icon icon-megaphone"></div></button>
+                        <button class="admin-tab-btn" onclick="switchAdminTab('inboxTab', this)" title="المقترحات"><div class="css-admin-icon icon-inbox"></div></button>
+                        <button class="admin-tab-btn" onclick="switchAdminTab('logsTab', this)" title="السجلات"><div class="css-admin-icon icon-shield"></div></button>
                     </div>
 
-                    <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accStats')">
-                        <div class="admin-btn-content">
-                            <div class="css-admin-icon icon-chart"></div>
+                    <!-- محتوى التبويبات -->
+                    <div id="adminsTab" class="admin-tab-content-pane owner-pane">
+                        <span class="owner-badge">مالك التطبيق</span>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد (يجب أن يكون مسجلاً في التطبيق أولاً):</p>
+                        <input type="email" id="newAdminEmail" class="broadcast-input" placeholder="بريد المشرف الإلكتروني..." dir="ltr">
+                        <select id="newAdminRole" class="search-box">
+                            <option value="mod">مشرف (Mod)</option>
+                            <option value="owner">مالك (Owner)</option>
+                        </select>
+                        <button class="submit-btn" onclick="addNewAdmin()" style="margin-bottom: 15px;">➕ إضافة / تحديث الصلاحية</button>
+                        <div id="adminsListContainer">جاري تحميل قائمة المشرفين...</div>
+                    </div>
+
+                    <div id="scheduleTab" class="admin-tab-content-pane owner-pane">
+                        <span class="owner-badge">مالك التطبيق</span>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">حدد وقتاً ليبدأ فيه البث المباشر تلقائياً لجميع المستخدمين:</p>
+                        <select id="schedReciterSelect" class="search-box"></select>
+                        <select id="schedSurahSelect" class="search-box"></select>
+                        <input type="datetime-local" id="schedTimeInput" class="broadcast-input" dir="ltr">
+                        <button class="submit-btn" onclick="scheduleBroadcast()" style="margin-bottom: 15px;">📅 جدولة البث الآن</button>
+                        <div id="scheduledListContainer">جاري تحميل الجدول...</div>
+                    </div>
+
+                    <div id="themeTab" class="admin-tab-content-pane owner-pane">
+                        <span class="owner-badge">مالك التطبيق</span>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">☀️ النهاري</button>
+                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc;" onclick="setGlobalTheme('dark')">🌙 الليلي</button>
                         </div>
-                        <div class="accordion-arrow"></div>
-                    </button>
-                    <div class="admin-accordion-content" id="accStats">
+                    </div>
+
+                    <div id="liveTab" class="admin-tab-content-pane owner-pane">
+                        <span class="owner-badge">مالك التطبيق</span>
+                        <div style="margin-bottom: 12px;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">اختر القارئ:</label>
+                            <select id="broadcastReciterSelect" class="search-box" style="margin-top: 4px;"></select>
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <label style="font-size: 0.8rem; color: var(--text-muted);">اختر السورة:</label>
+                            <select id="broadcastSurahSelect" class="search-box" style="margin-top: 4px;"></select>
+                        </div>
+                        <div class="admin-action-grid">
+                            <button class="admin-action-btn btn-start-broadcast" onclick="startGlobalAudioBroadcast()">🔴 بدء البث</button>
+                            <button class="admin-action-btn btn-stop-broadcast" onclick="stopGlobalAudioBroadcast()">⏹️ إيقاف البث</button>
+                            <button class="admin-action-btn btn-vol-up" onclick="adjustGlobalVolume(0.1)">🔊 رفع الصوت</button>
+                            <button class="admin-action-btn btn-vol-down" onclick="adjustGlobalVolume(-0.1)">🔉 خفض الصوت</button>
+                        </div>
+                    </div>
+
+                    <div id="colorsTab" class="admin-tab-content-pane owner-pane">
+                        <span class="owner-badge">مالك التطبيق</span>
+                        <div class="color-palette-grid" style="margin-top: 10px;">
+                            <div class="color-chip" style="background: #784826;" onclick="setAppPrimaryColor('#784826', '#f4ede2')">بني</div>
+                            <div class="color-chip" style="background: #1b4332;" onclick="setAppPrimaryColor('#1b4332', '#d8f3dc')">أخضر</div>
+                            <div class="color-chip" style="background: #7b1113;" onclick="setAppPrimaryColor('#7b1113', '#fde2e2')">أحمر</div>
+                            <div class="color-chip" style="background: #b5830d;" onclick="setAppPrimaryColor('#b5830d', '#fef9e7')">أصفر</div>
+                            <div class="color-chip" style="background: #1d3557;" onclick="setAppPrimaryColor('#1d3557', '#e2eafc')">أزرق</div>
+                        </div>
+                    </div>
+
+                    <div id="statsTab" class="admin-tab-content-pane active-pane">
                         <div id="playStatsContainer">جاري تحميل الإحصائيات...</div>
                     </div>
 
-                    <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accBroadcast')">
-                        <div class="admin-btn-content">
-                            <div class="css-admin-icon icon-megaphone"></div>
-                        </div>
-                        <div class="accordion-arrow"></div>
-                    </button>
-                    <div class="admin-accordion-content" id="accBroadcast">
+                    <div id="broadcastTab" class="admin-tab-content-pane">
                         <input type="text" id="broadcastText" class="broadcast-input" placeholder="اكتب التنبيه هنا...">
                         <button class="submit-btn" onclick="sendBroadcastMessage()">نشر الرسالة الآن</button>
                     </div>
 
-                    <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accInbox')">
-                        <div class="admin-btn-content">
-                            <div class="css-admin-icon icon-inbox"></div>
-                            <span style="font-size: 0.85rem; color: var(--text-muted);">(<span id="suggestionsCount">0</span>)</span>
-                        </div>
-                        <div class="accordion-arrow"></div>
-                    </button>
-                    <div class="admin-accordion-content" id="accInbox">
+                    <div id="inboxTab" class="admin-tab-content-pane">
                         <div id="suggestionsInboxList">جاري التحميل...</div>
                     </div>
 
-                    <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accLogs')">
-                        <div class="admin-btn-content">
-                            <div class="css-admin-icon icon-shield"></div>
-                        </div>
-                        <div class="accordion-arrow"></div>
-                    </button>
-                    <div class="admin-accordion-content" id="accLogs">
+                    <div id="logsTab" class="admin-tab-content-pane">
                         <div id="adminLogsContainer" style="overflow-x: auto;">جاري تحميل السجلات...</div>
                     </div>
 
@@ -1081,11 +945,14 @@
         }
         loadRecitersFromDB();
 
-        function toggleAdminAccordion(id) {
-            const content = document.getElementById(id);
-            const isShown = content.classList.contains('show');
-            document.querySelectorAll('.admin-accordion-content').forEach(c => c.classList.remove('show'));
-            if (!isShown) content.classList.add('show');
+        // نظام التبديل بين التبويبات في الإدارة
+        function switchAdminTab(tabId, btnElement) {
+            document.querySelectorAll('.admin-tab-content-pane').forEach(pane => pane.classList.remove('active-pane'));
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active-tab'));
+            
+            const targetPane = document.getElementById(tabId);
+            if (targetPane) targetPane.classList.add('active-pane');
+            if (btnElement) btnElement.classList.add('active-tab');
         }
 
         function checkAdminSession() {
@@ -1094,7 +961,7 @@
             const loginBox = document.getElementById('adminLoginBox');
             const panelContent = document.getElementById('adminPanelContent');
             const welcomeMsg = document.getElementById('welcomeAdminMsg');
-            const ownerSections = document.getElementById('ownerOnlySections');
+            const ownerOnlyTabs = document.querySelectorAll('.owner-only-tab');
 
             if (currentAdminName) {
                 const roleLabel = currentAdminRole === 'owner' ? 'مالك التطبيق (Owner 👑)' : 'مشرف (Mod 🛡️)';
@@ -1104,15 +971,16 @@
                 if(panelContent) panelContent.style.display = 'block';
                 if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${currentAdminName}) | رتبتك: ${roleLabel}`;
                 
-                if (ownerSections) {
-                    ownerSections.style.display = (currentAdminRole === 'owner') ? 'block' : 'none';
-                }
+                const isOwner = (currentAdminRole === 'owner');
+                ownerOnlyTabs.forEach(tab => {
+                    tab.style.display = isOwner ? 'flex' : 'none';
+                });
 
                 populateAdminBroadcastSelects();
                 fetchSuggestionsFromSupabase();
                 fetchAdminLogs();
                 fetchPlayStats();
-                if (currentAdminRole === 'owner') {
+                if (isOwner) {
                     fetchAdminsList();
                     fetchScheduledBroadcasts();
                 }
@@ -1121,7 +989,7 @@
                 if(logoutBtn) logoutBtn.style.display = 'none';
                 if(loginBox) loginBox.style.display = 'block';
                 if(panelContent) panelContent.style.display = 'none';
-                if(ownerSections) ownerSections.style.display = 'none';
+                ownerOnlyTabs.forEach(tab => { tab.style.display = 'none'; });
             }
         }
         checkAdminSession();
@@ -1477,11 +1345,9 @@
 
         async function fetchSuggestionsFromSupabase() {
             const container = document.getElementById('suggestionsInboxList');
-            const countEl = document.getElementById('suggestionsCount');
             if (!container) return;
             const { data } = await supabaseClient.from('suggestions').select('*').order('created_at', { ascending: false });
             if (data) {
-                countEl.textContent = data.length;
                 if (data.length === 0) {
                     container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:10px;">لا توجد مقترحات</div>';
                     return;
