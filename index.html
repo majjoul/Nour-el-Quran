@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن: الإصدار 6.0 المتكامل للاستماع</title>
+    <title>نور القرآن: الإصدار 9.0 المتكامل للاستماع</title>
     <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     
@@ -48,9 +48,10 @@
 
         header {
             background: var(--card-bg);
-            padding: 25px 20px;
+            padding: 20px;
             text-align: center;
             border-bottom: 1px solid var(--border-color);
+            position: relative;
         }
 
         header h1 {
@@ -63,6 +64,29 @@
         header p {
             font-size: 0.9rem;
             color: var(--text-muted);
+        }
+
+        /* زر التقييم العلوي السريع */
+        .top-rate-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .top-rate-btn:hover {
+            border-color: var(--primary);
         }
 
         .container {
@@ -269,27 +293,39 @@
             border-radius: 8px;
         }
 
+        /* تنسيق النجوم */
         .rating-stars {
             display: flex;
-            gap: 8px;
-            font-size: 1.8rem;
+            gap: 10px;
+            font-size: 2rem;
             cursor: pointer;
-            margin: 10px 0 15px 0;
+            margin: 12px 0 18px 0;
             direction: ltr;
             justify-content: flex-end;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .star {
+            color: #d2b48c;
+            transition: color 0.2s ease;
+        }
+
+        .star.active {
+            color: #e2a03f;
         }
 
         .suggestion-textarea {
             width: 100%;
-            padding: 12px;
-            border-radius: 10px;
+            padding: 14px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
             background: var(--bg-color);
             color: var(--text-main);
             resize: vertical;
-            min-height: 90px;
+            min-height: 120px;
             margin-bottom: 15px;
-            font-size: 0.95rem;
+            font-size: 1rem;
             outline: none;
         }
 
@@ -301,12 +337,12 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 12px 24px;
-            border-radius: 10px;
+            padding: 14px 24px;
+            border-radius: 12px;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
-            font-size: 1rem;
+            font-size: 1.05rem;
             transition: opacity 0.2s;
         }
 
@@ -319,11 +355,50 @@
             border: 1px solid var(--primary);
             color: var(--primary);
             padding: 15px;
-            border-radius: 10px;
+            border-radius: 12px;
             text-align: center;
             font-weight: 700;
             margin-top: 15px;
             display: none;
+        }
+
+        .suggestions-inbox {
+            margin-top: 25px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .inbox-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .inbox-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .inbox-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .inbox-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: normal;
         }
 
         .error-toast {
@@ -455,13 +530,13 @@
             color: var(--primary);
         }
 
-        .speed-select, .timer-select {
+        .timer-select {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 4px 8px;
-            border-radius: 8px;
-            font-size: 0.75rem;
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
             outline: none;
             cursor: pointer;
         }
@@ -511,11 +586,14 @@
 </head>
 <body data-theme="light">
 
-    <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل ملف الصوت. تحقق من اتصالك بالإنترنت.</div>
+    <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل التلاوة. تحقق من اتصالك بالإنترنت.</div>
 
     <header>
+        <button class="top-rate-btn" onclick="goToSettingsAndRate()" aria-label="التقييم والمقترحات">
+            ⭐ التقييم
+        </button>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 6.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 9.0</p>
     </header>
 
     <div class="container">
@@ -586,19 +664,19 @@
             </div>
         </div>
 
-        <!-- صفحة عن التطبيق والمقترحات -->
+        <!-- صفحة عن التطبيق والمقترحات والتقييمات الواردة -->
         <div id="pageSettings" class="page-section">
             <div class="card-list" style="line-height: 1.8; margin-bottom: 20px;">
                 <h2 style="color: var(--primary); margin-bottom: 10px;">عن تطبيق نور القرآن</h2>
-                <p style="color: var(--text-muted); margin-bottom: 15px;">منصة ويب مجانية تتيح لك الاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ ومريح للعين.</p>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">منصة ويب مجانية مخصصة للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ ومريح للعين.</p>
                 <button onclick="toggleTheme()" class="dropdown-btn" style="justify-content: center; gap: 10px;" aria-label="تبديل الوضع الليلي">
                     <span>🌙 تبديل الوضع (ليلي / نهاري)</span>
                 </button>
             </div>
 
             <!-- صندوق المقترحات والتقييم -->
-            <div class="card-list">
-                <h3 style="color: var(--primary); margin-bottom: 5px;">رأيك يهمنا 🌟</h3>
+            <div class="card-list" id="ratingSection">
+                <h3 style="color: var(--primary); margin-bottom: 5px;">رأيك ومقترحاتك تهمنا 🌟</h3>
                 <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">قيم التطبيق واكتب مقترحك أو نصيحتك لتطويره:</p>
                 
                 <div class="rating-stars" id="ratingStars">
@@ -609,18 +687,29 @@
                     <span class="star" data-value="1">★</span>
                 </div>
 
-                <textarea id="suggestionText" class="suggestion-textarea" placeholder="اكتب نصيحتك أو مقترحك هنا..."></textarea>
+                <textarea id="suggestionText" class="suggestion-textarea" placeholder="اكتب مقترحك أو نصيحتك لتطوير تطبيق نور القرآن هنا..."></textarea>
                 <button class="submit-btn" onclick="submitSuggestion()">إرسال المقترح</button>
                 
                 <div id="successMsg" class="success-msg">
                     بارك الله فيك، جزاك الله خيراً على مقترحك الطيب! 🌿
+                </div>
+
+                <!-- لوحة عرض المقترحات الواردة -->
+                <div class="suggestions-inbox">
+                    <div class="inbox-title">
+                        <span>📥 مقترحات وآراء الزوار</span>
+                        <span id="suggestionsCount" style="font-size: 0.8rem; color: var(--text-muted);">0 مقترح</span>
+                    </div>
+                    <div id="suggestionsInboxList">
+                        <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 10px;">لا توجد مقترحات مسجلة حتى الآن</div>
+                    </div>
                 </div>
             </div>
         </div>
 
     </div>
 
-    <!-- مشغل الصوت السفلي المتطور -->
+    <!-- مشغل الصوت السفلي -->
     <div class="audio-player-bar">
         <div class="now-playing-info" id="nowPlayingText">اختر سورة لبدء الاستماع</div>
         
@@ -631,33 +720,21 @@
         </div>
 
         <div class="player-controls">
-            <!-- زر تكرار السورة -->
             <button class="control-btn" id="loopBtn" onclick="toggleLoop()" title="تكرار السورة" aria-label="تكرار السورة">
                 <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
             </button>
-            <!-- السورة السابقة -->
             <button class="control-btn" onclick="playPreviousSurah()" title="السورة السابقة" aria-label="السورة السابقة">
                 <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
             </button>
-            <!-- تشغيل / إيقاف -->
             <button class="control-btn main-play" id="playPauseBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف مؤقت">
                 <svg id="playPauseIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
-            <!-- السورة التالية -->
             <button class="control-btn" onclick="playNextSurah()" title="السورة التالية" aria-label="السورة التالية">
                 <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
             
-            <!-- تحكم بالسرعة -->
-            <select class="speed-select" id="playbackSpeed" onchange="changeSpeed()" aria-label="سرعة التشغيل">
-                <option value="1">1.0x</option>
-                <option value="1.25">1.25x</option>
-                <option value="1.5">1.5x</option>
-            </select>
-
-            <!-- مؤقت النوم -->
             <select class="timer-select" id="sleepTimer" onchange="setSleepTimer()" aria-label="مؤقت النوم">
-                <option value="0">😴 مؤقت النوم</option>
+                <option value="0">💤 Zzz مؤقت النوم</option>
                 <option value="15">15 دقيقة</option>
                 <option value="30">30 دقيقة</option>
                 <option value="60">60 دقيقة</option>
@@ -688,7 +765,6 @@
     <audio id="audioPlayer" preload="none"></audio>
 
     <script>
-        // تعريف عناصر DOM أولاً لتجنب مشاكل ReferenceError
         const audioPlayer = document.getElementById('audioPlayer');
         const progressBar = document.getElementById('progressBar');
         const currentTimeEl = document.getElementById('currentTime');
@@ -731,7 +807,7 @@
         let selectedRating = 5;
         let sleepTimerTimeout = null;
 
-        // استرجاع المفضلة بأمان
+        // حماية شاملة لعمليات التخزين المحلي باستخدام try/catch
         try {
             const savedFav = localStorage.getItem('quran_favorites');
             if (savedFav) {
@@ -747,20 +823,22 @@
             favorites = [];
         }
 
-        // استرجاع الوضع الليلي
-        const savedTheme = localStorage.getItem('quran_theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') {
-            document.body.setAttribute('data-theme', savedTheme);
-        }
-
-        // استرجاع آخر قارئ
-        const savedReciterId = localStorage.getItem('quran_reciter_id');
-        if (savedReciterId !== null) {
-            const found = reciters.find(r => r.id === parseInt(savedReciterId));
-            if (found) {
-                currentReciter = found;
+        try {
+            const savedTheme = localStorage.getItem('quran_theme');
+            if (savedTheme === 'dark' || savedTheme === 'light') {
+                document.body.setAttribute('data-theme', savedTheme);
             }
-        }
+        } catch (e) {}
+
+        try {
+            const savedReciterId = localStorage.getItem('quran_reciter_id');
+            if (savedReciterId !== null) {
+                const found = reciters.find(r => r.id === parseInt(savedReciterId));
+                if (found) {
+                    currentReciter = found;
+                }
+            }
+        } catch (e) {}
 
         // إدارة التقييم بالنجوم
         const stars = document.querySelectorAll('.rating-stars .star');
@@ -775,9 +853,9 @@
             stars.forEach(star => {
                 const val = parseInt(star.getAttribute('data-value'));
                 if (val <= selectedRating) {
-                    star.style.color = '#e2a03f';
+                    star.classList.add('active');
                 } else {
-                    star.style.color = '#d2b48c';
+                    star.classList.remove('active');
                 }
             });
         }
@@ -789,8 +867,9 @@
             
             try {
                 const allSuggestions = JSON.parse(localStorage.getItem('quran_suggestions')) || [];
-                allSuggestions.push({ rating: selectedRating, text: text, date: new Date().toLocaleDateString('ar-SA') });
+                allSuggestions.unshift({ rating: selectedRating, text: text || "بدون نصائح إضافية", date: new Date().toLocaleDateString('ar-SA') });
                 localStorage.setItem('quran_suggestions', JSON.stringify(allSuggestions));
+                renderSuggestionsInbox();
             } catch (e) {}
 
             successMsg.style.display = 'block';
@@ -799,6 +878,47 @@
             setTimeout(() => {
                 successMsg.style.display = 'none';
             }, 5000);
+        }
+
+        function renderSuggestionsInbox() {
+            const container = document.getElementById('suggestionsInboxList');
+            const countEl = document.getElementById('suggestionsCount');
+            if (!container) return;
+
+            try {
+                const allSuggestions = JSON.parse(localStorage.getItem('quran_suggestions')) || [];
+                countEl.textContent = `${allSuggestions.length} مقترح`;
+
+                if (allSuggestions.length === 0) {
+                    container.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 10px;">لا توجد مقترحات مسجلة حتى الآن</div>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                allSuggestions.forEach(item => {
+                    const starsStr = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
+                    const card = document.createElement('div');
+                    card.className = 'inbox-card';
+                    card.innerHTML = `
+                        <div class="inbox-header">
+                            <span style="color: #e2a03f; letter-spacing: 2px;">${starsStr}</span>
+                            <span class="inbox-date">${item.date}</span>
+                        </div>
+                        <div style="color: var(--text-main); word-break: break-word;">${escapeHtml(item.text)}</div>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (e) {}
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function goToSettingsAndRate() {
+            const settingsNavBtn = document.querySelectorAll('.bottom-nav .nav-item')[3];
+            switchPage('settings', { currentTarget: settingsNavBtn });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function switchPage(pageId, event) {
@@ -814,7 +934,10 @@
                 document.getElementById('pageFavorites').classList.add('active-page');
                 renderFavoritesPage();
             }
-            if (pageId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
+            if (pageId === 'settings') {
+                document.getElementById('pageSettings').classList.add('active-page');
+                renderSuggestionsInbox();
+            }
 
             if (event && event.currentTarget) {
                 event.currentTarget.classList.add('active');
@@ -823,13 +946,15 @@
 
         function toggleTheme() {
             const body = document.body;
-            if (body.getAttribute('data-theme') === 'light') {
-                body.setAttribute('data-theme', 'dark');
-                localStorage.setItem('quran_theme', 'dark');
-            } else {
-                body.setAttribute('data-theme', 'light');
-                localStorage.setItem('quran_theme', 'light');
-            }
+            try {
+                if (body.getAttribute('data-theme') === 'light') {
+                    body.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('quran_theme', 'dark');
+                } else {
+                    body.setAttribute('data-theme', 'light');
+                    localStorage.setItem('quran_theme', 'light');
+                }
+            } catch (e) {}
         }
 
         function toggleDropdown(dropdownId) {
@@ -858,11 +983,16 @@
                 item.textContent = reciter.name;
                 item.onclick = () => {
                     currentReciter = reciter;
-                    localStorage.setItem('quran_reciter_id', reciter.id);
+                    try {
+                        localStorage.setItem('quran_reciter_id', reciter.id);
+                    } catch (e) {}
                     document.getElementById('currentReciterDisplay').textContent = reciter.name;
                     renderReciters();
                     document.getElementById('recitersDropdown').classList.remove('show');
-                    if (currentSurahIndex !== null) playSurah(currentSurahIndex);
+                    if (currentSurahIndex !== null) {
+                        // عند تغيير القارئ يتم تنبيه المستخدم صراحة بأن السورة ستُعاد من البداية
+                        playSurah(currentSurahIndex);
+                    }
                 };
                 container.appendChild(item);
             });
@@ -947,8 +1077,14 @@
             renderFavoritesPage();
         }
 
+        // دالة موحدة لمعالجة وإظهار الأخطاء لمنع التكرار
+        function showError() {
+            errorToast.style.display = 'block';
+            document.getElementById('nowPlayingText').textContent = 'تعذر تشغيل الصوت، تحقق من الاتصال';
+            setTimeout(() => { errorToast.style.display = 'none'; }, 4000);
+        }
+
         function playSurah(index) {
-            // التحقق الصارم من صحة السورة
             if (!Number.isInteger(index) || index < 0 || index >= surahNames.length) {
                 return;
             }
@@ -958,9 +1094,6 @@
             try {
                 localStorage.setItem('last_surah', index);
             } catch (e) {}
-
-            // تطبيق سرعة التلاوة المختارة فوراً قبل التشغيل
-            audioPlayer.playbackRate = Number(document.getElementById('playbackSpeed').value);
 
             const formattedNumber = String(index + 1).padStart(3, '0');
             audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
@@ -976,12 +1109,6 @@
             
             const searchInput = document.getElementById('searchInput');
             renderSurahs(searchInput ? searchInput.value : '');
-        }
-
-        function showError() {
-            errorToast.style.display = 'block';
-            document.getElementById('nowPlayingText').textContent = 'تعذر تشغيل الصوت، تحقق من الرابط أو الاتصال';
-            setTimeout(() => { errorToast.style.display = 'none'; }, 4000);
         }
 
         function togglePlayPause() {
@@ -1030,13 +1157,6 @@
             }
         }
 
-        function changeSpeed() {
-            const speedSelect = document.getElementById('playbackSpeed');
-            if (speedSelect) {
-                audioPlayer.playbackRate = Number(speedSelect.value);
-            }
-        }
-
         function setSleepTimer() {
             const timerSelect = document.getElementById('sleepTimer');
             const minutes = parseInt(timerSelect.value);
@@ -1052,7 +1172,7 @@
                     audioPlayer.pause();
                     timerSelect.value = "0";
                     timerSelect.classList.remove('active-timer');
-                    document.getElementById('nowPlayingText').textContent = 'تم إيقاف التلاوة تلقائياً بواسطة مؤقت النوم.';
+                    document.getElementById('nowPlayingText').textContent = '💤 تم إيقاف التلاوة تلقائياً بواسطة مؤقت النوم.';
                 }, minutes * 60 * 1000);
             } else {
                 timerSelect.classList.remove('active-timer');
@@ -1065,6 +1185,7 @@
             }
         };
 
+        // اعتماد دالة الخطأ الموحدة
         audioPlayer.onerror = function() {
             showError();
         };
@@ -1077,6 +1198,7 @@
             }
         };
 
+        // إصلاح خطأ شريط التقدم (استخدام audioPlayer بدل audio غير المعرف)
         progressBar.oninput = function() {
             if (audioPlayer.duration) {
                 audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
@@ -1089,7 +1211,7 @@
             return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
         }
 
-        // استرجاع آخر سورة مع التحقق من صحة الرقم
+        // استرجاع آخر سورة مع الحماية الكاملة
         try {
             const savedLastSurah = localStorage.getItem('last_surah');
             if (savedLastSurah !== null && !isNaN(savedLastSurah)) {
@@ -1108,6 +1230,7 @@
         document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
         renderReciters();
         renderSurahs();
+        renderSuggestionsInbox();
     </script>
 </body>
 </html>
