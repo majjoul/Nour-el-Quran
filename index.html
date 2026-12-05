@@ -414,6 +414,7 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
+        /* مشغل الصوت السفلي */
         .audio-player-bar {
             position: fixed;
             bottom: 65px;
@@ -538,6 +539,7 @@
             cursor: pointer;
         }
 
+        /* شريط التنقل السفلي */
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -803,6 +805,7 @@
         let selectedRating = 5;
         let sleepTimerTimeout = null;
 
+        // حماية شاملة لعمليات التخزين المحلي باستخدام try/catch
         try {
             const savedFav = localStorage.getItem('quran_favorites');
             if (savedFav) {
@@ -835,6 +838,7 @@
             }
         } catch (e) {}
 
+        // إدارة التقييم بالنجوم
         const stars = document.querySelectorAll('.rating-stars .star');
         stars.forEach(star => {
             star.onclick = function() {
@@ -1092,6 +1096,7 @@
             
             document.getElementById('nowPlayingText').textContent = `جاري التحميل: سورة ${surahNames[index]}...`;
 
+            // تحديث بيانات إشعار الهاتف (Media Session API) ليظهر اسم التطبيق بدل الرابط
             if ('mediaSession' in navigator) {
                 navigator.mediaSession.metadata = new MediaMetadata({
                     title: `سورة ${surahNames[index]}`,
