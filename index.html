@@ -311,7 +311,7 @@
             text-align: center;
         }
 
-        /* 👑 أزرار مربعة مقعرة: أبيض وأسود في الحالة العادية، وتتلون عند تفعيلها بالثيمين النهاري والليلي */
+        /* 👑 أزرار مربعة مقعرة: أحادية اللون أبيض وأسود عادياً، وتتلون عند التفعيل */
         .admin-tabs-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -726,7 +726,7 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 🎛️ أزرار الإدارة المربعة المقعرة -->
+                    <!-- 🎛️ أزرار الإدارة المربعة المقعرة بألوان أحادية وتتلوّن عند التفعيل -->
                     <div class="admin-tabs-grid" id="adminTabsGrid">
                         <!-- أقسام المالك -->
                         <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('adminsTab', this)" title="إدارة المشرفين">🛡️</button>
@@ -1377,10 +1377,10 @@
         async function sendBroadcastMessage() {
             const text = document.getElementById('broadcastText').value.trim();
             if (!text) return;
-            const adminName = currentAdminName || 'مشرف';
-            await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: `${adminName}: ${text}` });
+            // تم إزالة اسم المشرف/الإيميل ليبقى الإعلان عاماً وبدون إظهار الإيميل
+            await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: text });
             await logAdminAction(`إرسال رسالة عاجلة: "${text}"`);
-            alert('تم نشر الرسالة لجميع الزوار!');
+            alert('تم نشر الرسالة لجميع الزوار بدون إظهار الإيميل!');
             document.getElementById('broadcastText').value = '';
         }
 
