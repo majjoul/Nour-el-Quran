@@ -45,7 +45,7 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            padding-bottom: 240px;
+            padding-bottom: 260px;
         }
 
         header {
@@ -556,6 +556,7 @@
             color: var(--primary);
         }
 
+        /* مشغل الصوت وشريط التنقل (تعديل خاص وحصري للهواتف الذكية لتكون الأزرار مريحة وأنيقة) */
         .audio-player-bar {
             position: fixed;
             bottom: 65px;
@@ -706,6 +707,54 @@
         .nav-item.active, .nav-item:hover {
             color: var(--primary);
         }
+
+        /* تعديلات احترافية خاصة بالشاشات الصغيرة (الجوال) لجعل الأزرار مريحة وجميلة */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 280px;
+            }
+            .audio-player-bar {
+                padding: 10px 12px;
+                gap: 6px;
+                bottom: 60px;
+                background: var(--card-bg);
+                border-top: 2px solid var(--primary-light);
+            }
+            .player-controls {
+                gap: 8px;
+            }
+            .control-btn {
+                width: 40px;
+                height: 40px;
+                background: var(--primary-light);
+                border-color: var(--border-color);
+            }
+            .control-btn.main-play {
+                width: 48px;
+                height: 48px;
+                background: var(--primary);
+            }
+            .control-btn.main-play svg {
+                width: 22px;
+                height: 22px;
+            }
+            .timer-select {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            .bottom-nav {
+                height: 60px;
+                background: var(--card-bg);
+                backdrop-filter: blur(10px);
+            }
+            .nav-item {
+                font-size: 0.65rem;
+            }
+            .nav-item svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
     </style>
 </head>
 <body data-theme="light">
@@ -723,7 +772,7 @@
             <button class="top-btn" onclick="goToAdminPage()">🔒 الإدارة</button>
         </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 20.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 22.0</p>
     </header>
 
     <div class="container">
@@ -823,7 +872,7 @@
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
                 
                 <div class="admin-login-box" id="adminLoginBox">
-                    <p style="color: var(--text-muted); margin-bottom: 15px;">أدخل اسمك وكلمة المرور الخاصة بالإدارة:</p>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">أدخل اسمك وكلمة المرور الخاصة بالإدارة (لا يتم حفظ الجلسة):</p>
                     <input type="text" id="adminNameInput" class="admin-input" placeholder="اسمك الصريح (مثلاً: أحمد)..."><br>
                     <input type="password" id="adminPassInput" class="admin-input" placeholder="كلمة المرور الإدارية..."><br>
                     <button class="submit-btn" style="width: auto; display: inline-block; padding: 10px 28px;" onclick="checkAdminPassword()">تسجيل الدخول</button>
@@ -982,6 +1031,7 @@
         let favorites = [];
         let selectedRating = 5;
         const ADMIN_SECRET_PASS = "Nox_aze12345";
+        let currentAdminName = sessionStorage.getItem('nour_admin_session_name') || null;
 
         function toggleAdminAccordion(id) {
             const content = document.getElementById(id);
@@ -991,19 +1041,18 @@
         }
 
         function checkAdminSession() {
-            const savedAdminName = localStorage.getItem('nour_admin_name');
             const accountInfoBox = document.getElementById('accountInfoBox');
             const logoutBtn = document.getElementById('accountLogoutBtn');
             const loginBox = document.getElementById('adminLoginBox');
             const panelContent = document.getElementById('adminPanelContent');
             const welcomeMsg = document.getElementById('welcomeAdminMsg');
 
-            if (savedAdminName) {
-                if(accountInfoBox) accountInfoBox.innerHTML = `أهلاً بك يا مشرف:<br><strong style="color:var(--primary); font-size: 1.2rem;">${savedAdminName}</strong>`;
+            if (currentAdminName) {
+                if(accountInfoBox) accountInfoBox.innerHTML = `أهلاً بك يا مشرف:<br><strong style="color:var(--primary); font-size: 1.2rem;">${currentAdminName}</strong><br><span style="font-size:0.8rem; color:#b91c1c;">(جلسة مؤقتة وآمنة)</span>`;
                 if(logoutBtn) logoutBtn.style.display = 'block';
                 if(loginBox) loginBox.style.display = 'none';
                 if(panelContent) panelContent.style.display = 'block';
-                if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${savedAdminName}) - لوحة التحكم جاهزة.`;
+                if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${currentAdminName}) - لوحة التحكم جاهزة.`;
                 populateAdminBroadcastSelects();
                 fetchSuggestionsFromSupabase();
                 fetchAdminLogs();
@@ -1017,10 +1066,10 @@
         checkAdminSession();
 
         async function logAdminAction(actionText) {
-            const adminName = localStorage.getItem('nour_admin_name') || 'مشرف مجهول';
+            if (!currentAdminName) return;
             try {
                 await supabaseClient.from('admin_logs').insert([{
-                    admin_name: adminName,
+                    admin_name: currentAdminName,
                     action_desc: actionText
                 }]);
             } catch (e) {}
@@ -1032,7 +1081,8 @@
 
             if (!nameInput) { alert('الرجاء كتابة اسمك أولاً!'); return; }
             if (passInput === ADMIN_SECRET_PASS) {
-                localStorage.setItem('nour_admin_name', nameInput);
+                currentAdminName = nameInput;
+                sessionStorage.setItem('nour_admin_session_name', nameInput);
                 
                 await supabaseClient.from('admin_logs').insert([{
                     admin_name: nameInput,
@@ -1093,7 +1143,10 @@
         }
 
         function adminLogout() {
-            localStorage.removeItem('nour_admin_name');
+            currentAdminName = null;
+            sessionStorage.removeItem('nour_admin_session_name');
+            document.getElementById('adminNameInput').value = '';
+            document.getElementById('adminPassInput').value = '';
             alert('تم تسجيل الخروج بنجاح.');
             checkAdminSession();
             switchPage('home');
@@ -1294,7 +1347,7 @@
         async function sendBroadcastMessage() {
             const text = document.getElementById('broadcastText').value.trim();
             if (!text) return;
-            const adminName = localStorage.getItem('nour_admin_name') || 'مشرف';
+            const adminName = currentAdminName || 'مشرف';
             await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: `${adminName}: ${text}` });
             await logAdminAction(`إرسال رسالة عاجلة: "${text}"`);
             alert('تم نشر الرسالة لجميع الزوار!');
