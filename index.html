@@ -69,10 +69,15 @@
             color: var(--text-muted);
         }
 
-        .top-rate-btn {
+        .header-actions {
             position: absolute;
             top: 20px;
             left: 20px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .top-btn {
             background: var(--primary-light);
             border: 1px solid var(--border-color);
             color: var(--primary);
@@ -87,7 +92,7 @@
             box-shadow: var(--shadow);
         }
 
-        .top-rate-btn:hover {
+        .top-btn:hover {
             border-color: var(--primary);
         }
 
@@ -363,33 +368,34 @@
             display: none;
         }
 
-        .admin-section {
-            margin-top: 30px;
-            border-top: 2px dashed var(--border-color);
-            padding-top: 20px;
-            display: none;
-        }
-
+        /* تنسيقات لوحة الإدارة */
         .admin-login-box {
-            margin-top: 20px;
             text-align: center;
+            padding: 20px 0;
         }
 
         .admin-pass-input {
-            padding: 10px 14px;
+            padding: 12px 16px;
             border-radius: 10px;
             border: 1px solid var(--border-color);
             background: var(--bg-color);
             color: var(--text-main);
-            margin-left: 10px;
+            width: 250px;
+            max-width: 100%;
+            margin-bottom: 12px;
             outline: none;
+            font-size: 1rem;
+        }
+
+        .admin-panel-content {
+            display: none;
         }
 
         .inbox-title {
             font-size: 1.1rem;
             color: var(--primary);
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -398,16 +404,17 @@
         .inbox-card {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
-            padding: 12px 16px;
-            border-radius: 10px;
-            margin-bottom: 10px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            margin-bottom: 12px;
             font-size: 0.9rem;
+            position: relative;
         }
 
         .inbox-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             font-weight: 700;
             color: var(--primary);
         }
@@ -416,6 +423,27 @@
             font-size: 0.75rem;
             color: var(--text-muted);
             font-weight: normal;
+        }
+
+        .delete-btn {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ffcdd2;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .delete-btn:hover {
+            background: #ffcdd2;
+        }
+
+        .admin-setting-group {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
         }
 
         .error-toast {
@@ -604,11 +632,16 @@
     <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل التلاوة. تحقق من اتصالك بالإنترنت.</div>
 
     <header>
-        <button class="top-rate-btn" onclick="goToSettingsAndRate()" aria-label="التقييم والمقترحات">
-            ⭐ التقييم
-        </button>
+        <div class="header-actions">
+            <button class="top-btn" onclick="goToSettingsAndRate()" aria-label="التقييم والمقترحات">
+                ⭐ التقييم
+            </button>
+            <button class="top-btn" onclick="goToAdminPage()" aria-label="لوحة الإدارة">
+                🔒 الإدارة
+            </button>
+        </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 11.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 12.0</p>
     </header>
 
     <div class="container">
@@ -708,22 +741,45 @@
                 <div id="successMsg" class="success-msg">
                     بارك الله فيك، جزاك الله خيراً على مقترحك الطيب! 🌿
                 </div>
+            </div>
+        </div>
 
-                <!-- زر تسجيل الدخول للوحة الإدارة الخاصة بك -->
+        <!-- صفحة لوحة الإدارة الخاصة بك -->
+        <div id="pageAdmin" class="page-section">
+            <div class="card-list">
+                <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
+                
+                <!-- صندوق تسجيل الدخول -->
                 <div class="admin-login-box" id="adminLoginBox">
-                    <input type="password" id="adminPassInput" class="admin-pass-input" placeholder="كلمة مرور الإدارة...">
-                    <button class="submit-btn" style="width: auto; display: inline-block; padding: 8px 16px; font-size: 0.9rem;" onclick="checkAdminPassword()">دخول الإدارة</button>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">هذه الصفحة مخصصة لمدير التطبيق فقط.</p>
+                    <input type="password" id="adminPassInput" class="admin-pass-input" placeholder="أدخل كلمة مرور الإدارة..."><br>
+                    <button class="submit-btn" style="width: auto; display: inline-block; padding: 10px 24px;" onclick="checkAdminPassword()">تسجيل الدخول</button>
                 </div>
 
-                <!-- لوحة الإدارة (تظهر فقط بعد إدخال كلمة المرور الصحيحة) -->
-                <div class="admin-section" id="adminSection">
-                    <div class="inbox-title">
-                        <span>🔒 لوحة تحكم الإدارة (مقترحات الزوار)</span>
-                        <span id="suggestionsCount" style="font-size: 0.8rem; color: var(--text-muted);">0 مقترح</span>
+                <!-- محتوى لوحة التحكم (يظهر بعد كلمة المرور الصحيحة) -->
+                <div class="admin-panel-content" id="adminPanelContent">
+                    
+                    <!-- خصائص التحكم العام -->
+                    <div class="admin-setting-group" style="margin-top:0; border-top:none; padding-top:0;">
+                        <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 10px;">⚙️ إعدادات الثيم لجميع المستخدمين</h3>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">تحكم بالثيم الافتراضي الذي يظهر لجميع زوار التطبيق:</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">الوضع النهاري للجميع</button>
+                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc; border: 1px solid #443528;" onclick="setGlobalTheme('dark')">الوضع الليلي للجميع</button>
+                        </div>
                     </div>
-                    <div id="suggestionsInboxList">
-                        <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 10px;">جاري تحميل المقترحات من قاعدة البيانات...</div>
+
+                    <!-- صندوق مقترحات الزوار -->
+                    <div class="admin-setting-group">
+                        <div class="inbox-title">
+                            <span>📥 صندوق مقترحات وتقييمات الزوار</span>
+                            <span id="suggestionsCount" style="font-size: 0.8rem; color: var(--text-muted);">0 مقترح</span>
+                        </div>
+                        <div id="suggestionsInboxList">
+                            <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 10px;">جاري تحميل المقترحات من قاعدة البيانات...</div>
+                        </div>
                     </div>
+
                 </div>
             </div>
         </div>
@@ -763,7 +819,7 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي -->
+    <!-- شريط التنقل السفلي (أضيف زر الإدارة إليه) -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchPage('home', event)" aria-label="الرئيسية">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -777,6 +833,10 @@
             <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
             <span>المفضلة</span>
         </button>
+        <button class="nav-item" onclick="switchPage('admin', event)" aria-label="لوحة الإدارة">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+            <span>الإدارة</span>
+        </button>
         <button class="nav-item" onclick="switchPage('settings', event)" aria-label="عن التطبيق">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <span>عن التطبيق</span>
@@ -786,7 +846,7 @@
     <audio id="audioPlayer" preload="none"></audio>
 
     <script>
-        // إعدادات اتصال Supabase السحابي مع المفتاح الخاص بك
+        // إعدادات اتصال Supabase السحابي
         const SUPABASE_URL = 'https://fcxztqcmjpqzdqecncxu.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_wRBmejnEW8wnua4-jPXVDg_MmmHL2n4';
         const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -848,12 +908,21 @@
             favorites = [];
         }
 
-        try {
-            const savedTheme = localStorage.getItem('quran_theme');
-            if (savedTheme === 'dark' || savedTheme === 'light') {
-                document.body.setAttribute('data-theme', savedTheme);
-            }
-        } catch (e) {}
+        // جلب الثيم العام من سحابة Supabase (ليتغير لجميع الناس تلقائياً)
+        async function fetchGlobalTheme() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('app_settings')
+                    .select('value')
+                    .eq('key', 'global_theme')
+                    .single();
+                
+                if (data && data.value) {
+                    document.body.setAttribute('data-theme', data.value);
+                }
+            } catch (e) {}
+        }
+        fetchGlobalTheme();
 
         try {
             const savedReciterId = localStorage.getItem('quran_reciter_id');
@@ -885,7 +954,7 @@
         }
         updateStarsUI();
 
-        // إرسال المقترح مباشرة إلى Supabase السحابي
+        // إرسال المقترح لـ Supabase
         async function submitSuggestion() {
             const text = document.getElementById('suggestionText').value.trim();
             const successMsg = document.getElementById('successMsg');
@@ -896,7 +965,7 @@
                     .insert([{ rating: selectedRating, text: text || "بدون نصائح إضافية" }]);
 
                 if (error) {
-                    alert('تعذر إرسال المقترح، تحقق من اتصالك أو إعدادات قاعدة البيانات.');
+                    alert('تعذر إرسال المقترح، تحقق من اتصالك.');
                     return;
                 }
             } catch (e) {
@@ -911,21 +980,21 @@
             }, 5000);
         }
 
-        // كلمة المرور السرية المحددة من قبلك لوحة التحكم
+        // كلمة المرور السرية للإدارة
         const ADMIN_SECRET_PASS = "Nox_aze12345"; 
 
         function checkAdminPassword() {
             const pass = document.getElementById('adminPassInput').value;
             if (pass === ADMIN_SECRET_PASS) {
                 document.getElementById('adminLoginBox').style.display = 'none';
-                document.getElementById('adminSection').style.display = 'block';
+                document.getElementById('adminPanelContent').style.display = 'block';
                 fetchSuggestionsFromSupabase();
             } else {
                 alert('كلمة المرور غير صحيحة!');
             }
         }
 
-        // جلب المقترحات من Supabase لعرضها في لوحة الإدارة
+        // جلب المقترحات للإدارة
         async function fetchSuggestionsFromSupabase() {
             const container = document.getElementById('suggestionsInboxList');
             const countEl = document.getElementById('suggestionsCount');
@@ -938,7 +1007,7 @@
                     .order('created_at', { ascending: false });
 
                 if (error) {
-                    container.innerHTML = '<div style="text-align: center; color: #b91c1c; font-size: 0.85rem; padding: 10px;">خطأ في جلب البيانات من السحابة</div>';
+                    container.innerHTML = '<div style="text-align: center; color: #b91c1c; font-size: 0.85rem; padding: 10px;">خطأ في جلب البيانات</div>';
                     return;
                 }
 
@@ -960,7 +1029,8 @@
                             <span style="color: #e2a03f; letter-spacing: 2px;">${starsStr}</span>
                             <span class="inbox-date">${formattedDate}</span>
                         </div>
-                        <div style="color: var(--text-main); word-break: break-word;">${escapeHtml(item.text)}</div>
+                        <div style="color: var(--text-main); word-break: break-word; margin-bottom: 8px;">${escapeHtml(item.text)}</div>
+                        <button class="delete-btn" onclick="deleteSuggestion(${item.id})">حذف المقترح</button>
                     `;
                     container.appendChild(card);
                 });
@@ -969,13 +1039,52 @@
             }
         }
 
+        // حذف مقترح من قاعدة البيانات
+        async function deleteSuggestion(id) {
+            if (!confirm('هل أنت متأكد من حذف هذا المقترح؟')) return;
+            try {
+                const { error } = await supabaseClient
+                    .from('suggestions')
+                    .delete()
+                    .eq('id', id);
+                
+                if (!error) {
+                    fetchSuggestionsFromSupabase();
+                } else {
+                    alert('تعذر حذف المقترح');
+                }
+            } catch (e) {}
+        }
+
+        // تغيير الثيم لجميع مستخدمي التطبيق عبر Supabase
+        async function setGlobalTheme(themeMode) {
+            try {
+                const { error } = await supabaseClient
+                    .from('app_settings')
+                    .upsert({ key: 'global_theme', value: themeMode });
+                
+                if (!error) {
+                    document.body.setAttribute('data-theme', themeMode);
+                    alert(`تم تغيير ثيم التطبيق إلى الوضع (${themeMode === 'dark' ? 'الليلي' : 'النهاري'}) لجميع المستخدمين بنجاح! 🌿`);
+                } else {
+                    alert('تعذر حفظ الثيم في السحابة');
+                }
+            } catch (e) {}
+        }
+
         function escapeHtml(str) {
             return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         }
 
         function goToSettingsAndRate() {
-            const settingsNavBtn = document.querySelectorAll('.bottom-nav .nav-item')[3];
+            const settingsNavBtn = document.querySelectorAll('.bottom-nav .nav-item')[4];
             switchPage('settings', { currentTarget: settingsNavBtn });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToAdminPage() {
+            const adminNavBtn = document.querySelectorAll('.bottom-nav .nav-item')[3];
+            switchPage('admin', { currentTarget: adminNavBtn });
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -995,6 +1104,9 @@
             if (pageId === 'settings') {
                 document.getElementById('pageSettings').classList.add('active-page');
             }
+            if (pageId === 'admin') {
+                document.getElementById('pageAdmin').classList.add('active-page');
+            }
 
             if (event && event.currentTarget) {
                 event.currentTarget.classList.add('active');
@@ -1003,15 +1115,11 @@
 
         function toggleTheme() {
             const body = document.body;
-            try {
-                if (body.getAttribute('data-theme') === 'light') {
-                    body.setAttribute('data-theme', 'dark');
-                    localStorage.setItem('quran_theme', 'dark');
-                } else {
-                    body.setAttribute('data-theme', 'light');
-                    localStorage.setItem('quran_theme', 'light');
-                }
-            } catch (e) {}
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+            }
         }
 
         function toggleDropdown(dropdownId) {
