@@ -96,6 +96,29 @@
             border-color: var(--primary);
         }
 
+        /* تنبيه رسالة الإدارة العاجلة في الأعلى */
+        #adminBroadcastBanner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+
         .container {
             max-width: 800px;
             margin: 25px auto;
@@ -111,7 +134,7 @@
         }
 
         .quran-hero-card {
-            background: linear-gradient(135deg, #f4ede2 0%, #ebdcc8 100%);
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--card-bg) 100%);
             border: 1px solid var(--border-color);
             border-radius: 16px;
             padding: 20px;
@@ -120,10 +143,6 @@
             justify-content: space-between;
             margin-bottom: 25px;
             box-shadow: var(--shadow);
-        }
-
-        [data-theme="dark"] .quran-hero-card {
-            background: linear-gradient(135deg, #3d2c1d 0%, #2a221b 100%);
         }
 
         .hero-title {
@@ -309,7 +328,6 @@
             direction: ltr;
             justify-content: flex-end;
             user-select: none;
-            -webkit-tap-highlight-color: transparent;
         }
 
         .star {
@@ -368,7 +386,7 @@
             display: none;
         }
 
-        /* تنسيقات لوحة الإدارة */
+        /* لوحة الإدارة الفاخرة */
         .admin-login-box {
             text-align: center;
             padding: 20px 0;
@@ -376,47 +394,79 @@
 
         .admin-pass-input {
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
             background: var(--bg-color);
             color: var(--text-main);
-            width: 250px;
+            width: 280px;
             max-width: 100%;
             margin-bottom: 12px;
             outline: none;
             font-size: 1rem;
+            text-align: center;
         }
 
         .admin-panel-content {
             display: none;
         }
 
-        .inbox-title {
-            font-size: 1.1rem;
+        .admin-section-title {
+            font-size: 1.05rem;
             color: var(--primary);
             font-weight: 700;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            gap: 8px;
+        }
+
+        .color-palette-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        @media(max-width: 500px) {
+            .color-palette-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .color-chip {
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .color-chip:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
         }
 
         .inbox-card {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
-            padding: 14px 16px;
-            border-radius: 12px;
+            padding: 16px;
+            border-radius: 14px;
             margin-bottom: 12px;
-            font-size: 0.9rem;
-            position: relative;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow);
         }
 
         .inbox-header {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             font-weight: 700;
             color: var(--primary);
+            align-items: center;
         }
 
         .inbox-date {
@@ -429,11 +479,15 @@
             background: #ffebee;
             color: #c62828;
             border: 1px solid #ffcdd2;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 0.75rem;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
             cursor: pointer;
-            margin-top: 8px;
+            font-weight: 700;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .delete-btn:hover {
@@ -441,9 +495,21 @@
         }
 
         .admin-setting-group {
-            margin-top: 20px;
-            padding-top: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
             border-top: 1px solid var(--border-color);
+        }
+
+        .broadcast-input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            outline: none;
         }
 
         .error-toast {
@@ -627,7 +693,10 @@
         }
     </style>
 </head>
-<body data-theme="light">
+<body data-theme="light" data-primary-color="brown">
+
+    <!-- شريط رسالة المدير العاجلة لجميع المستخدمين -->
+    <div id="adminBroadcastBanner"></div>
 
     <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل التلاوة. تحقق من اتصالك بالإنترنت.</div>
 
@@ -641,7 +710,7 @@
             </button>
         </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 12.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 13.0</p>
     </header>
 
     <div class="container">
@@ -716,7 +785,7 @@
         <div id="pageSettings" class="page-section">
             <div class="card-list" style="line-height: 1.8; margin-bottom: 20px;">
                 <h2 style="color: var(--primary); margin-bottom: 10px;">عن تطبيق Nour el Quran</h2>
-                <p style="color: var(--text-muted); margin-bottom: 15px;">منصة ويب مجانية مخصصة للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ ومريح للعين.</p>
+                <p style="color: var(--text-muted); margin-bottom: 15px;">منصة ويب مجانية مخصصة للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم دافئ ومريح للعين.</p>
                 <button onclick="toggleTheme()" class="dropdown-btn" style="justify-content: center; gap: 10px;" aria-label="تبديل الوضع الليلي">
                     <span>🌙 تبديل الوضع (ليلي / نهاري)</span>
                 </button>
@@ -744,7 +813,7 @@
             </div>
         </div>
 
-        <!-- صفحة لوحة الإدارة الخاصة بك -->
+        <!-- صفحة لوحة الإدارة الفاخرة -->
         <div id="pageAdmin" class="page-section">
             <div class="card-list">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
@@ -752,27 +821,43 @@
                 <!-- صندوق تسجيل الدخول -->
                 <div class="admin-login-box" id="adminLoginBox">
                     <p style="color: var(--text-muted); margin-bottom: 15px;">هذه الصفحة مخصصة لمدير التطبيق فقط.</p>
-                    <input type="password" id="adminPassInput" class="admin-pass-input" placeholder="أدخل كلمة مرور الإدارة..."><br>
-                    <button class="submit-btn" style="width: auto; display: inline-block; padding: 10px 24px;" onclick="checkAdminPassword()">تسجيل الدخول</button>
+                    <input type="password" id="adminPassInput" class="admin-pass-input" placeholder="كلمة مرور الإدارة..."><br>
+                    <button class="submit-btn" style="width: auto; display: inline-block; padding: 10px 28px;" onclick="checkAdminPassword()">تسجيل الدخول</button>
                 </div>
 
                 <!-- محتوى لوحة التحكم (يظهر بعد كلمة المرور الصحيحة) -->
                 <div class="admin-panel-content" id="adminPanelContent">
                     
-                    <!-- خصائص التحكم العام -->
+                    <!-- 1. إرسال رسالة عاجلة لجميع المستخدمين -->
                     <div class="admin-setting-group" style="margin-top:0; border-top:none; padding-top:0;">
-                        <h3 style="font-size: 1rem; color: var(--primary); margin-bottom: 10px;">⚙️ إعدادات الثيم لجميع المستخدمين</h3>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">تحكم بالثيم الافتراضي الذي يظهر لجميع زوار التطبيق:</p>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">الوضع النهاري للجميع</button>
-                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc; border: 1px solid #443528;" onclick="setGlobalTheme('dark')">الوضع الليلي للجميع</button>
+                        <div class="admin-section-title">📢 إرسال رسالة عاجلة للمستخدمين</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">اكتب نصاً ليظهر لجميع زوار التطبيق لمدة 5 ثوانٍ ثم يختفي:</p>
+                        <input type="text" id="broadcastText" class="broadcast-input" placeholder="اكتب التنبيه أو الإعلان هنا...">
+                        <button class="submit-btn" onclick="sendBroadcastMessage()">نشر الرسالة الآن</button>
+                    </div>
+
+                    <!-- 2. لوحة التحكم بألوان التطبيق (10 ألوان) -->
+                    <div class="admin-setting-group">
+                        <div class="admin-section-title">🎨 تلوين التطبيق لجميع المستخدمين</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر اللون الأساسي للتطبيق:</p>
+                        <div class="color-palette-grid">
+                            <div class="color-chip" style="background: #784826;" onclick="setAppPrimaryColor('brown', '#784826', '#f4ede2')">بني دافئ</div>
+                            <div class="color-chip" style="background: #1b4332;" onclick="setAppPrimaryColor('green', '#1b4332', '#d8f3dc')">أخضر</div>
+                            <div class="color-chip" style="background: #7b1113;" onclick="setAppPrimaryColor('red', '#7b1113', '#fde2e2')">أحمر</div>
+                            <div class="color-chip" style="background: #b5830d;" onclick="setAppPrimaryColor('yellow', '#b5830d', '#fef9e7')">أصفر</div>
+                            <div class="color-chip" style="background: #1d3557;" onclick="setAppPrimaryColor('blue', '#1d3557', '#e2eafc')">أزرق</div>
+                            <div class="color-chip" style="background: #c65d09;" onclick="setAppPrimaryColor('orange', '#c65d09', '#faedcd')">برتقالي</div>
+                            <div class="color-chip" style="background: #212529;" onclick="setAppPrimaryColor('black', '#212529', '#e9ecef')">أسود</div>
+                            <div class="color-chip" style="background: #495057; border: 1px solid #fff;" onclick="setAppPrimaryColor('white', '#495057', '#f8f9fa')">أبيض</div>
+                            <div class="color-chip" style="background: #4a154b;" onclick="setAppPrimaryColor('purple', '#4a154b', '#f3e8f4')">بنفسجي</div>
+                            <div class="color-chip" style="background: #6c757d;" onclick="setAppPrimaryColor('gray', '#6c757d', '#e2e3e5')">رمادي</div>
                         </div>
                     </div>
 
-                    <!-- صندوق مقترحات الزوار -->
+                    <!-- 3. صندوق مقترحات وتقييمات الزوار -->
                     <div class="admin-setting-group">
-                        <div class="inbox-title">
-                            <span>📥 صندوق مقترحات وتقييمات الزوار</span>
+                        <div class="inbox-title" style="margin-bottom: 10px;">
+                            <span class="admin-section-title" style="margin:0;">📥 مقترحات وتقييمات الزوار</span>
                             <span id="suggestionsCount" style="font-size: 0.8rem; color: var(--text-muted);">0 مقترح</span>
                         </div>
                         <div id="suggestionsInboxList">
@@ -819,7 +904,7 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي (أضيف زر الإدارة إليه) -->
+    <!-- شريط التنقل السفلي -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchPage('home', event)" aria-label="الرئيسية">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -908,21 +993,68 @@
             favorites = [];
         }
 
-        // جلب الثيم العام من سحابة Supabase (ليتغير لجميع الناس تلقائياً)
-        async function fetchGlobalTheme() {
+        // تطبيق الألوان ديناميكياً
+        function applyCustomColors(primary, light) {
+            document.documentElement.style.setProperty('--primary', primary);
+            document.documentElement.style.setProperty('--primary-light', light);
+        }
+
+        // جلب الإعدادات العامة (الثيم واللون والرسائل العاجلة) من Supabase فوراً وبالزمن الحقيقي
+        async function fetchAppSettings() {
             try {
                 const { data, error } = await supabaseClient
                     .from('app_settings')
-                    .select('value')
-                    .eq('key', 'global_theme')
-                    .single();
+                    .select('*');
                 
-                if (data && data.value) {
-                    document.body.setAttribute('data-theme', data.value);
+                if (data) {
+                    data.forEach(item => {
+                        if (item.key === 'global_theme') {
+                            document.body.setAttribute('data-theme', item.value);
+                        }
+                        if (item.key === 'primary_color_hex' && item.value) {
+                            try {
+                                const parsed = JSON.parse(item.value);
+                                applyCustomColors(parsed.primary, parsed.light);
+                            } catch(e) {}
+                        }
+                        if (item.key === 'broadcast_msg' && item.value) {
+                            showBroadcastBanner(item.value);
+                        }
+                    });
                 }
             } catch (e) {}
         }
-        fetchGlobalTheme();
+        fetchAppSettings();
+
+        // نظام Realtime اللحظي لتحديث الألوان والرسائل فوراً لجميع المستخدمين
+        supabaseClient
+            .channel('public:app_settings')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
+                if (payload.new) {
+                    if (payload.new.key === 'global_theme') {
+                        document.body.setAttribute('data-theme', payload.new.value);
+                    }
+                    if (payload.new.key === 'primary_color_hex' && payload.new.value) {
+                        try {
+                            const parsed = JSON.parse(payload.new.value);
+                            applyCustomColors(parsed.primary, parsed.light);
+                        } catch(e) {}
+                    }
+                    if (payload.new.key === 'broadcast_msg' && payload.new.value) {
+                        showBroadcastBanner(payload.new.value);
+                    }
+                }
+            })
+            .subscribe();
+
+        function showBroadcastBanner(text) {
+            const banner = document.getElementById('adminBroadcastBanner');
+            banner.textContent = "📢 تنبيه إداري: " + text;
+            banner.style.display = 'block';
+            setTimeout(() => {
+                banner.style.display = 'none';
+            }, 5000); // يختفي بعد 5 ثوانٍ تماماً كما طلبت
+        }
 
         try {
             const savedReciterId = localStorage.getItem('quran_reciter_id');
@@ -1026,11 +1158,11 @@
                     card.className = 'inbox-card';
                     card.innerHTML = `
                         <div class="inbox-header">
-                            <span style="color: #e2a03f; letter-spacing: 2px;">${starsStr}</span>
+                            <span style="color: #e2a03f; letter-spacing: 2px; font-size: 1.1rem;">${starsStr}</span>
                             <span class="inbox-date">${formattedDate}</span>
                         </div>
                         <div style="color: var(--text-main); word-break: break-word; margin-bottom: 8px;">${escapeHtml(item.text)}</div>
-                        <button class="delete-btn" onclick="deleteSuggestion(${item.id})">حذف المقترح</button>
+                        <button class="delete-btn" onclick="deleteSuggestion(${item.id})">🗑️ حذف المقترح</button>
                     `;
                     container.appendChild(card);
                 });
@@ -1039,7 +1171,7 @@
             }
         }
 
-        // حذف مقترح من قاعدة البيانات
+        // حذف مقترح
         async function deleteSuggestion(id) {
             if (!confirm('هل أنت متأكد من حذف هذا المقترح؟')) return;
             try {
@@ -1056,19 +1188,47 @@
             } catch (e) {}
         }
 
-        // تغيير الثيم لجميع مستخدمي التطبيق عبر Supabase
+        // إرسال رسالة الإدارة العاجلة لجميع المستخدمين
+        async function sendBroadcastMessage() {
+            const text = document.getElementById('broadcastText').value.trim();
+            if (!text) {
+                alert('الرجاء كتابة النص أولاً');
+                return;
+            }
+            try {
+                await supabaseClient
+                    .from('app_settings')
+                    .upsert({ key: 'broadcast_msg', value: text });
+                
+                alert('تم نشر الرسالة لجميع زوار التطبيق بنجاح!');
+                document.getElementById('broadcastText').value = '';
+            } catch(e) {
+                alert('حدث خطأ أثناء النشر');
+            }
+        }
+
+        // تغيير اللون الأساسي لجميع المستخدمين
+        async function setAppPrimaryColor(name, primaryHex, lightHex) {
+            const dataObj = JSON.stringify({ primary: primaryHex, light: lightHex });
+            try {
+                await supabaseClient
+                    .from('app_settings')
+                    .upsert({ key: 'primary_color_hex', value: dataObj });
+                
+                applyCustomColors(primaryHex, lightHex);
+                alert(`تم تحديث لون التطبيق بنجاح لجميع المستخدمين! 🌿`);
+            } catch (e) {
+                alert('تعذر حفظ اللون في السحابة');
+            }
+        }
+
         async function setGlobalTheme(themeMode) {
             try {
-                const { error } = await supabaseClient
+                await supabaseClient
                     .from('app_settings')
                     .upsert({ key: 'global_theme', value: themeMode });
                 
-                if (!error) {
-                    document.body.setAttribute('data-theme', themeMode);
-                    alert(`تم تغيير ثيم التطبيق إلى الوضع (${themeMode === 'dark' ? 'الليلي' : 'النهاري'}) لجميع المستخدمين بنجاح! 🌿`);
-                } else {
-                    alert('تعذر حفظ الثيم في السحابة');
-                }
+                document.body.setAttribute('data-theme', themeMode);
             } catch (e) {}
         }
 
@@ -1114,12 +1274,9 @@
         }
 
         function toggleTheme() {
-            const body = document.body;
-            if (body.getAttribute('data-theme') === 'light') {
-                body.setAttribute('data-theme', 'dark');
-            } else {
-                body.setAttribute('data-theme', 'light');
-            }
+            const current = document.body.getAttribute('data-theme');
+            const target = current === 'light' ? 'dark' : 'light';
+            setGlobalTheme(target);
         }
 
         function toggleDropdown(dropdownId) {
@@ -1174,7 +1331,7 @@
                     item.innerHTML = `
                         <span onclick="playSurah(${index})" style="flex:1;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">(${index + 1})</span></span>
                         <button type="button" onclick="event.stopPropagation(); toggleFavorite(${index})" aria-pressed="${isFav}" aria-label="إضافة سورة ${name} للمفضلة" style="background:none; border:none; padding: 0 8px; display:flex; align-items:center; cursor:pointer;">
-                            <svg style="width:18px; height:18px; fill:${isFav ? '#784826' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            <svg style="width:18px; height:18px; fill:${isFav ? 'var(--primary)' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         </button>
                     `;
                     container.appendChild(item);
@@ -1193,7 +1350,7 @@
                 item.innerHTML = `
                     <span onclick="playSurah(${index})" style="flex:1; font-weight: 500; cursor:pointer;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">(${index + 1})</span></span>
                     <button type="button" onclick="event.stopPropagation(); toggleFavorite(${index})" aria-pressed="${isFav}" aria-label="إضافة سورة ${name} للمفضلة" style="background:none; border:none; padding: 0 8px; cursor:pointer;">
-                        <svg style="width:18px; height:18px; fill:${isFav ? '#784826' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        <svg style="width:18px; height:18px; fill:${isFav ? 'var(--primary)' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </button>
                 `;
                 container.appendChild(item);
