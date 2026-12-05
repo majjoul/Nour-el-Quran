@@ -76,34 +76,44 @@
         }
         .top-btn:hover { border-color: var(--primary); }
 
+        /* ✨ تأثيرات CSS بصرية حصرية للبث المباشر (LIVE) */
         #liveConcaveBox {
             position: fixed;
             top: 15px;
             right: 15px;
-            background: linear-gradient(135deg, #b91c1c, #7f1d1d);
+            background: linear-gradient(135deg, #dc2626, #991b1b);
             color: white;
-            padding: 10px 16px;
-            border-radius: 0 20px 20px 20px;
-            font-size: 0.85rem;
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
             font-weight: 700;
             z-index: 9999;
             display: none;
-            box-shadow: 0 6px 20px rgba(185, 28, 28, 0.4);
+            box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
             align-items: center;
-            gap: 10px;
-            animation: fadeInScale 0.3s ease;
+            gap: 8px;
+            animation: liveGlow 1.5s infinite alternate;
         }
 
-        .live-dot { width: 9px; height: 9px; background-color: #fff; border-radius: 50%; display: inline-block; animation: pulseDot 1.2s infinite; }
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #fff;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #fff;
+            animation: pulseDot 1s infinite;
+        }
 
         @keyframes pulseDot {
-            0% { transform: scale(0.9); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.5; }
-            100% { transform: scale(0.9); opacity: 1; }
+            0% { transform: scale(0.8); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.4; }
+            100% { transform: scale(0.8); opacity: 1; }
         }
-        @keyframes fadeInScale {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+
+        @keyframes liveGlow {
+            0% { box-shadow: 0 0 5px rgba(220, 38, 38, 0.4); }
+            100% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.9); }
         }
 
         #adminBroadcastBanner {
@@ -302,13 +312,13 @@
             text-align: center;
         }
 
-        /* 👑 تحسين فخم للأزرار لضمان عدم التداخل */
+        /* تصميم الأزرار الأفقي الفخم والنظيف */
         .admin-accordion-btn {
             width: 100%;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 18px 20px;
+            padding: 16px 20px;
             border-radius: 16px;
             font-weight: 700;
             font-size: 0.95rem;
@@ -316,7 +326,7 @@
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             box-shadow: var(--shadow);
             outline: none;
             gap: 10px;
@@ -327,7 +337,7 @@
         .admin-btn-content {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             flex: 1;
             overflow: hidden;
         }
@@ -347,7 +357,6 @@
             padding: 3px 8px;
             border-radius: 20px;
             font-weight: 600;
-            letter-spacing: 0.2px;
             box-shadow: 0 2px 6px rgba(185, 28, 28, 0.3);
             white-space: nowrap;
             display: inline-flex;
@@ -607,8 +616,9 @@
 </head>
 <body data-theme="light">
 
+    <!-- شكل الـ CSS المخصص للبث المباشر -->
     <div id="liveConcaveBox">
-        <span class="live-dot"></span> بث مباشر (LIVE)
+        <span class="live-dot"></span> LIVE
     </div>
 
     <div id="adminBroadcastBanner"></div>
@@ -731,14 +741,14 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 👑 أقسام حصرية للمالك (Owner Only) مصممة بشكل فخم ومنسق أفقيًا -->
+                    <!-- 👑 أقسام المالك بتصميم أفقي نظيف وخالٍ من الحشو -->
                     <div id="ownerOnlySections" style="display:none;">
                         
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accManageAdmins')">
                             <div class="admin-btn-content">
                                 <span>👑</span>
                                 <span class="admin-btn-title">إدارة المشرفين والصلاحيات</span>
-                                <span class="owner-badge">للمالك فقط</span>
+                                <span class="owner-badge">مالك</span>
                             </div>
                             <span class="accordion-arrow">▼</span>
                         </button>
@@ -746,8 +756,8 @@
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد (يجب أن يكون مسجلاً في التطبيق أولاً):</p>
                             <input type="email" id="newAdminEmail" class="broadcast-input" placeholder="بريد المشرف الإلكتروني..." dir="ltr">
                             <select id="newAdminRole" class="search-box">
-                                <option value="mod">مشرف (Mod - إرسال رسائل ومقترحات فقط)</option>
-                                <option value="owner">مالك (Owner - تحكم كامل في كل شيء)</option>
+                                <option value="mod">مشرف (Mod)</option>
+                                <option value="owner">مالك (Owner)</option>
                             </select>
                             <button class="submit-btn" onclick="addNewAdmin()" style="margin-bottom: 15px;">➕ إضافة / تحديث الصلاحية</button>
                             <div id="adminsListContainer">جاري تحميل قائمة المشرفين...</div>
@@ -757,7 +767,7 @@
                             <div class="admin-btn-content">
                                 <span>⏰</span>
                                 <span class="admin-btn-title">جدولة البث التلقائي</span>
-                                <span class="owner-badge">للمالك فقط</span>
+                                <span class="owner-badge">مالك</span>
                             </div>
                             <span class="accordion-arrow">▼</span>
                         </button>
@@ -774,7 +784,7 @@
                             <div class="admin-btn-content">
                                 <span>🌓</span>
                                 <span class="admin-btn-title">الوضع العام (ليلي / نهاري)</span>
-                                <span class="owner-badge">للمالك فقط</span>
+                                <span class="owner-badge">مالك</span>
                             </div>
                             <span class="accordion-arrow">▼</span>
                         </button>
@@ -789,7 +799,7 @@
                             <div class="admin-btn-content">
                                 <span>🎧</span>
                                 <span class="admin-btn-title">إدارة البث الصوتي المباشر الفوري</span>
-                                <span class="owner-badge">للمالك فقط</span>
+                                <span class="owner-badge">مالك</span>
                             </div>
                             <span class="accordion-arrow">▼</span>
                         </button>
@@ -814,7 +824,7 @@
                             <div class="admin-btn-content">
                                 <span>🎨</span>
                                 <span class="admin-btn-title">ألوان التطبيق الأساسية</span>
-                                <span class="owner-badge">للمالك فقط</span>
+                                <span class="owner-badge">مالك</span>
                             </div>
                             <span class="accordion-arrow">▼</span>
                         </button>
@@ -829,9 +839,9 @@
                         </div>
 
                     </div>
-                    <!-- نهاية قسم المالك فقط -->
+                    <!-- نهاية قسم المالك -->
 
-                    <!-- 📢 أقسام متاحة للمالك والمشرفين -->
+                    <!-- 📢 أقسام المشرفين -->
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accStats')">
                         <div class="admin-btn-content">
                             <span>📊</span>
