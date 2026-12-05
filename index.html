@@ -40,6 +40,7 @@
             padding: 0;
             font-family: 'Tajawal', sans-serif;
             transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+            -webkit-tap-highlight-color: transparent; /* إزالة التحديد المزعج عند اللمس في الجوال */
         }
 
         body {
@@ -48,7 +49,6 @@
             padding-bottom: 260px;
         }
 
-        /* تعديل الهيدر ليصبح مرناً وغير متداخل في الجوال والحاسوب */
         header {
             background: var(--card-bg);
             padding: 20px;
@@ -92,6 +92,7 @@
             align-items: center;
             gap: 5px;
             box-shadow: var(--shadow);
+            outline: none;
         }
 
         .top-btn:hover {
@@ -249,6 +250,7 @@
             justify-content: space-between;
             cursor: pointer;
             box-shadow: var(--shadow);
+            outline: none;
         }
 
         .dropdown-content {
@@ -373,6 +375,7 @@
             width: 100%;
             font-size: 1.05rem;
             box-shadow: 0 4px 12px rgba(120, 72, 38, 0.15);
+            outline: none;
         }
 
         .submit-btn:hover {
@@ -425,6 +428,7 @@
             cursor: pointer;
             margin-bottom: 12px;
             box-shadow: var(--shadow);
+            outline: none;
         }
 
         .admin-accordion-content {
@@ -473,6 +477,7 @@
             justify-content: center;
             gap: 8px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            outline: none;
         }
 
         .btn-start-broadcast { background: #784826; }
@@ -527,6 +532,7 @@
             cursor: pointer;
             font-weight: 700;
             margin-top: 10px;
+            outline: none;
         }
 
         .broadcast-input {
@@ -637,6 +643,15 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            outline: none;
+            user-select: none;
+        }
+
+        /* حالة تفعيل زر التكرار بلون ناعم ومناسب */
+        .control-btn.active-loop {
+            background: var(--primary-light) !important;
+            border-color: var(--primary) !important;
+            color: var(--primary) !important;
         }
 
         .control-btn.main-play {
@@ -645,6 +660,7 @@
             background: var(--primary);
             color: white;
             border-color: var(--primary);
+            outline: none;
         }
 
         .control-btn.main-play svg {
@@ -698,6 +714,7 @@
             flex: 1;
             background: none;
             border: none;
+            outline: none;
         }
 
         .nav-item svg {
@@ -727,8 +744,9 @@
             .control-btn {
                 width: 40px;
                 height: 40px;
-                background: var(--primary-light);
+                background: var(--bg-color);
                 border-color: var(--border-color);
+                outline: none;
             }
             .control-btn.main-play {
                 width: 48px;
@@ -767,11 +785,10 @@
     <div id="adminBroadcastBanner"></div>
     <div id="errorToast" style="position:fixed; top:20px; left:50%; transform:translateX(-50%); background:#b91c1c; color:white; padding:10px 20px; border-radius:8px; font-size:0.9rem; z-index:2000; display:none;">عذراً، حدث خطأ في التحميل.</div>
 
-    <!-- الهيدر المحدث بحيث تظهر الأزرار مرتبة تحت عنوان التطبيق ولا تتداخل أبداً -->
     <header>
         <div class="header-content">
             <h1>نور القرآن</h1>
-            <p>الاستماع للقرآن الكريم - الإصدار 23.0</p>
+            <p>الاستماع للقرآن الكريم - الإصدار 24.0</p>
         </div>
         <div class="header-actions">
             <button class="top-btn" onclick="goToSettingsAndRate()">⭐ التقييم</button>
