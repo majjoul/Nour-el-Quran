@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nour el Quran</title>
+    <title>Nour el Quran - نور القرآن</title>
     <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم دافئ وراقي.">
     
     <!-- كود إثبات الملكية لجوجل Search Console -->
     <meta name="google-site-verification" content="NayGzNf83VwJIT7VfpUUPZxUe_Cxga26qpfMW4Tu9jA">
 
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
-    
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     
     <!-- مكتبة Supabase JS Client الرسمية -->
@@ -100,31 +99,28 @@
             border-color: var(--primary);
         }
 
-        /* شريط البث الحي المباشر (LIVE) مع نقطة حمراء تنبض */
-        #liveBroadcastIndicator {
+        /* مربع البث الحي المقعر في الزاوية العلوية اليمنى */
+        #liveConcaveBox {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: #b91c1c;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #b91c1c, #7f1d1d);
             color: white;
-            text-align: center;
-            padding: 10px;
+            padding: 10px 16px;
+            border-radius: 0 20px 20px 20px;
+            font-size: 0.85rem;
             font-weight: 700;
-            font-size: 0.95rem;
             z-index: 9999;
             display: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            animation: slideDown 0.3s ease;
-            display: flex;
+            box-shadow: 0 6px 20px rgba(185, 28, 28, 0.4);
             align-items: center;
-            justify-content: center;
-            gap: 8px;
+            gap: 10px;
+            animation: fadeInScale 0.3s ease;
         }
 
         .live-dot {
-            width: 10px;
-            height: 10px;
+            width: 9px;
+            height: 9px;
             background-color: #fff;
             border-radius: 50%;
             display: inline-block;
@@ -137,7 +133,12 @@
             100% { transform: scale(0.9); opacity: 1; }
         }
 
-        /* تنبيه رسالة الإدارة العاجلة في الأعلى */
+        @keyframes fadeInScale {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* تنبيه رسالة الإدارة العاجلة */
         #adminBroadcastBanner {
             position: fixed;
             top: 0;
@@ -152,11 +153,6 @@
             z-index: 9998;
             display: none;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
-
-        @keyframes slideDown {
-            from { transform: translateY(-100%); }
-            to { transform: translateY(0); }
         }
 
         .container {
@@ -362,77 +358,27 @@
             color: var(--primary);
         }
 
-        .rating-stars {
-            display: flex;
-            gap: 10px;
-            font-size: 2rem;
-            cursor: pointer;
-            margin: 12px 0 18px 0;
-            direction: ltr;
-            justify-content: flex-end;
-            user-select: none;
-        }
-
-        .star {
-            color: #d2b48c;
-            transition: color 0.2s ease;
-        }
-
-        .star.active {
-            color: #e2a03f;
-        }
-
-        .suggestion-textarea {
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
-            color: var(--text-main);
-            resize: vertical;
-            min-height: 120px;
-            margin-bottom: 15px;
-            font-size: 1rem;
-            outline: none;
-        }
-
-        .suggestion-textarea:focus {
-            border-color: var(--primary);
-        }
-
-        .submit-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 14px 24px;
-            border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-            font-size: 1.05rem;
-            transition: opacity 0.2s;
-        }
-
-        .submit-btn:hover {
-            opacity: 0.9;
-        }
-
-        .success-msg {
-            background: var(--primary-light);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 15px;
-            border-radius: 12px;
+        /* نظام البطاقات الذكية وتسجيل الدخول بالحسابات */
+        .id-card-box {
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
+            border: 2px dashed var(--primary);
+            border-radius: 16px;
+            padding: 20px;
             text-align: center;
-            font-weight: 700;
-            margin-top: 15px;
-            display: none;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            transform: translateY(0);
+            transition: transform 0.4s ease, opacity 0.4s ease;
         }
 
-        /* لوحة الإدارة الفاخرة */
+        .id-card-box.slide-out {
+            transform: translateY(-50px) scale(0.95);
+            opacity: 0;
+        }
+
         .admin-login-box {
             text-align: center;
-            padding: 20px 0;
+            padding: 15px 0;
         }
 
         .admin-pass-input {
@@ -449,25 +395,53 @@
             text-align: center;
         }
 
-        .admin-panel-content {
-            display: none;
-        }
-
-        .admin-section-title {
-            font-size: 1.05rem;
+        /* أقسام لوحة الإدارة المنسدلة للجوال (Accordion) */
+        .admin-accordion-btn {
+            width: 100%;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
             color: var(--primary);
+            padding: 14px 18px;
+            border-radius: 12px;
             font-weight: 700;
-            margin-bottom: 10px;
+            font-size: 1rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            cursor: pointer;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-accordion-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .admin-accordion-content {
+            display: none;
+            padding: 15px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .admin-accordion-content.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .color-palette-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         @media(max-width: 500px) {
@@ -486,11 +460,6 @@
             text-align: center;
             color: #fff;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .color-chip:hover {
-            opacity: 0.9;
-            transform: scale(1.02);
         }
 
         .inbox-card {
@@ -512,12 +481,6 @@
             align-items: center;
         }
 
-        .inbox-date {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: normal;
-        }
-
         .delete-btn {
             background: #ffebee;
             color: #c62828;
@@ -533,26 +496,21 @@
             gap: 4px;
         }
 
-        .delete-btn:hover {
-            background: #ffcdd2;
-        }
-
-        .admin-setting-group {
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border-color);
-        }
-
-        .broadcast-input {
-            width: 100%;
-            padding: 12px 16px;
+        .submit-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 24px;
             border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
-            color: var(--text-main);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-            outline: none;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.05rem;
+            transition: opacity 0.2s;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
         }
 
         .error-toast {
@@ -570,6 +528,7 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
+        /* مشغل الصوت السفلي */
         .audio-player-bar {
             position: fixed;
             bottom: 65px;
@@ -677,23 +636,6 @@
             height: 18px;
         }
 
-        .control-btn.active-loop, .control-btn.active-timer {
-            background: var(--primary-light);
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-
-        .timer-select {
-            background: var(--bg-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 6px 10px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-            outline: none;
-            cursor: pointer;
-        }
-
         .bottom-nav {
             position: fixed;
             bottom: 0;
@@ -738,9 +680,9 @@
 </head>
 <body data-theme="light">
 
-    <!-- مؤشر البث الحي المباشر (LIVE) -->
-    <div id="liveBroadcastIndicator">
-        <span class="live-dot"></span> بث مباشر حي (LIVE)
+    <!-- مربع البث الحي المقعر في الزاوية العلوية اليمنى -->
+    <div id="liveConcaveBox">
+        <span class="live-dot"></span> بث مباشر (LIVE)
     </div>
 
     <!-- شريط رسالة المدير العاجلة -->
@@ -750,15 +692,11 @@
 
     <header>
         <div class="header-actions">
-            <button class="top-btn" onclick="goToSettingsAndRate()" aria-label="التقييم والمقترحات">
-                ⭐ التقييم
-            </button>
-            <button class="top-btn" onclick="goToAdminPage()" aria-label="لوحة الإدارة">
-                🔒 الإدارة
-            </button>
+            <button class="top-btn" onclick="goToSettingsAndRate()" aria-label="التقييم والمقترحات">⭐ التقييم</button>
+            <button class="top-btn" onclick="goToAdminPage()" aria-label="لوحة الإدارة">🔒 الإدارة</button>
         </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 17.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 18.0</p>
     </header>
 
     <div class="container">
@@ -785,7 +723,7 @@
                 </div>
             </div>
 
-            <!-- قائمة القراء المنسدلة المحسنة -->
+            <!-- قائمة القراء المنسدلة -->
             <div class="dropdown-container">
                 <button class="dropdown-btn" onclick="toggleDropdown('recitersDropdown')" aria-label="اختر القارئ">
                     <span style="display:flex; align-items:center; gap:8px;">
@@ -799,7 +737,7 @@
                 </div>
             </div>
 
-            <!-- قائمة السور المنسدلة المحسنة -->
+            <!-- قائمة السور المنسدلة -->
             <div class="dropdown-container">
                 <button class="dropdown-btn" onclick="toggleDropdown('surahsDropdown')" aria-label="اختر السورة">
                     <span style="display:flex; align-items:center; gap:8px;">
@@ -842,103 +780,124 @@
             <!-- صندوق المقترحات والتقييم للزوار -->
             <div class="card-list" id="ratingSection">
                 <h3 style="color: var(--primary); margin-bottom: 5px;">رأيك ومقترحاتك تهمنا 🌟</h3>
-                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">قيم التطبيق واكتب مقترحك أو نصيحتك لتطويره:</p>
-                
-                <div class="rating-stars" id="ratingStars">
-                    <span class="star" data-value="5">★</span>
-                    <span class="star" data-value="4">★</span>
-                    <span class="star" data-value="3">★</span>
-                    <span class="star" data-value="2">★</span>
-                    <span class="star" data-value="1">★</span>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px;">قيم التطبيق واكتب مقترحك لتطويره:</p>
+                <div style="display:flex; gap:10px; font-size:2rem; cursor:pointer; margin:10px 0; direction:ltr;" id="ratingStars">
+                    <span class="star" data-value="5" style="color:#e2a03f;">★</span>
+                    <span class="star" data-value="4" style="color:#e2a03f;">★</span>
+                    <span class="star" data-value="3" style="color:#e2a03f;">★</span>
+                    <span class="star" data-value="2" style="color:#e2a03f;">★</span>
+                    <span class="star" data-value="1" style="color:#e2a03f;">★</span>
                 </div>
-
-                <textarea id="suggestionText" class="suggestion-textarea" placeholder="اكتب مقترحك أو نصيحتك لتطوير تطبيق نور القرآن هنا..."></textarea>
+                <textarea id="suggestionText" class="search-box" style="height:100px; resize:vertical;" placeholder="اكتب مقترحك هنا..."></textarea>
                 <button class="submit-btn" onclick="submitSuggestion()">إرسال المقترح</button>
-                
-                <div id="successMsg" class="success-msg">
-                    بارك الله فيك، جزاك الله خيراً على مقترحك الطيب! 🌿
-                </div>
+                <div id="successMsg" style="background:var(--primary-light); color:var(--primary); padding:10px; border-radius:8px; text-align:center; font-weight:700; margin-top:10px; display:none;">جزاك الله خيراً على مقترحك! 🌿</div>
             </div>
         </div>
 
-        <!-- صفحة لوحة الإدارة الفاخرة -->
+        <!-- صفحة لوحة الإدارة الذكية -->
         <div id="pageAdmin" class="page-section">
             <div class="card-list">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
                 
-                <!-- صندوق تسجيل الدخول -->
+                <!-- صندوق تسجيل الدخول بالبطاقة أو كلمة المرور -->
                 <div class="admin-login-box" id="adminLoginBox">
-                    <p style="color: var(--text-muted); margin-bottom: 15px;">هذه الصفحة مخصصة لمدير التطبيق فقط.</p>
-                    <input type="password" id="adminPassInput" class="admin-pass-input" placeholder="كلمة مرور الإدارة..."><br>
-                    <button class="submit-btn" style="width: auto; display: inline-block; padding: 10px 28px;" onclick="checkAdminPassword()">تسجيل الدخول</button>
+                    <div id="cardLoginSection">
+                        <p style="color: var(--text-muted); margin-bottom: 12px; font-size:0.9rem;">أدخل رقم البطاقة الخاص بك (ID Card):</p>
+                        <input type="text" id="userIdCardInput" class="admin-pass-input" placeholder="رقم البطاقة (مثال: ID-1001)"><br>
+                        <button class="submit-btn" style="width: auto; padding: 10px 24px; margin-bottom: 15px;" onclick="loginWithCard()">دخول بالبطاقة 💳</button>
+                    </div>
+
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 15px; margin-top: 10px;">
+                        <p style="color: var(--text-muted); margin-bottom: 10px; font-size: 0.85rem;">أو دخول المدير بكلمة المرور التقليدية:</p>
+                        <input type="password" id="adminPassInput" class="admin-pass-input" placeholder="كلمة مرور الإدارة..."><br>
+                        <button class="submit-btn" style="width: auto; padding: 8px 20px; background:var(--text-muted);" onclick="checkAdminPassword()">دخول المدير 🔒</button>
+                    </div>
                 </div>
 
-                <!-- محتوى لوحة التحكم -->
-                <div class="admin-panel-content" id="adminPanelContent">
+                <!-- محتوى لوحة التحكم بالأزرار المنسدلة (Accordion) لتوفير مساحة الجوال -->
+                <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     
-                    <!-- 1. التحكم السريع بالوضع الليلي والنهاري -->
-                    <div class="admin-setting-group" style="margin-top:0; border-top:none; padding-top:0;">
-                        <div class="admin-section-title">🌓 الوضع العام (ليلي / نهاري)</div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">بدل الوضع لجميع مستخدمي التطبيق فوراً:</p>
+                    <!-- بطاقة الهوية المتحركة للمدير -->
+                    <div class="id-card-box" id="managerIdCardBox">
+                        <div style="font-weight:700; color:var(--primary); font-size:1.1rem; margin-bottom:4px;">بطاقة المدير الرقمية 👑</div>
+                        <div id="cardDetailsText" style="font-size:0.85rem; color:var(--text-muted);">الاسم: المدير العام | العمر: مشرف النظام | الرقم: ADMIN-01</div>
+                    </div>
+
+                    <!-- زر منسدل 1: الوضع العام -->
+                    <button class="admin-accordion-btn" onclick="toggleAccordion('accTheme')">
+                        <span>🌓 الوضع العام (ليلي / نهاري)</span> <span>▼</span>
+                    </button>
+                    <div class="admin-accordion-content" id="accTheme">
                         <div style="display: flex; gap: 10px;">
-                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color); padding: 10px;" onclick="setGlobalTheme('light')">☀️ النهاري</button>
-                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc; border: 1px solid #443528; padding: 10px;" onclick="setGlobalTheme('dark')">🌙 الليلي</button>
+                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">☀️ النهاري</button>
+                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc; border: 1px solid #443528;" onclick="setGlobalTheme('dark')">🌙 الليلي</button>
                         </div>
                     </div>
 
-                    <!-- 2. خاصية البث الصوتي المباشر للجميع مع مزامنة الوقت الحقيقي -->
-                    <div class="admin-setting-group">
-                        <div class="admin-section-title">🎧 البث الصوتي المباشر للجميع (Live Sync)</div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر السورة لتنبث فوراً ومن نفس الثانية عند جميع الزوار:</p>
-                        
+                    <!-- زر منسدل 2: البث الحي المباشر وأزرار التحكم -->
+                    <button class="admin-accordion-btn" onclick="toggleAccordion('accLive')">
+                        <span>🎧 إدارة البث الصوتي الحي المباشر (Live Sync)</span> <span>▼</span>
+                    </button>
+                    <div class="admin-accordion-content" id="accLive">
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 0.8rem; color: var(--text-muted);">اختر القارئ للبث:</label>
                             <select id="broadcastReciterSelect" class="search-box" style="margin-top: 4px;"></select>
                         </div>
-
                         <div style="margin-bottom: 10px;">
                             <label style="font-size: 0.8rem; color: var(--text-muted);">اختر السورة للبث:</label>
                             <select id="broadcastSurahSelect" class="search-box" style="margin-top: 4px;"></select>
                         </div>
-
-                        <button class="submit-btn" onclick="startGlobalAudioBroadcast()">🔴 بدء وبث التلاوة مباشرة للجميع</button>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button class="submit-btn" style="flex:1;" onclick="startGlobalAudioBroadcast()">🔴 بدء البث للجميع</button>
+                            <button class="submit-btn" style="background:#b91c1c; flex:1;" onclick="stopGlobalAudioBroadcast()">⏹️ إيقاف البث</button>
+                        </div>
+                        <div style="margin-top:10px; display:flex; gap:8px;">
+                            <button class="submit-btn" style="background:#2b6cb0; flex:1;" onclick="adjustGlobalVolume(0.1)">🔊 رفع الصوت</button>
+                            <button class="submit-btn" style="background:#4a5568; flex:1;" onclick="adjustGlobalVolume(-0.1)">🔉 خفض الصوت</button>
+                        </div>
                     </div>
 
-                    <!-- 3. إرسال رسالة عاجلة للمستخدمين -->
-                    <div class="admin-setting-group">
-                        <div class="admin-section-title">📢 إرسال رسالة عاجلة للمستخدمين</div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">اكتب نصاً ليظهر لجميع زوار التطبيق لمدة 5 ثوانٍ ثم يختفي:</p>
-                        <input type="text" id="broadcastText" class="broadcast-input" placeholder="اكتب التنبيه أو الإعلان هنا...">
+                    <!-- زر منسدل 3: الإرسال العاجل -->
+                    <button class="admin-accordion-btn" onclick="toggleAccordion('accBroadcast')">
+                        <span>📢 الإرسال العاجل للمستخدمين</span> <span>▼</span>
+                    </button>
+                    <div class="admin-accordion-content" id="accBroadcast">
+                        <input type="text" id="broadcastText" class="search-box" placeholder="اكتب التنبيه أو الإعلان هنا...">
                         <button class="submit-btn" onclick="sendBroadcastMessage()">نشر الرسالة الآن</button>
                     </div>
 
-                    <!-- 4. لوحة تلوين التطبيق -->
-                    <div class="admin-setting-group">
-                        <div class="admin-section-title">🎨 ألوان التطبيق (اختر لوناً أساسياً)</div>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر اللون ليتم تطبيقه فوراً على كل الأجهزة:</p>
+                    <!-- زر منسدل 4: تلوين التطبيق -->
+                    <button class="admin-accordion-btn" onclick="toggleAccordion('accColors')">
+                        <span>🎨 ألوان التطبيق الأساسية</span> <span>▼</span>
+                    </button>
+                    <div class="admin-accordion-content" id="accColors">
                         <div class="color-palette-grid">
                             <div class="color-chip" style="background: #784826;" onclick="setAppPrimaryColor('#784826', '#f4ede2')">بني دافئ</div>
                             <div class="color-chip" style="background: #1b4332;" onclick="setAppPrimaryColor('#1b4332', '#d8f3dc')">أخضر</div>
                             <div class="color-chip" style="background: #7b1113;" onclick="setAppPrimaryColor('#7b1113', '#fde2e2')">أحمر</div>
                             <div class="color-chip" style="background: #b5830d;" onclick="setAppPrimaryColor('#b5830d', '#fef9e7')">أصفر</div>
                             <div class="color-chip" style="background: #1d3557;" onclick="setAppPrimaryColor('#1d3557', '#e2eafc')">أزرق</div>
-                            <div class="color-chip" style="background: #c65d09;" onclick="setAppPrimaryColor('#c65d09', '#faedcd')">برتقالي</div>
-                            <div class="color-chip" style="background: #212529;" onclick="setAppPrimaryColor('#212529', '#e9ecef')">أسود</div>
-                            <div class="color-chip" style="background: #495057;" onclick="setAppPrimaryColor('#495057', '#f8f9fa')">أبيض</div>
                             <div class="color-chip" style="background: #4a154b;" onclick="setAppPrimaryColor('#4a154b', '#f3e8f4')">بنفسجي</div>
-                            <div class="color-chip" style="background: #6c757d;" onclick="setAppPrimaryColor('#6c757d', '#e2e3e5')">رمادي</div>
                         </div>
                     </div>
 
-                    <!-- 5. صندوق مقترحات وتقييمات الزوار -->
-                    <div class="admin-setting-group">
-                        <div class="inbox-title" style="margin-bottom: 10px;">
-                            <span class="admin-section-title" style="margin:0;">📥 مقترحات وتقييمات الزوار</span>
-                            <span id="suggestionsCount" style="font-size: 0.8rem; color: var(--text-muted);">0 مقترح</span>
-                        </div>
-                        <div id="suggestionsInboxList">
-                            <div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 10px;">جاري تحميل المقترحات من قاعدة البيانات...</div>
-                        </div>
+                    <!-- زر منسدل 5: إدارة حسابات وبطاقات المستخدمين -->
+                    <button class="admin-accordion-btn" onclick="toggleAccordion('accUsers')">
+                        <span>👥 إصدار وإدارة بطاقات المستخدمين</span> <span>▼</span>
+                    </button>
+                    <div class="admin-accordion-content" id="accUsers">
+                        <input type="text" id="newUserName" class="search-box" placeholder="اسم المستخدم...">
+                        <input type="number" id="newUserAge" class="search-box" placeholder="عمر المستخدم...">
+                        <input type="text" id="newUserCardId" class="search-box" placeholder="رقم البطاقة الخاص (مثال: ID-2026)...">
+                        <button class="submit-btn" onclick="createNewUserCard()">إنشاء وإصدار البطاقة 💳</button>
+                    </div>
+
+                    <!-- زر منسدل 6: مقترحات وتقييمات الزوار -->
+                    <button class="admin-accordion-btn" onclick="toggleAccordion('accInbox')">
+                        <span>📥 صندوق المقترحات والتقييمات (<span id="suggestionsCount">0</span>)</span> <span>▼</span>
+                    </button>
+                    <div class="admin-accordion-content" id="accInbox">
+                        <div id="suggestionsInboxList">جاري التحميل...</div>
                     </div>
 
                 </div>
@@ -958,50 +917,22 @@
         </div>
 
         <div class="player-controls">
-            <button class="control-btn" id="loopBtn" onclick="toggleLoop()" title="تكرار السورة" aria-label="تكرار السورة">
+            <button class="control-btn" id="loopBtn" onclick="toggleLoop()" title="تكرار السورة">
                 <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
             </button>
-            <button class="control-btn" onclick="playPreviousSurah()" title="السورة السابقة" aria-label="السورة السابقة">
-                <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-            </button>
-            <button class="control-btn main-play" id="playPauseBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف مؤقت">
-                <svg id="playPauseIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </button>
-            <button class="control-btn" onclick="playNextSurah()" title="السورة التالية" aria-label="السورة التالية">
-                <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-            </button>
-            
-            <select class="timer-select" id="sleepTimer" onchange="setSleepTimer()" aria-label="مؤقت النوم">
-                <option value="0">💤 Zzz مؤقت النوم</option>
-                <option value="15">15 دقيقة</option>
-                <option value="30">30 دقيقة</option>
-                <option value="60">60 دقيقة</option>
-            </select>
+            <button class="control-btn" onclick="playPreviousSurah()" title="السورة السابقة"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg></button>
+            <button class="control-btn main-play" id="playPauseBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف"><svg id="playPauseIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="control-btn" onclick="playNextSurah()" title="السورة التالية"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
         </div>
     </div>
 
     <!-- شريط التنقل السفلي -->
     <nav class="bottom-nav">
-        <button class="nav-item active" onclick="switchPage('home', event)" aria-label="الرئيسية">
-            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <span>الرئيسية</span>
-        </button>
-        <button class="nav-item" onclick="switchPage('quran', event)" aria-label="فهرس السور">
-            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
-            <span>فهرس السور</span>
-        </button>
-        <button class="nav-item" onclick="switchPage('favorites', event)" aria-label="المفضلة">
-            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            <span>المفضلة</span>
-        </button>
-        <button class="nav-item" onclick="switchPage('admin', event)" aria-label="لوحة الإدارة">
-            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
-            <span>الإدارة</span>
-        </button>
-        <button class="nav-item" onclick="switchPage('settings', event)" aria-label="عن التطبيق">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-            <span>عن التطبيق</span>
-        </button>
+        <button class="nav-item active" onclick="switchPage('home', event)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></button>
+        <button class="nav-item" onclick="switchPage('quran', event)"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span>فهرس السور</span></button>
+        <button class="nav-item" onclick="switchPage('favorites', event)"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span>المفضلة</span></button>
+        <button class="nav-item" onclick="switchPage('admin', event)"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><span>الإدارة</span></button>
+        <button class="nav-item" onclick="switchPage('settings', event)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>عن التطبيق</span></button>
     </nav>
 
     <audio id="audioPlayer" preload="none"></audio>
@@ -1024,12 +955,7 @@
             { id: 3, name: "محمد أيوب", server: "https://server8.mp3quran.net/ayyub/" },
             { id: 4, name: "عادل العتيبي", server: "https://server8.mp3quran.net/otibi/" },
             { id: 5, name: "ماهر المعيقلي", server: "https://server12.mp3quran.net/maher/" },
-            { id: 6, name: "مشاري العفاسي", server: "https://server8.mp3quran.net/afs/" },
-            { id: 7, name: "ناصر القطامي", server: "https://server6.mp3quran.net/qtm/" },
-            { id: 8, name: "سعود الشريم", server: "https://server7.mp3quran.net/shur/" },
-            { id: 9, name: "سعد الغامدي", server: "https://server7.mp3quran.net/s_gmd/" },
-            { id: 10, name: "هزاع البلوشي", server: "https://server11.mp3quran.net/hazza/" },
-            { id: 11, name: "إسلام صبحي", server: "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/" }
+            { id: 6, name: "مشاري العفاسي", server: "https://server8.mp3quran.net/afs/" }
         ];
 
         const surahNames = [
@@ -1050,22 +976,12 @@
         let currentReciter = reciters[0];
         let currentSurahIndex = null;
         let favorites = [];
-        let selectedRating = 5;
-        let sleepTimerTimeout = null;
 
-        try {
-            const savedFav = localStorage.getItem('quran_favorites');
-            if (savedFav) {
-                const parsed = JSON.parse(savedFav);
-                if (Array.isArray(parsed)) {
-                    favorites = [...new Set(parsed
-                        .map(Number)
-                        .filter(num => Number.isInteger(num) && num >= 0 && num < surahNames.length)
-                    )];
-                }
-            }
-        } catch (e) {
-            favorites = [];
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const isShown = content.classList.contains('show');
+            document.querySelectorAll('.admin-accordion-content').forEach(c => c.classList.remove('show'));
+            if (!isShown) content.classList.add('show');
         }
 
         function applyCustomColors(primary, light) {
@@ -1097,28 +1013,26 @@
 
         async function fetchAppSettings() {
             try {
-                const { data, error } = await supabaseClient
-                    .from('app_settings')
-                    .select('*');
-                
+                const { data } = await supabaseClient.from('app_settings').select('*');
                 if (data) {
                     data.forEach(item => {
-                        if (item.key === 'global_theme') {
-                            document.body.setAttribute('data-theme', item.value);
-                        }
+                        if (item.key === 'global_theme') document.body.setAttribute('data-theme', item.value);
                         if (item.key === 'primary_color_hex' && item.value) {
                             try {
                                 const parsed = JSON.parse(item.value);
                                 applyCustomColors(parsed.primary, parsed.light);
                             } catch(e) {}
                         }
-                        if (item.key === 'broadcast_msg' && item.value) {
-                            showBroadcastBanner(item.value);
-                        }
+                        if (item.key === 'broadcast_msg' && item.value) showBroadcastBanner(item.value);
                         if (item.key === 'global_audio_broadcast' && item.value) {
                             try {
                                 const broadcastData = JSON.parse(item.value);
-                                playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, broadcastData.currentTime || 0);
+                                if(broadcastData.active) {
+                                    playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, broadcastData.currentTime || 0, broadcastData.volume || 1);
+                                } else {
+                                    audioPlayer.pause();
+                                    document.getElementById('liveConcaveBox').style.display = 'none';
+                                }
                             } catch(e) {}
                         }
                     });
@@ -1131,22 +1045,23 @@
             .channel('public:app_settings')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
                 if (payload.new) {
-                    if (payload.new.key === 'global_theme') {
-                        document.body.setAttribute('data-theme', payload.new.value);
-                    }
+                    if (payload.new.key === 'global_theme') document.body.setAttribute('data-theme', payload.new.value);
                     if (payload.new.key === 'primary_color_hex' && payload.new.value) {
                         try {
                             const parsed = JSON.parse(payload.new.value);
                             applyCustomColors(parsed.primary, parsed.light);
                         } catch(e) {}
                     }
-                    if (payload.new.key === 'broadcast_msg' && payload.new.value) {
-                        showBroadcastBanner(payload.new.value);
-                    }
+                    if (payload.new.key === 'broadcast_msg' && payload.new.value) showBroadcastBanner(payload.new.value);
                     if (payload.new.key === 'global_audio_broadcast' && payload.new.value) {
                         try {
                             const broadcastData = JSON.parse(payload.new.value);
-                            playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, broadcastData.currentTime || 0);
+                            if(broadcastData.active) {
+                                playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, broadcastData.currentTime || 0, broadcastData.volume || 1);
+                            } else {
+                                audioPlayer.pause();
+                                document.getElementById('liveConcaveBox').style.display = 'none';
+                            }
                         } catch(e) {}
                     }
                 }
@@ -1157,12 +1072,10 @@
             const banner = document.getElementById('adminBroadcastBanner');
             banner.textContent = text;
             banner.style.display = 'block';
-            setTimeout(() => {
-                banner.style.display = 'none';
-            }, 5000);
+            setTimeout(() => { banner.style.display = 'none'; }, 5000);
         }
 
-        function playLiveBroadcastAudio(reciterId, surahIndex, targetTime) {
+        function playLiveBroadcastAudio(reciterId, surahIndex, targetTime, vol) {
             const foundReciter = reciters.find(r => r.id === parseInt(reciterId));
             if (!foundReciter || surahIndex < 0 || surahIndex >= surahNames.length) return;
 
@@ -1174,554 +1087,220 @@
             const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
             const targetAudioSrc = `${currentReciter.server}${formattedNumber}.mp3`;
 
-            document.getElementById('liveBroadcastIndicator').style.display = 'flex';
+            document.getElementById('liveConcaveBox').style.display = 'flex';
+            audioPlayer.volume = vol;
 
             if (audioPlayer.src !== targetAudioSrc) {
                 audioPlayer.src = targetAudioSrc;
             }
-
-            audioPlayer.onloadedmetadata = function() {
-                if (targetTime > 0 && targetTime < audioPlayer.duration) {
-                    audioPlayer.currentTime = targetTime;
-                }
-            };
-
-            if (audioPlayer.readyState >= 1) {
-                if (targetTime > 0 && targetTime < audioPlayer.duration) {
-                    audioPlayer.currentTime = targetTime;
-                }
-            }
-
-            audioPlayer.play().then(() => {
-                document.getElementById('nowPlayingText').textContent = `🔴 بث مباشر: سورة ${surahNames[currentSurahIndex]} — الشيخ ${currentReciter.name}`;
-            }).catch(() => {});
+            audioPlayer.currentTime = targetTime;
+            audioPlayer.play().catch(() => {});
         }
 
         async function startGlobalAudioBroadcast() {
             const reciterId = document.getElementById('broadcastReciterSelect').value;
             const surahIndex = document.getElementById('broadcastSurahSelect').value;
-
-            let currentPlaybackTime = 0;
-            const targetFormat = String(parseInt(surahIndex) + 1).padStart(3, '0');
-            const intendedSrc = `${reciters.find(r => r.id == reciterId).server}${targetFormat}.mp3`;
-
-            if (audioPlayer.src === intendedSrc && !isNaN(audioPlayer.currentTime)) {
-                currentPlaybackTime = audioPlayer.currentTime;
-            }
-
-            const payloadData = JSON.stringify({ 
-                reciterId: parseInt(reciterId), 
-                surahIndex: parseInt(surahIndex),
-                currentTime: currentPlaybackTime 
-            });
-
-            try {
-                await supabaseClient
-                    .from('app_settings')
-                    .upsert({ key: 'global_audio_broadcast', value: payloadData });
-                
-                alert('تم بدء البث المباشر (Live) ومزامنة الوقت لجميع المستخدمين بنجاح! 🔴');
-            } catch (e) {
-                alert('تعذر بدء البث، تحقق من اتصالك.');
-            }
+            const payload = JSON.stringify({ active: true, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), currentTime: audioPlayer.currentTime || 0, volume: audioPlayer.volume });
+            await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payload });
+            alert('تم بدء البث الحي لجميع المستخدمين! 🔴');
         }
 
-        try {
-            const savedReciterId = localStorage.getItem('quran_reciter_id');
-            if (savedReciterId !== null) {
-                const found = reciters.find(r => r.id === parseInt(savedReciterId));
-                if (found) {
-                    currentReciter = found;
-                }
-            }
-        } catch (e) {}
-
-        const stars = document.querySelectorAll('.rating-stars .star');
-        stars.forEach(star => {
-            star.onclick = function() {
-                selectedRating = parseInt(this.getAttribute('data-value'));
-                updateStarsUI();
-            };
-        });
-
-        function updateStarsUI() {
-            stars.forEach(star => {
-                const val = parseInt(star.getAttribute('data-value'));
-                if (val <= selectedRating) {
-                    star.classList.add('active');
-                } else {
-                    star.classList.remove('active');
-                }
-            });
+        async function stopGlobalAudioBroadcast() {
+            const payload = JSON.stringify({ active: false });
+            await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payload });
+            audioPlayer.pause();
+            document.getElementById('liveConcaveBox').style.display = 'none';
+            alert('تم إيقاف البث الحي.');
         }
-        updateStarsUI();
 
-        async function submitSuggestion() {
-            const text = document.getElementById('suggestionText').value.trim();
-            const successMsg = document.getElementById('successMsg');
-            
-            try {
-                const { error } = await supabaseClient
-                    .from('suggestions')
-                    .insert([{ rating: selectedRating, text: text || "بدون نصائح إضافية" }]);
+        async function adjustGlobalVolume(amount) {
+            let newVol = Math.min(1, Math.max(0.1, audioPlayer.volume + amount));
+            audioPlayer.volume = newVol;
+            alert(`تم ضبط مستوى الصوت إلى: ${Math.round(newVol * 100)}%`);
+        }
 
-                if (error) {
-                    alert('تعذر إرسال المقترح، تحقق من اتصالك.');
-                    return;
-                }
-            } catch (e) {
+        const ADMIN_SECRET_PASS = "Nox_aze12345";
+
+        async function loginWithCard() {
+            const cardId = document.getElementById('userIdCardInput').value.trim();
+            if (!cardId) {
+                alert('الرجاء إدخال رقم البطاقة');
                 return;
             }
-
-            successMsg.style.display = 'block';
-            document.getElementById('suggestionText').value = '';
-            
-            setTimeout(() => {
-                successMsg.style.display = 'none';
-            }, 5000);
+            try {
+                const { data } = await supabaseClient.from('user_cards').select('*').eq('card_id', cardId).single();
+                if (data) {
+                    const box = document.getElementById('adminLoginBox');
+                    box.classList.add('slide-out');
+                    setTimeout(() => {
+                        box.style.display = 'none';
+                        document.getElementById('adminPanelContent').style.display = 'block';
+                        document.getElementById('cardDetailsText').textContent = `الاسم: ${data.name} | العمر: ${data.age} | البطاقة: ${data.card_id}`;
+                        populateAdminBroadcastSelects();
+                        fetchSuggestions();
+                    }, 350);
+                } else {
+                    alert('رقم البطاقة غير صحيح أو غير مسجل لدى الإدارة!');
+                }
+            } catch(e) {
+                alert('خطأ في التحقق من البطاقة');
+            }
         }
-
-        const ADMIN_SECRET_PASS = "Nox_aze12345"; 
 
         function checkAdminPassword() {
             const pass = document.getElementById('adminPassInput').value;
             if (pass === ADMIN_SECRET_PASS) {
-                document.getElementById('adminLoginBox').style.display = 'none';
-                document.getElementById('adminPanelContent').style.display = 'block';
-                fetchSuggestionsFromSupabase();
-                populateAdminBroadcastSelects();
+                const box = document.getElementById('adminLoginBox');
+                box.classList.add('slide-out');
+                setTimeout(() => {
+                    box.style.display = 'none';
+                    document.getElementById('adminPanelContent').style.display = 'block';
+                    populateAdminBroadcastSelects();
+                    fetchSuggestions();
+                }, 350);
             } else {
-                alert('كلمة المرور غير صحيحة!');
+                alert('كلمة مرور الإدارة غير صحيحة!');
             }
         }
 
-        async function fetchSuggestionsFromSupabase() {
-            const container = document.getElementById('suggestionsInboxList');
-            const countEl = document.getElementById('suggestionsCount');
-            if (!container) return;
-
-            try {
-                const { data, error } = await supabaseClient
-                    .from('suggestions')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
-                if (error) {
-                    container.innerHTML = '<div style="text-align: center; color: #b91c1c; font-size: 0.85rem; padding: 10px;">خطأ في جلب البيانات</div>';
-                    return;
-                }
-
-                countEl.textContent = `${data.length} مقترح`;
-
-                if (data.length === 0) {
-                    container.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 10px;">لا توجد مقترحات مسجلة حتى الآن</div>';
-                    return;
-                }
-
-                container.innerHTML = '';
-                data.forEach(item => {
-                    const starsStr = '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating);
-                    const formattedDate = new Date(item.created_at).toLocaleDateString('ar-SA');
-                    const card = document.createElement('div');
-                    card.className = 'inbox-card';
-                    card.innerHTML = `
-                        <div class="inbox-header">
-                            <span style="color: #e2a03f; letter-spacing: 2px; font-size: 1.1rem;">${starsStr}</span>
-                            <span class="inbox-date">${formattedDate}</span>
-                        </div>
-                        <div style="color: var(--text-main); word-break: break-word; margin-bottom: 8px;">${escapeHtml(item.text)}</div>
-                        <button class="delete-btn" onclick="deleteSuggestion(${item.id})">🗑️ حذف المقترح</button>
-                    `;
-                    container.appendChild(card);
-                });
-            } catch (e) {
-                container.innerHTML = '<div style="text-align: center; color: #b91c1c; font-size: 0.85rem; padding: 10px;">حدث خطأ غير متوقع</div>';
-            }
-        }
-
-        async function deleteSuggestion(id) {
-            if (!confirm('هل أنت متأكد من حذف هذا المقترح؟')) return;
-            try {
-                const { error } = await supabaseClient
-                    .from('suggestions')
-                    .delete()
-                    .eq('id', id);
-                
-                if (!error) {
-                    fetchSuggestionsFromSupabase();
-                } else {
-                    alert('تعذر حذف المقترح');
-                }
-            } catch (e) {}
-        }
-
-        async function sendBroadcastMessage() {
-            const text = document.getElementById('broadcastText').value.trim();
-            if (!text) {
-                alert('الرجاء كتابة النص أولاً');
+        async function createNewUserCard() {
+            const name = document.getElementById('newUserName').value.trim();
+            const age = document.getElementById('newUserAge').value.trim();
+            const cardId = document.getElementById('newUserCardId').value.trim();
+            if(!name || !age || !cardId) {
+                alert('الرجاء ملء جميع بيانات البطاقة');
                 return;
             }
-            try {
-                await supabaseClient
-                    .from('app_settings')
-                    .upsert({ key: 'broadcast_msg', value: text });
-                
-                alert('تم نشر الرسالة لجميع زوار التطبيق بنجاح!');
-                document.getElementById('broadcastText').value = '';
-            } catch(e) {
-                alert('حدث خطأ أثناء النشر');
+            const { error } = await supabaseClient.from('user_cards').insert([{ name, age, card_id: cardId }]);
+            if(!error) {
+                alert('تم إنشاء البطاقة الرقمية بنجاح! 💳');
+                document.getElementById('newUserName').value = '';
+                document.getElementById('newUserAge').value = '';
+                document.getElementById('newUserCardId').value = '';
+            } else {
+                alert('تعذر إنشاء البطاقة، ربما الرقم مستخدم مسبقاً.');
             }
         }
 
-        async function setAppPrimaryColor(primaryHex, lightHex) {
-            const dataObj = JSON.stringify({ primary: primaryHex, light: lightHex });
-            try {
-                await supabaseClient
-                    .from('app_settings')
-                    .upsert({ key: 'primary_color_hex', value: dataObj });
-                
-                applyCustomColors(primaryHex, lightHex);
-                alert('تم تحديث لون التطبيق بنجاح لجميع المستخدمين! 🌿');
-            } catch (e) {
-                alert('تعذر حفظ اللون في السحابة');
+        async function fetchSuggestions() {
+            const { data } = await supabaseClient.from('suggestions').select('*');
+            if (data) {
+                document.getElementById('suggestionsCount').textContent = data.length;
+                const container = document.getElementById('suggestionsInboxList');
+                container.innerHTML = data.length === 0 ? 'لا توجد مقترحات' : '';
+                data.forEach(item => {
+                    container.innerHTML += `<div class="inbox-card"><div class="inbox-header"><span>تقييم: ${item.rating}★</span></div><div>${item.text}</div></div>`;
+                });
             }
+        }
+
+        async function submitSuggestion() {
+            const text = document.getElementById('suggestionText').value;
+            await supabaseClient.from('suggestions').insert([{ rating: 5, text }]);
+            document.getElementById('successMsg').style.display = 'block';
+        }
+
+        async function setAppPrimaryColor(primary, light) {
+            await supabaseClient.from('app_settings').upsert({ key: 'primary_color_hex', value: JSON.stringify({primary, light}) });
+            applyCustomColors(primary, light);
         }
 
         async function setGlobalTheme(themeMode) {
-            try {
-                await supabaseClient
-                    .from('app_settings')
-                    .upsert({ key: 'global_theme', value: themeMode });
-                
-                document.body.setAttribute('data-theme', themeMode);
-            } catch (e) {}
+            await supabaseClient.from('app_settings').upsert({ key: 'global_theme', value: themeMode });
+            document.body.setAttribute('data-theme', themeMode);
         }
 
-        function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
-        }
-
-        function goToSettingsAndRate() {
-            const settingsNavBtn = document.querySelectorAll('.bottom-nav .nav-item')[4];
-            switchPage('settings', { currentTarget: settingsNavBtn });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function goToAdminPage() {
-            const adminNavBtn = document.querySelectorAll('.bottom-nav .nav-item')[3];
-            switchPage('admin', { currentTarget: adminNavBtn });
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        async function sendBroadcastMessage() {
+            const text = document.getElementById('broadcastText').value;
+            await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: text });
+            alert('تم نشر الرسالة');
         }
 
         function switchPage(pageId, event) {
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
-
-            if (pageId === 'home') document.getElementById('pageHome').classList.add('active-page');
-            if (pageId === 'quran') {
-                document.getElementById('pageQuran').classList.add('active-page');
-                renderFullQuranList();
-            }
-            if (pageId === 'favorites') {
-                document.getElementById('pageFavorites').classList.add('active-page');
-                renderFavoritesPage();
-            }
-            if (pageId === 'settings') {
-                document.getElementById('pageSettings').classList.add('active-page');
-            }
-            if (pageId === 'admin') {
-                document.getElementById('pageAdmin').classList.add('active-page');
-            }
-
-            if (event && event.currentTarget) {
-                event.currentTarget.classList.add('active');
-            }
+            if(pageId === 'home') document.getElementById('pageHome').classList.add('active-page');
+            if(pageId === 'quran') { document.getElementById('pageQuran').classList.add('active-page'); renderFullQuranList(); }
+            if(pageId === 'favorites') { document.getElementById('pageFavorites').classList.add('active-page'); renderFavorites(); }
+            if(pageId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
+            if(pageId === 'admin') document.getElementById('pageAdmin').classList.add('active-page');
+            if(event && event.currentTarget) event.currentTarget.classList.add('active');
         }
 
         function toggleTheme() {
-            const current = document.body.getAttribute('data-theme');
-            const target = current === 'light' ? 'dark' : 'light';
-            setGlobalTheme(target);
+            setGlobalTheme(document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
         }
 
-        function toggleDropdown(dropdownId) {
-            const dropdown = document.getElementById(dropdownId);
-            document.querySelectorAll('.dropdown-content').forEach(d => {
-                if(d.id !== dropdownId) d.classList.remove('show');
-            });
-            dropdown.classList.toggle('show');
-        }
-
-        window.onclick = function(event) {
-            if (!event.target.closest('.dropdown-container')) {
-                document.querySelectorAll('.dropdown-content').forEach(d => {
-                    d.classList.remove('show');
-                });
-            }
+        function toggleDropdown(id) {
+            const el = document.getElementById(id);
+            document.querySelectorAll('.dropdown-content').forEach(d => { if(d.id !== id) d.classList.remove('show'); });
+            el.classList.toggle('show');
         }
 
         function renderReciters() {
-            const container = document.getElementById('recitersListContainer');
-            if (!container) return;
-            container.innerHTML = '';
-            reciters.forEach(reciter => {
-                const item = document.createElement('div');
-                item.className = `dropdown-item ${reciter.id === currentReciter.id ? 'active' : ''}`;
-                item.textContent = reciter.name;
-                item.onclick = () => {
-                    currentReciter = reciter;
-                    try {
-                        localStorage.setItem('quran_reciter_id', reciter.id);
-                    } catch (e) {}
-                    document.getElementById('currentReciterDisplay').textContent = reciter.name;
-                    renderReciters();
-                    document.getElementById('recitersDropdown').classList.remove('show');
-                    if (currentSurahIndex !== null) {
-                        playSurah(currentSurahIndex);
-                    }
-                };
-                container.appendChild(item);
+            const c = document.getElementById('recitersListContainer');
+            c.innerHTML = '';
+            reciters.forEach(r => {
+                c.innerHTML += `<div class="dropdown-item ${r.id === currentReciter.id ? 'active' : ''}" onclick="currentReciter=reciters[${r.id-1}]; document.getElementById('currentReciterDisplay').textContent='${r.name}'; toggleDropdown('recitersDropdown');">${r.name}</div>`;
             });
         }
 
         function renderSurahs(filter = '') {
-            const container = document.getElementById('surahsListContainer');
-            if (!container) return;
-            container.innerHTML = '';
-            surahNames.forEach((name, index) => {
-                if (name.includes(filter.trim())) {
-                    const isFav = favorites.includes(index);
-                    const item = document.createElement('div');
-                    item.className = `dropdown-item ${currentSurahIndex === index ? 'active' : ''}`;
-                    item.innerHTML = `
-                        <span onclick="playSurah(${index})" style="flex:1;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">(${index + 1})</span></span>
-                        <button type="button" onclick="event.stopPropagation(); toggleFavorite(${index})" aria-pressed="${isFav}" aria-label="إضافة سورة ${name} للمفضلة" style="background:none; border:none; padding: 0 8px; display:flex; align-items:center; cursor:pointer;">
-                            <svg style="width:18px; height:18px; fill:${isFav ? 'var(--primary)' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        </button>
-                    `;
-                    container.appendChild(item);
+            const c = document.getElementById('surahsListContainer');
+            c.innerHTML = '';
+            surahNames.forEach((name, idx) => {
+                if(name.includes(filter)) {
+                    c.innerHTML += `<div class="dropdown-item" onclick="playSurah(${idx})">سورة ${name}</div>`;
                 }
             });
         }
 
         function renderFullQuranList() {
-            const container = document.getElementById('fullSurahsList');
-            if (!container) return;
-            container.innerHTML = '';
-            surahNames.forEach((name, index) => {
-                const isFav = favorites.includes(index);
-                const item = document.createElement('div');
-                item.className = 'list-item';
-                item.innerHTML = `
-                    <span onclick="playSurah(${index})" style="flex:1; font-weight: 500; cursor:pointer;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">(${index + 1})</span></span>
-                    <button type="button" onclick="event.stopPropagation(); toggleFavorite(${index})" aria-pressed="${isFav}" aria-label="إضافة سورة ${name} للمفضلة" style="background:none; border:none; padding: 0 8px; cursor:pointer;">
-                        <svg style="width:18px; height:18px; fill:${isFav ? 'var(--primary)' : '#d2b48c'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                    </button>
-                `;
-                container.appendChild(item);
+            const c = document.getElementById('fullSurahsList');
+            c.innerHTML = '';
+            surahNames.forEach((name, idx) => {
+                c.innerHTML += `<div class="list-item" onclick="playSurah(${idx})"><span>سورة ${name} (${idx+1})</span><span>▶ تشغيل</span></div>`;
             });
         }
 
-        function renderFavoritesPage() {
-            const container = document.getElementById('favoritesListContainer');
-            if (!container) return;
-            if (favorites.length === 0) {
-                container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">لا توجد سور في المفضلة حالياً</div>';
-                return;
-            }
-            container.innerHTML = '';
-            favorites.forEach(index => {
-                const item = document.createElement('div');
-                item.className = 'list-item';
-                item.innerHTML = `
-                    <span onclick="playSurah(${index})" style="flex:1; font-weight: 500; cursor:pointer;">سورة ${surahNames[index]}</span>
-                    <span style="color: var(--primary); font-size: 0.85rem; cursor:pointer;" onclick="playSurah(${index})">▶ تشغيل</span>
-                `;
-                container.appendChild(item);
+        function renderFavorites() {
+            const c = document.getElementById('favoritesListContainer');
+            c.innerHTML = favorites.length === 0 ? '<div style="text-align:center; color:var(--text-muted);">لا توجد سور مفضلة</div>' : '';
+            favorites.forEach(idx => {
+                c.innerHTML += `<div class="list-item" onclick="playSurah(${idx})"><span>سورة ${surahNames[idx]}</span><span>▶ تشغيل</span></div>`;
             });
         }
 
-        function filterSurahs() {
-            const searchInput = document.getElementById('searchInput');
-            if (searchInput) renderSurahs(searchInput.value);
-        }
-
-        function toggleFavorite(index) {
-            const favIndex = favorites.indexOf(index);
-            if (favIndex > -1) {
-                favorites.splice(favIndex, 1);
-            } else {
-                favorites.push(index);
-            }
-            try {
-                localStorage.setItem('quran_favorites', JSON.stringify(favorites));
-            } catch (e) {}
-
-            const searchInput = document.getElementById('searchInput');
-            renderSurahs(searchInput ? searchInput.value : '');
-            renderFullQuranList();
-            renderFavoritesPage();
-        }
-
-        function showError() {
-            errorToast.style.display = 'block';
-            document.getElementById('nowPlayingText').textContent = 'تعذر تشغيل الصوت، تحقق من الاتصال';
-            setTimeout(() => { errorToast.style.display = 'none'; }, 4000);
-        }
+        function filterSurahs() { renderSurahs(document.getElementById('searchInput').value); }
 
         function playSurah(index) {
-            if (!Number.isInteger(index) || index < 0 || index >= surahNames.length) {
-                return;
-            }
-
-            document.getElementById('liveBroadcastIndicator').style.display = 'none';
-
             currentSurahIndex = index;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[index]}`;
-            try {
-                localStorage.setItem('last_surah', index);
-            } catch (e) {}
-
-            const formattedNumber = String(index + 1).padStart(3, '0');
-            audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
-            
-            document.getElementById('nowPlayingText').textContent = `جاري التحميل: سورة ${surahNames[index]}...`;
-
-            if ('mediaSession' in navigator) {
-                navigator.mediaSession.metadata = new MediaMetadata({
-                    title: `سورة ${surahNames[index]}`,
-                    artist: `القارئ: ${currentReciter.name}`,
-                    album: 'Nour el Quran',
-                    artwork: [
-                        { src: 'https://cdn-icons-png.flaticon.com/512/4358/4358665.png', sizes: '512x512', type: 'image/png' }
-                    ]
-                });
-            }
-
-            audioPlayer.play().then(() => {
-                errorToast.style.display = 'none';
-                document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — بصوت الشيخ ${currentReciter.name}`;
-            }).catch(() => {
-                showError();
-            });
-            
-            const searchInput = document.getElementById('searchInput');
-            renderSurahs(searchInput ? searchInput.value : '');
+            audioPlayer.src = `${currentReciter.server}${String(index+1).padStart(3,'0')}.mp3`;
+            audioPlayer.play().catch(() => errorToast.style.display = 'block');
+            document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — ${currentReciter.name}`;
         }
 
         function togglePlayPause() {
-            if (currentSurahIndex === null) {
-                playSurah(0);
-                return;
-            }
-            if (audioPlayer.paused) {
-                audioPlayer.play().catch(() => showError());
-            } else {
-                audioPlayer.pause();
-            }
+            if(audioPlayer.paused) audioPlayer.play(); else audioPlayer.pause();
         }
 
-        audioPlayer.addEventListener('play', () => {
-            const path = playPauseIcon.querySelector('path');
-            if (path) path.setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
-        });
-
-        audioPlayer.addEventListener('pause', () => {
-            const path = playPauseIcon.querySelector('path');
-            if (path) path.setAttribute('d', 'M8 5v14l11-7z');
-        });
-
-        function playNextSurah() {
-            if (currentSurahIndex === null) return;
-            let nextIndex = currentSurahIndex + 1;
-            if (nextIndex >= surahNames.length) nextIndex = 0;
-            playSurah(nextIndex);
-        }
-
-        function playPreviousSurah() {
-            if (currentSurahIndex === null) return;
-            let prevIndex = currentSurahIndex - 1;
-            if (prevIndex < 0) prevIndex = surahNames.length - 1;
-            playSurah(prevIndex);
-        }
-
-        function toggleLoop() {
-            audioPlayer.loop = !audioPlayer.loop;
-            const loopBtn = document.getElementById('loopBtn');
-            if (audioPlayer.loop) {
-                loopBtn.classList.add('active-loop');
-            } else {
-                loopBtn.classList.remove('active-loop');
-            }
-        }
-
-        function setSleepTimer() {
-            const timerSelect = document.getElementById('sleepTimer');
-            const minutes = parseInt(timerSelect.value);
-            
-            if (sleepTimerTimeout) {
-                clearTimeout(sleepTimerTimeout);
-                sleepTimerTimeout = null;
-            }
-
-            if (minutes > 0) {
-                timerSelect.classList.add('active-timer');
-                sleepTimerTimeout = setTimeout(() => {
-                    audioPlayer.pause();
-                    timerSelect.value = "0";
-                    timerSelect.classList.remove('active-timer');
-                    document.getElementById('nowPlayingText').textContent = '💤 تم إيقاف التلاوة تلقائياً بواسطة مؤقت النوم.';
-                }, minutes * 60 * 1000);
-            } else {
-                timerSelect.classList.remove('active-timer');
-            }
-        }
-
-        audioPlayer.onended = function() {
-            if (!audioPlayer.loop && currentSurahIndex !== null) {
-                playNextSurah();
-            }
-        };
-
-        audioPlayer.onerror = function() {
-            showError();
-        };
+        function playNextSurah() { if(currentSurahIndex !== null) playSurah((currentSurahIndex+1) % surahNames.length); }
+        function playPreviousSurah() { if(currentSurahIndex !== null) playSurah((currentSurahIndex-1+surahNames.length) % surahNames.length); }
 
         audioPlayer.ontimeupdate = function() {
-            if (audioPlayer.duration) {
+            if(audioPlayer.duration) {
                 progressBar.value = (audioPlayer.currentTime / audioPlayer.duration) * 100;
                 currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
                 durationTimeEl.textContent = formatTime(audioPlayer.duration);
             }
         };
 
-        progressBar.oninput = function() {
-            if (audioPlayer.duration) {
-                audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
-            }
-        };
-
-        function formatTime(seconds) {
-            const minutes = Math.floor(seconds / 60);
-            const remainingSeconds = Math.floor(seconds % 60);
-            return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
+        function formatTime(s) {
+            const m = Math.floor(s/60), sec = Math.floor(s%60);
+            return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
         }
 
-        try {
-            const savedLastSurah = localStorage.getItem('last_surah');
-            if (savedLastSurah !== null && !isNaN(savedLastSurah)) {
-                let parsedIndex = parseInt(savedLastSurah);
-                if (Number.isInteger(parsedIndex) && parsedIndex >= 0 && parsedIndex < surahNames.length) {
-                    currentSurahIndex = parsedIndex;
-                    document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
-                    const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
-                    audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
-                    document.getElementById('nowPlayingText').textContent = `جاهز للاستماع: سورة ${surahNames[currentSurahIndex]}`;
-                }
-            }
-        } catch (e) {}
-
-        document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
         renderReciters();
         renderSurahs();
     </script>
