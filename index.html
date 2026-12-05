@@ -673,9 +673,9 @@
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
                 
                 <div class="admin-login-box" id="adminLoginBox">
-                    <p style="color: var(--text-muted); margin-bottom: 15px;">أدخل اسمك وكلمة المرور الخاصة بالإدارة (لا يتم حفظ الجلسة):</p>
-                    <input type="text" id="adminNameInput" class="admin-input" placeholder="اسمك الصريح (مثلاً: أحمد)..."><br>
-                    <input type="password" id="adminPassInput" class="admin-input" placeholder="كلمة المرور الإدارية..."><br>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">سجّل الدخول بإيميل وكلمة مرور حساب الإدارة:</p>
+                    <input type="email" id="adminNameInput" class="admin-input" placeholder="البريد الإلكتروني..." autocomplete="username" dir="ltr"><br>
+                    <input type="password" id="adminPassInput" class="admin-input" placeholder="كلمة المرور الإدارية..." autocomplete="current-password" dir="ltr"><br>
                     <button class="submit-btn" style="width: auto; display: inline-block; padding: 10px 28px;" onclick="checkAdminPassword()">تسجيل الدخول</button>
                 </div>
 
@@ -844,8 +844,7 @@
         } catch (e) { favorites = []; }
         let selectedRating = 5;
         let sleepTimeoutId = null;
-        const ADMIN_SECRET_PASS = "Nox_aze12345";
-        let currentAdminName = sessionStorage.getItem('nour_admin_session_name') || null;
+        let currentAdminName = null; // يؤخذ من جلسة Supabase Auth (الإيميل)
 
         function toggleAdminAccordion(id) {
             const content = document.getElementById(id);
@@ -862,7 +861,7 @@
             const welcomeMsg = document.getElementById('welcomeAdminMsg');
 
             if (currentAdminName) {
-                if(accountInfoBox) accountInfoBox.innerHTML = `أهلاً بك يا مشرف:<br><strong style="color:var(--primary); font-size: 1.2rem;">${esc(currentAdminName)}</strong><br><span style="font-size:0.8rem; color:#b91c1c;">(جلسة مؤقتة وآمنة)</span>`;
+                if(accountInfoBox) accountInfoBox.innerHTML = `أهلاً بك يا مشرف:<br><strong style="color:var(--primary); font-size: 1.2rem;">${esc(currentAdminName)}</strong><br><span style="font-size:0.8rem; color:#b91c1c;">(جلسة موثّقة عبر Supabase)</span>`;
                 if(logoutBtn) logoutBtn.style.display = 'block';
                 if(loginBox) loginBox.style.display = 'none';
                 if(panelContent) panelContent.style.display = 'block';
@@ -879,6 +878,22 @@
         }
         checkAdminSession();
 
+        // استرجاع جلسة المشرف والتأكد أنه مشرف فعلاً (is_admin في قاعدة البيانات)
+        async function initAdminAuth() {
+            try {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                if (session) {
+                    const { data: ok } = await supabaseClient.rpc('is_admin');
+                    currentAdminName = ok ? session.user.email : null;
+                    if (!ok) await supabaseClient.auth.signOut();
+                } else {
+                    currentAdminName = null;
+                }
+            } catch (e) { currentAdminName = null; }
+            checkAdminSession();
+        }
+        initAdminAuth();
+
         async function logAdminAction(actionText) {
             if (!currentAdminName) return;
             try {
@@ -890,24 +905,26 @@
         }
 
         async function checkAdminPassword() {
-            const nameInput = document.getElementById('adminNameInput').value.trim();
-            const passInput = document.getElementById('adminPassInput').value;
+            const email = document.getElementById('adminNameInput').value.trim();
+            const pass = document.getElementById('adminPassInput').value;
 
-            if (!nameInput) { alert('الرجاء كتابة اسمك أولاً!'); return; }
-            if (passInput === ADMIN_SECRET_PASS) {
-                currentAdminName = nameInput;
-                sessionStorage.setItem('nour_admin_session_name', nameInput);
-                
-                await supabaseClient.from('admin_logs').insert([{
-                    admin_name: nameInput,
-                    action_desc: 'زائر سطحي (دخل اللوحة ولم يقم بأي إجراء بعد)'
-                }]);
+            if (!email || !pass) { alert('اكتب البريد وكلمة المرور!'); return; }
 
-                alert(`أهلاً بك يا ${nameInput}! تم تسجيل الدخول بنجاح.`);
-                checkAdminSession();
-            } else {
-                alert('كلمة المرور غير صحيحة!');
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
+            if (error || !data.session) { alert('البريد أو كلمة المرور غير صحيحة!'); return; }
+
+            const { data: ok } = await supabaseClient.rpc('is_admin');
+            if (!ok) {
+                await supabaseClient.auth.signOut();
+                alert('هذا الحساب ليس من المشرفين.');
+                return;
             }
+
+            currentAdminName = data.session.user.email;
+            document.getElementById('adminPassInput').value = '';
+            await logAdminAction('دخول إلى لوحة الإدارة');
+            alert('تم تسجيل الدخول بنجاح.');
+            checkAdminSession();
         }
 
         async function fetchAdminLogs() {
@@ -956,9 +973,9 @@
             }
         }
 
-        function adminLogout() {
+        async function adminLogout() {
+            try { await supabaseClient.auth.signOut(); } catch (e) {}
             currentAdminName = null;
-            sessionStorage.removeItem('nour_admin_session_name');
             document.getElementById('adminNameInput').value = '';
             document.getElementById('adminPassInput').value = '';
             alert('تم تسجيل الخروج بنجاح.');
