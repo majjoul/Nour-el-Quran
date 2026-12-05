@@ -76,7 +76,7 @@
         }
         .top-btn:hover { border-color: var(--primary); }
 
-        /* شارة البث المباشر (LIVE) المتحركة */
+        /* شارة البث المباشر (LIVE) المتحركة بالكامل بـ CSS */
         #liveConcaveBox {
             position: fixed;
             top: 15px;
@@ -312,7 +312,7 @@
             text-align: center;
         }
 
-        /* تصميم الأزرار الأفقي الفخم والمرتب بـ CSS نقي */
+        /* 🎨 أزرار الإدارة بتصميم أشكال وصناعة CSS خالية من النصوص والإيموجي */
         .admin-accordion-btn {
             width: 100%;
             background: var(--card-bg);
@@ -320,8 +320,6 @@
             color: var(--text-main);
             padding: 16px 18px;
             border-radius: 16px;
-            font-weight: 700;
-            font-size: 0.95rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -330,27 +328,40 @@
             box-shadow: var(--shadow);
             outline: none;
             gap: 12px;
-            text-align: right;
         }
         .admin-accordion-btn:active { transform: scale(0.98); }
 
         .admin-btn-content {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 14px;
             flex: 1;
             min-width: 0;
         }
 
-        .admin-btn-title {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.9rem;
-            flex: 1;
+        /* تصميم أشكال بصرية باستخدام CSS النقي بدلاً من الإيموجي والنصوص */
+        .css-admin-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
         }
+
+        /* رسم أشكال هندسية دقيقة بـ CSS لكل زر */
+        .icon-shield::before { content: ''; width: 12px; height: 12px; border: 2px solid var(--primary); border-radius: 3px; }
+        .icon-clock::before { content: ''; width: 12px; height: 12px; border: 2px solid var(--primary); border-radius: 50%; box-shadow: inset 0 2px 0 var(--primary); }
+        .icon-theme::before { content: ''; width: 12px; height: 12px; background: linear-gradient(135deg, var(--primary) 50%, transparent 50%); border-radius: 50%; border: 1px solid var(--primary); }
+        .icon-mic::before { content: ''; width: 8px; height: 12px; background: var(--primary); border-radius: 4px; }
+        .icon-palette::before { content: ''; width: 12px; height: 12px; background: var(--primary); border-radius: 50%; box-shadow: 4px -2px 0 var(--text-muted); }
+        .icon-chart::before { content: ''; width: 10px; height: 10px; border-left: 2px solid var(--primary); border-bottom: 2px solid var(--primary); }
+        .icon-megaphone::before { content: ''; width: 10px; height: 10px; background: var(--primary); transform: skewX(-20deg); }
+        .icon-inbox::before { content: ''; width: 12px; height: 8px; border: 2px solid var(--primary); border-radius: 2px; }
 
         .owner-badge {
             background: linear-gradient(135deg, #b91c1c, #991b1b);
@@ -364,14 +375,21 @@
             flex-shrink: 0;
         }
 
+        /* سهم القائمة المنسدلة بتصميم CSS نقي ناعم */
         .accordion-arrow {
-            font-size: 0.75rem;
-            color: var(--text-muted);
+            width: 8px;
+            height: 8px;
+            border-left: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(-45deg);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             flex-shrink: 0;
+            margin-left: 4px;
         }
 
-        .admin-accordion-btn.active .accordion-arrow { transform: rotate(180deg); }
+        .admin-accordion-btn.active .accordion-arrow {
+            transform: rotate(135deg);
+        }
 
         .admin-accordion-content {
             display: none;
@@ -745,16 +763,15 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 👑 أقسام المالك بتصميم أفقي مرتب ومنعزل -->
+                    <!-- 👑 أقسام المالك بخلو تام من الإيموجي والنصوص وتعتمد على CSS -->
                     <div id="ownerOnlySections" style="display:none;">
                         
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accManageAdmins')">
                             <div class="admin-btn-content">
-                                <span>👑</span>
-                                <span class="admin-btn-title">إدارة المشرفين والصلاحيات</span>
+                                <div class="css-admin-icon icon-shield"></div>
                                 <span class="owner-badge">مالك</span>
                             </div>
-                            <span class="accordion-arrow">▼</span>
+                            <div class="accordion-arrow"></div>
                         </button>
                         <div class="admin-accordion-content" id="accManageAdmins">
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد (يجب أن يكون مسجلاً في التطبيق أولاً):</p>
@@ -769,11 +786,10 @@
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accSchedule')">
                             <div class="admin-btn-content">
-                                <span>⏰</span>
-                                <span class="admin-btn-title">جدولة البث التلقائي</span>
+                                <div class="css-admin-icon icon-clock"></div>
                                 <span class="owner-badge">مالك</span>
                             </div>
-                            <span class="accordion-arrow">▼</span>
+                            <div class="accordion-arrow"></div>
                         </button>
                         <div class="admin-accordion-content" id="accSchedule">
                             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">حدد وقتاً ليبدأ فيه البث المباشر تلقائياً لجميع المستخدمين:</p>
@@ -786,11 +802,10 @@
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accTheme')">
                             <div class="admin-btn-content">
-                                <span>🌓</span>
-                                <span class="admin-btn-title">الوضع العام (ليلي / نهاري)</span>
+                                <div class="css-admin-icon icon-theme"></div>
                                 <span class="owner-badge">مالك</span>
                             </div>
-                            <span class="accordion-arrow">▼</span>
+                            <div class="accordion-arrow"></div>
                         </button>
                         <div class="admin-accordion-content" id="accTheme">
                             <div style="display: flex; gap: 10px;">
@@ -801,11 +816,10 @@
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accLive')">
                             <div class="admin-btn-content">
-                                <span>🎧</span>
-                                <span class="admin-btn-title">إدارة البث الصوتي المباشر الفوري</span>
+                                <div class="css-admin-icon icon-mic"></div>
                                 <span class="owner-badge">مالك</span>
                             </div>
-                            <span class="accordion-arrow">▼</span>
+                            <div class="accordion-arrow"></div>
                         </button>
                         <div class="admin-accordion-content" id="accLive">
                             <div style="margin-bottom: 12px;">
@@ -826,11 +840,10 @@
 
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accColors')">
                             <div class="admin-btn-content">
-                                <span>🎨</span>
-                                <span class="admin-btn-title">ألوان التطبيق الأساسية</span>
+                                <div class="css-admin-icon icon-palette"></div>
                                 <span class="owner-badge">مالك</span>
                             </div>
-                            <span class="accordion-arrow">▼</span>
+                            <div class="accordion-arrow"></div>
                         </button>
                         <div class="admin-accordion-content" id="accColors">
                             <div class="color-palette-grid">
@@ -845,13 +858,12 @@
                     </div>
                     <!-- نهاية قسم المالك -->
 
-                    <!-- 📢 أقسام المشرفين -->
+                    <!-- 📢 أقسام المشرفين بخلو تام من الإيموجي والنصوص وتعتمد على CSS -->
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accStats')">
                         <div class="admin-btn-content">
-                            <span>📊</span>
-                            <span class="admin-btn-title">إحصائيات الاستماع (آخر 30 يوم)</span>
+                            <div class="css-admin-icon icon-chart"></div>
                         </div>
-                        <span class="accordion-arrow">▼</span>
+                        <div class="accordion-arrow"></div>
                     </button>
                     <div class="admin-accordion-content" id="accStats">
                         <div id="playStatsContainer">جاري تحميل الإحصائيات...</div>
@@ -859,10 +871,9 @@
 
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accBroadcast')">
                         <div class="admin-btn-content">
-                            <span>📢</span>
-                            <span class="admin-btn-title">إرسال رسالة عاجلة للمستخدمين</span>
+                            <div class="css-admin-icon icon-megaphone"></div>
                         </div>
-                        <span class="accordion-arrow">▼</span>
+                        <div class="accordion-arrow"></div>
                     </button>
                     <div class="admin-accordion-content" id="accBroadcast">
                         <input type="text" id="broadcastText" class="broadcast-input" placeholder="اكتب التنبيه هنا...">
@@ -871,10 +882,10 @@
 
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accInbox')">
                         <div class="admin-btn-content">
-                            <span>📥</span>
-                            <span class="admin-btn-title">مقترحات الزوار (<span id="suggestionsCount">0</span>)</span>
+                            <div class="css-admin-icon icon-inbox"></div>
+                            <span style="font-size: 0.85rem; color: var(--text-muted);">(<span id="suggestionsCount">0</span>)</span>
                         </div>
-                        <span class="accordion-arrow">▼</span>
+                        <div class="accordion-arrow"></div>
                     </button>
                     <div class="admin-accordion-content" id="accInbox">
                         <div id="suggestionsInboxList">جاري التحميل...</div>
@@ -882,10 +893,9 @@
 
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accLogs')">
                         <div class="admin-btn-content">
-                            <span>📜</span>
-                            <span class="admin-btn-title">سجل نشاطات وزوار الإدارة</span>
+                            <div class="css-admin-icon icon-shield"></div>
                         </div>
-                        <span class="accordion-arrow">▼</span>
+                        <div class="accordion-arrow"></div>
                     </button>
                     <div class="admin-accordion-content" id="accLogs">
                         <div id="adminLogsContainer" style="overflow-x: auto;">جاري تحميل السجلات...</div>
