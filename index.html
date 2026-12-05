@@ -30,25 +30,25 @@
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            padding-bottom: 170px;
+            padding-bottom: 220px; /* مساحة كافية للمشغل وشريط التنقل السفلي */
         }
 
         header {
             background: #ffffff;
-            padding: 30px 20px;
+            padding: 25px 20px;
             text-align: center;
             border-bottom: 1px solid var(--border-color);
         }
 
         header h1 {
             font-family: 'Amiri', serif;
-            font-size: 2.4rem;
+            font-size: 2.2rem;
             color: var(--primary);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         header p {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--text-muted);
         }
 
@@ -58,7 +58,6 @@
             padding: 0 20px;
         }
 
-        /* بطاقة المعلومات الحالية وآخر ما استمعت إليه */
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -95,7 +94,6 @@
             text-overflow: ellipsis;
         }
 
-        /* القوائم المنسدلة */
         .dropdown-container {
             position: relative;
             margin-bottom: 16px;
@@ -195,23 +193,23 @@
         /* مشغل الصوت السفلي */
         .audio-player-bar {
             position: fixed;
-            bottom: 0;
+            bottom: 65px; /* فوق شريط التنقل السفلي */
             left: 0;
             right: 0;
             background: #ffffff;
             color: var(--text-main);
-            padding: 15px 20px;
-            box-shadow: 0 -6px 20px rgba(0,0,0,0.05);
+            padding: 12px 20px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.04);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
-            z-index: 1000;
+            gap: 8px;
+            z-index: 999;
             border-top: 1px solid var(--border-color);
         }
 
         .now-playing-info {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--primary);
             font-weight: 700;
             text-align: center;
@@ -227,13 +225,13 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             color: var(--text-muted);
         }
 
         .progress-bar {
             flex: 1;
-            height: 6px;
+            height: 5px;
             -webkit-appearance: none;
             appearance: none;
             background: var(--border-color);
@@ -245,8 +243,8 @@
         .progress-bar::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            width: 14px;
-            height: 14px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             background: var(--primary);
             cursor: pointer;
@@ -255,15 +253,15 @@
         .player-controls {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
 
         .control-btn {
             background: #ffffff;
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            width: 42px;
-            height: 42px;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -273,8 +271,8 @@
         }
 
         .control-btn svg {
-            width: 18px;
-            height: 18px;
+            width: 16px;
+            height: 16px;
             fill: currentColor;
         }
 
@@ -285,8 +283,8 @@
         }
 
         .control-btn.main-play {
-            width: 50px;
-            height: 50px;
+            width: 42px;
+            height: 42px;
             background: var(--primary);
             color: white;
             border-color: var(--primary);
@@ -294,13 +292,53 @@
 
         .control-btn.main-play svg {
             fill: white;
-            width: 22px;
-            height: 22px;
+            width: 18px;
+            height: 18px;
         }
 
         .control-btn.active-loop {
             background: var(--primary-light);
             border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* شريط التنقل السفلي (Bottom Navigation Bar) مثل الصورة */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background: #ffffff;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            gap: 4px;
+            cursor: pointer;
+            transition: color 0.2s;
+            flex: 1;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .nav-item.active, .nav-item:hover {
             color: var(--primary);
         }
     </style>
@@ -314,7 +352,6 @@
 
     <div class="container">
         
-        <!-- معلومات القارئ والسورة الحالية -->
         <div class="info-grid">
             <div class="selected-info-card">
                 <div class="info-title">القارئ الحالي</div>
@@ -340,7 +377,7 @@
             </div>
         </div>
 
-        <!-- قائمة السور مع المفضلة -->
+        <!-- قائمة السور -->
         <div class="dropdown-container">
             <button class="dropdown-btn" onclick="toggleDropdown('surahsDropdown')">
                 <span style="display:flex; align-items:center; gap:8px;">
@@ -357,7 +394,7 @@
 
     </div>
 
-    <!-- مشغل الصوت السفلي المتطور -->
+    <!-- مشغل الصوت السفلي -->
     <div class="audio-player-bar">
         <div class="now-playing-info" id="nowPlayingText">اختر سورة لبدء الاستماع</div>
         
@@ -368,24 +405,40 @@
         </div>
 
         <div class="player-controls">
-            <!-- زر تكرار السورة -->
             <button class="control-btn" id="loopBtn" onclick="toggleLoop()" title="تكرار السورة">
                 <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
             </button>
-            <!-- زر السورة السابقة -->
             <button class="control-btn" onclick="playPreviousSurah()" title="السورة السابقة">
                 <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
             </button>
-            <!-- زر التشغيل / الإيقاف المؤقت -->
             <button class="control-btn main-play" id="playPauseBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">
                 <svg id="playPauseIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
             </button>
-            <!-- زر السورة التالية -->
             <button class="control-btn" onclick="playNextSurah()" title="السورة التالية">
                 <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
             </button>
         </div>
     </div>
+
+    <!-- شريط التنقل السفلي (Bottom Navigation Bar) -->
+    <nav class="bottom-nav">
+        <a class="nav-item active" href="#">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>الرئيسية</span>
+        </a>
+        <a class="nav-item" href="#" onclick="alert('قريباً: قسم المصحف والقراءة')">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+            <span>المصحف</span>
+        </a>
+        <a class="nav-item" href="#" onclick="alert('أنت في قسم الاستماع الآن')">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            <span>الاستماع</span>
+        </a>
+        <a class="nav-item" href="#" onclick="alert('تطبيق نور القرآن - نسخة الويب المجاورة')">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span>عن التطبيق</span>
+        </a>
+    </nav>
 
     <audio id="audioPlayer" preload="none"></audio>
 
@@ -502,7 +555,6 @@
             currentSurahIndex = index;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[index]}`;
             
-            // حفظ آخر سورة تم الاستماع لها
             localStorage.setItem('last_surah', index);
 
             const formattedNumber = String(index + 1).padStart(3, '0');
@@ -580,7 +632,6 @@
             return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
         }
 
-        // استرجاع آخر سورة تم حفظها عند فتح التطبيق
         const savedLastSurah = localStorage.getItem('last_surah');
         if (savedLastSurah !== null) {
             currentSurahIndex = parseInt(savedLastSurah);
