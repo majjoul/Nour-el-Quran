@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nour el Quran</title>
-    <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم بني دافئ وراقي.">
+    <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@
             border-color: var(--primary);
         }
 
-        /* تنبيه رسالة الإدارة العاجلة في الأعلى */
+        /* تنبيه رسالة الإدارة العاجلة في الأعلى بدون إيموجي مكبر */
         #adminBroadcastBanner {
             position: fixed;
             top: 0;
@@ -234,6 +234,7 @@
             height: 14px;
         }
 
+        /* تحسين وتخصيص القوائم المنسدلة لتتناسب مع ثيم التطبيق بالكامل */
         .dropdown-content {
             display: none;
             position: absolute;
@@ -243,11 +244,11 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
             z-index: 100;
             max-height: 280px;
             overflow-y: auto;
-            padding: 6px;
+            padding: 8px;
         }
 
         .dropdown-content.show {
@@ -263,6 +264,7 @@
             align-items: center;
             justify-content: space-between;
             color: var(--text-main);
+            background: transparent;
         }
 
         .dropdown-item:hover {
@@ -308,6 +310,7 @@
             align-items: center;
             justify-content: space-between;
             cursor: pointer;
+            color: var(--text-main);
         }
 
         .list-item:last-child {
@@ -317,6 +320,7 @@
         .list-item:hover {
             background: var(--primary-light);
             border-radius: 8px;
+            color: var(--primary);
         }
 
         .rating-stars {
@@ -424,7 +428,7 @@
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         @media(max-width: 500px) {
@@ -693,9 +697,9 @@
         }
     </style>
 </head>
-<body data-theme="light" data-primary-color="brown">
+<body data-theme="light">
 
-    <!-- شريط رسالة المدير العاجلة لجميع المستخدمين -->
+    <!-- شريط رسالة المدير العاجلة بدون إيموجي مكبر -->
     <div id="adminBroadcastBanner"></div>
 
     <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل التلاوة. تحقق من اتصالك بالإنترنت.</div>
@@ -710,7 +714,7 @@
             </button>
         </div>
         <h1>نور القرآن</h1>
-        <p>الاستماع للقرآن الكريم - الإصدار 13.0</p>
+        <p>الاستماع للقرآن الكريم - الإصدار 14.0</p>
     </header>
 
     <div class="container">
@@ -737,7 +741,7 @@
                 </div>
             </div>
 
-            <!-- قائمة القراء -->
+            <!-- قائمة القراء المنسدلة المحسنة -->
             <div class="dropdown-container">
                 <button class="dropdown-btn" onclick="toggleDropdown('recitersDropdown')" aria-label="اختر القارئ">
                     <span style="display:flex; align-items:center; gap:8px;">
@@ -751,7 +755,7 @@
                 </div>
             </div>
 
-            <!-- قائمة السور -->
+            <!-- قائمة السور المنسدلة المحسنة -->
             <div class="dropdown-container">
                 <button class="dropdown-btn" onclick="toggleDropdown('surahsDropdown')" aria-label="اختر السورة">
                     <span style="display:flex; align-items:center; gap:8px;">
@@ -828,33 +832,43 @@
                 <!-- محتوى لوحة التحكم (يظهر بعد كلمة المرور الصحيحة) -->
                 <div class="admin-panel-content" id="adminPanelContent">
                     
-                    <!-- 1. إرسال رسالة عاجلة لجميع المستخدمين -->
+                    <!-- 1. التحكم السريع بالوضع الليلي والنهاري -->
                     <div class="admin-setting-group" style="margin-top:0; border-top:none; padding-top:0;">
+                        <div class="admin-section-title">🌓 الوضع العام (ليلي / نهاري)</div>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">بدل الوضع لجميع مستخدمي التطبيق فوراً:</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">☀️ الوضع النهاري</button>
+                            <button class="submit-btn" style="background: #1a1410; color: #f5eedc; border: 1px solid #443528;" onclick="setGlobalTheme('dark')">🌙 الوضع الليلي</button>
+                        </div>
+                    </div>
+
+                    <!-- 2. إرسال رسالة عاجلة للمستخدمين -->
+                    <div class="admin-setting-group">
                         <div class="admin-section-title">📢 إرسال رسالة عاجلة للمستخدمين</div>
                         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">اكتب نصاً ليظهر لجميع زوار التطبيق لمدة 5 ثوانٍ ثم يختفي:</p>
                         <input type="text" id="broadcastText" class="broadcast-input" placeholder="اكتب التنبيه أو الإعلان هنا...">
                         <button class="submit-btn" onclick="sendBroadcastMessage()">نشر الرسالة الآن</button>
                     </div>
 
-                    <!-- 2. لوحة التحكم بألوان التطبيق (10 ألوان) -->
+                    <!-- 3. لوحة التحكم بألوان التطبيق (10 ألوان) -->
                     <div class="admin-setting-group">
                         <div class="admin-section-title">🎨 تلوين التطبيق لجميع المستخدمين</div>
                         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">اختر اللون الأساسي للتطبيق:</p>
                         <div class="color-palette-grid">
-                            <div class="color-chip" style="background: #784826;" onclick="setAppPrimaryColor('brown', '#784826', '#f4ede2')">بني دافئ</div>
-                            <div class="color-chip" style="background: #1b4332;" onclick="setAppPrimaryColor('green', '#1b4332', '#d8f3dc')">أخضر</div>
-                            <div class="color-chip" style="background: #7b1113;" onclick="setAppPrimaryColor('red', '#7b1113', '#fde2e2')">أحمر</div>
-                            <div class="color-chip" style="background: #b5830d;" onclick="setAppPrimaryColor('yellow', '#b5830d', '#fef9e7')">أصفر</div>
-                            <div class="color-chip" style="background: #1d3557;" onclick="setAppPrimaryColor('blue', '#1d3557', '#e2eafc')">أزرق</div>
-                            <div class="color-chip" style="background: #c65d09;" onclick="setAppPrimaryColor('orange', '#c65d09', '#faedcd')">برتقالي</div>
-                            <div class="color-chip" style="background: #212529;" onclick="setAppPrimaryColor('black', '#212529', '#e9ecef')">أسود</div>
-                            <div class="color-chip" style="background: #495057; border: 1px solid #fff;" onclick="setAppPrimaryColor('white', '#495057', '#f8f9fa')">أبيض</div>
-                            <div class="color-chip" style="background: #4a154b;" onclick="setAppPrimaryColor('purple', '#4a154b', '#f3e8f4')">بنفسجي</div>
-                            <div class="color-chip" style="background: #6c757d;" onclick="setAppPrimaryColor('gray', '#6c757d', '#e2e3e5')">رمادي</div>
+                            <div class="color-chip" style="background: #784826;" onclick="setAppPrimaryColor('#784826', '#f4ede2')">بني دافئ</div>
+                            <div class="color-chip" style="background: #1b4332;" onclick="setAppPrimaryColor('#1b4332', '#d8f3dc')">أخضر</div>
+                            <div class="color-chip" style="background: #7b1113;" onclick="setAppPrimaryColor('#7b1113', '#fde2e2')">أحمر</div>
+                            <div class="color-chip" style="background: #b5830d;" onclick="setAppPrimaryColor('#b5830d', '#fef9e7')">أصفر</div>
+                            <div class="color-chip" style="background: #1d3557;" onclick="setAppPrimaryColor('#1d3557', '#e2eafc')">أزرق</div>
+                            <div class="color-chip" style="background: #c65d09;" onclick="setAppPrimaryColor('#c65d09', '#faedcd')">برتقالي</div>
+                            <div class="color-chip" style="background: #212529;" onclick="setAppPrimaryColor('#212529', '#e9ecef')">أسود</div>
+                            <div class="color-chip" style="background: #495057; border: 1px solid #fff;" onclick="setAppPrimaryColor('#495057', '#f8f9fa')">أبيض</div>
+                            <div class="color-chip" style="background: #4a154b;" onclick="setAppPrimaryColor('#4a154b', '#f3e8f4')">بنفسجي</div>
+                            <div class="color-chip" style="background: #6c757d;" onclick="setAppPrimaryColor('#6c757d', '#e2e3e5')">رمادي</div>
                         </div>
                     </div>
 
-                    <!-- 3. صندوق مقترحات وتقييمات الزوار -->
+                    <!-- 4. صندوق مقترحات وتقييمات الزوار -->
                     <div class="admin-setting-group">
                         <div class="inbox-title" style="margin-bottom: 10px;">
                             <span class="admin-section-title" style="margin:0;">📥 مقترحات وتقييمات الزوار</span>
@@ -993,13 +1007,12 @@
             favorites = [];
         }
 
-        // تطبيق الألوان ديناميكياً
         function applyCustomColors(primary, light) {
             document.documentElement.style.setProperty('--primary', primary);
             document.documentElement.style.setProperty('--primary-light', light);
         }
 
-        // جلب الإعدادات العامة (الثيم واللون والرسائل العاجلة) من Supabase فوراً وبالزمن الحقيقي
+        // جلب الإعدادات العامة من Supabase
         async function fetchAppSettings() {
             try {
                 const { data, error } = await supabaseClient
@@ -1026,7 +1039,7 @@
         }
         fetchAppSettings();
 
-        // نظام Realtime اللحظي لتحديث الألوان والرسائل فوراً لجميع المستخدمين
+        // نظام Realtime اللحظي
         supabaseClient
             .channel('public:app_settings')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
@@ -1049,11 +1062,11 @@
 
         function showBroadcastBanner(text) {
             const banner = document.getElementById('adminBroadcastBanner');
-            banner.textContent = "📢 تنبيه إداري: " + text;
+            banner.textContent = text; // بدون إيموجي مكبر
             banner.style.display = 'block';
             setTimeout(() => {
                 banner.style.display = 'none';
-            }, 5000); // يختفي بعد 5 ثوانٍ تماماً كما طلبت
+            }, 5000); // يختفي بعد 5 ثوانٍ
         }
 
         try {
@@ -1086,7 +1099,6 @@
         }
         updateStarsUI();
 
-        // إرسال المقترح لـ Supabase
         async function submitSuggestion() {
             const text = document.getElementById('suggestionText').value.trim();
             const successMsg = document.getElementById('successMsg');
@@ -1112,7 +1124,6 @@
             }, 5000);
         }
 
-        // كلمة المرور السرية للإدارة
         const ADMIN_SECRET_PASS = "Nox_aze12345"; 
 
         function checkAdminPassword() {
@@ -1126,7 +1137,6 @@
             }
         }
 
-        // جلب المقترحات للإدارة
         async function fetchSuggestionsFromSupabase() {
             const container = document.getElementById('suggestionsInboxList');
             const countEl = document.getElementById('suggestionsCount');
@@ -1171,7 +1181,6 @@
             }
         }
 
-        // حذف مقترح
         async function deleteSuggestion(id) {
             if (!confirm('هل أنت متأكد من حذف هذا المقترح؟')) return;
             try {
@@ -1188,7 +1197,6 @@
             } catch (e) {}
         }
 
-        // إرسال رسالة الإدارة العاجلة لجميع المستخدمين
         async function sendBroadcastMessage() {
             const text = document.getElementById('broadcastText').value.trim();
             if (!text) {
@@ -1207,8 +1215,7 @@
             }
         }
 
-        // تغيير اللون الأساسي لجميع المستخدمين
-        async function setAppPrimaryColor(name, primaryHex, lightHex) {
+        async function setAppPrimaryColor(primaryHex, lightHex) {
             const dataObj = JSON.stringify({ primary: primaryHex, light: lightHex });
             try {
                 await supabaseClient
@@ -1216,7 +1223,7 @@
                     .upsert({ key: 'primary_color_hex', value: dataObj });
                 
                 applyCustomColors(primaryHex, lightHex);
-                alert(`تم تحديث لون التطبيق بنجاح لجميع المستخدمين! 🌿`);
+                alert('تم تحديث لون التطبيق بنجاح لجميع المستخدمين! 🌿');
             } catch (e) {
                 alert('تعذر حفظ اللون في السحابة');
             }
