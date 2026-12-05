@@ -40,14 +40,10 @@
             padding: 0;
             font-family: 'Tajawal', sans-serif;
             transition: background-color 0.3s, color 0.3s, border-color 0.3s;
-            -webkit-tap-highlight-color: transparent; /* إزالة التحديد المزعج عند اللمس في الجوال */
+            -webkit-tap-highlight-color: transparent;
         }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding-bottom: 260px;
-        }
+        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 260px; }
 
         header {
             background: var(--card-bg);
@@ -60,24 +56,9 @@
             gap: 12px;
         }
 
-        .header-content h1 {
-            font-family: 'Amiri', serif;
-            font-size: 2.2rem;
-            color: var(--primary);
-            margin-bottom: 2px;
-        }
-
-        .header-content p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+        .header-content h1 { font-family: 'Amiri', serif; font-size: 2.2rem; color: var(--primary); margin-bottom: 2px; }
+        .header-content p { font-size: 0.9rem; color: var(--text-muted); }
+        .header-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
         .top-btn {
             background: var(--primary-light);
@@ -94,10 +75,7 @@
             box-shadow: var(--shadow);
             outline: none;
         }
-
-        .top-btn:hover {
-            border-color: var(--primary);
-        }
+        .top-btn:hover { border-color: var(--primary); }
 
         #liveConcaveBox {
             position: fixed;
@@ -117,21 +95,13 @@
             animation: fadeInScale 0.3s ease;
         }
 
-        .live-dot {
-            width: 9px;
-            height: 9px;
-            background-color: #fff;
-            border-radius: 50%;
-            display: inline-block;
-            animation: pulseDot 1.2s infinite;
-        }
+        .live-dot { width: 9px; height: 9px; background-color: #fff; border-radius: 50%; display: inline-block; animation: pulseDot 1.2s infinite; }
 
         @keyframes pulseDot {
             0% { transform: scale(0.9); opacity: 1; }
             50% { transform: scale(1.4); opacity: 0.5; }
             100% { transform: scale(0.9); opacity: 1; }
         }
-
         @keyframes fadeInScale {
             from { transform: scale(0.9); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
@@ -139,9 +109,7 @@
 
         #adminBroadcastBanner {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             background: var(--primary);
             color: white;
             text-align: center;
@@ -153,19 +121,9 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
-        .container {
-            max-width: 800px;
-            margin: 25px auto;
-            padding: 0 20px;
-        }
-
-        .page-section {
-            display: none;
-        }
-
-        .page-section.active-page {
-            display: block;
-        }
+        .container { max-width: 800px; margin: 25px auto; padding: 0 20px; }
+        .page-section { display: none; }
+        .page-section.active-page { display: block; }
 
         .quran-hero-card {
             background: linear-gradient(135deg, var(--primary-light) 0%, var(--card-bg) 100%);
@@ -178,35 +136,12 @@
             margin-bottom: 25px;
             box-shadow: var(--shadow);
         }
+        .hero-title { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--primary); margin-bottom: 5px; }
+        .hero-subtitle { font-size: 0.85rem; color: var(--text-muted); }
+        .hero-icon { font-size: 2.5rem; }
 
-        .hero-title {
-            font-family: 'Amiri', serif;
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .hero-subtitle {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .hero-icon {
-            font-size: 2.5rem;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        @media (max-width: 600px) {
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
 
         .selected-info-card {
             background: var(--card-bg);
@@ -215,26 +150,10 @@
             border-radius: 14px;
             box-shadow: var(--shadow);
         }
+        .info-title { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+        .info-value { font-size: 1.05rem; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .info-title {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 4px;
-        }
-
-        .info-value {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .dropdown-container {
-            position: relative;
-            margin-bottom: 16px;
-        }
+        .dropdown-container { position: relative; margin-bottom: 16px; }
 
         .dropdown-btn {
             width: 100%;
@@ -257,8 +176,7 @@
             display: none;
             position: absolute;
             top: calc(100% + 8px);
-            left: 0;
-            right: 0;
+            left: 0; right: 0;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 14px;
@@ -268,10 +186,7 @@
             overflow-y: auto;
             padding: 8px;
         }
-
-        .dropdown-content.show {
-            display: block;
-        }
+        .dropdown-content.show { display: block; }
 
         .dropdown-item {
             padding: 12px 16px;
@@ -283,17 +198,8 @@
             justify-content: space-between;
             color: var(--text-main);
         }
-
-        .dropdown-item:hover {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .dropdown-item.active {
-            background: var(--primary-light);
-            color: var(--primary);
-            font-weight: 700;
-        }
+        .dropdown-item:hover { background: var(--primary-light); color: var(--primary); }
+        .dropdown-item.active { background: var(--primary-light); color: var(--primary); font-weight: 700; }
 
         .search-box {
             width: 100%;
@@ -325,10 +231,7 @@
             cursor: pointer;
             color: var(--text-main);
         }
-
-        .list-item:last-child {
-            border-bottom: none;
-        }
+        .list-item:last-child { border-bottom: none; }
 
         .rating-stars {
             display: flex;
@@ -340,15 +243,8 @@
             justify-content: flex-end;
             user-select: none;
         }
-
-        .star {
-            color: #d2b48c;
-            transition: color 0.2s ease;
-        }
-
-        .star.active {
-            color: #e2a03f;
-        }
+        .star { color: #d2b48c; transition: color 0.2s ease; }
+        .star.active { color: #e2a03f; }
 
         .suggestion-textarea {
             width: 100%;
@@ -377,10 +273,7 @@
             box-shadow: 0 4px 12px rgba(120, 72, 38, 0.15);
             outline: none;
         }
-
-        .submit-btn:hover {
-            opacity: 0.9;
-        }
+        .submit-btn:hover { opacity: 0.9; }
 
         .success-msg {
             background: var(--primary-light);
@@ -394,10 +287,7 @@
             display: none;
         }
 
-        .admin-login-box {
-            text-align: center;
-            padding: 20px 0;
-        }
+        .admin-login-box { text-align: center; padding: 20px 0; }
 
         .admin-input {
             padding: 12px 16px;
@@ -440,29 +330,15 @@
             margin-bottom: 16px;
             box-shadow: var(--shadow);
         }
-
-        .admin-accordion-content.show {
-            display: block;
-            animation: fadeIn 0.3s ease;
-        }
+        .admin-accordion-content.show { display: block; animation: fadeIn 0.3s ease; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-5px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .admin-action-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 12px;
-        }
-
-        @media(max-width: 500px) {
-            .admin-action-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        .admin-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+        @media(max-width: 500px) { .admin-action-grid { grid-template-columns: 1fr; } }
 
         .admin-action-btn {
             padding: 14px 20px;
@@ -485,12 +361,7 @@
         .btn-vol-up { background: #5c6b73; }
         .btn-vol-down { background: #8c7355; }
 
-        .color-palette-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            margin-bottom: 15px;
-        }
+        .color-palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 15px; }
 
         .color-chip {
             padding: 10px 6px;
@@ -513,14 +384,7 @@
             box-shadow: var(--shadow);
         }
 
-        .inbox-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-weight: 700;
-            color: var(--primary);
-            align-items: center;
-        }
+        .inbox-header { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 700; color: var(--primary); align-items: center; }
 
         .delete-btn {
             background: #ffebee;
@@ -547,29 +411,14 @@
             outline: none;
         }
 
-        .logs-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85rem;
-            margin-top: 8px;
-        }
-
-        .logs-table th, .logs-table td {
-            border: 1px solid var(--border-color);
-            padding: 10px;
-            text-align: right;
-        }
-
-        .logs-table th {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
+        .logs-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+        .logs-table th, .logs-table td { border: 1px solid var(--border-color); padding: 10px; text-align: right; }
+        .logs-table th { background: var(--primary-light); color: var(--primary); }
 
         .audio-player-bar {
             position: fixed;
             bottom: 65px;
-            left: 0;
-            right: 0;
+            left: 0; right: 0;
             background: var(--card-bg);
             color: var(--text-main);
             padding: 12px 20px;
@@ -624,13 +473,7 @@
             cursor: pointer;
         }
 
-        .player-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+        .player-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
         .control-btn {
             background: var(--bg-color);
@@ -647,33 +490,15 @@
             user-select: none;
         }
 
-        /* حالة تفعيل زر التكرار بلون ناعم ومناسب */
         .control-btn.active-loop {
             background: var(--primary-light) !important;
             border-color: var(--primary) !important;
             color: var(--primary) !important;
         }
 
-        .control-btn.main-play {
-            width: 42px;
-            height: 42px;
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            outline: none;
-        }
-
-        .control-btn.main-play svg {
-            fill: white;
-            width: 18px;
-            height: 18px;
-        }
-
-        .control-btn svg {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
-        }
+        .control-btn.main-play { width: 42px; height: 42px; background: var(--primary); color: white; border-color: var(--primary); outline: none; }
+        .control-btn.main-play svg { fill: white; width: 18px; height: 18px; }
+        .control-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
         .timer-select {
             background: var(--bg-color);
@@ -688,9 +513,7 @@
 
         .bottom-nav {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            bottom: 0; left: 0; right: 0;
             height: 65px;
             background: var(--card-bg);
             border-top: 1px solid var(--border-color);
@@ -716,63 +539,20 @@
             border: none;
             outline: none;
         }
-
-        .nav-item svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-
-        .nav-item.active, .nav-item:hover {
-            color: var(--primary);
-        }
+        .nav-item svg { width: 18px; height: 18px; fill: currentColor; }
+        .nav-item.active, .nav-item:hover { color: var(--primary); }
 
         @media (max-width: 768px) {
-            body {
-                padding-bottom: 280px;
-            }
-            .audio-player-bar {
-                padding: 10px 12px;
-                gap: 6px;
-                bottom: 60px;
-                background: var(--card-bg);
-                border-top: 2px solid var(--primary-light);
-            }
-            .player-controls {
-                gap: 8px;
-            }
-            .control-btn {
-                width: 40px;
-                height: 40px;
-                background: var(--bg-color);
-                border-color: var(--border-color);
-                outline: none;
-            }
-            .control-btn.main-play {
-                width: 48px;
-                height: 48px;
-                background: var(--primary);
-            }
-            .control-btn.main-play svg {
-                width: 22px;
-                height: 22px;
-            }
-            .timer-select {
-                padding: 6px 8px;
-                font-size: 0.75rem;
-            }
-            .bottom-nav {
-                height: 60px;
-                background: var(--card-bg);
-                backdrop-filter: blur(10px);
-            }
-            .nav-item {
-                font-size: 0.65rem;
-            }
-            .nav-item svg {
-                width: 20px;
-                height: 20px;
-            }
+            body { padding-bottom: 280px; }
+            .audio-player-bar { padding: 10px 12px; gap: 6px; bottom: 60px; background: var(--card-bg); border-top: 2px solid var(--primary-light); }
+            .player-controls { gap: 8px; }
+            .control-btn { width: 40px; height: 40px; background: var(--bg-color); border-color: var(--border-color); outline: none; }
+            .control-btn.main-play { width: 48px; height: 48px; background: var(--primary); }
+            .control-btn.main-play svg { width: 22px; height: 22px; }
+            .timer-select { padding: 6px 8px; font-size: 0.75rem; }
+            .bottom-nav { height: 60px; background: var(--card-bg); backdrop-filter: blur(10px); }
+            .nav-item { font-size: 0.65rem; }
+            .nav-item svg { width: 20px; height: 20px; }
         }
     </style>
 </head>
@@ -1018,6 +798,11 @@
         const durationTimeEl = document.getElementById('durationTime');
         const playPauseIcon = document.getElementById('playPauseIcon');
 
+        // [إصلاح] دالة تهريب النصوص لمنع XSS
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+
         const reciters = [
             { id: 1, name: "محمد اللحيدان", server: "https://server8.mp3quran.net/lhdan/" },
             { id: 2, name: "ياسر الدوسري", server: "https://server11.mp3quran.net/yasser/" },
@@ -1050,7 +835,15 @@
         let currentReciter = reciters[0];
         let currentSurahIndex = null;
         let favorites = [];
+        // [إصلاح] قراءة المفضلة المحفوظة عند التشغيل
+        try {
+            const savedFavs = JSON.parse(localStorage.getItem('quran_favorites') || '[]');
+            if (Array.isArray(savedFavs)) {
+                favorites = savedFavs.filter(n => Number.isInteger(n) && n >= 0 && n < surahNames.length);
+            }
+        } catch (e) { favorites = []; }
         let selectedRating = 5;
+        let sleepTimeoutId = null;
         const ADMIN_SECRET_PASS = "Nox_aze12345";
         let currentAdminName = sessionStorage.getItem('nour_admin_session_name') || null;
 
@@ -1069,7 +862,7 @@
             const welcomeMsg = document.getElementById('welcomeAdminMsg');
 
             if (currentAdminName) {
-                if(accountInfoBox) accountInfoBox.innerHTML = `أهلاً بك يا مشرف:<br><strong style="color:var(--primary); font-size: 1.2rem;">${currentAdminName}</strong><br><span style="font-size:0.8rem; color:#b91c1c;">(جلسة مؤقتة وآمنة)</span>`;
+                if(accountInfoBox) accountInfoBox.innerHTML = `أهلاً بك يا مشرف:<br><strong style="color:var(--primary); font-size: 1.2rem;">${esc(currentAdminName)}</strong><br><span style="font-size:0.8rem; color:#b91c1c;">(جلسة مؤقتة وآمنة)</span>`;
                 if(logoutBtn) logoutBtn.style.display = 'block';
                 if(loginBox) loginBox.style.display = 'none';
                 if(panelContent) panelContent.style.display = 'block';
@@ -1149,9 +942,9 @@
                     const dateFormatted = new Date(log.created_at).toLocaleString('ar-SA');
                     html += `
                         <tr>
-                            <td><strong>${log.admin_name}</strong></td>
-                            <td style="font-size:0.75rem; color:var(--text-muted);">${dateFormatted}</td>
-                            <td>${log.action_desc}</td>
+                            <td><strong>${esc(log.admin_name)}</strong></td>
+                            <td style="font-size:0.75rem; color:var(--text-muted);">${esc(dateFormatted)}</td>
+                            <td>${esc(log.action_desc)}</td>
                         </tr>
                     `;
                 });
@@ -1322,18 +1115,19 @@
             const { data } = await supabaseClient.from('suggestions').select('*').order('created_at', { ascending: false });
             if (data) {
                 countEl.textContent = data.length;
-                container.innerHTML = data.length === 0 ? '<div style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:10px;">لا توجد مقترحات</div>' : '';
-                data.forEach(item => {
-                    container.innerHTML += `
-                        <div class="inbox-card">
-                            <div class="inbox-header">
-                                <span style="color: #e2a03f;">★ ${item.rating}/5</span>
-                                <span style="font-size:0.75rem; color:var(--text-muted);">${new Date(item.created_at).toLocaleDateString('ar-SA')}</span>
-                            </div>
-                            <div style="margin-bottom:8px;">${item.text}</div>
-                            <button class="delete-btn" onclick="deleteSuggestion(${item.id})">🗑️ حذف</button>
-                        </div>`;
-                });
+                if (data.length === 0) {
+                    container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:10px;">لا توجد مقترحات</div>';
+                    return;
+                }
+                container.innerHTML = data.map(item => `
+                    <div class="inbox-card">
+                        <div class="inbox-header">
+                            <span style="color: #e2a03f;">★ ${Number(item.rating) || 0}/5</span>
+                            <span style="font-size:0.75rem; color:var(--text-muted);">${esc(new Date(item.created_at).toLocaleDateString('ar-SA'))}</span>
+                        </div>
+                        <div style="margin-bottom:8px;">${esc(item.text)}</div>
+                        <button class="delete-btn" onclick="deleteSuggestion(${Number(item.id)})">🗑️ حذف</button>
+                    </div>`).join('');
             }
         }
 
@@ -1421,11 +1215,12 @@
             dropdown.classList.toggle('show');
         }
 
-        window.onclick = function(event) {
+        // [إصلاح] addEventListener بدل window.onclick
+        document.addEventListener('click', function(event) {
             if (!event.target.closest('.dropdown-container')) {
                 document.querySelectorAll('.dropdown-content').forEach(d => d.classList.remove('show'));
             }
-        }
+        });
 
         function renderReciters() {
             const container = document.getElementById('recitersListContainer');
@@ -1516,6 +1311,16 @@
             audioPlayer.src = `${currentReciter.server}${String(index + 1).padStart(3, '0')}.mp3`;
             audioPlayer.play().catch(() => {});
             document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — ${currentReciter.name}`;
+            // [إصلاح] بيانات الإشعار وشاشة القفل
+            if ('mediaSession' in navigator) {
+                try {
+                    navigator.mediaSession.metadata = new MediaMetadata({
+                        title: `سورة ${surahNames[index]}`,
+                        artist: currentReciter.name,
+                        album: 'نور القرآن'
+                    });
+                } catch (e) {}
+            }
         }
 
         function togglePlayPause() {
@@ -1531,10 +1336,12 @@
             document.getElementById('loopBtn').classList.toggle('active-loop', audioPlayer.loop);
         }
 
+        // [إصلاح] إلغاء المؤقت السابق
         function setSleepTimer() {
+            clearTimeout(sleepTimeoutId);
             const minutes = parseInt(document.getElementById('sleepTimer').value);
             if (minutes > 0) {
-                setTimeout(() => { audioPlayer.pause(); document.getElementById('sleepTimer').value = "0"; }, minutes * 60 * 1000);
+                sleepTimeoutId = setTimeout(() => { audioPlayer.pause(); document.getElementById('sleepTimer').value = "0"; }, minutes * 60 * 1000);
             }
         }
 
@@ -1549,6 +1356,34 @@
         progressBar.oninput = function() {
             if (audioPlayer.duration) audioPlayer.currentTime = (progressBar.value / 100) * audioPlayer.duration;
         };
+
+        // [إصلاح] الانتقال التلقائي للسورة التالية (ما عدا أثناء البث)
+        audioPlayer.addEventListener('ended', function() {
+            const live = document.getElementById('liveConcaveBox');
+            if (live && live.style.display === 'flex') return;
+            playNextSurah();
+        });
+
+        // [إصلاح] أيقونة التشغيل/الإيقاف حسب الحالة الفعلية
+        audioPlayer.addEventListener('play', () => { playPauseIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'; });
+        audioPlayer.addEventListener('pause', () => { playPauseIcon.innerHTML = '<path d="M8 5v14l11-7z"/>'; });
+
+        // [إصلاح] رسالة خطأ عند فشل تحميل الصوت
+        audioPlayer.addEventListener('error', function() {
+            const t = document.getElementById('errorToast');
+            if (!t || !audioPlayer.getAttribute('src')) return;
+            t.style.display = 'block';
+            setTimeout(() => { t.style.display = 'none'; }, 4000);
+        });
+
+        // [إصلاح] أزرار التحكم من الإشعار وشاشة القفل
+        if ('mediaSession' in navigator) {
+            const setAction = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} };
+            setAction('play', () => audioPlayer.play());
+            setAction('pause', () => audioPlayer.pause());
+            setAction('nexttrack', () => playNextSurah());
+            setAction('previoustrack', () => playPreviousSurah());
+        }
 
         function formatTime(seconds) {
             const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
