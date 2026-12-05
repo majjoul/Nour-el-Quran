@@ -311,11 +311,11 @@
             text-align: center;
         }
 
-        /* 👑 نظام التبويبات الجديد للوحة الإدارة (شبكة أزرار علوية مدمجة بدون قوائم طويلة) */
+        /* 👑 أزرار مربعة مقعرة الأطراف مع إيموجيات ملونة باللون الأسود بالكامل */
         .admin-tabs-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
+            gap: 12px;
             margin-bottom: 20px;
         }
         @media(max-width: 600px) {
@@ -325,46 +325,28 @@
         .admin-tab-btn {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 12px;
-            border-radius: 12px;
+            padding: 16px;
+            border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
             outline: none;
-            box-shadow: var(--shadow);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.03), var(--shadow);
             transition: all 0.2s ease;
+            font-size: 1.4rem;
+            filter: grayscale(100%) brightness(0.2);
         }
-        .admin-tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+        [data-theme="dark"] .admin-tab-btn {
+            filter: grayscale(100%) brightness(2.5);
+        }
+        .admin-tab-btn:hover { border-color: var(--primary); background: var(--card-bg); }
         .admin-tab-btn.active-tab {
             background: var(--primary-light);
             border-color: var(--primary);
-            color: var(--primary);
-            box-shadow: 0 4px 12px rgba(120,72,38,0.1);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.08), 0 4px 12px rgba(120,72,38,0.15);
+            filter: none;
         }
-
-        /* حاوية الأيقونة المصممة بـ CSS بدقة لكل زر تبويب */
-        .css-admin-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .icon-shield::before { content: ''; width: 10px; height: 12px; border: 2px solid currentColor; border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
-        .icon-clock::before { content: ''; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; }
-        .icon-theme::before { content: ''; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; box-shadow: -3px 0 0 0 currentColor; }
-        .icon-mic::before { content: ''; width: 6px; height: 10px; border: 2px solid currentColor; border-radius: 3px; }
-        .icon-palette::before { content: ''; width: 12px; height: 12px; border: 2px solid currentColor; border-radius: 50%; background: radial-gradient(circle, var(--text-muted) 30%, transparent 31%); }
-        .icon-chart::before { content: ''; width: 10px; height: 8px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; box-shadow: 3px -2px 0 currentColor, 6px -4px 0 currentColor; }
-        .icon-megaphone::before { content: ''; width: 8px; height: 8px; background: currentColor; transform: skewX(-15deg); }
-        .icon-inbox::before { content: ''; width: 12px; height: 8px; border: 2px solid currentColor; border-radius: 2px; }
 
         .admin-tab-content-pane {
             display: none;
@@ -744,20 +726,20 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 🎛️ شريط تبويبات الإدارة المدمجة (بدون قوائم طويلة) -->
+                    <!-- 🎛️ شريط تبويبات الإدارة بأزرار مربعة مقعرة وإيموجيات باللون الأسود -->
                     <div class="admin-tabs-grid" id="adminTabsGrid">
                         <!-- أقسام المالك -->
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('adminsTab', this)" title="إدارة المشرفين"><div class="css-admin-icon icon-shield"></div></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('scheduleTab', this)" title="جدولة البث"><div class="css-admin-icon icon-clock"></div></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('themeTab', this)" title="الوضع العام"><div class="css-admin-icon icon-theme"></div></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('liveTab', this)" title="البث المباشر"><div class="css-admin-icon icon-mic"></div></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('colorsTab', this)" title="ألوان التطبيق"><div class="css-admin-icon icon-palette"></div></button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('adminsTab', this)" title="إدارة المشرفين">🛡️</button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('scheduleTab', this)" title="جدولة البث">⏰</button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('themeTab', this)" title="الوضع العام">🌙</button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('liveTab', this)" title="البث المباشر">🎙️</button>
+                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('colorsTab', this)" title="ألوان التطبيق">🎨</button>
                         
                         <!-- أقسام المشرفين والمالك -->
-                        <button class="admin-tab-btn active-tab" onclick="switchAdminTab('statsTab', this)" title="الإحصائيات"><div class="css-admin-icon icon-chart"></div></button>
-                        <button class="admin-tab-btn" onclick="switchAdminTab('broadcastTab', this)" title="الرسائل العاجلة"><div class="css-admin-icon icon-megaphone"></div></button>
-                        <button class="admin-tab-btn" onclick="switchAdminTab('inboxTab', this)" title="المقترحات"><div class="css-admin-icon icon-inbox"></div></button>
-                        <button class="admin-tab-btn" onclick="switchAdminTab('logsTab', this)" title="السجلات"><div class="css-admin-icon icon-shield"></div></button>
+                        <button class="admin-tab-btn active-tab" onclick="switchAdminTab('statsTab', this)" title="الإحصائيات">📊</button>
+                        <button class="admin-tab-btn" onclick="switchAdminTab('broadcastTab', this)" title="الرسائل العاجلة">📢</button>
+                        <button class="admin-tab-btn" onclick="switchAdminTab('inboxTab', this)" title="المقترحات">📥</button>
+                        <button class="admin-tab-btn" onclick="switchAdminTab('logsTab', this)" title="السجلات">📋</button>
                     </div>
 
                     <!-- محتوى التبويبات -->
@@ -945,7 +927,6 @@
         }
         loadRecitersFromDB();
 
-        // نظام التبديل بين التبويبات في الإدارة
         function switchAdminTab(tabId, btnElement) {
             document.querySelectorAll('.admin-tab-content-pane').forEach(pane => pane.classList.remove('active-pane'));
             document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active-tab'));
