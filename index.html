@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن: استماع وتلاوات خاشعة</title>
-    <meta name="description" content="تطبيق نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم أبيض نقي وحديث.">
+    <title>نور القرآن: التطبيق المتكامل</title>
+    <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم وقراءته بتصميم عصري متكامل.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --bg-color: #ffffff;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
             --primary: #059669;
@@ -20,24 +21,37 @@
             --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
         }
 
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --primary: #10b981;
+            --primary-light: #064e3b;
+            --border-color: #334155;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Tajawal', sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
         }
 
         body {
             background-color: var(--bg-color);
             color: var(--text-main);
-            padding-bottom: 220px; /* مساحة كافية للمشغل وشريط التنقل السفلي */
+            padding-bottom: 230px;
         }
 
         header {
-            background: #ffffff;
+            background: var(--card-bg);
             padding: 25px 20px;
             text-align: center;
             border-bottom: 1px solid var(--border-color);
+            position: relative;
         }
 
         header h1 {
@@ -58,6 +72,14 @@
             padding: 0 20px;
         }
 
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
         .info-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -72,7 +94,7 @@
         }
 
         .selected-info-card {
-            background: #ffffff;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 16px 20px;
             border-radius: 14px;
@@ -101,7 +123,7 @@
 
         .dropdown-btn {
             width: 100%;
-            background: #ffffff;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 16px 20px;
             border-radius: 14px;
@@ -113,7 +135,6 @@
             justify-content: space-between;
             cursor: pointer;
             box-shadow: var(--shadow);
-            transition: border-color 0.2s;
         }
 
         .dropdown-btn:hover {
@@ -138,10 +159,10 @@
             top: calc(100% + 8px);
             left: 0;
             right: 0;
-            background: #ffffff;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
             z-index: 100;
             max-height: 280px;
             overflow-y: auto;
@@ -179,7 +200,7 @@
             padding: 12px 16px;
             border-radius: 10px;
             border: 1px solid var(--border-color);
-            background: #ffffff;
+            background: var(--bg-color);
             color: var(--text-main);
             margin-bottom: 8px;
             font-size: 0.95rem;
@@ -190,16 +211,59 @@
             border-color: var(--primary);
         }
 
+        /* قوائم الصفحات العادية (المفضلة والمصحف) */
+        .card-list {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .list-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item:hover {
+            background: var(--primary-light);
+            border-radius: 8px;
+        }
+
+        /* رسالة الخطأ أو التنبيه */
+        .error-toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ef4444;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
         /* مشغل الصوت السفلي */
         .audio-player-bar {
             position: fixed;
-            bottom: 65px; /* فوق شريط التنقل السفلي */
+            bottom: 65px;
             left: 0;
             right: 0;
-            background: #ffffff;
+            background: var(--card-bg);
             color: var(--text-main);
             padding: 12px 20px;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.04);
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.06);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -257,7 +321,7 @@
         }
 
         .control-btn {
-            background: #ffffff;
+            background: var(--bg-color);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             width: 36px;
@@ -302,14 +366,14 @@
             color: var(--primary);
         }
 
-        /* شريط التنقل السفلي (Bottom Navigation Bar) مثل الصورة */
+        /* شريط التنقل السفلي */
         .bottom-nav {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             height: 65px;
-            background: #ffffff;
+            background: var(--card-bg);
             border-top: 1px solid var(--border-color);
             display: flex;
             align-items: center;
@@ -330,6 +394,8 @@
             cursor: pointer;
             transition: color 0.2s;
             flex: 1;
+            background: none;
+            border: none;
         }
 
         .nav-item svg {
@@ -343,52 +409,84 @@
         }
     </style>
 </head>
-<body>
+<body data-theme="light">
+
+    <div id="errorToast" class="error-toast">عذراً، حدث خطأ في تحميل ملف الصوت. تحقق من اتصالك بالإنترنت.</div>
 
     <header>
-        <h1>نور القرآن</h1>
-        <p>استماع للقرآن الكريم بأصوات نخبة من القراء</p>
+        <h1 id="headerTitle">نور القرآن</h1>
+        <p id="headerSubtitle">استماع للقرآن الكريم بأصوات نخبة من القراء</p>
     </header>
 
     <div class="container">
         
-        <div class="info-grid">
-            <div class="selected-info-card">
-                <div class="info-title">القارئ الحالي</div>
-                <div class="info-value" id="currentReciterDisplay">محمد اللحيدان</div>
+        <!-- صفحة الرئيسية -->
+        <div id="pageHome" class="page-section active-page">
+            <div class="info-grid">
+                <div class="selected-info-card">
+                    <div class="info-title">القارئ الحالي</div>
+                    <div class="info-value" id="currentReciterDisplay">محمد اللحيدان</div>
+                </div>
+                <div class="selected-info-card">
+                    <div class="info-title">السورة الحالية</div>
+                    <div class="info-value" id="currentSurahDisplay">لم يتم الاختيار</div>
+                </div>
             </div>
-            <div class="selected-info-card">
-                <div class="info-title">السورة الحالية</div>
-                <div class="info-value" id="currentSurahDisplay">لم يتم الاختيار</div>
+
+            <!-- قائمة القراء -->
+            <div class="dropdown-container">
+                <button class="dropdown-btn" onclick="toggleDropdown('recitersDropdown')">
+                    <span style="display:flex; align-items:center; gap:8px;">
+                        <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5 5s-5-2.24-5-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.19 2.45 5.82 5.5 6.28V21h2v-2.84c3.05-.46 5.5-3.09 5.5-6.28 0-.49-.41-.88-.9-.88z"/></svg>
+                        اختر القارئ
+                    </span>
+                    <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
+                <div class="dropdown-content" id="recitersDropdown">
+                    <div id="recitersListContainer"></div>
+                </div>
+            </div>
+
+            <!-- قائمة السور -->
+            <div class="dropdown-container">
+                <button class="dropdown-btn" onclick="toggleDropdown('surahsDropdown')">
+                    <span style="display:flex; align-items:center; gap:8px;">
+                        <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+                        اختر السورة للاستماع
+                    </span>
+                    <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
+                <div class="dropdown-content" id="surahsDropdown" style="padding: 10px;">
+                    <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
+                    <div id="surahsListContainer"></div>
+                </div>
             </div>
         </div>
 
-        <!-- قائمة القراء -->
-        <div class="dropdown-container">
-            <button class="dropdown-btn" onclick="toggleDropdown('recitersDropdown')">
-                <span style="display:flex; align-items:center; gap:8px;">
-                    <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5 5s-5-2.24-5-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.19 2.45 5.82 5.5 6.28V21h2v-2.84c3.05-.46 5.5-3.09 5.5-6.28 0-.49-.41-.88-.9-.88z"/></svg>
-                    اختر القارئ
-                </span>
-                <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </button>
-            <div class="dropdown-content" id="recitersDropdown">
-                <div id="recitersListContainer"></div>
+        <!-- صفحة المصحف / قائمة السور الكاملة -->
+        <div id="pageQuran" class="page-section">
+            <h2 style="margin-bottom: 15px; color: var(--primary);">فهرس السور</h2>
+            <div class="card-list" id="fullSurahsList"></div>
+        </div>
+
+        <!-- صفحة المفضلة -->
+        <div id="pageFavorites" class="page-section">
+            <h2 style="margin-bottom: 15px; color: var(--primary);">السور المفضلة</h2>
+            <div class="card-list" id="favoritesListContainer">
+                <div style="padding: 20px; text-align: center; color: var(--text-muted);">لا توجد سور في المفضلة حالياً</div>
             </div>
         </div>
 
-        <!-- قائمة السور -->
-        <div class="dropdown-container">
-            <button class="dropdown-btn" onclick="toggleDropdown('surahsDropdown')">
-                <span style="display:flex; align-items:center; gap:8px;">
-                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
-                    اختر السورة
-                </span>
-                <svg class="arrow" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
-            </button>
-            <div class="dropdown-content" id="surahsDropdown" style="padding: 10px;">
-                <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
-                <div id="surahsListContainer"></div>
+        <!-- صفحة عن التطبيق والإعدادات -->
+        <div id="pageSettings" class="page-section">
+            <div class="card-list" style="padding: 25px; line-height: 1.8;">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">عن تطبيق نور القرآن</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">منصة ويب مجانية تتيح لك الاستماع للقرآن الكريم بأصوات نخبة من القراء بجودة عالية، وتصميم نقي وهادئ.</p>
+                
+                <h3 style="margin-bottom: 10px; font-size: 1.1rem;">الإعدادات</h3>
+                <button onclick="toggleTheme()" class="dropdown-btn" style="margin-top: 10px; justify-content: center; gap: 10px;">
+                    <span>🌙 تبديل الوضع (ليلي / نهاري)</span>
+                </button>
             </div>
         </div>
 
@@ -420,24 +518,24 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي (Bottom Navigation Bar) -->
+    <!-- شريط التنقل السفلي الفعلي -->
     <nav class="bottom-nav">
-        <a class="nav-item active" href="#">
+        <button class="nav-item active" onclick="switchPage('home', event)">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
             <span>الرئيسية</span>
-        </a>
-        <a class="nav-item" href="#" onclick="alert('قريباً: قسم المصحف والقراءة')">
+        </button>
+        <button class="nav-item" onclick="switchPage('quran', event)">
             <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
             <span>المصحف</span>
-        </a>
-        <a class="nav-item" href="#" onclick="alert('أنت في قسم الاستماع الآن')">
-            <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-            <span>الاستماع</span>
-        </a>
-        <a class="nav-item" href="#" onclick="alert('تطبيق نور القرآن - نسخة الويب المجاورة')">
+        </button>
+        <button class="nav-item" onclick="switchPage('favorites', event)">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>المفضلة</span>
+        </button>
+        <button class="nav-item" onclick="switchPage('settings', event)">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <span>عن التطبيق</span>
-        </a>
+        </button>
     </nav>
 
     <audio id="audioPlayer" preload="none"></audio>
@@ -474,7 +572,6 @@
 
         let currentReciter = reciters[0];
         let currentSurahIndex = null;
-        let isLooping = false;
         let favorites = JSON.parse(localStorage.getItem('quran_favorites')) || [];
 
         const audioPlayer = document.getElementById('audioPlayer');
@@ -482,6 +579,37 @@
         const currentTimeEl = document.getElementById('currentTime');
         const durationTimeEl = document.getElementById('durationTime');
         const playPauseIcon = document.getElementById('playPauseIcon');
+        const errorToast = document.getElementById('errorToast');
+
+        // التنقل بين الصفحات
+        function switchPage(pageId, event) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+
+            if (pageId === 'home') document.getElementById('pageHome').classList.add('active-page');
+            if (pageId === 'quran') {
+                document.getElementById('pageQuran').classList.add('active-page');
+                renderFullQuranList();
+            }
+            if (pageId === 'favorites') {
+                document.getElementById('pageFavorites').classList.add('active-page');
+                renderFavoritesPage();
+            }
+            if (pageId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
+
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            if (body.getAttribute('data-theme') === 'light') {
+                body.setAttribute('data-theme', 'dark');
+            } else {
+                body.setAttribute('data-theme', 'light');
+            }
+        }
 
         function toggleDropdown(dropdownId) {
             const dropdown = document.getElementById(dropdownId);
@@ -536,6 +664,41 @@
             });
         }
 
+        function renderFullQuranList() {
+            const container = document.getElementById('fullSurahsList');
+            container.innerHTML = '';
+            surahNames.forEach((name, index) => {
+                const isFav = favorites.includes(index);
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <span onclick="playSurah(${index})" style="flex:1; font-weight: 500;">سورة ${name} <span style="font-size:0.8rem; color:var(--text-muted);">الرقم (${index + 1})</span></span>
+                    <span onclick="event.stopPropagation(); toggleFavorite(${index})" style="padding: 0 8px; cursor:pointer;">
+                        <svg style="width:18px; height:18px; fill:${isFav ? '#f43f5e' : '#cbd5e1'};" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </span>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function renderFavoritesPage() {
+            const container = document.getElementById('favoritesListContainer');
+            if (favorites.length === 0) {
+                container.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--text-muted);">لا توجد سور في المفضلة حالياً</div>';
+                return;
+            }
+            container.innerHTML = '';
+            favorites.forEach(index => {
+                const item = document.createElement('div');
+                item.className = 'list-item';
+                item.innerHTML = `
+                    <span onclick="playSurah(${index})" style="flex:1; font-weight: 500;">سورة ${surahNames[index]}</span>
+                    <span style="color: var(--primary); font-size: 0.85rem;" onclick="playSurah(${index})">▶ تشغيل</span>
+                `;
+                container.appendChild(item);
+            });
+        }
+
         function filterSurahs() {
             renderSurahs(document.getElementById('searchInput').value);
         }
@@ -549,21 +712,32 @@
             }
             localStorage.setItem('quran_favorites', JSON.stringify(favorites));
             renderSurahs(document.getElementById('searchInput').value);
+            renderFullQuranList();
+            renderFavoritesPage();
         }
 
         function playSurah(index) {
             currentSurahIndex = index;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[index]}`;
-            
             localStorage.setItem('last_surah', index);
 
             const formattedNumber = String(index + 1).padStart(3, '0');
             audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
-            audioPlayer.play();
-            playPauseIcon.setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+            
+            audioPlayer.play().then(() => {
+                playPauseIcon.setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+                errorToast.style.display = 'none';
+            }).catch(() => {
+                showError();
+            });
             
             document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — بصوت الشيخ ${currentReciter.name}`;
             renderSurahs(document.getElementById('searchInput').value);
+        }
+
+        function showError() {
+            errorToast.style.display = 'block';
+            setTimeout(() => { errorToast.style.display = 'none'; }, 4000);
         }
 
         function togglePlayPause() {
@@ -595,9 +769,9 @@
         }
 
         function toggleLoop() {
-            isLooping = !isLooping;
+            audioPlayer.loop = !audioPlayer.loop;
             const loopBtn = document.getElementById('loopBtn');
-            if (isLooping) {
+            if (audioPlayer.loop) {
                 loopBtn.classList.add('active-loop');
             } else {
                 loopBtn.classList.remove('active-loop');
@@ -605,11 +779,13 @@
         }
 
         audioPlayer.onended = function() {
-            if (isLooping && currentSurahIndex !== null) {
-                audioPlayer.play();
-            } else {
+            if (!audioPlayer.loop && currentSurahIndex !== null) {
                 playNextSurah();
             }
+        };
+
+        audioPlayer.onerror = function() {
+            showError();
         };
 
         audioPlayer.ontimeupdate = function() {
@@ -632,13 +808,17 @@
             return `${String(minutes).padStart(2, '0')}:${String(remainingSeconds).padStart(2, '0')}`;
         }
 
+        // استرجاع آخر سورة مع التحقق من صحة الرقم
         const savedLastSurah = localStorage.getItem('last_surah');
-        if (savedLastSurah !== null) {
-            currentSurahIndex = parseInt(savedLastSurah);
-            document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
-            const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
-            audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
-            document.getElementById('nowPlayingText').textContent = `جاهز للاستماع: سورة ${surahNames[currentSurahIndex]}`;
+        if (savedLastSurah !== null && !isNaN(savedLastSurah)) {
+            let parsedIndex = parseInt(savedLastSurah);
+            if (parsedIndex >= 0 && parsedIndex < surahNames.length) {
+                currentSurahIndex = parsedIndex;
+                document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
+                const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
+                audioPlayer.src = `${currentReciter.server}${formattedNumber}.mp3`;
+                document.getElementById('nowPlayingText').textContent = `جاهز للاستماع: سورة ${surahNames[currentSurahIndex]}`;
+            }
         }
 
         renderReciters();
