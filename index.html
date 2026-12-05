@@ -76,7 +76,6 @@
         }
         .top-btn:hover { border-color: var(--primary); }
 
-        /* شارة البث المباشر (LIVE) المتحركة بالكامل بـ CSS */
         #liveConcaveBox {
             position: fixed;
             top: 15px;
@@ -312,7 +311,7 @@
             text-align: center;
         }
 
-        /* 🎨 أزرار الإدارة بتصميم أشكال وصناعة CSS خالية من النصوص والإيموجي */
+        /* 👑 تصميم أزرار الإدارة الاحترافية بدون إيموجي أو نصوص ومميزة لكل زر */
         .admin-accordion-btn {
             width: 100%;
             background: var(--card-bg);
@@ -339,11 +338,10 @@
             min-width: 0;
         }
 
-        /* تصميم أشكال بصرية باستخدام CSS النقي بدلاً من الإيموجي والنصوص */
         .css-admin-icon {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
             background: var(--primary-light);
             border: 1px solid var(--border-color);
             display: flex;
@@ -353,15 +351,94 @@
             position: relative;
         }
 
-        /* رسم أشكال هندسية دقيقة بـ CSS لكل زر */
-        .icon-shield::before { content: ''; width: 12px; height: 12px; border: 2px solid var(--primary); border-radius: 3px; }
-        .icon-clock::before { content: ''; width: 12px; height: 12px; border: 2px solid var(--primary); border-radius: 50%; box-shadow: inset 0 2px 0 var(--primary); }
-        .icon-theme::before { content: ''; width: 12px; height: 12px; background: linear-gradient(135deg, var(--primary) 50%, transparent 50%); border-radius: 50%; border: 1px solid var(--primary); }
-        .icon-mic::before { content: ''; width: 8px; height: 12px; background: var(--primary); border-radius: 4px; }
-        .icon-palette::before { content: ''; width: 12px; height: 12px; background: var(--primary); border-radius: 50%; box-shadow: 4px -2px 0 var(--text-muted); }
-        .icon-chart::before { content: ''; width: 10px; height: 10px; border-left: 2px solid var(--primary); border-bottom: 2px solid var(--primary); }
-        .icon-megaphone::before { content: ''; width: 10px; height: 10px; background: var(--primary); transform: skewX(-20deg); }
-        .icon-inbox::before { content: ''; width: 12px; height: 8px; border: 2px solid var(--primary); border-radius: 2px; }
+        .icon-shield::before {
+            content: '';
+            width: 12px;
+            height: 14px;
+            border: 2px solid var(--primary);
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+        }
+
+        .icon-clock::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+        }
+        .icon-clock::after {
+            content: '';
+            position: absolute;
+            top: 7px;
+            width: 2px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .icon-theme::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            box-shadow: -3px 0 0 0 var(--primary);
+        }
+
+        .icon-mic::before {
+            content: '';
+            width: 8px;
+            height: 14px;
+            border: 2px solid var(--primary);
+            border-radius: 4px;
+        }
+        .icon-mic::after {
+            content: '';
+            position: absolute;
+            bottom: 6px;
+            width: 12px;
+            height: 8px;
+            border: 2px solid var(--primary);
+            border-top: none;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        .icon-palette::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--primary);
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--text-muted) 30%, transparent 31%);
+        }
+
+        .icon-chart::before {
+            content: '';
+            width: 12px;
+            height: 10px;
+            border-left: 2px solid var(--primary);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 4px -3px 0 var(--primary), 8px -6px 0 var(--primary);
+        }
+
+        .icon-megaphone::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 1px;
+            transform: skewX(-15deg);
+        }
+
+        .icon-inbox::before {
+            content: '';
+            width: 14px;
+            height: 10px;
+            border: 2px solid var(--primary);
+            border-radius: 3px;
+        }
 
         .owner-badge {
             background: linear-gradient(135deg, #b91c1c, #991b1b);
@@ -375,7 +452,6 @@
             flex-shrink: 0;
         }
 
-        /* سهم القائمة المنسدلة بتصميم CSS نقي ناعم */
         .accordion-arrow {
             width: 8px;
             height: 8px;
@@ -638,7 +714,6 @@
 </head>
 <body data-theme="light">
 
-    <!-- عنصر البث المباشر المطور بـ CSS -->
     <div id="liveConcaveBox">
         <span class="live-dot"></span> LIVE
     </div>
@@ -763,7 +838,6 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 👑 أقسام المالك بخلو تام من الإيموجي والنصوص وتعتمد على CSS -->
                     <div id="ownerOnlySections" style="display:none;">
                         
                         <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accManageAdmins')">
@@ -856,9 +930,7 @@
                         </div>
 
                     </div>
-                    <!-- نهاية قسم المالك -->
 
-                    <!-- 📢 أقسام المشرفين بخلو تام من الإيموجي والنصوص وتعتمد على CSS -->
                     <button class="admin-accordion-btn" onclick="toggleAdminAccordion('accStats')">
                         <div class="admin-btn-content">
                             <div class="css-admin-icon icon-chart"></div>
