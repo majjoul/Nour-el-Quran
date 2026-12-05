@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- بيانات تهيئة محركات البحث (SEO) للظهور في جوجل -->
+    <title>نور القرآن: الرئيسية - استماع وتلاوات خاشعة</title>
+    <meta name="description" content="تطبيق نور القرآن هو تطبيق قرآني شامل يعينك على الاستماع لتلاوات خاشعة لأشهر القراء مثل محمد اللحيدان، ياسر الدوسري، ماهر المعيقلي، ومحمد أيوب بجودة عالية.">
+    <meta name="keywords" content="نور القرآن, استماع قرآن, محمد اللحيدان, ياسر الدوسري, ماهر المعيقلي, تلاوات خاشعة">
+    
+    <!-- أيقونة التطبيق في المتصفح ونتائج البحث -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
+
+    <!-- بيانات منظمة لجوجل -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "نور القرآن",
+      "description": "منصة الاستماع للقرآن الكريم بأصوات نخبة من القراء"
+    }
+    </script>
+
+    <!-- خط عربي أنيق من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f5132;
+            --primary-light: #198754;
+            --gold: #d4af37;
+            --bg: #f4f7f5;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 110px;
+        }
+
+        /* الهيدر العلوي */
+        header {
+            background: linear-gradient(135deg, var(--primary), #08331f);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 2.4rem;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* شبكة القراء */
+        .reciters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .reciter-card {
+            background: var(--card-bg);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .reciter-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+        }
+
+        .reciter-card.active {
+            border-color: var(--primary);
+            background-color: #ebf7f1;
+        }
+
+        .reciter-avatar {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            font-family: 'Amiri', serif;
+        }
+
+        .reciter-name {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .reciter-style {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* شريط البحث عن السورة */
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        /* قائمة السور */
+        .surahs-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .surah-item {
+            background: var(--card-bg);
+            padding: 14px 18px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+
+        .surah-item:hover {
+            border-color: var(--primary-light);
+            background: #f8fafc;
+        }
+
+        .surah-item.playing {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .surah-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .surah-number {
+            background: #e2e8f0;
+            color: var(--text);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .surah-item.playing .surah-number {
+            background: var(--gold);
+            color: var(--primary);
+        }
+
+        .surah-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        /* مشغل الصوت السفلي الثابت */
+        .audio-player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #08331f;
+            color: white;
+            padding: 12px 20px;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 1000;
+            border-top: 2px solid var(--gold);
+        }
+
+        .now-playing-info {
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 500;
+            text-align: center;
+        }
+
+        audio {
+            width: 100%;
+            max-width: 700px;
+            height: 38px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>نور القرآن</h1>
+        <p>تلاوات خاشعة بأصوات نخبة من القراء • استماع مباشر بجودة عالية</p>
+    </header>
+
+    <div class="container">
+        <!-- قسم اختيار القارئ -->
+        <div class="section-title">🎙️ اختر القارئ:</div>
+        <div class="reciters-grid" id="recitersGrid"></div>
+
+        <!-- قسم السور -->
+        <div class="section-title">📖 اختر السورة للاستماع:</div>
+        <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة (مثال: الكهف، البقرة، الملك)...">
+        <div class="surahs-list" id="surahsList"></div>
+    </div>
+
+    <!-- المشغل الصوتي الثابت بالأسفل -->
+    <div class="audio-player-bar">
+        <div class="now-playing-info" id="nowPlayingText">اختر سورة لبدء الاستماع</div>
+        <audio id="audioPlayer" controls preload="none"></audio>
+    </div>
+
+    <script>
+        // قائمة القراء مع روابط السيرفرات الصوتية المباشرة (MP3Quran)
+        const reciters = [
+            { id: 1, name: "محمد اللحيدان", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/lhdan/" },
+            { id: 2, name: "ياسر الدوسري", style: "حفص عن عاصم", server: "https://server11.mp3quran.net/yasser/" },
+            { id: 3, name: "محمد أيوب", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/ayyub/" },
+            { id: 4, name: "عادل العتيبي", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/otibi/" },
+            { id: 5, name: "ماهر المعيقلي", style: "حفص عن عاصم", server: "https://server12.mp3quran.net/maher/" },
+            { id: 6, name: "مشاري العفاسي", style: "حفص عن عاصم", server: "https://server8.mp3quran.net/afs/" },
+            { id: 7, name: "ناصر القطامي", style: "حفص عن عاصم", server: "https://server6.mp3quran.net/qtm/" },
+            { id: 8, name: "عبدالباسط عبدالصمد", style: "مجود / مرتل", server: "https://server7.mp3quran.net/basit/" },
+            { id: 9, name: "محمد صديق المنشاوي", style: "تلاوة خاشعة", server: "https://server10.mp3quran.net/minsh/" },
+            { id: 10, name: "إسلام صبحي", style: "تلاوة هادئة", server: "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/" }
+        ];
+
+        // أسماء سور القرآن الكريم كاملة (114 سورة)
+        const surahNames = [
+            "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
+            "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
+            "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
+            "لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر",
+            "فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق",
+            "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
+            "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
+            "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
+            "التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+            "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
+            "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
+            "المسد","الإخلاص","الفلق","الناس"
+        ];
+
+        let currentReciter = reciters[0];
+        let currentSurahIndex = null;
+
+        const recitersGrid = document.getElementById('recitersGrid');
+        const surahsList = document.getElementById('surahsList');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const nowPlayingText = document.getElementById('nowPlayingText');
+        const searchInput = document.getElementById('searchInput');
+
+        // عرض القراء
+        function renderReciters() {
+            recitersGrid.innerHTML = '';
+            reciters.forEach(reciter => {
+                const card = document.createElement('div');
+                card.className = `reciter-card ${reciter.id === currentReciter.id ? 'active' : ''}`;
+                card.innerHTML = `
+                    <div class="reciter-avatar">🕌</div>
+                    <div class="reciter-name">${reciter.name}</div>
+                    <div class="reciter-style">${reciter.style}</div>
+                `;
+                card.onclick = () => {
+                    currentReciter = reciter;
+                    renderReciters();
+                    if (currentSurahIndex !== null) {
+                        playSurah(currentSurahIndex);
+                    }
+                };
+                recitersGrid.appendChild(card);
+            });
+        }
+
+        // عرض السور
+        function renderSurahs(filter = '') {
+            surahsList.innerHTML = '';
+            surahNames.forEach((name, index) => {
+                if (name.includes(filter.trim())) {
+                    const item = document.createElement('div');
+                    item.className = `surah-item ${currentSurahIndex === index ? 'playing' : ''}`;
+                    item.innerHTML = `
+                        <div class="surah-info">
+                            <span class="surah-number">${index + 1}</span>
+                            <span class="surah-name">سورة ${name}</span>
+                        </div>
+                        <span>▶️</span>
+                    `;
+                    item.onclick = () => playSurah(index);
+                    surahsList.appendChild(item);
+                }
+            });
+        }
+
+        // تشغيل السورة
+        function playSurah(index) {
+            currentSurahIndex = index;
+            // تنسيق رقم السورة ليصبح 3 أرقام مثل 001 أو 018
+            const formattedNumber = String(index + 1).padStart(3, '0');
+            const audioUrl = `${currentReciter.server}${formattedNumber}.mp3`;
+            
+            audioPlayer.src = audioUrl;
+            audioPlayer.play();
+            
+            nowPlayingText.textContent = `يُتلى الآن: سورة ${surahNames[index]} — بصوت القارئ ${currentReciter.name}`;
+            renderSurahs(searchInput.value);
+        }
+
+        // البحث الفوري
+        searchInput.addEventListener('input', (e) => {
+            renderSurahs(e.target.value);
+        });
+
+        // التشغيل الأولي
+        renderReciters();
+        renderSurahs();
+    </script>
+</body>
+</html>
