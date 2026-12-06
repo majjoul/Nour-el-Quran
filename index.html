@@ -87,13 +87,12 @@
             border-radius: 30px;
             font-size: 0.75rem;
             font-weight: 700;
-            z-index: 10005;
+            z-index: 9999;
             display: none;
             box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
             align-items: center;
             gap: 8px;
             animation: liveGlow 1.5s infinite alternate;
-            cursor: pointer;
         }
 
         .live-dot {
@@ -126,7 +125,7 @@
             padding: 12px;
             font-weight: 700;
             font-size: 1rem;
-            z-index: 10004;
+            z-index: 9998;
             display: none;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
@@ -163,7 +162,7 @@
         .info-title { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
         .info-value { font-size: 1.05rem; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .dropdown-container { position: relative; margin-bottom: 16px; z-index: 50; }
+        .dropdown-container { position: relative; margin-bottom: 16px; }
 
         .dropdown-btn {
             width: 100%;
@@ -190,8 +189,8 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            z-index: 9999;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+            z-index: 100;
             max-height: 280px;
             overflow-y: auto;
             padding: 8px;
@@ -483,7 +482,7 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
-            z-index: 10; /* جعلنا طبقة المشغل تحت القوائم المنسدلة لكي تظهر القائمة فوقه تماماً */
+            z-index: 999;
             border-top: 1px solid var(--border-color);
             border-radius: 20px 20px 0 0;
         }
@@ -625,8 +624,8 @@
 </head>
 <body data-theme="light">
 
-    <div id="liveConcaveBox" onclick="forcePlayLiveAudio()" title="اضغط لتشغيل صوت البث المباشر">
-        <span class="live-dot"></span> LIVE (اضغط للاستماع)
+    <div id="liveConcaveBox">
+        <span class="live-dot"></span> LIVE
     </div>
 
     <div id="adminBroadcastBanner"></div>
@@ -635,7 +634,7 @@
     <header>
         <div class="header-content">
             <h1>نور القرآن</h1>
-            <p>الاستماع للقرآن الكريم - الإصدار 26.0</p>
+            <p>الاستماع للقرآن الكريم - الإصدار 25.0</p>
         </div>
         <div class="header-actions">
             <button class="top-btn" onclick="goToSettingsAndRate()">⭐ التقييم</button>
@@ -656,7 +655,7 @@
             <div class="info-grid">
                 <div class="selected-info-card">
                     <div class="info-title">القارئ الحالي</div>
-                    <div class="info-value" id="currentReciterDisplay">أنس العمادي</div>
+                    <div class="info-value" id="currentReciterDisplay">محمد اللحيدان</div>
                 </div>
                 <div class="selected-info-card">
                     <div class="info-title">السورة الحالية</div>
@@ -843,9 +842,10 @@
                             <h3 style="color: var(--primary); margin-bottom: 8px;">✨ سجل التحديثات والتحسينات المنجزة</h3>
                             <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">أبرز التحسينات والتطويرات التي تم تطبيقها على واجهات المنصة:</p>
                             <ul style="margin-right: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px;">
-                                <li>🎙️ <strong>إضافة الشيخ أنس العمادي:</strong> انضمام فضيلة القارئ أنس العمادي في قمة قائمة القراء بجودة وثبات عاليين.</li>
-                                <li>🔴 <strong>تحسين البث المباشر:</strong> دعم التشغيل التفاعلي والآلي للبث مع حل قيود الصوت التلقائي.</li>
                                 <li>🎨 <strong>تصميم الأزرار الحديث:</strong> تحديث شكل الأزرار بنمط مربع مقعر أنيق يتفاعل مع الوضعين النهاري والليلي.</li>
+                                <li>🧹 <strong>إلغاء القوائم المنسدلة:</strong> إزالة القوائم المنسدلة التقليدية واستبدالها بنظام تبويبات وعروض بطاقات نظيفة ومنظمة.</li>
+                                <li>🌙 <strong>تحسين الثيمات:</strong> دعم احترافي للوضع النهاري والليلي لتجربة استماع مريحة جداً للعين.</li>
+                                <li>📱 <strong>تجربة استخدام سلسة:</strong> تحسين التنقل السريع بين القراء، السور، المفضلة، ومشغل الصوتيات السفلي.</li>
                             </ul>
                         </div>
                     </div>
@@ -903,18 +903,17 @@
         }[c]));
 
         let reciters = [
-            { id: 1, name: "أنس العمادي", server: "https://server12.mp3quran.net/alemadi/" },
-            { id: 2, name: "محمد اللحيدان", server: "https://server8.mp3quran.net/lhdan/" },
-            { id: 3, name: "ياسر الدوسري", server: "https://server11.mp3quran.net/yasser/" },
-            { id: 4, name: "محمد أيوب", server: "https://server8.mp3quran.net/ayyub/" },
-            { id: 5, name: "عادل العتيبي", server: "https://server8.mp3quran.net/otibi/" },
-            { id: 6, name: "ماهر المعيقلي", server: "https://server12.mp3quran.net/maher/" },
-            { id: 7, name: "مشاري العفاسي", server: "https://server8.mp3quran.net/afs/" },
-            { id: 8, name: "ناصر القطامي", server: "https://server6.mp3quran.net/qtm/" },
-            { id: 9, name: "سعود الشريم", server: "https://server7.mp3quran.net/shur/" },
-            { id: 10, name: "سعد الغامدي", server: "https://server7.mp3quran.net/s_gmd/" },
-            { id: 11, name: "هزاع البلوشي", server: "https://server11.mp3quran.net/hazza/" },
-            { id: 12, name: "إسلام صبحي", server: "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/" }
+            { id: 1, name: "محمد اللحيدان", server: "https://server8.mp3quran.net/lhdan/" },
+            { id: 2, name: "ياسر الدوسري", server: "https://server11.mp3quran.net/yasser/" },
+            { id: 3, name: "محمد أيوب", server: "https://server8.mp3quran.net/ayyub/" },
+            { id: 4, name: "عادل العتيبي", server: "https://server8.mp3quran.net/otibi/" },
+            { id: 5, name: "ماهر المعيقلي", server: "https://server12.mp3quran.net/maher/" },
+            { id: 6, name: "مشاري العفاسي", server: "https://server8.mp3quran.net/afs/" },
+            { id: 7, name: "ناصر القطامي", server: "https://server6.mp3quran.net/qtm/" },
+            { id: 8, name: "سعود الشريم", server: "https://server7.mp3quran.net/shur/" },
+            { id: 9, name: "سعد الغامدي", server: "https://server7.mp3quran.net/s_gmd/" },
+            { id: 10, name: "هزاع البلوشي", server: "https://server11.mp3quran.net/hazza/" },
+            { id: 11, name: "إسلام صبحي", server: "https://server14.mp3quran.net/islam/Rewayat-Hafs-A-n-Assem/" }
         ];
 
         const surahNames = [
@@ -950,16 +949,12 @@
             try {
                 const { data } = await supabaseClient.from('reciters').select('*').order('sort', { ascending: true });
                 if (data && data.length > 0) {
-                    if (!data.some(r => r.name.includes("أنس العمادي"))) {
-                        data.unshift({ id: 1, name: "أنس العمادي", server: "https://server12.mp3quran.net/alemadi/" });
-                    }
                     reciters = data;
+                    currentReciter = reciters[0];
+                    document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
+                    renderReciters();
                 }
             } catch (e) {}
-            currentReciter = reciters[0];
-            document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
-            renderReciters();
-            renderSurahs();
         }
         loadRecitersFromDB();
 
@@ -1265,6 +1260,7 @@
                                     }
                                     playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, offset, broadcastData.volume || 1);
                                 } else {
+                                    audioPlayer.pause();
                                     document.getElementById('liveConcaveBox').style.display = 'none';
                                 }
                             } catch(e) {}
@@ -1312,11 +1308,10 @@
         }
 
         function playLiveBroadcastAudio(reciterId, surahIndex, targetTime, vol) {
-            const foundReciter = reciters.find(r => r.id === parseInt(reciterId) || r.name.includes("أنس العمادي"));
-            const targetReciter = foundReciter || reciters[0];
-            if (surahIndex < 0 || surahIndex >= surahNames.length) return;
+            const foundReciter = reciters.find(r => r.id === parseInt(reciterId));
+            if (!foundReciter || surahIndex < 0 || surahIndex >= surahNames.length) return;
 
-            currentReciter = targetReciter;
+            currentReciter = foundReciter;
             currentSurahIndex = parseInt(surahIndex);
             document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
@@ -1325,25 +1320,13 @@
             const targetAudioSrc = `${currentReciter.server}${formattedNumber}.mp3`;
 
             document.getElementById('liveConcaveBox').style.display = 'flex';
-            audioPlayer.volume = vol || 1;
+            audioPlayer.volume = vol;
 
-            if (audioPlayer.src !== targetAudioSrc) {
-                audioPlayer.src = targetAudioSrc;
-            }
+            if (audioPlayer.src !== targetAudioSrc) audioPlayer.src = targetAudioSrc;
             
-            audioPlayer.currentTime = targetTime || 0;
-            audioPlayer.play().catch(() => {});
-        }
-
-        function forcePlayLiveAudio() {
-            audioPlayer.play().then(() => {
-                document.getElementById('errorToast').style.display = 'none';
-            }).catch(e => {
-                const t = document.getElementById('errorToast');
-                t.textContent = 'اضغط على زر التشغيل الرئيسي في الأسفل لتفعيل الصوت';
-                t.style.display = 'block';
-                setTimeout(() => { t.style.display = 'none'; }, 4000);
-            });
+            const seek = () => { audioPlayer.currentTime = targetTime; audioPlayer.play().catch(() => {}); };
+            if (audioPlayer.readyState >= 1) seek();
+            else audioPlayer.addEventListener('loadedmetadata', seek, { once: true });
         }
 
         async function startGlobalAudioBroadcast() {
