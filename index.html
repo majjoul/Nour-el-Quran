@@ -311,7 +311,6 @@
             text-align: center;
         }
 
-        /* 👑 تصميم أزرار لوحة الإدارة المربعة المقعرة النظيفة */
         .admin-tabs-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -735,16 +734,13 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <!-- 🎛️ أزرار الإدارة النظيفة بدون قوائم منسدلة + زر التحديثات القادمة -->
                     <div class="admin-tabs-grid" id="adminTabsGrid">
-                        <!-- أقسام المالك -->
                         <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('adminsTab', this)">🛡️<span>المشرفين</span></button>
                         <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('scheduleTab', this)">⏰<span>الجدولة</span></button>
                         <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('themeTab', this)">🌙<span>الوضع</span></button>
                         <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('liveTab', this)">🎙️<span>البث الحي</span></button>
                         <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('colorsTab', this)">🎨<span>الألوان</span></button>
                         
-                        <!-- أقسام المشرفين والمالك -->
                         <button class="admin-tab-btn active-tab" onclick="switchAdminTab('statsTab', this)">📊<span>الإحصائيات</span></button>
                         <button class="admin-tab-btn" onclick="switchAdminTab('broadcastTab', this)">📢<span>التنبيهات</span></button>
                         <button class="admin-tab-btn" onclick="switchAdminTab('inboxTab', this)">📥<span>المقترحات</span></button>
@@ -752,7 +748,6 @@
                         <button class="admin-tab-btn" onclick="switchAdminTab('updatesTab', this)">🚀<span>التحديثات</span></button>
                     </div>
 
-                    <!-- محتوى التبويبات المباشر والنظيف -->
                     <div id="adminsTab" class="admin-tab-content-pane owner-pane">
                         <span class="owner-badge">مالك التطبيق</span>
                         <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد (يجب أن يكون مسجلاً في التطبيق أولاً):</p>
@@ -829,16 +824,16 @@
                         <div id="adminLogsContainer" style="overflow-x: auto;">جاري تحميل السجلات...</div>
                     </div>
 
-                    <!-- 🚀 تبويب التحديثات القادمة -->
+                    <!-- 🚀 تبويب التحديثات السابقة والمنجزة (بدون ذكر تفاصيل الإدارة) -->
                     <div id="updatesTab" class="admin-tab-content-pane">
                         <div class="stat-box" style="line-height: 1.8;">
-                            <h3 style="color: var(--primary); margin-bottom: 8px;">🚀 خطة التحديثات القادمة للمنصة</h3>
-                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">هنا يتم عرض الميزات والتحسينات المخطط إضافتها قريباً:</p>
-                            <ul style="margin-right: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 6px;">
-                                <li>✨ إضافة مكتبة تفاسير القرآن الكريم الميسرة.</li>
-                                <li>🌙 تحسينات إضافية على نظام الثيمات المخصصة.</li>
-                                <li>📊 لوحة إحصائيات متقدمة لحركة الزوار اليومية.</li>
-                                <li>🔔 إشعارات الويب المباشرة عند بدء البث الصوتي.</li>
+                            <h3 style="color: var(--primary); margin-bottom: 8px;">✨ سجل التحديثات والتحسينات المنجزة</h3>
+                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">أبرز التحسينات والتطويرات التي تم تطبيقها على واجهات المنصة:</p>
+                            <ul style="margin-right: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px;">
+                                <li>🎨 <strong>تصميم الأزرار الحديث:</strong> تحديث شكل الأزرار بنمط مربع مقعر أنيق يتفاعل مع الوضعين النهاري والليلي.</li>
+                                <li>🧹 <strong>إلغاء القوائم المنسدلة:</strong> إزالة القوائم المنسدلة التقليدية واستبدالها بنظام تبويبات وعروض بطاقات نظيفة ومنظمة.</li>
+                                <li>🌙 <strong>تحسين الثيمات:</strong> دعم احترافي للوضع النهاري والليلي لتجربة استماع مريحة جداً للعين.</li>
+                                <li>📱 <strong>تجربة استخدام سلسة:</strong> تحسين التنقل السريع بين القراء، السور، المفضلة، ومشغل الصوتيات السفلي.</li>
                             </ul>
                         </div>
                     </div>
@@ -869,7 +864,6 @@
         </div>
     </div>
 
-    <!-- شريط التنقل السفلي: زر الإدارة كخانة جديدة مستقلة تظهر حصرياً للشركاء والمشرفين المسجلين -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchPage('home', event)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>الرئيسية</span></button>
         <button class="nav-item" onclick="switchPage('quran', event)"><svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg><span>فهرس السور</span></button>
@@ -978,7 +972,6 @@
                 if(panelContent) panelContent.style.display = 'block';
                 if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${currentAdminName}) | رتبتك: ${roleLabel}`;
                 
-                // إظهار خانة الإدارة في الشريط السفلي حصرياً للمشرفين والمالك
                 if(navAdminBtn) navAdminBtn.style.display = 'flex';
 
                 const isOwner = (currentAdminRole === 'owner');
@@ -1000,7 +993,6 @@
                 if(loginBox) loginBox.style.display = 'block';
                 if(panelContent) panelContent.style.display = 'none';
                 
-                // إخفاء خانة الإدارة في الشريط السفلي تماماً عن الزوار
                 if(navAdminBtn) navAdminBtn.style.display = 'none';
 
                 ownerOnlyTabs.forEach(tab => { tab.style.display = 'none'; });
