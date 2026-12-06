@@ -789,14 +789,6 @@
                             <button class="submit-btn" style="background: #fcf8f2; color: #3d2c1d; border: 1px solid var(--border-color);" onclick="setGlobalTheme('light')">☀️ النهاري</button>
                             <button class="submit-btn" style="background: #1a1410; color: #f5eedc;" onclick="setGlobalTheme('dark')">🌙 الليلي</button>
                         </div>
-
-                        <div style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
-                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">تغيير ستايل وتصميم التطبيق بالكامل للمالك:</p>
-                            <div style="display: flex; gap: 10px;">
-                                <button class="submit-btn" style="background: #2b1d14; color: #f5eedc;" onclick="toggleOwnerCustomStyle(true)">✨ تفعيل الستايل الخاص</button>
-                                <button class="submit-btn" style="background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color);" onclick="toggleOwnerCustomStyle(false)">↺ العودة للشكل الأصلي</button>
-                            </div>
-                        </div>
                     </div>
 
                     <div id="liveTab" class="admin-tab-content-pane owner-pane">
@@ -1232,62 +1224,6 @@
             document.documentElement.style.setProperty('--primary-light', light);
         }
 
-        async function toggleOwnerCustomStyle(enable) {
-            if (currentAdminRole !== 'owner') {
-                alert('هذه الميزة مخصصة لمالك التطبيق فقط!');
-                return;
-            }
-
-            let primaryColor, lightColor, bgColor, cardBg, textMain;
-
-            if (enable) {
-                primaryColor = '#854d0e';
-                lightColor = '#fef3c7';
-                bgColor = '#fffbeb';
-                cardBg = '#ffffff';
-                textMain = '#451a03';
-            } else {
-                primaryColor = '#784826';
-                lightColor = '#f4ede2';
-                bgColor = '#fcf8f2';
-                cardBg = '#ffffff';
-                textMain = '#3d2c1d';
-            }
-
-            const stylePayload = {
-                primary: primaryColor,
-                light: lightColor,
-                bg: bgColor,
-                card: cardBg,
-                text: textMain,
-                customActive: enable
-            };
-
-            try {
-                await supabaseClient.from('app_settings').upsert({ 
-                    key: 'owner_custom_style', 
-                    value: JSON.stringify(stylePayload) 
-                });
-                
-                applyOwnerStyle(stylePayload);
-                await logAdminAction(enable ? 'تفعيل الستايل المخصص للمالك' : 'العودة للشكل الأصلي للتطبيق');
-                alert(enable ? 'تم تطبيق الستايل الخاص بنجاح! ✨' : 'تمت العودة للشكل الأصلي بنجاح ↺');
-            } catch (e) {
-                alert('حدث خطأ أثناء حفظ الستايل.');
-            }
-        }
-
-        function applyOwnerStyle(st) {
-            const root = document.documentElement;
-            root.style.setProperty('--primary', st.primary);
-            root.style.setProperty('--primary-light', st.light);
-            if (!document.body.hasAttribute('data-dark-forced')) {
-                root.style.setProperty('--bg-color', st.bg);
-                root.style.setProperty('--card-bg', st.card);
-                root.style.setProperty('--text-main', st.text);
-            }
-        }
-
         function populateAdminBroadcastSelects() {
             const pairs = [
                 ['broadcastReciterSelect', 'broadcastSurahSelect'],
@@ -1312,12 +1248,6 @@
                             try {
                                 const parsed = JSON.parse(item.value);
                                 applyCustomColors(parsed.primary, parsed.light);
-                            } catch(e) {}
-                        }
-                        if (item.key === 'owner_custom_style' && item.value) {
-                            try {
-                                const st = JSON.parse(item.value);
-                                if (st.customActive) applyOwnerStyle(st);
                             } catch(e) {}
                         }
                         if (item.key === 'global_audio_broadcast' && item.value) {
@@ -1349,12 +1279,6 @@
                         try {
                             const parsed = JSON.parse(payload.new.value);
                             applyCustomColors(parsed.primary, parsed.light);
-                        } catch(e) {}
-                    }
-                    if (payload.new.key === 'owner_custom_style' && payload.new.value) {
-                        try {
-                            const st = JSON.parse(payload.new.value);
-                            applyOwnerStyle(st);
                         } catch(e) {}
                     }
                     if (payload.new.key === 'broadcast_msg' && payload.new.value) showBroadcastBanner(payload.new.value);
