@@ -78,8 +78,9 @@
 
         #liveConcaveBox {
             position: fixed;
-            top: 15px;
-            right: 15px;
+            top: 12px;
+            left: 12px;
+            right: auto;
             background: linear-gradient(135deg, #dc2626, #991b1b);
             color: white;
             padding: 8px 14px;
@@ -155,7 +156,7 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 16px 20px;
-            border-radius: 14px;
+            border-radius: 18px;
             box-shadow: var(--shadow);
         }
         .info-title { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
@@ -168,7 +169,7 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 16px 20px;
-            border-radius: 14px;
+            border-radius: 18px;
             font-size: 1.05rem;
             font-weight: 700;
             color: var(--text-main);
@@ -187,7 +188,7 @@
             left: 0; right: 0;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border-radius: 18px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.12);
             z-index: 100;
             max-height: 280px;
@@ -198,7 +199,7 @@
 
         .dropdown-item {
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             cursor: pointer;
             font-size: 0.95rem;
             display: flex;
@@ -212,7 +213,7 @@
         .search-box {
             width: 100%;
             padding: 12px 16px;
-            border-radius: 10px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
             background: var(--bg-color);
             color: var(--text-main);
@@ -224,7 +225,7 @@
         .card-list {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 14px;
+            border-radius: 18px;
             padding: 20px;
             box-shadow: var(--shadow);
             margin-bottom: 20px;
@@ -257,7 +258,7 @@
         .suggestion-textarea {
             width: 100%;
             padding: 14px;
-            border-radius: 12px;
+            border-radius: 14px;
             border: 1px solid var(--border-color);
             background: var(--bg-color);
             color: var(--text-main);
@@ -269,11 +270,11 @@
         }
 
         .submit-btn {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 70%, #000));
             color: white;
             border: none;
             padding: 14px 24px;
-            border-radius: 12px;
+            border-radius: 14px;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
@@ -282,13 +283,14 @@
             outline: none;
         }
         .submit-btn:hover { opacity: 0.9; }
+        .submit-btn:active { transform: scale(.96); }
 
         .success-msg {
             background: var(--primary-light);
             border: 1px solid var(--primary);
             color: var(--primary);
             padding: 15px;
-            border-radius: 12px;
+            border-radius: 14px;
             text-align: center;
             font-weight: 700;
             margin-top: 15px;
@@ -322,40 +324,38 @@
         }
 
         .admin-tab-btn {
-            background: var(--bg-color);
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 14px;
-            border-radius: 16px;
+            padding: 12px 6px;
+            border-radius: 14px;
+            min-height: 64px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
             cursor: pointer;
             outline: none;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.03), var(--shadow);
+            box-shadow: none;
             transition: all 0.2s ease;
             font-size: 1.3rem;
-            filter: grayscale(100%) brightness(0.1);
+            filter: none !important;
         }
         .admin-tab-btn span {
             font-size: 0.7rem;
             font-weight: 700;
             color: var(--text-muted);
         }
-        [data-theme="dark"] .admin-tab-btn {
-            filter: grayscale(100%) brightness(3.0);
-        }
         .admin-tab-btn:hover { border-color: var(--primary); background: var(--card-bg); }
         .admin-tab-btn.active-tab {
-            background: var(--primary-light);
+            background: var(--primary);
             border-color: var(--primary);
-            box-shadow: inset 0 2px 6px rgba(0,0,0,0.08), 0 4px 12px rgba(120,72,38,0.15);
-            filter: none !important;
+            box-shadow: 0 6px 14px -4px var(--primary);
         }
         .admin-tab-btn.active-tab span {
-            color: var(--primary);
+            color: #fff;
         }
+        .admin-tab-btn:active { transform: scale(.96); }
 
         .admin-tab-content-pane {
             display: none;
@@ -386,8 +386,9 @@
         @media(max-width: 500px) { .admin-action-grid { grid-template-columns: 1fr; } }
 
         .admin-action-btn {
-            padding: 14px 20px;
-            border-radius: 12px;
+            border-radius: 14px;
+            padding: 15px;
+            transition: transform .15s;
             font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
@@ -400,6 +401,7 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
             outline: none;
         }
+        .admin-action-btn:active { transform: scale(.96); }
 
         .btn-start-broadcast { background: #784826; }
         .btn-stop-broadcast { background: #a63a3a; }
@@ -423,7 +425,7 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 16px;
-            border-radius: 14px;
+            border-radius: 18px;
             margin-bottom: 12px;
             font-size: 0.95rem;
             box-shadow: var(--shadow);
@@ -436,7 +438,7 @@
             color: #c62828;
             border: 1px solid #ffcdd2;
             padding: 6px 14px;
-            border-radius: 8px;
+            border-radius: 10px;
             font-size: 0.8rem;
             cursor: pointer;
             font-weight: 700;
@@ -464,7 +466,7 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             padding: 15px;
-            border-radius: 12px;
+            border-radius: 18px;
             margin-bottom: 12px;
         }
 
@@ -482,6 +484,7 @@
             gap: 8px;
             z-index: 999;
             border-top: 1px solid var(--border-color);
+            border-radius: 20px 20px 0 0;
         }
 
         .now-playing-info {
@@ -549,7 +552,7 @@
             color: var(--primary) !important;
         }
 
-        .control-btn.main-play { width: 42px; height: 42px; background: var(--primary); color: white; border-color: var(--primary); outline: none; }
+        .control-btn.main-play { width: 42px; height: 42px; background: var(--primary); color: white; border-color: var(--primary); outline: none; box-shadow: 0 4px 12px -2px var(--primary); }
         .control-btn.main-play svg { fill: white; width: 18px; height: 18px; }
         .control-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
@@ -591,9 +594,19 @@
             background: none;
             border: none;
             outline: none;
+            position: relative;
         }
         .nav-item svg { width: 18px; height: 18px; fill: currentColor; }
         .nav-item.active, .nav-item:hover { color: var(--primary); }
+        .nav-item.active::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 28px;
+            height: 3px;
+            border-radius: 0 0 4px 4px;
+            background: var(--primary);
+        }
 
         @media (max-width: 768px) {
             body { padding-bottom: 280px; }
@@ -824,7 +837,6 @@
                         <div id="adminLogsContainer" style="overflow-x: auto;">جاري تحميل السجلات...</div>
                     </div>
 
-                    <!-- 🚀 تبويب التحديثات السابقة والمنجزة (بدون ذكر تفاصيل الإدارة) -->
                     <div id="updatesTab" class="admin-tab-content-pane">
                         <div class="stat-box" style="line-height: 1.8;">
                             <h3 style="color: var(--primary); margin-bottom: 8px;">✨ سجل التحديثات والتحسينات المنجزة</h3>
@@ -1072,7 +1084,7 @@
                             ${a.admin_role === 'owner' ? '👑 مالك' : '🛡️ مشرف'}
                         </span>
                     </div>
-                    ${a.admin_email !== currentAdminName ? `<button class="delete-btn" style="margin:0;" onclick="removeAdmin('${esc(a.admin_email)}')">حذف</button>` : '<span style="font-size:0.75rem; color:var(--text-muted);">(أنت)</span>'}
+                    ${a.admin_email !== currentAdminName ? `<button class="delete-btn" style="margin:0;" data-email="${esc(a.admin_email)}" onclick="removeAdmin(this.dataset.email)">حذف</button>` : '<span style="font-size:0.75rem; color:var(--text-muted);">(أنت)</span>'}
                 </div>
             `).join('');
         }
@@ -1238,7 +1250,6 @@
                                 applyCustomColors(parsed.primary, parsed.light);
                             } catch(e) {}
                         }
-                        if (item.key === 'broadcast_msg' && item.value) showBroadcastBanner(item.value);
                         if (item.key === 'global_audio_broadcast' && item.value) {
                             try {
                                 const broadcastData = JSON.parse(item.value);
@@ -1312,8 +1323,10 @@
             audioPlayer.volume = vol;
 
             if (audioPlayer.src !== targetAudioSrc) audioPlayer.src = targetAudioSrc;
-            audioPlayer.currentTime = targetTime;
-            audioPlayer.play().catch(() => {});
+            
+            const seek = () => { audioPlayer.currentTime = targetTime; audioPlayer.play().catch(() => {}); };
+            if (audioPlayer.readyState >= 1) seek();
+            else audioPlayer.addEventListener('loadedmetadata', seek, { once: true });
         }
 
         async function startGlobalAudioBroadcast() {
@@ -1340,13 +1353,16 @@
         }
 
         async function adjustGlobalVolume(amount) {
-            let newVol = Math.min(1, Math.max(0.1, audioPlayer.volume + amount));
+            const newVol = Math.min(1, Math.max(0.1, audioPlayer.volume + amount));
             audioPlayer.volume = newVol;
-            const reciterId = document.getElementById('broadcastReciterSelect').value;
-            const surahIndex = document.getElementById('broadcastSurahSelect').value;
-            const payloadData = JSON.stringify({ active: true, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), currentTime: audioPlayer.currentTime || 0, volume: newVol });
-            await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
-            await logAdminAction(`تعديل مستوى صوت البث إلى ${Math.round(newVol * 100)}%`);
+            try {
+                const { data } = await supabaseClient.from('app_settings').select('value').eq('key', 'global_audio_broadcast').single();
+                const cur = JSON.parse(data.value);
+                if (!cur.active) return;
+                cur.volume = newVol;
+                await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: JSON.stringify(cur) });
+                await logAdminAction(`تعديل مستوى صوت البث إلى ${Math.round(newVol * 100)}%`);
+            } catch (e) {}
         }
 
         async function fetchSuggestionsFromSupabase() {
@@ -1435,13 +1451,17 @@
                 checkAdminSession(); 
             }
 
-            if (eventTarget) eventTarget.classList.add('active');
+            if (eventTarget) {
+                eventTarget.classList.add('active');
+            } else {
+                const map = { home: 0, quran: 1, favorites: 2, account: 3, admin: 4, settings: 5 };
+                document.querySelectorAll('.bottom-nav .nav-item')[map[pageId]]?.classList.add('active');
+            }
         }
 
         function toggleTheme() {
             const nextTheme = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
             document.body.setAttribute('data-theme', nextTheme);
-            if (currentAdminRole === 'owner') setGlobalTheme(nextTheme);
         }
 
         function toggleDropdown(id) {
