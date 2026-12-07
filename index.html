@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن - Nour el Quran 3.5</title>
+    <title>نور القرآن - Nour el Quran 3.6</title>
     <meta name="description" content="منصة نور القرآن للاستماع وقراءة القرآن الكريم بتصميم دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -100,7 +100,6 @@
         .lr-title { font-weight: 700; font-size: 0.9rem; color: var(--primary); margin-bottom: 2px; }
         .lr-desc { font-size: 0.7rem; color: var(--text-muted); }
 
-        /* شريط التبويبات الأفقي تماماً مثل الصورة في المنتصف */
         .filter-tabs {
             display: flex;
             gap: 8px;
@@ -161,7 +160,6 @@
         .list-item:hover { background: var(--primary-light); color: var(--primary); }
         .list-item:last-child { border-bottom: none; }
 
-        /* ترويسة شاشة القراءة */
         .surah-header-card {
             background: linear-gradient(180deg, var(--primary-light) 0%, var(--card-bg) 100%);
             border: 1px solid var(--border-color);
@@ -367,7 +365,7 @@
 
     <header>
         <div class="header-title">
-            <span>📖</span> نور القرآن 3.5
+            <span>📖</span> نور القرآن 3.6
         </div>
         <button class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
             <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
@@ -378,7 +376,6 @@
         <!-- الصفحة الرئيسية -->
         <div id="pageHome" class="page-section active-page">
             
-            <!-- اختيار القارئ المفضل -->
             <div class="card-list" style="margin-bottom: 15px; padding: 14px;">
                 <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 6px;">🎙️ القارئ الحالي</div>
                 <select id="reciterSelect" class="search-box" style="margin-bottom: 0;" onchange="changeReciter(this.value)">
@@ -396,7 +393,6 @@
             <div class="section-subtitle">Last Read (آخر قراءة)</div>
             <div class="last-read-grid" id="lastReadContainer"></div>
 
-            <!-- أزرار التصنيف الأفقية (مطابقة لصورة المنتصف تماماً) -->
             <div class="filter-tabs">
                 <button class="filter-tab active" onclick="setFilter('surah', this)">Surah</button>
                 <button class="filter-tab" onclick="setFilter('page', this)">Page</button>
@@ -624,7 +620,7 @@
         const audioPlayer = document.getElementById('audioPlayer');
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/afs/";
         let currentPlayingSurahId = null;
-        let totalAyahsInCurrentSurah = 0;
+        let currentAyahLengths = []; // تحليل أطوال كلمات كل آية للمزامنة الدقيقة
         let autoScrollEnabled = false;
 
         document.getElementById('reciterSelect').value = selectedReciterServer;
@@ -690,7 +686,6 @@
             const surah = surahsData.find(s => s.id === surahId);
             if(!surah) return;
 
-            totalAyahsInCurrentSurah = surah.verses;
             saveToHistory(surahId, targetAyah);
 
             document.getElementById('readerSurahName').textContent = `سورة ${surah.name}`;
@@ -704,7 +699,7 @@
             }
             
             const container = document.getElementById('ayahsContainer');
-            container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحميل الآيات...</div>';
+            container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحليل الآيات والتحميل...</div>';
             
             switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
 
@@ -725,6 +720,9 @@
 
                 if(data.code === 200) {
                     const ayahs = data.data.ayahs;
+                    
+                    // تحليل كلمات وطول كل آية بدقة لتقدير زمن التلاوة الحقيقي
+                    currentAyahLengths = ayahs.map(a => a.text.split(' ').length);
                     
                     container.innerHTML = ayahs.map((ayah, idx) => `
                         <div class="ayah-box" id="ayah-${ayah.numberInSurah}" onclick="highlightAyah(${ayah.numberInSurah}, ${surahId})">
@@ -815,22 +813,39 @@
             }
         }
 
+        // خوارزمية تحليل وقت الشيخ والوصول للآية بدقة بناءً على عدد الكلمات
         audioPlayer.ontimeupdate = function() {
-            if(audioPlayer.duration) {
+            if(audioPlayer.duration && currentAyahLengths.length > 0) {
                 const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
                 document.getElementById('audioProgress').value = progress;
                 document.getElementById('timeIndicator').textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
 
-                if(autoScrollEnabled && totalAyahsInCurrentSurah > 0) {
-                    // معادلة مزامنة ذكية متناسبة مع أطوال الآيات وسرعة الشيخ
-                    const progressRatio = audioPlayer.currentTime / audioPlayer.duration;
-                    let calculatedAyah = Math.floor(progressRatio * totalAyahsInCurrentSurah) + 1;
-                    if(calculatedAyah > totalAyahsInCurrentSurah) calculatedAyah = totalAyahsInCurrentSurah;
+                if(autoScrollEnabled) {
+                    const currentTime = audioPlayer.currentTime;
+                    const totalDuration = audioPlayer.duration;
                     
+                    const totalWords = currentAyahLengths.reduce((sum, len) => sum + len, 0);
+                    const avgTimePerWord = totalDuration / totalWords;
+
+                    let accumulatedTime = 0;
+                    let targetAyahNum = 1;
+
+                    for(let i = 0; i < currentAyahLengths.length; i++) {
+                        const ayahTime = currentAyahLengths[i] * avgTimePerWord;
+                        if(currentTime >= accumulatedTime && currentTime <= accumulatedTime + ayahTime) {
+                            targetAyahNum = i + 1;
+                            break;
+                        }
+                        if(currentTime > accumulatedTime + ayahTime && i === currentAyahLengths.length - 1) {
+                            targetAyahNum = currentAyahLengths.length;
+                        }
+                        accumulatedTime += ayahTime;
+                    }
+
                     const currentActive = document.querySelector('.active-ayah');
-                    const targetId = `ayah-${calculatedAyah}`;
+                    const targetId = `ayah-${targetAyahNum}`;
                     if(!currentActive || currentActive.id !== targetId) {
-                        highlightAyah(calculatedAyah, currentPlayingSurahId, false);
+                        highlightAyah(targetAyahNum, currentPlayingSurahId, false);
                     }
                 }
             }
