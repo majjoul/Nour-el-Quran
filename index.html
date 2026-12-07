@@ -174,7 +174,7 @@
             transition: opacity 0.5s ease-in-out;
         }
 
-        /* بطاقة آية اليوم بدون أي كلمة علوية إضافية */
+        /* بطاقة آية اليوم */
         .verse-of-day-card {
             background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
             border: 1px solid var(--border-color);
@@ -197,7 +197,7 @@
             font-weight: 700;
         }
 
-        /* أزرار التنقل السريع الأربعة */
+        /* أزرار التنقل السريع الأربعة بتصميم SVG فخم */
         .quick-nav-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -217,12 +217,17 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 10px;
             font-size: 0.95rem;
         }
         .quick-nav-btn:hover {
             background: var(--primary-light);
             border-color: var(--primary);
+        }
+        .quick-nav-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
         }
 
         .ayah-box {
@@ -442,25 +447,29 @@
                 <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
             </div>
 
-            <!-- بطاقة آية اليوم بدون أي عناوين علوية -->
+            <!-- بطاقة آية اليوم -->
             <div class="verse-of-day-card">
                 <div class="vod-text">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
                 <div class="vod-source">سورة الرعد • الآية 28</div>
             </div>
 
-            <!-- أزرار التنقل السريع الأربعة -->
+            <!-- أزرار التنقل السريع الأربعة بأيقونات SVG أصلية -->
             <div class="quick-nav-grid">
                 <button class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
-                    <span>📖</span> المصحف الشريف
+                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    المصحف الشريف
                 </button>
                 <button class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
-                    <span>🎧</span> الاستماع الصوتي
+                    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                    الاستماع الصوتي
                 </button>
                 <button class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[3])">
-                    <span>⚙️</span> إعدادات المظهر
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    إعدادات المظهر
                 </button>
                 <button class="quick-nav-btn" onclick="shareApp()">
-                    <span>↗️</span> مشاركة التطبيق
+                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+                    مشاركة التطبيق
                 </button>
             </div>
 
