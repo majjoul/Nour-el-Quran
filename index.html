@@ -3,11 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن - Nour el Quran</title>
+    <title>نور القرآن - Nour el Quran 3.0</title>
     <meta name="description" content="منصة نور القرآن للاستماع وقراءة القرآن الكريم بتصميم دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <style>
         :root {
@@ -43,7 +42,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 240px; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 280px; }
 
         header {
             background: var(--card-bg);
@@ -81,6 +80,28 @@
 
         .section-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 700; }
         
+        /* Last Read Cards (مطابق للصورة) */
+        .last-read-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        @media(max-width: 500px) { .last-read-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        .last-read-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        .last-read-card:hover { border-color: var(--primary); }
+        .lr-title { font-weight: 700; font-size: 0.95rem; color: var(--primary); margin-bottom: 2px; }
+        .lr-desc { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* الأقسام الأفقية المنزلقة (Pills) */
         .pills-container {
             display: flex;
             gap: 8px;
@@ -109,6 +130,19 @@
             color: #fff;
         }
 
+        .search-box {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-main);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            outline: none;
+            box-shadow: var(--shadow);
+        }
+
         .card-list {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -131,7 +165,7 @@
         .list-item:hover { background: var(--primary-light); color: var(--primary); }
         .list-item:last-child { border-bottom: none; }
 
-        /* شاشة القراءة */
+        /* شاشة القراءة والآيات */
         .surah-header-card {
             background: linear-gradient(135deg, var(--primary-light), var(--card-bg));
             border: 1px solid var(--border-color);
@@ -240,7 +274,7 @@
 
         .range-slider { width: 100%; accent-color: var(--primary); margin-top: 6px; cursor: pointer; }
 
-        /* مشغل الصوت والسفلية */
+        /* مشغل الصوت الاحترافي السفلي */
         .audio-player-bar {
             position: fixed;
             bottom: 65px; left: 0; right: 0;
@@ -255,6 +289,37 @@
             box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
         }
 
+        .player-controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            appearance: none;
+            background: var(--border-color);
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .control-btn {
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            width: 36px; height: 36px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .control-btn.main { width: 42px; height: 42px; background: var(--primary); color: #fff; }
+
+        /* التنقل السفلي */
         .bottom-nav {
             position: fixed;
             bottom: 0; left: 0; right: 0;
@@ -277,8 +342,8 @@
 <body data-theme="light">
 
     <header>
-        <div class="header-title" id="headerTitle">
-            <span>📖</span> نور القرآن
+        <div class="header-title">
+            <span>📖</span> نور القرآن 3.0
         </div>
         <button class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
             <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
@@ -286,13 +351,38 @@
     </header>
 
     <div class="container">
-        <!-- الصفحة الرئيسية -->
+        <!-- الصفحة الرئيسية (مطابقة للصورة تماماً مع أحدث قراءة) -->
         <div id="pageHome" class="page-section active-page">
-            <div class="section-subtitle">فهرس السور الـ 114</div>
+            <div class="section-subtitle">Last Read (آخر قراءة)</div>
+            <div class="last-read-grid" id="lastReadContainer">
+                <div class="last-read-card" onclick="openSurah(2)">
+                    <div class="lr-title">Al-Baqarah</div>
+                    <div class="lr-desc">Verse 1</div>
+                </div>
+                <div class="last-read-card" onclick="openSurah(18)">
+                    <div class="lr-title">Al-Kahf</div>
+                    <div class="lr-desc">Verse 1</div>
+                </div>
+                <div class="last-read-card" onclick="openSurah(36)">
+                    <div class="lr-title">Ya-Sin</div>
+                    <div class="lr-desc">Verse 1</div>
+                </div>
+            </div>
+
+            <div class="pills-container">
+                <button class="pill-btn active">Surah</button>
+                <button class="pill-btn">Page</button>
+                <button class="pill-btn">Juz</button>
+                <button class="pill-btn">Hizb</button>
+                <button class="pill-btn">Ruku</button>
+            </div>
+
+            <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
+
             <div class="card-list" id="allSurahsList"></div>
         </div>
 
-        <!-- صفحة عرض الآيات والسورة -->
+        <!-- صفحة القارئ -->
         <div id="pageReader" class="page-section">
             <div class="surah-header-card">
                 <div class="sh-title" id="readerSurahName">الفاتحة</div>
@@ -303,11 +393,23 @@
             <div id="ayahsContainer">جاري تحميل الآيات...</div>
         </div>
 
-        <!-- صفحة الإعدادات والمفضلة -->
+        <!-- صفحة الإعدادات واختيار القراء -->
         <div id="pageSettings" class="page-section">
-            <div class="card-list" style="text-align:center;">
-                <h3 style="color:var(--primary); margin-bottom:10px;">إعدادات المظهر</h3>
-                <button class="pill-btn" onclick="toggleTheme()" style="margin: 10px auto;">🌙 تبديل الوضع (ليلي / نهاري)</button>
+            <div class="card-list">
+                <h3 style="color:var(--primary); margin-bottom:12px;">🎙️ اختيار القارئ المفضل</h3>
+                <select id="reciterSelect" class="search-box" onchange="changeReciter(this.value)">
+                    <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
+                    <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
+                    <option value="https://server8.mp3quran.net/ayyub/">محمد أيوب</option>
+                    <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
+                    <option value="https://server8.mp3quran.net/afs/" selected>مشاري العفاسي</option>
+                    <option value="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
+                    <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
+                    <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
+                </select>
+
+                <h3 style="color:var(--primary); margin: 20px 0 10px 0;">🌙 مظهر التطبيق</h3>
+                <button class="pill-btn" onclick="toggleTheme()" style="width: 100%; text-align: center;">تبديل الوضع (ليلي / نهاري)</button>
             </div>
         </div>
     </div>
@@ -341,11 +443,17 @@
         </div>
     </div>
 
-    <!-- مشغل الصوت السفلي -->
+    <!-- مشغل الصوت السفلي الاحترافي مع شريط التقدم -->
     <div class="audio-player-bar">
-        <div style="font-size:0.8rem; color:var(--primary); font-weight:700;" id="nowPlayingBar">اختر سورة للاستماع</div>
-        <div style="display:flex; align-items:center; justify-content:center; gap:15px;">
-            <button onclick="togglePlayPause()" id="playBtn" style="background:var(--primary); color:#fff; border:none; width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center;">▶</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--primary); font-weight:700;">
+            <span id="nowPlayingBar">اختر سورة للاستماع</span>
+            <span id="timeIndicator">00:00 / 00:00</span>
+        </div>
+        <input type="range" id="audioProgress" class="progress-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
+        <div class="player-controls-row">
+            <button class="control-btn" onclick="skipAudio(-10)">⏪</button>
+            <button class="control-btn main" id="playBtn" onclick="togglePlayPause()">▶</button>
+            <button class="control-btn" onclick="skipAudio(10)">⏩</button>
         </div>
     </div>
     <audio id="audioPlayer" preload="auto"></audio>
@@ -485,16 +593,18 @@
         ];
 
         const audioPlayer = document.getElementById('audioPlayer');
+        let selectedReciterServer = "https://server8.mp3quran.net/afs/";
         let currentPlayingSurahId = null;
 
-        // تهيئة الثيم المحفوظ
+        // تهيئة الثيم
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
-        function renderAllSurahs() {
+        function renderSurahsList(filter = "") {
             const container = document.getElementById('allSurahsList');
             if(!container) return;
-            container.innerHTML = surahsData.map(s => `
+            const filtered = surahsData.filter(s => s.name.includes(filter) || s.en.toLowerCase().includes(filter.toLowerCase()));
+            container.innerHTML = filtered.map(s => `
                 <div class="list-item" onclick="openSurah(${s.id})">
                     <span style="font-weight:700; color:var(--primary); width:30px;">${s.id}</span>
                     <span style="flex:1; font-weight:700;">سورة ${s.name} <span style="font-size:0.8rem; color:var(--text-muted); font-weight:normal;">(${s.en})</span></span>
@@ -502,7 +612,12 @@
                 </div>
             `).join('');
         }
-        renderAllSurahs();
+        renderSurahsList();
+
+        function filterSurahs() {
+            const query = document.getElementById('searchInput').value;
+            renderSurahsList(query);
+        }
 
         async function openSurah(surahId) {
             const surah = surahsData.find(s => s.id === surahId);
@@ -517,8 +632,10 @@
             
             switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
 
+            // حفظ آخر قراءة محلياً
+            localStorage.setItem('last_read_surah', JSON.stringify({id: surah.id, name: surah.en}));
+
             try {
-                // جلب الآيات من API القرآن الكريم العام
                 const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}`);
                 const data = await res.json();
                 const englishRes = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/en.sahih`);
@@ -540,17 +657,16 @@
                 container.innerHTML = '<div style="text-align:center; color:#b91c1c; padding:20px;">تعذر تحميل الآيات، تحقق من اتصالك بالإنترنت.</div>';
             }
 
-            // تشغيل صوت السورة مباشرة من سيرفر القراء المشهورين (مشاري العفاسي مثلاً)
-            playSurahAudio(surahId, surah.name);
+            // تجهيز الصوت دون التشغيل التلقائي المزعج (فصل القراءة عن الاستماع)
+            prepareAudio(surahId, surah.name);
         }
 
-        function playSurahAudio(surahId, surahName) {
+        function prepareAudio(surahId, surahName) {
             const paddedId = String(surahId).padStart(3, '0');
-            audioPlayer.src = `https://server8.mp3quran.net/afs/${paddedId}.mp3`;
-            audioPlayer.play().catch(e => console.log("Autoplay prevented"));
+            audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
             currentPlayingSurahId = surahId;
-            document.getElementById('nowPlayingBar').textContent = `يُتلى الآن: سورة ${surahName} (مشاري العفاسي)`;
-            document.getElementById('playBtn').textContent = '❚❚';
+            document.getElementById('nowPlayingBar').textContent = `جاهز للاستماع: سورة ${surahName}`;
+            document.getElementById('playBtn').textContent = '▶';
         }
 
         function togglePlayPause() {
@@ -561,6 +677,37 @@
                 audioPlayer.pause();
                 document.getElementById('playBtn').textContent = '▶';
             }
+        }
+
+        function changeReciter(serverUrl) {
+            selectedReciterServer = serverUrl;
+            if(currentPlayingSurahId) {
+                prepareAudio(currentPlayingSurahId, surahsData[currentPlayingSurahId - 1].name);
+            }
+        }
+
+        function skipAudio(seconds) {
+            audioPlayer.currentTime += seconds;
+        }
+
+        function seekAudio(val) {
+            if(audioPlayer.duration) {
+                audioPlayer.currentTime = (val / 100) * audioPlayer.duration;
+            }
+        }
+
+        audioPlayer.ontimeupdate = function() {
+            if(audioPlayer.duration) {
+                const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                document.getElementById('audioProgress').value = progress;
+                document.getElementById('timeIndicator').textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
+            }
+        };
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60);
+            const s = Math.floor(secs % 60);
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
         function switchTab(tabId, el) {
@@ -594,11 +741,9 @@
             localStorage.setItem('user_theme', next);
         }
 
-        // إعدادات النصوص والخطوط
         function updateDisplayOptions() {
             const showArabic = document.getElementById('toggleArabic').checked;
             const showTrans = document.getElementById('toggleTrans').checked;
-            
             document.querySelectorAll('.arabic-text').forEach(el => el.style.display = showArabic ? 'block' : 'none');
             document.querySelectorAll('.trans-text').forEach(el => el.style.display = showTrans ? 'block' : 'none');
         }
