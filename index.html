@@ -6,6 +6,21 @@
     <title>Nour el Quran</title>
     <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم دافئ وراقي.">
     <meta name="google-site-verification" content="NayGzNf83VwJIT7VfpUUPZxUe_Cxga26qpfMW4Tu9jA">
+    
+    <!-- PWA & SEO Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#784826">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="canonical" href="https://majjoul.github.io/Nour-el-Quran/">
+    <meta property="og:title" content="نور القرآن - استمع للقرآن الكريم">
+    <meta property="og:description" content="استمع للقرآن الكريم بأصوات نخبة من القراء، مجاناً وبدون تسجيل.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://majjoul.github.io/Nour-el-Quran/">
+    <meta property="og:image" content="https://majjoul.github.io/Nour-el-Quran/icon-512.png">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"نور القرآن","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
+
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -87,7 +102,7 @@
             border-radius: 30px;
             font-size: 0.75rem;
             font-weight: 700;
-            z-index: 9999;
+            z-index: 10005;
             display: none;
             box-shadow: 0 0 15px rgba(220, 38, 38, 0.6);
             align-items: center;
@@ -125,7 +140,7 @@
             padding: 12px;
             font-weight: 700;
             font-size: 1rem;
-            z-index: 9998;
+            z-index: 10004;
             display: none;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
@@ -162,7 +177,7 @@
         .info-title { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
         .info-value { font-size: 1.05rem; font-weight: 700; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .dropdown-container { position: relative; margin-bottom: 16px; }
+        .dropdown-container { position: relative; margin-bottom: 16px; z-index: 50; }
 
         .dropdown-btn {
             width: 100%;
@@ -189,8 +204,8 @@
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 18px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-            z-index: 100;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            z-index: 9999; /* ضمان ظهور القائمة فوق شريط المشغل */
             max-height: 280px;
             overflow-y: auto;
             padding: 8px;
@@ -482,7 +497,7 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
-            z-index: 999;
+            z-index: 10; /* طبقة المشغل أقل من القوائم المنسدلة */
             border-top: 1px solid var(--border-color);
             border-radius: 20px 20px 0 0;
         }
@@ -638,6 +653,7 @@
         </div>
         <div class="header-actions">
             <button class="top-btn" onclick="goToSettingsAndRate()">⭐ التقييم</button>
+            <button class="top-btn" onclick="shareApp()">📤 شارك</button>
         </div>
     </header>
 
@@ -1567,6 +1583,7 @@
             document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — ${currentReciter.name}`;
             
             supabaseClient.from('plays').insert([{ surah: index, reciter: currentReciter.id }]).then(() => {});
+            maybeAskRating();
 
             if ('mediaSession' in navigator) {
                 try {
@@ -1639,6 +1656,30 @@
         function formatTime(seconds) {
             const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function shareApp() {
+            const data = { title: 'نور القرآن', text: 'استمع للقرآن الكريم بأصوات نخبة من القراء 🌿', url: 'https://majjoul.github.io/Nour-el-Quran/' };
+            if (navigator.share) navigator.share(data).catch(() => {});
+            else navigator.clipboard?.writeText(data.url).then(() => alert('تم نسخ الرابط!'));
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function maybeAskRating() {
+            try {
+                if (localStorage.getItem('rate_asked')) return;
+                const n = (parseInt(localStorage.getItem('play_count')) || 0) + 1;
+                localStorage.setItem('play_count', n);
+                if (n >= 3) {
+                    localStorage.setItem('rate_asked', '1');
+                    setTimeout(() => {
+                        if (confirm('هل أعجبك التطبيق؟ نحب نسمع رأيك ⭐')) goToSettingsAndRate();
+                    }, 4000);
+                }
+            } catch (e) {}
         }
 
         renderReciters();
