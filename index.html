@@ -54,7 +54,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 280px; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 90px; }
 
         header {
             background: var(--card-bg);
@@ -97,29 +97,6 @@
 
         .section-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 700; }
         
-        .last-read-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-        @media(max-width: 500px) { .last-read-grid { grid-template-columns: 1 / -1; display: flex; flex-direction: column; } }
-
-        .last-read-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 12px;
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-            cursor: pointer;
-            grid-column: span 1;
-        }
-        .last-read-card:hover { border-color: var(--primary); }
-        .lr-title { font-weight: 700; font-size: 0.9rem; color: var(--primary); margin-bottom: 2px; }
-        .lr-desc { font-size: 0.7rem; color: var(--text-muted); }
-
-        .filter-tabs { display: none; }
-
         .search-box {
             width: 100%;
             padding: 12px 16px;
@@ -155,6 +132,7 @@
         .list-item:hover { background: var(--primary-light); color: var(--primary); }
         .list-item:last-child { border-bottom: none; }
 
+        /* ستايل بطاقة الواجهة المطابقة للصورة تماماً */
         .surah-header-card {
             background: linear-gradient(180deg, var(--primary-light) 0%, var(--card-bg) 100%);
             border: 1px solid var(--border-color);
@@ -168,13 +146,36 @@
         .sh-title { font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 2px; font-weight: 700; }
         .sh-info { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
         .sh-illustration {
-            width: 80px;
-            height: 45px;
+            width: 120px;
+            height: 60px;
             margin: 0 auto;
             opacity: 0.85;
             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" fill="%23784826"><path d="M40 20h20v30H40zM35 52h30v3H35zM45 10h10v10H45zM20 55h60v5H20zM48 5h4v5h-4z"/></svg>');
             background-repeat: no-repeat;
             background-position: center;
+            background-size: contain;
+        }
+
+        /* بطاقة عرض الوقت بدلاً من البسملة */
+        .time-display-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        .time-clock {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .time-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
         }
 
         .ayah-box {
@@ -184,7 +185,6 @@
             padding: 20px;
             margin-bottom: 16px;
             box-shadow: var(--shadow);
-            transition: background-color 0.3s;
         }
         .ayah-number-badge {
             font-size: 0.75rem;
@@ -285,50 +285,6 @@
 
         .range-slider { width: 100%; accent-color: var(--primary); margin-top: 6px; cursor: pointer; }
 
-        .audio-player-bar {
-            position: fixed;
-            bottom: 65px; left: 0; right: 0;
-            background: var(--card-bg);
-            padding: 12px 16px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            z-index: 999;
-            border-radius: 20px 20px 0 0;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
-        }
-
-        .player-controls-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 5px;
-            appearance: none;
-            background: var(--border-color);
-            border-radius: 3px;
-            outline: none;
-            cursor: pointer;
-            accent-color: var(--primary);
-        }
-
-        .control-btn {
-            background: var(--primary-light);
-            border: 1px solid var(--border-color);
-            color: var(--primary);
-            width: 38px; height: 38px;
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-        }
-        .control-btn.main { width: 44px; height: 44px; background: var(--primary); color: #fff; }
-        .control-btn svg { width: 18px; height: 18px; fill: currentColor; }
-
         .bottom-nav {
             position: fixed;
             bottom: 0; left: 0; right: 0;
@@ -342,10 +298,10 @@
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.7rem; gap: 3px; flex: 1;
+            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.75rem; gap: 4px; flex: 1;
         }
         .nav-item.active { color: var(--primary); font-weight: 700; }
-        .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+        .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
     </style>
 </head>
 <body data-theme="light">
@@ -365,40 +321,26 @@
     </header>
 
     <div class="container">
-        <!-- الصفحة الرئيسية -->
+        <!-- القائمة الرئيسية (الصفحة الرئيسية) المطابقة لطلبك تماماً -->
         <div id="pageHome" class="page-section active-page">
+            <div class="surah-header-card">
+                <div class="sh-title">نور القرآن</div>
+                <div class="sh-info">تطبيقك الإسلامي الشامل • مبارك</div>
+                <div class="sh-illustration"></div>
+            </div>
             
-            <div class="card-list" style="margin-bottom: 15px; padding: 14px;">
-                <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 6px;">🎙️ القارئ الحالي</div>
-                <select id="reciterSelect" class="search-box" style="margin-bottom: 0;" onchange="changeReciter(this.value)">
-                    <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
-                    <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
-                    <option value="https://server8.mp3quran.net/ayyub/">محمد أيوب</option>
-                    <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
-                    <option value="https://server8.mp3quran.net/afs/">مشاري العفاسي</option>
-                    <option value="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
-                    <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
-                    <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
-                </select>
+            <!-- عرض الوقت بدلاً من البسملة والآيات -->
+            <div class="time-display-card">
+                <div class="time-clock" id="liveClock">00:00:00</div>
+                <div class="time-date" id="liveDate">جاري تحديث التاريخ...</div>
             </div>
 
-            <div class="section-subtitle">Last Read (آخر قراءة)</div>
-            <div class="last-read-grid" id="lastReadContainer"></div>
-
-            <div class="filter-tabs">
-                <button class="filter-tab active" onclick="setFilter('surah', this)">Surah</button>
-                <button class="filter-tab" onclick="setFilter('page', this)">Page</button>
-                <button class="filter-tab" onclick="setFilter('juz', this)">Juz</button>
-                <button class="filter-tab" onclick="setFilter('hizb', this)">Hizb</button>
-                <button class="filter-tab" onclick="setFilter('ruku', this)">Ruku</button>
-            </div>
-
+            <div class="section-subtitle">اختر السورة للقراءة أو الاستماع</div>
             <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
-
             <div class="card-list" id="allSurahsList"></div>
         </div>
 
-        <!-- صفحة القارئ -->
+        <!-- صفحة قراءة القرآن (المصحف) -->
         <div id="pageReader" class="page-section">
             <div class="surah-header-card">
                 <div class="sh-title" id="readerSurahName">الفرقان</div>
@@ -449,30 +391,9 @@
         </div>
     </div>
 
-    <!-- مشغل الصوت السفلي (بدون تمرير أو تلوين) -->
-    <div class="audio-player-bar">
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--primary); font-weight:700;">
-            <span id="nowPlayingBar">اختر سورة للاستماع</span>
-            <span id="timeIndicator">00:00 / 00:00</span>
-        </div>
-        <input type="range" id="audioProgress" class="progress-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
-        <div class="player-controls-row">
-            <button class="control-btn" onclick="skipAudio(-10)" title="إرجاع 10 ثوانٍ">
-                <svg viewBox="0 0 24 24"><path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.16-3.16-1.88-5.12-1.88-4.41 0-8 3.59-8 8s3.59 8 8 8c3.13 0 5.84-1.81 7.15-4.43l1.82.84C20.12 22.84 16.09 25 11.5 25c-7.18 0-13-5.82-13-13s5.82-13 13-13zm1 5v5l-4.5-2.5 4.5-2.5z"/></svg>
-            </button>
-            
-            <button class="control-btn main" id="playBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">
-                ▶
-            </button>
-            
-            <button class="control-btn" onclick="skipAudio(10)" title="تقديم 10 ثوانٍ">
-                <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 4.41 0 8 3.59 8 8s-3.59 8-8 8c-3.13 0-5.84-1.81-7.15-4.43l-1.82.84C3.88 22.84 7.91 25 12.5 25c7.18 0 13-5.82 13-13s-5.82-13-13-13zm-1 5v5l4.5-2.5-4.5-2.5z"/></svg>
-            </button>
-        </div>
-    </div>
     <audio id="audioPlayer" preload="auto"></audio>
 
-    <!-- التنقل السفلي -->
+    <!-- الشريط السفلي للتنقل بين الصفحات -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchTab('home', event)">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -608,28 +529,33 @@
 
         const audioPlayer = document.getElementById('audioPlayer');
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/afs/";
-        let currentPlayingSurahId = null;
+        let currentPlayingSurahId = 1;
 
-        document.getElementById('reciterSelect').value = selectedReciterServer;
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
         renderSurahsList();
-        renderLastRead();
+        updateClock();
+        setInterval(updateClock, 1000);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateString = now.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const clockEl = document.getElementById('liveClock');
+            const dateEl = document.getElementById('liveDate');
+            if(clockEl) clockEl.textContent = timeString;
+            if(dateEl) dateEl.textContent = dateString;
         }
 
         function shareApp() {
             const d = { title: 'نور القرآن', text: 'اقرأ واستمع للقرآن الكريم 🌿', url: 'https://majjoul.github.io/Nour-el-Quran/' };
             if (navigator.share) navigator.share(d).catch(() => {});
             else navigator.clipboard?.writeText(d.url).then(() => alert('تم نسخ الرابط!'));
-        }
-
-        function setFilter(type, el) {
-            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-            el.classList.add('active');
         }
 
         function renderSurahsList(filter = "") {
@@ -650,40 +576,9 @@
             renderSurahsList(query);
         }
 
-        function renderLastRead() {
-            const container = document.getElementById('lastReadContainer');
-            if(!container) return;
-            let history = JSON.parse(localStorage.getItem('quran_history') || '[]');
-            
-            if(history.length === 0) {
-                container.innerHTML = `<div style="grid-column: 1 / -1; padding: 15px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">لم تبدأ القراءة بعد، اختر سورة لبدء القراءة</div>`;
-                return;
-            }
-
-            container.innerHTML = history.slice(0, 3).map(item => `
-                <div class="last-read-card" onclick="openSurah(${item.id}, ${item.ayah || 1})">
-                    <div class="lr-title">سورة ${item.name}</div>
-                    <div class="lr-desc">الآية رقم ${item.ayah || 1}</div>
-                </div>
-            `).join('');
-        }
-
-        function saveToHistory(surahId, ayahNum = 1) {
+        async function openSurah(surahId) {
             const surah = surahsData.find(s => s.id === surahId);
             if(!surah) return;
-            let history = JSON.parse(localStorage.getItem('quran_history') || '[]');
-            history = history.filter(item => item.id !== surahId);
-            history.unshift({id: surahId, name: surah.name, ayah: ayahNum});
-            if(history.length > 3) history.pop();
-            localStorage.setItem('quran_history', JSON.stringify(history));
-            renderLastRead();
-        }
-
-        async function openSurah(surahId, targetAyah = 1) {
-            const surah = surahsData.find(s => s.id === surahId);
-            if(!surah) return;
-
-            saveToHistory(surahId, targetAyah);
 
             document.getElementById('readerSurahName').textContent = `سورة ${surah.name}`;
             document.getElementById('readerSurahInfo').textContent = `${surah.verses} آيات • ${surah.type === 'مكية' ? 'مكة المكرمة' : 'المدينة المنورة'}`;
@@ -692,7 +587,7 @@
             bismillahEl.style.display = (surahId === 9 || surahId === 1) ? 'none' : 'block';
             
             const container = document.getElementById('ayahsContainer');
-            container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحميل الآيات والتحميل...</div>';
+            container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحميل الآيات...</div>';
             
             switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
 
@@ -713,89 +608,10 @@
                     `).join('');
 
                     updateDisplayOptions();
-
-                    if(targetAyah > 1) {
-                        setTimeout(() => {
-                            const targetEl = document.getElementById(`ayah-${targetAyah}`);
-                            if(targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                        }, 300);
-                    }
                 }
             } catch(e) {
                 container.innerHTML = '<div style="text-align:center; color:#b91c1c; padding:20px;">تعذر تحميل الآيات، تحقق من اتصالك بالإنترنت.</div>';
             }
-
-            prepareAudio(surahId, surah.name);
-        }
-
-        function prepareAudio(surahId, surahName) {
-            const paddedId = String(surahId).padStart(3, '0');
-            audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
-            currentPlayingSurahId = surahId;
-            document.getElementById('nowPlayingBar').textContent = `جاهز للاستماع: سورة ${surahName}`;
-            document.getElementById('playBtn').textContent = '▶';
-        }
-
-        function togglePlayPause() {
-            if(audioPlayer.paused) {
-                audioPlayer.play().catch(e => alert('اضغط لتأكيد تشغيل الصوت'));
-            } else {
-                audioPlayer.pause();
-            }
-        }
-
-        audioPlayer.onplay = function() {
-            document.getElementById('playBtn').textContent = '❚❚';
-        };
-
-        audioPlayer.onpause = function() {
-            document.getElementById('playBtn').textContent = '▶';
-        };
-
-        audioPlayer.onended = async function() {
-            document.getElementById('playBtn').textContent = '▶';
-            if (currentPlayingSurahId < 114) { 
-                await openSurah(currentPlayingSurahId + 1); 
-                audioPlayer.play().catch(() => {}); 
-            }
-        };
-
-        function changeReciter(serverUrl) {
-            selectedReciterServer = serverUrl;
-            localStorage.setItem('preferred_reciter', serverUrl);
-            if (currentPlayingSurahId) {
-                const t = audioPlayer.currentTime, wasPlaying = !audioPlayer.paused;
-                prepareAudio(currentPlayingSurahId, surahsData[currentPlayingSurahId - 1].name);
-                audioPlayer.addEventListener('loadedmetadata', () => {
-                    audioPlayer.currentTime = t;
-                    if (wasPlaying) audioPlayer.play().catch(() => {});
-                }, { once: true });
-            }
-        }
-
-        function skipAudio(seconds) {
-            audioPlayer.currentTime += seconds;
-        }
-
-        function seekAudio(val) {
-            if(audioPlayer.duration) {
-                audioPlayer.currentTime = (val / 100) * audioPlayer.duration;
-            }
-        }
-
-        // دالة التحديث الصوتي تقتصر فقط على تحديث شريط التقدم والوقت بدون أي تمرير أو تلوين
-        audioPlayer.ontimeupdate = function() {
-            if(audioPlayer.duration) {
-                const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
-                document.getElementById('audioProgress').value = progress;
-                document.getElementById('timeIndicator').textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
-            }
-        };
-
-        function formatTime(secs) {
-            const m = Math.floor(secs / 60);
-            const s = Math.floor(secs % 60);
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
         function switchTab(tabId, el) {
