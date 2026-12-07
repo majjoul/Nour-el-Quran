@@ -3,8 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن - Nour el Quran 3.6</title>
-    <meta name="description" content="منصة نور القرآن للاستماع وقراءة القرآن الكريم بتصميم دافئ وراقي.">
+    <title>نور القرآن - اقرأ واستمع للقرآن الكريم</title>
+    <meta name="description" content="اقرأ القرآن الكريم مع الترجمة واستمع لنخبة من القراء، مجاناً.">
+    
+    <!-- Google Search Console & PWA Meta Tags -->
+    <meta name="google-site-verification" content="NayGzNf83VwJIT7VfpUUPZxUe_Cxga26qpfMW4Tu9jA">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#784826">
+    <link rel="canonical" href="https://majjoul.github.io/Nour-el-Quran/">
+    <meta property="og:title" content="نور القرآن - اقرأ واستمع للقرآن الكريم">
+    <meta property="og:description" content="اقرأ القرآن الكريم مع الترجمة واستمع لنخبة من القراء، مجاناً.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://majjoul.github.io/Nour-el-Quran/">
+    <meta property="og:image" content="https://majjoul.github.io/Nour-el-Quran/icon-512.png">
+
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
 
@@ -59,6 +71,8 @@
 
         .header-title { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--primary); display: flex; align-items: center; gap: 8px; font-weight: 700; }
         
+        .header-actions { display: flex; gap: 8px; align-items: center; }
+
         .top-tools-btn {
             background: var(--primary-light);
             border: 1px solid var(--border-color);
@@ -72,6 +86,7 @@
             cursor: pointer;
             box-shadow: var(--shadow);
             outline: none;
+            font-size: 1rem;
         }
 
         .container { max-width: 800px; margin: 20px auto; padding: 0 16px; }
@@ -86,7 +101,7 @@
             gap: 10px;
             margin-bottom: 15px;
         }
-        @media(max-width: 500px) { .last-read-grid { grid-template-columns: repeat(1, 1fr); } }
+        @media(max-width: 500px) { .last-read-grid { grid-template-columns: 1 / -1; display: flex; flex-direction: column; } }
 
         .last-read-card {
             background: var(--card-bg);
@@ -95,35 +110,14 @@
             border-radius: 14px;
             box-shadow: var(--shadow);
             cursor: pointer;
+            grid-column: span 1;
         }
         .last-read-card:hover { border-color: var(--primary); }
         .lr-title { font-weight: 700; font-size: 0.9rem; color: var(--primary); margin-bottom: 2px; }
         .lr-desc { font-size: 0.7rem; color: var(--text-muted); }
 
-        .filter-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 15px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-        .filter-tab {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: var(--shadow);
-        }
-        .filter-tab.active {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
+        /* إخفاء التبويبات المؤقتة لحين اكتمالها */
+        .filter-tabs { display: none; }
 
         .search-box {
             width: 100%;
@@ -220,6 +214,18 @@
             padding-top: 10px;
             direction: ltr;
             text-align: left;
+        }
+
+        .pill-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
         }
 
         #quickToolsOverlay {
@@ -365,11 +371,14 @@
 
     <header>
         <div class="header-title">
-            <span>📖</span> نور القرآن 3.6
+            <span>📖</span> نور القرآن 3.8
         </div>
-        <button class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
-            <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
-        </button>
+        <div class="header-actions">
+            <button class="top-tools-btn" onclick="shareApp()" title="مشاركة التطبيق">📤</button>
+            <button class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
+                <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+            </button>
+        </div>
     </header>
 
     <div class="container">
@@ -423,7 +432,7 @@
         <div id="pageSettings" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 10px;">🌙 مظهر التطبيق</h3>
-                <button class="pill-btn" onclick="toggleTheme()" style="width: 100%; text-align: center;">تبديل الوضع (ليلي / نهاري)</button>
+                <button class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
             </div>
         </div>
     </div>
@@ -620,7 +629,7 @@
         const audioPlayer = document.getElementById('audioPlayer');
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/afs/";
         let currentPlayingSurahId = null;
-        let currentAyahLengths = []; // تحليل أطوال كلمات كل آية للمزامنة الدقيقة
+        let currentAyahLengths = [];
         let autoScrollEnabled = false;
 
         document.getElementById('reciterSelect').value = selectedReciterServer;
@@ -629,6 +638,17 @@
 
         renderSurahsList();
         renderLastRead();
+
+        // PWA Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function shareApp() {
+            const d = { title: 'نور القرآن', text: 'اقرأ واستمع للقرآن الكريم 🌿', url: 'https://majjoul.github.io/Nour-el-Quran/' };
+            if (navigator.share) navigator.share(d).catch(() => {});
+            else navigator.clipboard?.writeText(d.url).then(() => alert('تم نسخ الرابط!'));
+        }
 
         function setFilter(type, el) {
             document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
@@ -659,7 +679,7 @@
             let history = JSON.parse(localStorage.getItem('quran_history') || '[]');
             
             if(history.length === 0) {
-                container.innerHTML = `<div style="grid-column: span 3; padding: 15px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">لم تبدأ القراءة بعد، اختر سورة لبدء القراءة</div>`;
+                container.innerHTML = `<div style="grid-column: 1 / -1; padding: 15px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">لم تبدأ القراءة بعد، اختر سورة لبدء القراءة</div>`;
                 return;
             }
 
@@ -692,11 +712,7 @@
             document.getElementById('readerSurahInfo').textContent = `${surah.verses} آيات • ${surah.type === 'مكية' ? 'مكة المكرمة' : 'المدينة المنورة'}`;
             
             const bismillahEl = document.getElementById('bismillahHeader');
-            if (surahId === 9) {
-                bismillahEl.style.display = 'none';
-            } else {
-                bismillahEl.style.display = 'block';
-            }
+            bismillahEl.style.display = (surahId === 9 || surahId === 1) ? 'none' : 'block';
             
             const container = document.getElementById('ayahsContainer');
             container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحليل الآيات والتحميل...</div>';
@@ -704,24 +720,13 @@
             switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
 
             try {
-                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}`);
-                const data = await res.json();
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/editions/quran-simple,en.sahih`);
+                const j = await res.json();
 
-                let enAyahs = [];
-                try {
-                    const englishRes = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/en.sahih`);
-                    const englishData = await englishRes.json();
-                    if(englishData.code === 200) {
-                        enAyahs = englishData.data.ayahs;
-                    }
-                } catch(err) {
-                    console.log("Translation load failed.");
-                }
-
-                if(data.code === 200) {
-                    const ayahs = data.data.ayahs;
+                if(j.code === 200) {
+                    const ayahs = j.data[0].ayahs;
+                    const enAyahs = j.data[1].ayahs;
                     
-                    // تحليل كلمات وطول كل آية بدقة لتقدير زمن التلاوة الحقيقي
                     currentAyahLengths = ayahs.map(a => a.text.split(' ').length);
                     
                     container.innerHTML = ayahs.map((ayah, idx) => `
@@ -731,6 +736,8 @@
                             <div class="ayah-translation trans-text">${enAyahs[idx] ? enAyahs[idx].text : ''}</div>
                         </div>
                     `).join('');
+
+                    updateDisplayOptions();
 
                     if(targetAyah > 1) {
                         setTimeout(() => highlightAyah(targetAyah, surahId, false), 300);
@@ -779,15 +786,24 @@
             document.getElementById('playBtn').textContent = '▶';
         };
 
-        audioPlayer.onended = function() {
+        audioPlayer.onended = async function() {
             document.getElementById('playBtn').textContent = '▶';
+            if (currentPlayingSurahId < 114) { 
+                await openSurah(currentPlayingSurahId + 1); 
+                audioPlayer.play().catch(() => {}); 
+            }
         };
 
         function changeReciter(serverUrl) {
             selectedReciterServer = serverUrl;
             localStorage.setItem('preferred_reciter', serverUrl);
-            if(currentPlayingSurahId) {
+            if (currentPlayingSurahId) {
+                const t = audioPlayer.currentTime, wasPlaying = !audioPlayer.paused;
                 prepareAudio(currentPlayingSurahId, surahsData[currentPlayingSurahId - 1].name);
+                audioPlayer.addEventListener('loadedmetadata', () => {
+                    audioPlayer.currentTime = t;
+                    if (wasPlaying) audioPlayer.play().catch(() => {});
+                }, { once: true });
             }
         }
 
@@ -813,14 +829,13 @@
             }
         }
 
-        // خوارزمية تحليل وقت الشيخ والوصول للآية بدقة بناءً على عدد الكلمات
         audioPlayer.ontimeupdate = function() {
-            if(audioPlayer.duration && currentAyahLengths.length > 0) {
+            if(audioPlayer.duration) {
                 const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
                 document.getElementById('audioProgress').value = progress;
                 document.getElementById('timeIndicator').textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
 
-                if(autoScrollEnabled) {
+                if(autoScrollEnabled && currentAyahLengths.length > 0) {
                     const currentTime = audioPlayer.currentTime;
                     const totalDuration = audioPlayer.duration;
                     
