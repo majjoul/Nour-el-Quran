@@ -129,28 +129,8 @@
             box-shadow: var(--shadow);
             position: relative;
         }
-        .sh-title { font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 2px; font-weight: 700; }
-        .sh-info { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
-        
-        /* تصميم هندسي إسلامي موثوق ومضمون العرض 100% بدلاً من الروابط الخارجية */
-        .kaaba-illustration-box {
-            width: 100%;
-            height: 140px;
-            background: var(--primary-light);
-            border-radius: 14px;
-            margin-top: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-        }
-        .kaaba-illustration-box svg {
-            width: 80px;
-            height: 80px;
-            fill: var(--primary);
-        }
+        .sh-title { font-family: 'Amiri', serif; font-size: 2rem; color: var(--primary); margin-bottom: 4px; font-weight: 700; }
+        .sh-info { font-size: 0.85rem; color: var(--text-muted); }
 
         .time-display-card {
             background: var(--card-bg);
@@ -163,10 +143,11 @@
         }
         .time-clock {
             font-family: 'Amiri', serif;
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--primary);
             font-weight: 700;
             margin-bottom: 4px;
+            direction: ltr; /* لضمان عرض الأرقام الأوروبية بشكل صحيح تماماً */
         }
         .time-date {
             font-size: 0.85rem;
@@ -375,39 +356,21 @@
     </header>
 
     <div class="container">
-        <!-- 1. الصفحة الرئيسية -->
+        <!-- 1. الصفحة الرئيسية (الوقت بالأرقام الأوروبية فوق اسم التطبيق، بدون صور وبدون إحصائيات) -->
         <div id="pageHome" class="page-section active-page">
-            <div class="surah-header-card" style="text-align: right;">
-                <div class="sh-title" style="font-size: 2rem;">نور القرآن</div>
-                <div class="sh-info">تطبيقك الإسلامي الشامل لقراءة واستماع القرآن الكريم</div>
-                
-                <!-- رسمة معمارية إسلامية مدمجة تضمن ظهور الشكل الجمالي دون أي أخطاء تحميل -->
-                <div class="kaaba-illustration-box">
-                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7v2h20V7L12 2m0 3.2L18.8 8H5.2L12 5.2M4 11v9h2v-9H4m14 0v9h2v-9h-2m-8 0v9h4v-9h-4z"/></svg>
-                </div>
-            </div>
             
+            <!-- لوحة الوقت في الأعلى وبالأرقام الأوروبية -->
             <div class="time-display-card">
                 <div class="time-clock" id="liveClock">00:00:00</div>
                 <div class="time-date" id="liveDate">جاري تحديث التاريخ...</div>
             </div>
 
-            <!-- إحصائيات الاستماع المفضلة -->
-            <div class="card-list">
-                <div style="font-weight: 700; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-                    <span>📊</span> إحصائيات الاستماع المفضلة
-                </div>
-                <div style="font-size: 0.85rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px;">
-                    <div style="display: flex; justify-content: space-between; background: var(--primary-light); padding: 8px 12px; border-radius: 10px;">
-                        <span>🎙️ أكثر شيخ استماعاً:</span>
-                        <strong style="color: var(--primary);">محمد اللحيدان</strong>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; background: var(--primary-light); padding: 8px 12px; border-radius: 10px;">
-                        <span>📖 أكثر سورة سماعاً:</span>
-                        <strong style="color: var(--primary);">سورة الكهف</strong>
-                    </div>
-                </div>
+            <!-- اسم التطبيق وتحته الوصف البسيط تحت لوحة الوقت -->
+            <div class="surah-header-card" style="text-align: center;">
+                <div class="sh-title">نور القرآن</div>
+                <div class="sh-info">تطبيقك الإسلامي الشامل لقراءة واستماع القرآن الكريم</div>
             </div>
+
         </div>
 
         <!-- 2. صفحة قراءة القرآن (المصحف) -->
@@ -686,8 +649,10 @@
 
         function updateClock() {
             const now = new Date();
-            const timeString = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            const dateString = now.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            // استخدام اللغة الإنجليزية (en-US) لضمان عرض الأرقام الأوروبية (0-9) بشكل دائم
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const dateString = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            
             const clockEl = document.getElementById('liveClock');
             const dateEl = document.getElementById('liveDate');
             if(clockEl) clockEl.textContent = timeString;
