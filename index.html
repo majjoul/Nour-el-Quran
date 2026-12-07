@@ -144,35 +144,35 @@
         }
         .sh-title { font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 2px; font-weight: 700; }
         .sh-info { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
-        .sh-illustration {
-            width: 120px;
-            height: 60px;
-            margin: 0 auto;
-            opacity: 0.85;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" fill="%23784826"><path d="M40 20h20v30H40zM35 52h30v3H35zM45 10h10v10H45zM20 55h60v5H20zM48 5h4v5h-4z"/></svg>');
-            background-repeat: no-repeat;
-            background-position: center;
-            background-size: contain;
+        
+        /* صورة الكعبة الحقيقية والواقعية للواجهة الرئيسية */
+        .kaaba-real-img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         .time-display-card {
             background: var(--card-bg);
             border: 2px solid var(--border-color);
             border-radius: 18px;
-            padding: 24px;
+            padding: 20px;
             text-align: center;
             margin-bottom: 20px;
             box-shadow: var(--shadow);
         }
         .time-clock {
             font-family: 'Amiri', serif;
-            font-size: 2.2rem;
+            font-size: 2rem;
             color: var(--primary);
             font-weight: 700;
             margin-bottom: 4px;
         }
         .time-date {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-muted);
         }
 
@@ -223,27 +223,27 @@
             text-align: center;
         }
 
-        /* ستايل صفحة الاستماع */
+        /* ستايل صفحة الاستماع المحدث */
         .listen-now-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 24px;
-            padding: 24px;
+            padding: 20px;
             text-align: center;
             box-shadow: var(--shadow);
             margin-bottom: 20px;
         }
         .listen-surah-title {
             font-family: 'Amiri', serif;
-            font-size: 2.2rem;
+            font-size: 2rem;
             color: var(--primary);
-            margin-bottom: 6px;
+            margin-bottom: 4px;
             font-weight: 700;
         }
         .listen-reciter-name {
             font-size: 0.85rem;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         .progress-bar {
             width: 100%;
@@ -254,14 +254,14 @@
             outline: none;
             cursor: pointer;
             accent-color: var(--primary);
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
         .player-time-row {
             display: flex;
             justify-content: space-between;
             font-size: 0.75rem;
             color: var(--text-muted);
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         .player-controls-row {
             display: flex;
@@ -273,13 +273,13 @@
             background: var(--primary-light);
             border: 1px solid var(--border-color);
             color: var(--primary);
-            width: 44px; height: 44px;
+            width: 42px; height: 42px;
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer;
         }
-        .control-btn.main { width: 56px; height: 56px; background: var(--primary); color: #fff; font-size: 1.3rem; }
-        .control-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .control-btn.main { width: 52px; height: 52px; background: var(--primary); color: #fff; font-size: 1.2rem; }
+        .control-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
         #quickToolsOverlay {
             position: fixed;
@@ -341,7 +341,7 @@
 
         .range-slider { width: 100%; accent-color: var(--primary); margin-top: 6px; cursor: pointer; }
 
-        /* الشريط السفلي بـ 4 أزرار للصفحات الأربع */
+        /* الشريط السفلي */
         .bottom-nav {
             position: fixed;
             bottom: 0; left: 0; right: 0;
@@ -378,17 +378,22 @@
     </header>
 
     <div class="container">
-        <!-- 1. الصفحة الرئيسية -->
+        <!-- 1. الصفحة الرئيسية الغنية بصورة الكعبة الحقيقية والوقت -->
         <div id="pageHome" class="page-section active-page">
-            <div class="surah-header-card">
-                <div class="sh-title">نور القرآن</div>
-                <div class="sh-info">تطبيقك الإسلامي الشامل • مبارك</div>
-                <div class="sh-illustration"></div>
+            <div class="surah-header-card" style="text-align: right;">
+                <div class="sh-title" style="font-size: 2rem;">نور القرآن 🤎</div>
+                <div class="sh-info">تطبيقك الإسلامي الشامل لقراءة واستماع القرآن الكريم</div>
+                <img src="https://images.unsplash.com/photo-1565552438604-99d25514f4fc?auto=format&fit=crop&w=800&q=80" alt="صورة الكعبة المشرفة" class="kaaba-real-img">
             </div>
             
             <div class="time-display-card">
                 <div class="time-clock" id="liveClock">00:00:00</div>
                 <div class="time-date" id="liveDate">جاري تحديث التاريخ...</div>
+            </div>
+
+            <div class="card-list">
+                <div style="font-weight: 700; color: var(--primary); margin-bottom: 8px;">✨ إضاءة إيمانية</div>
+                <div style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">"اقرأ القرآن فإنه يأتي يوم القيامة شفيعاً لأصحابه." — استمتع بتلاوة هادئة وبتصميم راقٍ ومريح لعينيك.</div>
             </div>
         </div>
 
@@ -397,7 +402,6 @@
             <div class="surah-header-card">
                 <div class="sh-title" id="readerSurahName">الفرقان</div>
                 <div class="sh-info" id="readerSurahInfo">77 آيات • مكة المكرمة</div>
-                <div class="sh-illustration"></div>
             </div>
             
             <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -408,24 +412,12 @@
             <div id="ayahsContainer"></div>
         </div>
 
-        <!-- 3. صفحة الاستماع للقرآن -->
+        <!-- 3. صفحة الاستماع للقرآن (مربع المشغل مرفوع لفوق، وتحته أزرار القارئ واختيار السور بجانب بعضهما أو بنظام منسق) -->
         <div id="pageListen" class="page-section">
-            <div class="card-list" style="margin-bottom: 20px; padding: 14px;">
-                <div style="font-size: 0.85rem; font-weight: 700; color: var(--primary); margin-bottom: 6px;">🎙️ اختيار الشيخ (القارئ)</div>
-                <select id="reciterSelect" class="search-box" style="margin-bottom: 0;" onchange="changeReciter(this.value)">
-                    <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
-                    <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
-                    <option value="https://server8.mp3quran.net/ayyub/">محمد أيوب</option>
-                    <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
-                    <option value="https://server8.mp3quran.net/afs/">مشاري العفاسي</option>
-                    <option value="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
-                    <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
-                    <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
-                </select>
-            </div>
-
+            
+            <!-- مربع مشغل الصوت مرفوع للأعلى -->
             <div class="listen-now-card">
-                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 10px;">Listen Now</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px;">Listen Now</div>
                 <div class="listen-surah-title" id="listenSurahName">الفاتحة</div>
                 <div class="listen-reciter-name" id="listenReciterName">سورة الفاتحة</div>
                 
@@ -450,9 +442,27 @@
                 </div>
             </div>
 
+            <!-- صف عناصر التحكم (اختيار القارئ + قائمة السور المنسدلة المرتبة) جنباً إلى جنب أو تحت بعض بشكل مريح -->
+            <div style="display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px;">
+                <div class="card-list" style="margin-bottom: 0; padding: 12px;">
+                    <div style="font-size: 0.8rem; font-weight: 700; color: var(--primary); margin-bottom: 4px;">🎙️ القارئ الحالي</div>
+                    <select id="reciterSelect" class="search-box" style="margin-bottom: 0;" onchange="changeReciter(this.value)">
+                        <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
+                        <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
+                        <option value="https://server8.mp3quran.net/ayyub/">محمد أيوب</option>
+                        <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
+                        <option value="https://server8.mp3quran.net/afs/">مشاري العفاسي</option>
+                        <option value="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
+                        <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
+                        <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- قائمة السور للاستماع مع صندوق بحث منسدل مرتب لمنع الطول المبالغ فيه -->
             <div class="section-subtitle">اختر السورة للاستماع</div>
-            <input type="text" id="listenSearchInput" class="search-box" placeholder="ابحث عن السورة للاستماع..." oninput="filterListenSurahs()">
-            <div class="card-list" id="listenSurahsList"></div>
+            <input type="text" id="listenSearchInput" class="search-box" placeholder="ابحث أو اختر السورة للاستماع..." oninput="filterListenSurahs()">
+            <div class="card-list" id="listenSurahsList" style="max-height: 350px; overflow-y: auto;"></div>
         </div>
 
         <!-- 4. صفحة الإعدادات -->
@@ -495,7 +505,7 @@
 
     <audio id="audioPlayer" preload="auto"></audio>
 
-    <!-- الشريط السفلي بـ 4 تبويبات للصفحات الأربع -->
+    <!-- الشريط السفلي بـ 4 تبويبات -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchTab('home', event)">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -824,7 +834,7 @@
             if(tabId === 'reader') {
                 document.getElementById('pageReader').classList.add('active-page');
                 if(!document.getElementById('ayahsContainer').innerHTML.trim()) {
-                    loadReaderSurah(1); // تحميل الفاتحة افتراضياً أول مرة
+                    loadReaderSurah(1); 
                 }
             }
             if(tabId === 'listen') document.getElementById('pageListen').classList.add('active-page');
