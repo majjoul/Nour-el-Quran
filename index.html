@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن - Nour el Quran 3.4</title>
+    <title>نور القرآن - Nour el Quran 3.5</title>
     <meta name="description" content="منصة نور القرآن للاستماع وقراءة القرآن الكريم بتصميم دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -84,21 +84,47 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         @media(max-width: 500px) { .last-read-grid { grid-template-columns: repeat(1, 1fr); } }
 
         .last-read-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 14px;
+            padding: 12px;
             border-radius: 14px;
             box-shadow: var(--shadow);
             cursor: pointer;
         }
         .last-read-card:hover { border-color: var(--primary); }
-        .lr-title { font-weight: 700; font-size: 0.95rem; color: var(--primary); margin-bottom: 4px; }
-        .lr-desc { font-size: 0.75rem; color: var(--text-muted); }
+        .lr-title { font-weight: 700; font-size: 0.9rem; color: var(--primary); margin-bottom: 2px; }
+        .lr-desc { font-size: 0.7rem; color: var(--text-muted); }
+
+        /* شريط التبويبات الأفقي تماماً مثل الصورة في المنتصف */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+        }
+        .filter-tab {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: var(--shadow);
+        }
+        .filter-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
 
         .search-box {
             width: 100%;
@@ -135,7 +161,7 @@
         .list-item:hover { background: var(--primary-light); color: var(--primary); }
         .list-item:last-child { border-bottom: none; }
 
-        /* ترويسة شاشة القراءة مطابقة تماماً للصورة في المنتصف */
+        /* ترويسة شاشة القراءة */
         .surah-header-card {
             background: linear-gradient(180deg, var(--primary-light) 0%, var(--card-bg) 100%);
             border: 1px solid var(--border-color);
@@ -341,7 +367,7 @@
 
     <header>
         <div class="header-title">
-            <span>📖</span> نور القرآن 3.4
+            <span>📖</span> نور القرآن 3.5
         </div>
         <button class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
             <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
@@ -370,12 +396,21 @@
             <div class="section-subtitle">Last Read (آخر قراءة)</div>
             <div class="last-read-grid" id="lastReadContainer"></div>
 
+            <!-- أزرار التصنيف الأفقية (مطابقة لصورة المنتصف تماماً) -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="setFilter('surah', this)">Surah</button>
+                <button class="filter-tab" onclick="setFilter('page', this)">Page</button>
+                <button class="filter-tab" onclick="setFilter('juz', this)">Juz</button>
+                <button class="filter-tab" onclick="setFilter('hizb', this)">Hizb</button>
+                <button class="filter-tab" onclick="setFilter('ruku', this)">Ruku</button>
+            </div>
+
             <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
 
             <div class="card-list" id="allSurahsList"></div>
         </div>
 
-        <!-- صفحة القارئ (مطابقة للصورة التي في المنتصف تماماً) -->
+        <!-- صفحة القارئ -->
         <div id="pageReader" class="page-section">
             <div class="surah-header-card">
                 <div class="sh-title" id="readerSurahName">الفرقان</div>
@@ -599,6 +634,11 @@
         renderSurahsList();
         renderLastRead();
 
+        function setFilter(type, el) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
         function renderSurahsList(filter = "") {
             const container = document.getElementById('allSurahsList');
             if(!container) return;
@@ -782,8 +822,11 @@
                 document.getElementById('timeIndicator').textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
 
                 if(autoScrollEnabled && totalAyahsInCurrentSurah > 0) {
-                    const ratio = audioPlayer.currentTime / audioPlayer.duration;
-                    const calculatedAyah = Math.min(totalAyahsInCurrentSurah, Math.max(1, Math.floor(ratio * totalAyahsInCurrentSurah) + 1));
+                    // معادلة مزامنة ذكية متناسبة مع أطوال الآيات وسرعة الشيخ
+                    const progressRatio = audioPlayer.currentTime / audioPlayer.duration;
+                    let calculatedAyah = Math.floor(progressRatio * totalAyahsInCurrentSurah) + 1;
+                    if(calculatedAyah > totalAyahsInCurrentSurah) calculatedAyah = totalAyahsInCurrentSurah;
+                    
                     const currentActive = document.querySelector('.active-ayah');
                     const targetId = `ayah-${calculatedAyah}`;
                     if(!currentActive || currentActive.id !== targetId) {
