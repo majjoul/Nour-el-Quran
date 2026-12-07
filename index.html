@@ -174,7 +174,7 @@
             transition: opacity 0.5s ease-in-out;
         }
 
-        /* بطاقة آية اليوم لملء الفراغ بشكل إيماني فخم */
+        /* بطاقة آية اليوم */
         .verse-of-day-card {
             background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
             border: 1px solid var(--border-color);
@@ -183,16 +183,6 @@
             text-align: center;
             margin-bottom: 20px;
             box-shadow: var(--shadow);
-        }
-        .vod-badge {
-            font-size: 0.75rem;
-            background: var(--primary);
-            color: #fff;
-            padding: 3px 10px;
-            border-radius: 10px;
-            font-weight: 700;
-            display: inline-block;
-            margin-bottom: 12px;
         }
         .vod-text {
             font-family: 'Amiri', serif;
@@ -205,6 +195,34 @@
             font-size: 0.8rem;
             color: var(--text-muted);
             font-weight: 700;
+        }
+
+        /* أزرار التنقل السريع في الصفحة الرئيسية */
+        .quick-nav-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .quick-nav-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            color: var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        .quick-nav-btn:hover {
+            background: var(--primary-light);
+            border-color: var(--primary);
         }
 
         .ayah-box {
@@ -424,11 +442,26 @@
                 <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
             </div>
 
-            <!-- بطاقة آية اليوم لملء الفراغ بشكل إيماني فخم -->
+            <!-- بطاقة آية اليوم -->
             <div class="verse-of-day-card">
-                <div class="vod-badge">✨ آية مباركة</div>
                 <div class="vod-text">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
                 <div class="vod-source">سورة الرعد • الآية 28</div>
+            </div>
+
+            <!-- أزرار التنقل السريع الأربعة -->
+            <div class="quick-nav-grid">
+                <button class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
+                    <span>📖</span> المصحف الشريف
+                </button>
+                <button class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
+                    <span>🎧</span> الاستماع الصوتي
+                </button>
+                <button class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[3])">
+                    <span>⚙️</span> إعدادات المظهر
+                </button>
+                <button class="quick-nav-btn" onclick="shareApp()">
+                    <span>↗️</span> مشاركة التطبيق
+                </button>
             </div>
 
         </div>
