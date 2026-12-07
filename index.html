@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nour el Quran</title>
     <meta name="description" content="منصة نور القرآن للاستماع للقرآن الكريم بأصوات نخبة من القراء بتصميم دافئ وراقي.">
-    <meta name="google-site-verification" content="NayGzNf83VwJIT7VfpUUPZxUe_Cxga26qpfMW4Tu9jA">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -619,7 +618,6 @@
 </head>
 <body data-theme="light">
 
-    <!-- شارة البث مع عداد المستمعين الحقيقي (يظهر للمشرفين فقط عبر Supabase Presence) -->
     <div id="liveConcaveBox">
         <span class="live-dot"></span> 
         <span>LIVE</span> 
@@ -632,7 +630,7 @@
     <header>
         <div class="header-content">
             <h1>نور القرآن</h1>
-            <p>الاستماع للقرآن الكريم - الإصدار 25.0</p>
+            <p>الاستماع للقرآن الكريم - الإصدار 29.0</p>
         </div>
         <div class="header-actions">
             <button class="top-btn" onclick="goToSettingsAndRate()">⭐ التقييم</button>
@@ -765,7 +763,7 @@
 
                     <div id="adminsTab" class="admin-tab-content-pane owner-pane">
                         <span class="owner-badge">مالك التطبيق</span>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد (يجب أن يكون مسجلاً في التطبيق أولاً):</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">إضافة مشرف جديد:</p>
                         <input type="email" id="newAdminEmail" class="broadcast-input" placeholder="بريد المشرف الإلكتروني..." dir="ltr">
                         <select id="newAdminRole" class="search-box">
                             <option value="mod">مشرف (Mod)</option>
@@ -777,11 +775,11 @@
 
                     <div id="scheduleTab" class="admin-tab-content-pane owner-pane">
                         <span class="owner-badge">مالك التطبيق</span>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">حدد وقتاً ليبدأ فيه البث المباشر تلقائياً لجميع المستخدمين:</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">جدولة البث المباشر (جدول متابعة يدوي):</p>
                         <select id="schedReciterSelect" class="search-box"></select>
                         <select id="schedSurahSelect" class="search-box"></select>
                         <input type="datetime-local" id="schedTimeInput" class="broadcast-input" dir="ltr">
-                        <button class="submit-btn" onclick="scheduleBroadcast()" style="margin-bottom: 15px;">📅 جدولة البث الآن</button>
+                        <button class="submit-btn" onclick="scheduleBroadcast()" style="margin-bottom: 15px;">📅 حفظ الموعد في الجدول</button>
                         <div id="scheduledListContainer">جاري تحميل الجدول...</div>
                     </div>
 
@@ -841,14 +839,8 @@
 
                     <div id="updatesTab" class="admin-tab-content-pane">
                         <div class="stat-box" style="line-height: 1.8;">
-                            <h3 style="color: var(--primary); margin-bottom: 8px;">✨ سجل التحديثات والتحسينات المنجزة</h3>
-                            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px;">أبرز التحسينات والتطويرات التي تم تطبيقها على واجهات المنصة:</p>
-                            <ul style="margin-right: 20px; font-size: 0.9rem; display: flex; flex-direction: column; gap: 8px;">
-                                <li>🎨 <strong>تصميم الأزرار الحديث:</strong> تحديث شكل الأزرار بنمط مربع مقعر أنيق يتفاعل مع الوضعين النهاري والليلي.</li>
-                                <li>🧹 <strong>إلغاء القوائم المنسدلة:</strong> إزالة القوائم المنسدلة التقليدية واستبدالها بنظام تبويبات وعروض بطاقات نظيفة ومنظمة.</li>
-                                <li>🌙 <strong>تحسين الثيمات:</strong> دعم احترافي للوضع النهاري والليلي لتجربة استماع مريحة جداً للعين.</li>
-                                <li>📱 <strong>تجربة استخدام سلسة:</strong> تحسين التنقل السريع بين القراء، السور، المفضلة، ومشغل الصوتيات السفلي.</li>
-                            </ul>
+                            <h3 style="color: var(--primary); margin-bottom: 8px;">✨ سجل الإصدارات</h3>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">إصدار مصحح هندسياً لمعالجة حالة السباق (Race conditions)، ضبط الـ readyState والمصدر الجديد، وحماية إحصائيات الاستماع.</p>
                         </div>
                     </div>
 
@@ -900,13 +892,16 @@
         const durationTimeEl = document.getElementById('durationTime');
         const playPauseIcon = document.getElementById('playPauseIcon');
 
+        let isLive = false;
+        let broadcastSeq = 0;
+
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[c]));
 
-        // تطبيع الحروف العربية للبحث الذكي (إزالة الهمزات وتوحيد التاء والهاء)
         function normalizeArabic(text) {
             return String(text || '')
+                .replace(/[\u064B-\u0652]/g, '')
                 .replace(/[إأآا]/g, 'ا')
                 .replace(/ة/g, 'ه')
                 .replace(/ى/g, 'ي')
@@ -918,7 +913,10 @@
             const textSpan = document.getElementById('errorLogText');
             if (box && textSpan) {
                 box.style.display = 'block';
-                textSpan.innerHTML += `<br>> ${esc(errorMsg)}`;
+                let lines = textSpan.innerHTML.split('<br>');
+                if (lines.length > 15) lines = lines.slice(-15);
+                lines.push(`> ${esc(errorMsg)}`);
+                textSpan.innerHTML = lines.join('<br>');
             }
         }
 
@@ -965,15 +963,12 @@
         let currentAdminName = null;
         let currentAdminRole = null;
 
-        // إدارة الثيم مع احترام تفضيل المستخدم المحفوظ محلياً
-        const savedLocalTheme = localStorage.getItem('user_theme');
-        if (savedLocalTheme) {
-            document.body.setAttribute('data-theme', savedLocalTheme);
-        }
+        const getLocalTheme = () => localStorage.getItem('user_theme') || 'light';
+        document.body.setAttribute('data-theme', getLocalTheme());
 
         async function loadRecitersFromDB() {
             try {
-                const { data, error } = await supabaseClient.from('reciters').select('*').order('sort', { ascending: true });
+                const { data } = await supabaseClient.from('reciters').select('*').order('sort', { ascending: true });
                 if (data && data.length > 0) {
                     reciters = data;
                     currentReciter = reciters[0];
@@ -1038,7 +1033,7 @@
             try {
                 const { data: { session } } = await supabaseClient.auth.getSession();
                 if (session) {
-                    const { data: role, error } = await supabaseClient.rpc('my_role');
+                    const { data: role } = await supabaseClient.rpc('my_role');
                     if (role === 'owner' || role === 'mod') {
                         currentAdminName = session.user.email;
                         currentAdminRole = role;
@@ -1085,7 +1080,8 @@
         async function fetchAdminsList() {
             const container = document.getElementById('adminsListContainer');
             if (!container) return;
-            const { data } = await supabaseClient.rpc('admin_list');
+            const { data, error } = await supabaseClient.rpc('admin_list');
+            if (error) { showDebugError(error.message); return; }
             if (!data) return;
             container.innerHTML = data.map(a => `
                 <div class="inbox-card" style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px;">
@@ -1105,7 +1101,7 @@
             const role = document.getElementById('newAdminRole').value;
             if (!email) { alert('أدخل البريد الإلكتروني'); return; }
             const { error } = await supabaseClient.rpc('admin_add', { p_email: email, p_role: role });
-            if (error) { alert('تعذر الإضافة: ' + error.message); return; }
+            if (error) { showDebugError(error.message); alert('تعذر الإضافة: ' + error.message); return; }
             document.getElementById('newAdminEmail').value = '';
             alert('تم الحفظ بنجاح!');
             fetchAdminsList();
@@ -1113,7 +1109,8 @@
 
         async function removeAdmin(email) {
             if (!confirm(`إزالة الصلاحية عن ${email}؟`)) return;
-            await supabaseClient.rpc('admin_remove', { p_email: email });
+            const { error } = await supabaseClient.rpc('admin_remove', { p_email: email });
+            if (error) { showDebugError(error.message); alert(error.message); return; }
             fetchAdminsList();
         }
 
@@ -1122,38 +1119,58 @@
             const surahIndex = parseInt(document.getElementById('schedSurahSelect').value);
             const runAtVal = document.getElementById('schedTimeInput').value;
             if (!runAtVal) { alert('اختر وقت البث'); return; }
-            await supabaseClient.from('broadcast_schedule').insert([{
+            const { error } = await supabaseClient.from('broadcast_schedule').insert([{
                 reciter_id: reciterId, surah_index: surahIndex, run_at: new Date(runAtVal).toISOString(), created_by: currentAdminName
             }]);
-            alert('تمت الجدولة بنجاح');
+            if (error) { showDebugError(error.message); alert('فشلت الجدولة: ' + error.message); return; }
+            alert('تم حفظ الموعد في الجدول');
             fetchScheduledBroadcasts();
         }
 
         async function fetchScheduledBroadcasts() {
             const container = document.getElementById('scheduledListContainer');
             if (!container) return;
-            const { data } = await supabaseClient.from('broadcast_schedule').select('*').order('run_at', { ascending: false }).limit(10);
-            if (!data || data.length === 0) { container.innerHTML = '<div style="font-size:0.85rem; color:var(--text-muted);">لا توجد بثوث مجدولة</div>'; return; }
-            container.innerHTML = data.map(item => `
-                <div class="inbox-card" style="padding:10px; font-size:0.85rem;">
-                    <strong>سورة ${surahNames[item.surah_index]}</strong><br>
-                    <span style="color:var(--text-muted);">${new Date(item.run_at).toLocaleString('ar-SA')}</span>
-                </div>
-            `).join('');
+            const { data, error } = await supabaseClient.from('broadcast_schedule').select('*').order('run_at', { ascending: false }).limit(10);
+            if (error) { showDebugError(error.message); return; }
+            if (!data || data.length === 0) { container.innerHTML = '<div style="font-size:0.85rem; color:var(--text-muted);">لا توجد مواعيد مجدولة</div>'; return; }
+            container.innerHTML = data.map(item => {
+                const recObj = reciters.find(r => r.id === item.reciter_id);
+                const recName = recObj ? recObj.name : 'قارئ غير معروف';
+                const runDate = new Date(item.run_at);
+                return `
+                    <div class="inbox-card" style="padding:10px; font-size:0.85rem;">
+                        <strong>سورة ${esc(surahNames[item.surah_index])}</strong> - <span style="color:var(--primary);">${esc(recName)}</span><br>
+                        <span style="color:var(--text-muted);">${runDate.toLocaleString('ar-SA')}</span>
+                    </div>
+                `;
+            }).join('');
         }
 
         async function fetchPlayStats() {
             const container = document.getElementById('playStatsContainer');
             if (!container) return;
-            const { data } = await supabaseClient.rpc('play_stats', { p_days: 30 });
+            const { data, error } = await supabaseClient.rpc('play_stats', { p_days: 30 });
+            if (error) { showDebugError(error.message); container.innerHTML = '<div class="stat-box">تعذر تحميل الإحصائيات</div>'; return; }
             if (!data) return;
-            container.innerHTML = `<div class="stat-box"><strong>إجمالي مرات الاستماع (30 يوم):</strong> <span style="color:var(--primary); font-size:1.2rem; font-weight:700;">${data.total || 0}</span></div>`;
+            
+            let html = `<div class="stat-box"><strong>إجمالي مرات الاستماع (30 يوم):</strong> <span style="color:var(--primary); font-size:1.2rem; font-weight:700;">${data.total || 0}</span></div>`;
+            const topSurahs = data.top_surahs || data.surahs || [];
+            if (topSurahs.length > 0) {
+                html += `<div class="stat-box"><h4 style="color:var(--primary); margin-bottom:8px;">🏆 السور الأكثر طلباً</h4>`;
+                topSurahs.forEach(s => { 
+                    const countVal = s.count ?? s.c ?? 0;
+                    html += `<div style="font-size:0.85rem; display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid var(--border-color);"><span>سورة ${esc(surahNames[s.surah])}</span><span>${countVal} استماع</span></div>`; 
+                });
+                html += `</div>`;
+            }
+            container.innerHTML = html;
         }
 
         async function fetchAdminLogs() {
             const container = document.getElementById('adminLogsContainer');
             if (!container) return;
-            const { data } = await supabaseClient.from('admin_logs').select('*').order('created_at', { ascending: false }).limit(20);
+            const { data, error } = await supabaseClient.from('admin_logs').select('*').order('created_at', { ascending: false }).limit(20);
+            if (error) { showDebugError(error.message); return; }
             if (!data || data.length === 0) { container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:10px;">لا توجد سجلات</div>'; return; }
             let html = `<table class="logs-table"><thead><tr><th>المشرف</th><th>الوقت</th><th>الإجراء</th></tr></thead><tbody>`;
             data.forEach(log => {
@@ -1186,12 +1203,20 @@
             });
         }
 
+        async function getServerTime() {
+            try {
+                const { data, error } = await supabaseClient.rpc('get_server_time');
+                if (!error && data) return new Date(data).getTime();
+            } catch (e) {}
+            return Date.now();
+        }
+
         async function fetchAppSettings() {
             try {
                 const { data } = await supabaseClient.from('app_settings').select('*');
                 if (data) {
                     data.forEach(item => {
-                        if (item.key === 'global_theme' && !savedLocalTheme) document.body.setAttribute('data-theme', item.value);
+                        if (item.key === 'global_theme' && !localStorage.getItem('user_theme')) document.body.setAttribute('data-theme', item.value);
                         if (item.key === 'primary_color_hex' && item.value) {
                             try {
                                 const parsed = JSON.parse(item.value);
@@ -1202,12 +1227,9 @@
                             try {
                                 const broadcastData = JSON.parse(item.value);
                                 if (broadcastData.active) {
-                                    let offset = broadcastData.currentTime || 0;
-                                    if (broadcastData.startedAt) offset = Math.max(0, (Date.now() - broadcastData.startedAt) / 1000);
-                                    playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, offset, broadcastData.volume || 1);
+                                    handleIncomingBroadcast(broadcastData);
                                 } else {
-                                    audioPlayer.pause();
-                                    document.getElementById('liveConcaveBox').style.display = 'none';
+                                    stopLiveUI();
                                 }
                             } catch(e) {}
                         }
@@ -1217,13 +1239,12 @@
         }
         fetchAppSettings();
 
-        // تفعيل الـ Supabase Realtime Presence الحقيقي لعد المستمعين
         const presenceChannel = supabaseClient.channel('app_settings_live_broadcast_v2');
 
         presenceChannel
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
                 if (payload.new) {
-                    if (payload.new.key === 'global_theme' && !savedLocalTheme) document.body.setAttribute('data-theme', payload.new.value);
+                    if (payload.new.key === 'global_theme' && !localStorage.getItem('user_theme')) document.body.setAttribute('data-theme', payload.new.value);
                     if (payload.new.key === 'primary_color_hex' && payload.new.value) {
                         try {
                             const parsed = JSON.parse(payload.new.value);
@@ -1240,12 +1261,9 @@
                         try {
                             const broadcastData = JSON.parse(payload.new.value);
                             if (broadcastData.active) {
-                                let offset = broadcastData.currentTime || 0;
-                                if (broadcastData.startedAt) offset = Math.max(0, (Date.now() - broadcastData.startedAt) / 1000);
-                                playLiveBroadcastAudio(broadcastData.reciterId, broadcastData.surahIndex, offset, broadcastData.volume || 1);
+                                handleIncomingBroadcast(broadcastData);
                             } else {
-                                audioPlayer.pause();
-                                document.getElementById('liveConcaveBox').style.display = 'none';
+                                stopLiveUI();
                             }
                         } catch(e) {}
                     }
@@ -1264,54 +1282,99 @@
                 }
             });
 
-        function playLiveBroadcastAudio(reciterId, surahIndex, targetTime, vol) {
-            const foundReciter = reciters.find(r => r.id === parseInt(reciterId));
-            if (!foundReciter || surahIndex < 0 || surahIndex >= surahNames.length) return;
+        function stopLiveUI() {
+            isLive = false;
+            audioPlayer.pause();
+            document.getElementById('liveConcaveBox').style.display = 'none';
+        }
 
+        async function handleIncomingBroadcast(broadcastData) {
+            const foundReciter = reciters.find(r => r.id === parseInt(broadcastData.reciterId));
+            if (!foundReciter || broadcastData.surahIndex < 0 || broadcastData.surahIndex >= surahNames.length) return;
+
+            const targetAudioSrc = `${foundReciter.server}${String(broadcastData.surahIndex + 1).padStart(3, '0')}.mp3`;
+            const isSameAudio = (currentReciter && currentReciter.id === foundReciter.id && currentSurahIndex === broadcastData.surahIndex && audioPlayer.src === targetAudioSrc && !audioPlayer.paused);
+
+            if (isSameAudio) {
+                if (broadcastData.volume !== undefined) {
+                    audioPlayer.volume = broadcastData.volume;
+                }
+                return;
+            }
+
+            // زيادة التسلسل بعد فحص isSameAudio لمنع تداخل السباق
+            const currentSeq = ++broadcastSeq;
+
+            isLive = true;
             currentReciter = foundReciter;
-            currentSurahIndex = parseInt(surahIndex);
+            currentSurahIndex = parseInt(broadcastData.surahIndex);
             document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
             document.getElementById('nowPlayingText').textContent = `بث مباشر: سورة ${surahNames[currentSurahIndex]} — ${currentReciter.name}`;
 
-            const targetAudioSrc = `${currentReciter.server}${String(currentSurahIndex + 1).padStart(3, '0')}.mp3`;
             document.getElementById('liveConcaveBox').style.display = 'flex';
-            audioPlayer.volume = vol;
+            if (broadcastData.volume !== undefined) audioPlayer.volume = broadcastData.volume;
 
+            const serverNow = await getServerTime();
+            if (broadcastSeq !== currentSeq) return;
+
+            let targetTime = 0;
+            if (broadcastData.startedAt) {
+                targetTime = Math.max(0, (serverNow - broadcastData.startedAt) / 1000);
+            } else if (broadcastData.currentTime) {
+                targetTime = broadcastData.currentTime;
+            }
+
+            // ضبط المصدر الجديد والتحميل الإلزامي لتفادي مشاكل readyState
             if (audioPlayer.src !== targetAudioSrc) {
                 audioPlayer.src = targetAudioSrc;
+                audioPlayer.load();
             }
-            
-            audioPlayer.play().then(() => {
+
+            const applyTimeAndPlay = () => {
+                if (broadcastSeq !== currentSeq) return;
+                if (audioPlayer.duration && targetTime >= audioPlayer.duration) {
+                    stopLiveUI();
+                    return;
+                }
                 audioPlayer.currentTime = targetTime;
-            }).catch(() => {
-                const unlockAudio = () => {
-                    audioPlayer.play().then(() => {
-                        audioPlayer.currentTime = targetTime;
-                        document.body.removeEventListener('click', unlockAudio);
-                        document.body.removeEventListener('touchstart', unlockAudio);
-                    }).catch(e => {});
-                };
-                document.body.addEventListener('click', unlockAudio);
-                document.body.addEventListener('touchstart', unlockAudio);
-            });
+                audioPlayer.play().catch(() => {
+                    const unlockAudio = () => {
+                        if (broadcastSeq !== currentSeq) return;
+                        audioPlayer.play().then(() => {
+                            audioPlayer.currentTime = targetTime;
+                        }).catch(e => {});
+                    };
+                    document.body.addEventListener('click', unlockAudio, { once: true });
+                    document.body.addEventListener('touchstart', unlockAudio, { once: true });
+                });
+            };
+
+            // التعامل الآمن مع readyState والحدث المضمون loadedmetadata
+            if (audioPlayer.readyState >= 1 && !isNaN(audioPlayer.duration)) {
+                applyTimeAndPlay();
+            } else {
+                audioPlayer.addEventListener('loadedmetadata', applyTimeAndPlay, { once: true });
+            }
         }
 
         async function startGlobalAudioBroadcast() {
             const reciterId = document.getElementById('broadcastReciterSelect').value;
             const surahIndex = document.getElementById('broadcastSurahSelect').value;
+            const sTime = await getServerTime();
             const payloadData = JSON.stringify({ 
-                active: true, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), startedAt: Date.now(), volume: audioPlayer.volume || 1 
+                active: true, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), startedAt: sTime, volume: audioPlayer.volume || 1 
             });
-            await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
+            if (error) { showDebugError(error.message); alert('فشل بدء البث: ' + error.message); return; }
             await logAdminAction(`بدء بث مباشر: سورة ${surahNames[surahIndex]}`);
             alert('تم بدء البث بنجاح! 🔴');
         }
 
         async function stopGlobalAudioBroadcast() {
-            await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: JSON.stringify({ active: false }) });
-            audioPlayer.pause();
-            document.getElementById('liveConcaveBox').style.display = 'none';
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: JSON.stringify({ active: false }) });
+            if (error) { showDebugError(error.message); return; }
+            stopLiveUI();
             await logAdminAction('إيقاف البث الحي');
             alert('تم إيقاف البث.');
         }
@@ -1321,18 +1384,21 @@
             audioPlayer.volume = newVol;
             const { data } = await supabaseClient.from('app_settings').select('value').eq('key', 'global_audio_broadcast').single();
             if (data) {
-                const cur = JSON.parse(data.value);
-                if (cur.active) {
-                    cur.volume = newVol;
-                    await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: JSON.stringify(cur) });
-                }
+                try {
+                    const cur = JSON.parse(data.value);
+                    if (cur.active) {
+                        cur.volume = newVol;
+                        await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: JSON.stringify(cur) });
+                    }
+                } catch(e) {}
             }
         }
 
         async function fetchSuggestionsFromSupabase() {
             const container = document.getElementById('suggestionsInboxList');
             if (!container) return;
-            const { data } = await supabaseClient.from('suggestions').select('*').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('suggestions').select('*').order('created_at', { ascending: false });
+            if (error) { showDebugError(error.message); return; }
             if (!data || data.length === 0) { container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:10px;">لا توجد مقترحات</div>'; return; }
             container.innerHTML = data.map(item => `
                 <div class="inbox-card">
@@ -1343,26 +1409,30 @@
         }
 
         async function deleteSuggestion(id) {
-            await supabaseClient.from('suggestions').delete().eq('id', id);
+            const { error } = await supabaseClient.from('suggestions').delete().eq('id', id);
+            if (error) { showDebugError(error.message); alert(error.message); return; }
             fetchSuggestionsFromSupabase();
         }
 
         async function submitSuggestion() {
             const text = document.getElementById('suggestionText').value.trim();
             if (!text) { alert('اكتب مقترحك'); return; }
-            await supabaseClient.from('suggestions').insert([{ rating: selectedRating, text, is_read: false }]);
+            const { error } = await supabaseClient.from('suggestions').insert([{ rating: selectedRating, text, is_read: false }]);
+            if (error) { alert('تعذر إرسال المقترح: ' + error.message); return; }
             document.getElementById('successMsg').style.display = 'block';
             document.getElementById('suggestionText').value = '';
             setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 4000);
         }
 
         async function setAppPrimaryColor(primaryHex, lightHex) {
-            await supabaseClient.from('app_settings').upsert({ key: 'primary_color_hex', value: JSON.stringify({ primary: primaryHex, light: lightHex }) });
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'primary_color_hex', value: JSON.stringify({ primary: primaryHex, light: lightHex }) });
+            if (error) { showDebugError(error.message); alert(error.message); return; }
             applyCustomColors(primaryHex, lightHex);
         }
 
         async function setGlobalTheme(themeMode) {
-            await supabaseClient.from('app_settings').upsert({ key: 'global_theme', value: themeMode });
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'global_theme', value: themeMode });
+            if (error) { showDebugError(error.message); alert(error.message); return; }
             document.body.setAttribute('data-theme', themeMode);
             localStorage.setItem('user_theme', themeMode);
         }
@@ -1370,7 +1440,8 @@
         async function sendBroadcastMessage() {
             const text = document.getElementById('broadcastText').value.trim();
             if (!text) return;
-            await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: text });
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: text });
+            if (error) { showDebugError(error.message); alert(error.message); return; }
             alert('تم نشر التنبيه');
             document.getElementById('broadcastText').value = '';
         }
@@ -1505,13 +1576,32 @@
         }
 
         function playSurah(index) {
+            if (isLive) {
+                stopLiveUI();
+            }
             currentSurahIndex = index;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[index]}`;
             audioPlayer.src = `${currentReciter.server}${String(index + 1).padStart(3, '0')}.mp3`;
+            audioPlayer.load();
             audioPlayer.play().catch(() => {});
             document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — ${currentReciter.name}`;
             
-            supabaseClient.from('plays').insert([{ surah: index, reciter: currentReciter.id }]).then(({error}) => {});
+            if ('mediaSession' in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: `سورة ${surahNames[index]}`,
+                    artist: currentReciter.name,
+                    album: 'نور القرآن الكريم',
+                    artwork: [{ src: 'https://cdn-icons-png.flaticon.com/512/4358/4358665.png', sizes: '512x512', type: 'image/png' }]
+                });
+                navigator.mediaSession.setActionHandler('play', () => audioPlayer.play());
+                navigator.mediaSession.setActionHandler('pause', () => audioPlayer.pause());
+                navigator.mediaSession.setActionHandler('previoustrack', () => playPreviousSurah());
+                navigator.mediaSession.setActionHandler('nexttrack', () => playNextSurah());
+            }
+
+            supabaseClient.from('plays').insert([{ surah: index, reciter: currentReciter.id }]).then(({ error }) => {
+                if (error) showDebugError(error.message);
+            });
         }
 
         function togglePlayPause() {
@@ -1548,9 +1638,20 @@
         };
 
         audioPlayer.addEventListener('ended', function() {
-            const live = document.getElementById('liveConcaveBox');
-            if (live && live.style.display === 'flex') return;
+            if (isLive) {
+                stopLiveUI();
+                return;
+            }
             playNextSurah();
+        });
+
+        audioPlayer.addEventListener('error', function() {
+            const toast = document.getElementById('errorToast');
+            if (toast) {
+                toast.textContent = 'عذراً، حدث خطأ في تشغيل الملف الصوتي.';
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 4000);
+            }
         });
 
         audioPlayer.addEventListener('play', () => { playPauseIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'; });
