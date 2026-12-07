@@ -624,7 +624,7 @@
 </head>
 <body data-theme="light">
 
-    <!-- شارة البث مع عداد المستمعين الخاص بك -->
+    <!-- شارة البث مع عداد المستمعين الخاص بك (يظهر للمشرفين فقط) -->
     <div id="liveConcaveBox">
         <span class="live-dot"></span> 
         <span>LIVE</span> 
@@ -892,7 +892,7 @@
         <button class="nav-item" onclick="switchPage('settings', event)"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span>عن التطبيق</span></button>
     </nav>
 
-    <audio id="audioPlayer" preload="none"></audio>
+    <audio id="audioPlayer" preload="auto"></audio>
 
     <script>
         const SUPABASE_URL = 'https://fcxztqcmjpqzdqecncxu.supabase.co';
@@ -1004,7 +1004,6 @@
                 if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${currentAdminName}) | رتبتك: ${roleLabel}`;
                 
                 if(navAdminBtn) navAdminBtn.style.display = 'flex';
-                // إظهار عداد المستمعين للمالك/المشرف فقط
                 if(adminListenerBadge) adminListenerBadge.style.display = 'inline-block';
 
                 const isOwner = (currentAdminRole === 'owner');
@@ -1027,7 +1026,6 @@
                 if(panelContent) panelContent.style.display = 'none';
                 
                 if(navAdminBtn) navAdminBtn.style.display = 'none';
-                // إخفاء العداد عن الزوار العاديين
                 if(adminListenerBadge) adminListenerBadge.style.display = 'none';
 
                 ownerOnlyTabs.forEach(tab => { tab.style.display = 'none'; });
@@ -1309,10 +1307,34 @@
         }
         fetchAppSettings();
 
-        // قناة الـ Realtime والـ Presence لعد المستمعين
-        const presenceChannel = supabaseClient.channel('app_settings_live_broadcast_v2');
+        // تتبع الحضور والعداد الحقيقي للمستمعين عبر الجدول الذكي (Heartbeat)
+        const deviceId = Math.random().toString(36).substring(2);
 
-        presenceChannel
+        async function sendHeartbeat() {
+            try {
+                await supabaseClient.from('live_presence').upsert({
+                    id: deviceId,
+                    last_seen: new Date().toISOString()
+                });
+
+                const threshold = new Date(Date.now() - 15000).toISOString();
+                await supabaseClient.from('live_presence').delete().lt('last_seen', threshold);
+
+                const { count, error } = await supabaseClient
+                    .from('live_presence')
+                    .select('*', { count: 'exact', head: true });
+
+                if (!error && count !== null) {
+                    const countEl = document.getElementById('liveListenersCount');
+                    if (countEl) {
+                        countEl.textContent = Math.max(1, count);
+                    }
+                }
+            } catch (e) {}
+        }
+        setInterval(sendHeartbeat, 5000);
+
+        supabaseClient.channel('app_settings_live_broadcast_v2')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
                 if (payload.new) {
                     if (payload.new.key === 'global_theme') document.body.setAttribute('data-theme', payload.new.value);
@@ -1339,23 +1361,8 @@
                         } catch(e) {}
                     }
                 }
-            })
-            .on('presence', { event: 'sync' }, () => {
-                const state = presenceChannel.presenceState();
-                let totalListeners = 0;
-                for (const id in state) {
-                    totalListeners += state[id].length;
-                }
-                const countEl = document.getElementById('liveListenersCount');
-                if (countEl) {
-                    countEl.textContent = Math.max(1, totalListeners);
-                }
-            })
-            .subscribe(async (status, err) => {
+            }).subscribe((status, err) => {
                 if (err) showDebugError("Realtime subscription error: " + JSON.stringify(err));
-                if (status === 'SUBSCRIBED') {
-                    await presenceChannel.track({ online_at: new Date().toISOString() });
-                }
             });
 
         function showBroadcastBanner(text) {
@@ -1365,6 +1372,7 @@
             setTimeout(() => { banner.style.display = 'none'; }, 5000);
         }
 
+        // دالة تشغيل البث المباشر مع تجاوز منع المتصفح للتشغيل التلقائي
         function playLiveBroadcastAudio(reciterId, surahIndex, targetTime, vol) {
             const foundReciter = reciters.find(r => r.id === parseInt(reciterId));
             if (!foundReciter || surahIndex < 0 || surahIndex >= surahNames.length) return;
@@ -1385,19 +1393,20 @@
                 audioPlayer.src = targetAudioSrc;
             }
             
+            // محاولة التشغيل الفوري مع تفعيل مستمع تفاعل لضمان العمل على الجوالات المقيدة
             audioPlayer.play().then(() => {
                 audioPlayer.currentTime = targetTime;
             }).catch(err => {
                 showDebugError("Autoplay blocked: Tap anywhere to enable live audio");
-                const enableAudioOnce = () => {
+                const unlockAudio = () => {
                     audioPlayer.play().then(() => {
                         audioPlayer.currentTime = targetTime;
-                        document.body.removeEventListener('click', enableAudioOnce);
-                        document.body.removeEventListener('touchstart', enableAudioOnce);
+                        document.body.removeEventListener('click', unlockAudio);
+                        document.body.removeEventListener('touchstart', unlockAudio);
                     }).catch(e => {});
                 };
-                document.body.addEventListener('click', enableAudioOnce);
-                document.body.addEventListener('touchstart', enableAudioOnce);
+                document.body.addEventListener('click', unlockAudio);
+                document.body.addEventListener('touchstart', unlockAudio);
             });
         }
 
