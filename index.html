@@ -151,7 +151,7 @@
             color: var(--text-muted);
         }
 
-        /* ستايل بطاقة الأذكار المتحركة بدون العنوان وبدون حشو زائد */
+        /* ستايل بطاقة الأذكار المتحركة */
         .dhikr-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -160,9 +160,6 @@
             text-align: center;
             margin-bottom: 20px;
             box-shadow: var(--shadow);
-            max-width: 500px;
-            margin-left: auto;
-            margin-right: auto;
         }
         .dhikr-text {
             font-family: 'Amiri', serif;
@@ -175,6 +172,39 @@
             line-height: 1.8;
             opacity: 1;
             transition: opacity 0.5s ease-in-out;
+        }
+
+        /* بطاقة آية اليوم لملء الفراغ بشكل إيماني فخم */
+        .verse-of-day-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        .vod-badge {
+            font-size: 0.75rem;
+            background: var(--primary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .vod-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            color: var(--text-main);
+            line-height: 2.2;
+            margin-bottom: 10px;
+        }
+        .vod-source {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 700;
         }
 
         .ayah-box {
@@ -366,7 +396,7 @@
 
     <header>
         <div class="header-title">
-            <span>📖</span> نور القرآن 3.8
+            <span>📖</span> نور القرآن
         </div>
         <div class="header-actions">
             <button class="top-tools-btn" onclick="shareApp()" title="مشاركة التطبيق">
@@ -389,9 +419,16 @@
                 <div class="time-date" id="liveDate">جاري تحديث التاريخ...</div>
             </div>
 
-            <!-- بطاقة الأذكار المتحركة تحت الوقت مباشرة وبدون عنوان -->
+            <!-- بطاقة الأذكار المتحركة تحت الوقت مباشرة -->
             <div class="dhikr-card">
                 <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
+            </div>
+
+            <!-- بطاقة آية اليوم لملء الفراغ بشكل إيماني فخم -->
+            <div class="verse-of-day-card">
+                <div class="vod-badge">✨ آية مباركة</div>
+                <div class="vod-text">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
+                <div class="vod-source">سورة الرعد • الآية 28</div>
             </div>
 
         </div>
