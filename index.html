@@ -54,7 +54,7 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 140px; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 280px; }
 
         header {
             background: var(--card-bg);
@@ -73,6 +73,7 @@
         
         .header-actions { display: flex; gap: 8px; align-items: center; }
 
+        /* تعديل زر المشاركة ليطابق أزرار الشريط السفلي تماماً */
         .top-tools-btn {
             display: flex;
             flex-direction: column;
@@ -289,64 +290,48 @@
 
         .range-slider { width: 100%; accent-color: var(--primary); margin-top: 6px; cursor: pointer; }
 
-        /* مشغل الصوت السفلي الجديد بستايل بطاقة الجوال (Card Player) */
-        .audio-player-card {
+        .audio-player-bar {
             position: fixed;
-            bottom: 16px; left: 16px; right: 16px;
-            max-width: 600px;
-            margin: 0 auto;
+            bottom: 65px; left: 0; right: 0;
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 14px 18px;
-            border-radius: 24px;
+            padding: 12px 16px;
+            border-top: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
             z-index: 999;
-            box-shadow: 0 10px 30px rgba(120, 72, 38, 0.12);
-        }
-
-        .player-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .now-playing-info {
-            font-family: 'Amiri', serif;
-            font-size: 1.1rem;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 4px;
-            appearance: none;
-            background: var(--border-color);
-            border-radius: 2px;
-            outline: none;
-            cursor: pointer;
-            accent-color: var(--primary);
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
         }
 
         .player-controls-row {
             display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 20px;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            appearance: none;
+            background: var(--border-color);
+            border-radius: 3px;
+            outline: none;
+            cursor: pointer;
+            accent-color: var(--primary);
         }
 
         .control-btn {
             background: var(--primary-light);
             border: 1px solid var(--border-color);
             color: var(--primary);
-            width: 40px; height: 40px;
+            width: 38px; height: 38px;
             border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer;
         }
-        .control-btn.main { width: 48px; height: 48px; background: var(--primary); color: #fff; font-size: 1.1rem; }
+        .control-btn.main { width: 44px; height: 44px; background: var(--primary); color: #fff; }
         .control-btn svg { width: 18px; height: 18px; fill: currentColor; }
 
         .auto-scroll-toggle {
@@ -365,19 +350,23 @@
             border-color: var(--primary);
         }
 
-        /* الشريط السفلي للتنقل البسيط */
         .bottom-nav {
             position: fixed;
             bottom: 0; left: 0; right: 0;
-            height: 60px;
+            height: 65px;
             background: var(--card-bg);
             border-top: 1px solid var(--border-color);
             display: flex;
             align-items: center;
             justify-content: space-around;
-            z-index: 990;
-            display: none; /* تم إخفاؤه ليبقى التركيز كاملاً على بطاقة المشغل مثل صورة الجوال */
+            z-index: 1000;
         }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.7rem; gap: 3px; flex: 1;
+        }
+        .nav-item.active { color: var(--primary); font-weight: 700; }
+        .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
     </style>
 </head>
 <body data-theme="light">
@@ -387,6 +376,7 @@
             <span>📖</span> نور القرآن 3.8
         </div>
         <div class="header-actions">
+            <!-- زر المشاركة بتصميم يطابق أزرار الشريط السفلي -->
             <button class="top-tools-btn" onclick="shareApp()" title="مشاركة التطبيق">
                 <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
             </button>
@@ -416,6 +406,14 @@
 
             <div class="section-subtitle">Last Read (آخر قراءة)</div>
             <div class="last-read-grid" id="lastReadContainer"></div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="setFilter('surah', this)">Surah</button>
+                <button class="filter-tab" onclick="setFilter('page', this)">Page</button>
+                <button class="filter-tab" onclick="setFilter('juz', this)">Juz</button>
+                <button class="filter-tab" onclick="setFilter('hizb', this)">Hizb</button>
+                <button class="filter-tab" onclick="setFilter('ruku', this)">Ruku</button>
+            </div>
 
             <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
 
@@ -473,13 +471,13 @@
         </div>
     </div>
 
-    <!-- بطاقة مشغل الصوت العائمة بتصميم الجوال الفخم -->
-    <div class="audio-player-card">
-        <div class="player-top-row">
-            <span class="now-playing-info" id="nowPlayingBar">سورة الفاتحة</span>
+    <!-- مشغل الصوت السفلي الاحترافي -->
+    <div class="audio-player-bar">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; color:var(--primary); font-weight:700;">
+            <span id="nowPlayingBar">اختر سورة للاستماع</span>
             <div style="display:flex; align-items:center; gap:8px;">
-                <button class="auto-scroll-toggle" id="autoScrollBtn" onclick="toggleAutoScroll()">التمرير التلقائي</button>
-                <span id="timeIndicator" style="font-size: 0.75rem; color: var(--text-muted);">00:00</span>
+                <button class="auto-scroll-toggle" id="autoScrollBtn" onclick="toggleAutoScroll()">التمرير التلقائي: معطل</button>
+                <span id="timeIndicator">00:00 / 00:00</span>
             </div>
         </div>
         <input type="range" id="audioProgress" class="progress-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
@@ -498,6 +496,22 @@
         </div>
     </div>
     <audio id="audioPlayer" preload="auto"></audio>
+
+    <!-- التنقل السفلي -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchTab('home', event)">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            <span>الرئيسية</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('reader', event)">
+            <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            <span>المصحف</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('settings', event)">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+            <span>الإعدادات</span>
+        </button>
+    </nav>
 
     <script>
         const surahsData = [
@@ -640,6 +654,11 @@
             else navigator.clipboard?.writeText(d.url).then(() => alert('تم نسخ الرابط!'));
         }
 
+        function setFilter(type, el) {
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
         function renderSurahsList(filter = "") {
             const container = document.getElementById('allSurahsList');
             if(!container) return;
@@ -702,10 +721,7 @@
             const container = document.getElementById('ayahsContainer');
             container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحليل الآيات والتحميل...</div>';
             
-            // الانتقال لصفحة القارئ تلقائياً عند الضغط على أي سورة
-            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
-            document.getElementById('pageReader').classList.add('active-page');
-            window.scrollTo({top:0, behavior:'smooth'});
+            switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
 
             try {
                 const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/editions/quran-simple,en.sahih`);
@@ -754,7 +770,7 @@
             const paddedId = String(surahId).padStart(3, '0');
             audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
             currentPlayingSurahId = surahId;
-            document.getElementById('nowPlayingBar').textContent = `سورة ${surahName}`;
+            document.getElementById('nowPlayingBar').textContent = `جاهز للاستماع: سورة ${surahName}`;
             document.getElementById('playBtn').textContent = '▶';
         }
 
@@ -810,10 +826,10 @@
             const btn = document.getElementById('autoScrollBtn');
             if(autoScrollEnabled) {
                 btn.classList.add('active');
-                btn.textContent = 'التمرير: مفعل';
+                btn.textContent = 'التمرير التلقائي: مفعل';
             } else {
                 btn.classList.remove('active');
-                btn.textContent = 'التمرير: معطل';
+                btn.textContent = 'التمرير التلقائي: معطل';
             }
         }
 
@@ -821,7 +837,7 @@
             if(audioPlayer.duration) {
                 const progress = (audioPlayer.currentTime / audioPlayer.duration) * 100;
                 document.getElementById('audioProgress').value = progress;
-                document.getElementById('timeIndicator').textContent = formatTime(audioPlayer.currentTime);
+                document.getElementById('timeIndicator').textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
 
                 if(autoScrollEnabled && currentAyahLengths.length > 0) {
                     const currentTime = audioPlayer.currentTime;
@@ -856,6 +872,18 @@
             const m = Math.floor(secs / 60);
             const s = Math.floor(secs % 60);
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+            
+            if(tabId === 'home') document.getElementById('pageHome').classList.add('active-page');
+            if(tabId === 'reader') document.getElementById('pageReader').classList.add('active-page');
+            if(tabId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
+            
+            if(el) el.classList.add('active');
+            window.scrollTo({top:0, behavior:'smooth'});
         }
 
         function toggleQuickTools(show) {
@@ -895,4 +923,4 @@
         }
     </script>
 </body>
-</html>
+    </html>
