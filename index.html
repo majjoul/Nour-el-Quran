@@ -312,45 +312,41 @@
             text-align: center;
         }
 
-        .admin-tabs-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-        @media(max-width: 600px) {
-            .admin-tabs-grid { grid-template-columns: repeat(3, 1fr); }
-        }
-
-        .admin-tab-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 12px 6px;
-            border-radius: 14px;
-            min-height: 64px;
+        /* تنسيق أزرار التبويب الجديدة على نمط Quick Tools Pills */
+        .admin-tabs-container {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            cursor: pointer;
-            outline: none;
-            box-shadow: none;
-            transition: all 0.2s ease;
-            font-size: 1.3rem;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            scrollbar-width: none;
         }
-        .admin-tab-btn span {
-            font-size: 0.7rem;
-            font-weight: 700;
+        .admin-tabs-container::-webkit-scrollbar { display: none; }
+
+        .admin-tab-pill {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
             color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            outline: none;
+            box-shadow: var(--shadow);
+            transition: all 0.2s ease;
         }
-        .admin-tab-btn:hover { border-color: var(--primary); background: var(--card-bg); }
-        .admin-tab-btn.active-tab {
+        .admin-tab-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .admin-tab-pill.active-tab {
             background: var(--primary);
             border-color: var(--primary);
-            box-shadow: 0 6px 14px -4px var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(120, 72, 38, 0.2);
         }
-        .admin-tab-btn.active-tab span { color: #fff; }
 
         .admin-tab-content-pane {
             display: none;
@@ -630,7 +626,7 @@
     <header>
         <div class="header-content">
             <h1>نور القرآن</h1>
-            <p>الاستماع للقرآن الكريم - الإصدار 29.0</p>
+            <p>الاستماع للقرآن الكريم - الإصدار 30.0</p>
         </div>
         <div class="header-actions">
             <button class="top-btn" onclick="goToSettingsAndRate()">⭐ التقييم</button>
@@ -747,18 +743,19 @@
                 <div class="admin-panel-content" id="adminPanelContent" style="display:none;">
                     <div id="welcomeAdminMsg" style="background: var(--primary-light); color: var(--primary); padding: 10px; border-radius: 10px; font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;"></div>
 
-                    <div class="admin-tabs-grid" id="adminTabsGrid">
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('adminsTab', this)">🛡️<span>المشرفين</span></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('scheduleTab', this)">⏰<span>الجدولة</span></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('themeTab', this)">🌙<span>الوضع</span></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('liveTab', this)">🎙️<span>البث الحي</span></button>
-                        <button class="admin-tab-btn owner-only-tab" onclick="switchAdminTab('colorsTab', this)">🎨<span>الألوان</span></button>
+                    <!-- أزرار الإدارة الجديدة بطراز Quick Tools Pills (أفقية قابلة للتمرير بسلاسة) -->
+                    <div class="admin-tabs-container" id="adminTabsGrid">
+                        <button class="admin-tab-pill owner-only-tab" onclick="switchAdminTab('adminsTab', this)">🛡️ المشرفين</button>
+                        <button class="admin-tab-pill owner-only-tab" onclick="switchAdminTab('scheduleTab', this)">⏰ الجدولة</button>
+                        <button class="admin-tab-pill owner-only-tab" onclick="switchAdminTab('themeTab', this)">🌙 الوضع</button>
+                        <button class="admin-tab-pill owner-only-tab" onclick="switchAdminTab('liveTab', this)">🎙️ البث الحي</button>
+                        <button class="admin-tab-pill owner-only-tab" onclick="switchAdminTab('colorsTab', this)">🎨 الألوان</button>
                         
-                        <button class="admin-tab-btn active-tab" onclick="switchAdminTab('statsTab', this)">📊<span>الإحصائيات</span></button>
-                        <button class="admin-tab-btn" onclick="switchAdminTab('broadcastTab', this)">📢<span>التنبيهات</span></button>
-                        <button class="admin-tab-btn" onclick="switchAdminTab('inboxTab', this)">📥<span>المقترحات</span></button>
-                        <button class="admin-tab-btn" onclick="switchAdminTab('logsTab', this)">📋<span>السجلات</span></button>
-                        <button class="admin-tab-btn" onclick="switchAdminTab('updatesTab', this)">🚀<span>التحديثات</span></button>
+                        <button class="admin-tab-pill active-tab" onclick="switchAdminTab('statsTab', this)">📊 الإحصائيات</button>
+                        <button class="admin-tab-pill" onclick="switchAdminTab('broadcastTab', this)">📢 التنبيهات</button>
+                        <button class="admin-tab-pill" onclick="switchAdminTab('inboxTab', this)">📥 المقترحات</button>
+                        <button class="admin-tab-pill" onclick="switchAdminTab('logsTab', this)">📋 السجلات</button>
+                        <button class="admin-tab-pill" onclick="switchAdminTab('updatesTab', this)">🚀 التحديثات</button>
                     </div>
 
                     <div id="adminsTab" class="admin-tab-content-pane owner-pane">
@@ -840,7 +837,7 @@
                     <div id="updatesTab" class="admin-tab-content-pane">
                         <div class="stat-box" style="line-height: 1.8;">
                             <h3 style="color: var(--primary); margin-bottom: 8px;">✨ سجل الإصدارات</h3>
-                            <p style="font-size: 0.9rem; color: var(--text-muted);">إصدار مصحح هندسياً لمعالجة حالة السباق (Race conditions)، ضبط الـ readyState والمصدر الجديد، وحماية إحصائيات الاستماع.</p>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">تحديث واجهة لوحة الإدارة لتتوافق كلياً مع أسلوب الـ Quick Tools Pills العصرية والناعمة.</p>
                         </div>
                     </div>
 
@@ -981,7 +978,7 @@
 
         function switchAdminTab(tabId, btnElement) {
             document.querySelectorAll('.admin-tab-content-pane').forEach(pane => pane.classList.remove('active-pane'));
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active-tab'));
+            document.querySelectorAll('.admin-tab-pill').forEach(btn => btn.classList.remove('active-tab'));
             const targetPane = document.getElementById(tabId);
             if (targetPane) targetPane.classList.add('active-pane');
             if (btnElement) btnElement.classList.add('active-tab');
@@ -1302,7 +1299,6 @@
                 return;
             }
 
-            // زيادة التسلسل بعد فحص isSameAudio لمنع تداخل السباق
             const currentSeq = ++broadcastSeq;
 
             isLive = true;
@@ -1325,7 +1321,6 @@
                 targetTime = broadcastData.currentTime;
             }
 
-            // ضبط المصدر الجديد والتحميل الإلزامي لتفادي مشاكل readyState
             if (audioPlayer.src !== targetAudioSrc) {
                 audioPlayer.src = targetAudioSrc;
                 audioPlayer.load();
@@ -1350,7 +1345,6 @@
                 });
             };
 
-            // التعامل الآمن مع readyState والحدث المضمون loadedmetadata
             if (audioPlayer.readyState >= 1 && !isNaN(audioPlayer.duration)) {
                 applyTimeAndPlay();
             } else {
