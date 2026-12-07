@@ -913,6 +913,7 @@
             if (box && textSpan) {
                 box.style.display = 'block';
                 textSpan.innerHTML += `<br>> ${esc(errorMsg)}`;
+                console.error("DEBUG CAPTURED:", errorMsg);
             }
         }
 
@@ -1301,7 +1302,8 @@
         }
         fetchAppSettings();
 
-        supabaseClient.channel('public:app_settings')
+        // استخدام اسم قناة فريد ومتجدد لضمان الاتصال السليم بـ Realtime
+        supabaseClient.channel('app_settings_live_broadcast_v2')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
                 if (payload.new) {
                     if (payload.new.key === 'global_theme') document.body.setAttribute('data-theme', payload.new.value);
