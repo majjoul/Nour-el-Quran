@@ -1332,19 +1332,45 @@
         async function startGlobalAudioBroadcast() {
             const reciterId = document.getElementById('broadcastReciterSelect').value;
             const surahIndex = document.getElementById('broadcastSurahSelect').value;
-            const payloadData = JSON.stringify({ active: true, reciterId: parseInt(reciterId), surahIndex: parseInt(surahIndex), startedAt: Date.now(), volume: audioPlayer.volume || 1 });
+            const payloadData = JSON.stringify({ 
+                active: true, 
+                reciterId: parseInt(reciterId), 
+                surahIndex: parseInt(surahIndex), 
+                startedAt: Date.now(), 
+                volume: audioPlayer.volume || 1 
+            });
 
             try {
-                await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
+                const { error } = await supabaseClient
+                    .from('app_settings')
+                    .upsert({ key: 'global_audio_broadcast', value: payloadData });
+
+                if (error) {
+                    console.error("Supabase Broadcast Error:", error);
+                    alert('تعذر بدء البث بسبب خطأ في الصلاحيات: ' + error.message);
+                    return;
+                }
+
                 await logAdminAction(`بدء بث مباشر: سورة ${surahNames[surahIndex]}`);
                 alert('تم بدء البث المباشر للجميع بنجاح! 🔴');
-            } catch (e) { alert('تعذر بدء البث.'); }
+            } catch (e) {
+                console.error("Catch Error:", e);
+                alert('تعذر بدء البث، تحقق من الاتصال.');
+            }
         }
 
         async function stopGlobalAudioBroadcast() {
             const payloadData = JSON.stringify({ active: false });
             try {
-                await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: payloadData });
+                const { error } = await supabaseClient
+                    .from('app_settings')
+                    .upsert({ key: 'global_audio_broadcast', value: payloadData });
+
+                if (error) {
+                    alert('تعذر إيقاف البث: ' + error.message);
+                    return;
+                }
+
                 audioPlayer.pause();
                 document.getElementById('liveConcaveBox').style.display = 'none';
                 await logAdminAction('إيقاف البث الحي');
@@ -1357,6 +1383,7 @@
             audioPlayer.volume = newVol;
             try {
                 const { data } = await supabaseClient.from('app_settings').select('value').eq('key', 'global_audio_broadcast').single();
+                if (!data) return;
                 const cur = JSON.parse(data.value);
                 if (!cur.active) return;
                 cur.volume = newVol;
