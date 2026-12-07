@@ -624,8 +624,11 @@
 </head>
 <body data-theme="light">
 
+    <!-- شارة البث مع عداد المستمعين الخاص بك -->
     <div id="liveConcaveBox">
-        <span class="live-dot"></span> LIVE
+        <span class="live-dot"></span> 
+        <span>LIVE</span> 
+        <span style="background: rgba(0,0,0,0.25); padding: 1px 6px; border-radius: 10px; font-size: 0.7rem; display: none;" id="adminListenerBadge">👥 <span id="liveListenersCount">1</span></span>
     </div>
 
     <div id="adminBroadcastBanner"></div>
@@ -990,6 +993,7 @@
             const welcomeMsg = document.getElementById('welcomeAdminMsg');
             const ownerOnlyTabs = document.querySelectorAll('.owner-only-tab');
             const navAdminBtn = document.getElementById('navAdminBtn');
+            const adminListenerBadge = document.getElementById('adminListenerBadge');
 
             if (currentAdminName) {
                 const roleLabel = currentAdminRole === 'owner' ? 'مالك التطبيق (Owner 👑)' : 'مشرف (Mod 🛡️)';
@@ -1000,6 +1004,8 @@
                 if(welcomeMsg) welcomeMsg.textContent = `مرحباً بك يا (${currentAdminName}) | رتبتك: ${roleLabel}`;
                 
                 if(navAdminBtn) navAdminBtn.style.display = 'flex';
+                // إظهار عداد المستمعين للمالك/المشرف فقط
+                if(adminListenerBadge) adminListenerBadge.style.display = 'inline-block';
 
                 const isOwner = (currentAdminRole === 'owner');
                 ownerOnlyTabs.forEach(tab => {
@@ -1021,6 +1027,8 @@
                 if(panelContent) panelContent.style.display = 'none';
                 
                 if(navAdminBtn) navAdminBtn.style.display = 'none';
+                // إخفاء العداد عن الزوار العاديين
+                if(adminListenerBadge) adminListenerBadge.style.display = 'none';
 
                 ownerOnlyTabs.forEach(tab => { tab.style.display = 'none'; });
             }
@@ -1301,7 +1309,10 @@
         }
         fetchAppSettings();
 
-        supabaseClient.channel('app_settings_live_broadcast_v2')
+        // قناة الـ Realtime والـ Presence لعد المستمعين
+        const presenceChannel = supabaseClient.channel('app_settings_live_broadcast_v2');
+
+        presenceChannel
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
                 if (payload.new) {
                     if (payload.new.key === 'global_theme') document.body.setAttribute('data-theme', payload.new.value);
@@ -1328,8 +1339,23 @@
                         } catch(e) {}
                     }
                 }
-            }).subscribe((status, err) => {
+            })
+            .on('presence', { event: 'sync' }, () => {
+                const state = presenceChannel.presenceState();
+                let totalListeners = 0;
+                for (const id in state) {
+                    totalListeners += state[id].length;
+                }
+                const countEl = document.getElementById('liveListenersCount');
+                if (countEl) {
+                    countEl.textContent = Math.max(1, totalListeners);
+                }
+            })
+            .subscribe(async (status, err) => {
                 if (err) showDebugError("Realtime subscription error: " + JSON.stringify(err));
+                if (status === 'SUBSCRIBED') {
+                    await presenceChannel.track({ online_at: new Date().toISOString() });
+                }
             });
 
         function showBroadcastBanner(text) {
@@ -1359,7 +1385,6 @@
                 audioPlayer.src = targetAudioSrc;
             }
             
-            // حل إشكالية منع المتصفح للصوت التلقائي
             audioPlayer.play().then(() => {
                 audioPlayer.currentTime = targetTime;
             }).catch(err => {
@@ -1729,7 +1754,7 @@
         }
 
         function formatTime(seconds) {
-            const m = Math.floor(seconds / 60), s = Math.floor(seconds% 60);
+            const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
