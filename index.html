@@ -737,7 +737,6 @@
             <div class="card-list">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
                 
-                <!-- صندوق عرض الأخطاء المباشر على الشاشة -->
                 <div id="adminErrorLogBox" style="background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; padding: 12px; border-radius: 10px; margin-bottom: 15px; font-size: 0.85rem; display: none; direction: ltr; text-align: left; max-height: 150px; overflow-y: auto;">
                     <strong>Debug Errors:</strong><br><span id="errorLogText"></span>
                 </div>
@@ -1302,7 +1301,6 @@
         }
         fetchAppSettings();
 
-        // استخدام اسم قناة فريد ومتجدد لضمان الاتصال السليم بـ Realtime
         supabaseClient.channel('app_settings_live_broadcast_v2')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'app_settings' }, payload => {
                 if (payload.new) {
@@ -1349,6 +1347,7 @@
             currentSurahIndex = parseInt(surahIndex);
             document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
             document.getElementById('currentSurahDisplay').textContent = `سورة ${surahNames[currentSurahIndex]}`;
+            document.getElementById('nowPlayingText').textContent = `بث مباشر: سورة ${surahNames[currentSurahIndex]} — ${currentReciter.name}`;
 
             const formattedNumber = String(currentSurahIndex + 1).padStart(3, '0');
             const targetAudioSrc = `${currentReciter.server}${formattedNumber}.mp3`;
@@ -1356,16 +1355,25 @@
             document.getElementById('liveConcaveBox').style.display = 'flex';
             audioPlayer.volume = vol;
 
-            if (audioPlayer.src !== targetAudioSrc) audioPlayer.src = targetAudioSrc;
+            if (audioPlayer.src !== targetAudioSrc) {
+                audioPlayer.src = targetAudioSrc;
+            }
             
-            const seek = () => { 
-                audioPlayer.currentTime = targetTime; 
-                audioPlayer.play().catch(err => {
-                    showDebugError("Autoplay / Audio play error: " + err.message);
-                }); 
-            };
-            if (audioPlayer.readyState >= 1) seek();
-            else audioPlayer.addEventListener('loadedmetadata', seek, { once: true });
+            // حل إشكالية منع المتصفح للصوت التلقائي
+            audioPlayer.play().then(() => {
+                audioPlayer.currentTime = targetTime;
+            }).catch(err => {
+                showDebugError("Autoplay blocked: Tap anywhere to enable live audio");
+                const enableAudioOnce = () => {
+                    audioPlayer.play().then(() => {
+                        audioPlayer.currentTime = targetTime;
+                        document.body.removeEventListener('click', enableAudioOnce);
+                        document.body.removeEventListener('touchstart', enableAudioOnce);
+                    }).catch(e => {});
+                };
+                document.body.addEventListener('click', enableAudioOnce);
+                document.body.addEventListener('touchstart', enableAudioOnce);
+            });
         }
 
         async function startGlobalAudioBroadcast() {
@@ -1721,7 +1729,7 @@
         }
 
         function formatTime(seconds) {
-            const m = Math.floor(seconds / 60), s = Math.floor(seconds % 60);
+            const m = Math.floor(seconds / 60), s = Math.floor(seconds% 60);
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
