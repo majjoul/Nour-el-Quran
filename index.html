@@ -116,7 +116,6 @@
         .lr-title { font-weight: 700; font-size: 0.9rem; color: var(--primary); margin-bottom: 2px; }
         .lr-desc { font-size: 0.7rem; color: var(--text-muted); }
 
-        /* إخفاء التبويبات المؤقتة لحين اكتمالها */
         .filter-tabs { display: none; }
 
         .search-box {
@@ -639,7 +638,6 @@
         renderSurahsList();
         renderLastRead();
 
-        // PWA Service Worker Registration
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
         }
@@ -838,23 +836,21 @@
                 if(autoScrollEnabled && currentAyahLengths.length > 0) {
                     const currentTime = audioPlayer.currentTime;
                     const totalDuration = audioPlayer.duration;
-                    
                     const totalWords = currentAyahLengths.reduce((sum, len) => sum + len, 0);
-                    const avgTimePerWord = totalDuration / totalWords;
-
+                    
                     let accumulatedTime = 0;
                     let targetAyahNum = 1;
 
                     for(let i = 0; i < currentAyahLengths.length; i++) {
-                        const ayahTime = currentAyahLengths[i] * avgTimePerWord;
-                        if(currentTime >= accumulatedTime && currentTime <= accumulatedTime + ayahTime) {
+                        const ayahWeightTime = (currentAyahLengths[i] / totalWords) * totalDuration;
+                        if(currentTime >= accumulatedTime && currentTime < accumulatedTime + ayahWeightTime) {
                             targetAyahNum = i + 1;
                             break;
                         }
-                        if(currentTime > accumulatedTime + ayahTime && i === currentAyahLengths.length - 1) {
+                        if(i === currentAyahLengths.length - 1) {
                             targetAyahNum = currentAyahLengths.length;
                         }
-                        accumulatedTime += ayahTime;
+                        accumulatedTime += ayahWeightTime;
                     }
 
                     const currentActive = document.querySelector('.active-ayah');
