@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نور القرآن - Nour el Quran 3.1</title>
+    <title>نور القرآن - Nour el Quran 3.2</title>
     <meta name="description" content="منصة نور القرآن للاستماع وقراءة القرآن الكريم بتصميم دافئ وراقي.">
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/4358/4358665.png">
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -86,47 +86,19 @@
             gap: 10px;
             margin-bottom: 20px;
         }
-        @media(max-width: 500px) { .last-read-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media(max-width: 500px) { .last-read-grid { grid-template-columns: repeat(1, 1fr); } }
 
         .last-read-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            padding: 12px;
+            padding: 14px;
             border-radius: 14px;
             box-shadow: var(--shadow);
             cursor: pointer;
         }
         .last-read-card:hover { border-color: var(--primary); }
-        .lr-title { font-weight: 700; font-size: 0.95rem; color: var(--primary); margin-bottom: 2px; }
+        .lr-title { font-weight: 700; font-size: 0.95rem; color: var(--primary); margin-bottom: 4px; }
         .lr-desc { font-size: 0.75rem; color: var(--text-muted); }
-
-        .pills-container {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 20px;
-            scrollbar-width: none;
-        }
-        .pills-container::-webkit-scrollbar { display: none; }
-
-        .pill-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            box-shadow: var(--shadow);
-        }
-        .pill-btn.active, .pill-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: #fff;
-        }
 
         .search-box {
             width: 100%;
@@ -337,7 +309,7 @@
 
     <header>
         <div class="header-title">
-            <span>📖</span> نور القرآن 3.1
+            <span>📖</span> نور القرآن 3.2
         </div>
         <button class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
             <svg style="width:18px; height:18px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
@@ -365,15 +337,7 @@
 
             <div class="section-subtitle">Last Read (آخر قراءة)</div>
             <div class="last-read-grid" id="lastReadContainer">
-                <!-- تُعبأ ديناميكياً من التخزين المحلي -->
-            </div>
-
-            <div class="pills-container">
-                <button class="pill-btn active">Surah</button>
-                <button class="pill-btn">Page</button>
-                <button class="pill-btn">Juz</button>
-                <button class="pill-btn">Hizb</button>
-                <button class="pill-btn">Ruku</button>
+                <!-- تُعبأ ديناميكياً من التخزين المحلي أو تظهر رسالة خلو السجل -->
             </div>
 
             <input type="text" id="searchInput" class="search-box" placeholder="ابحث عن اسم السورة..." oninput="filterSurahs()">
@@ -584,7 +548,6 @@
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/afs/";
         let currentPlayingSurahId = null;
 
-        // تهيئة الإعدادات المحفوظة
         document.getElementById('reciterSelect').value = selectedReciterServer;
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -613,30 +576,37 @@
         function renderLastRead() {
             const container = document.getElementById('lastReadContainer');
             if(!container) return;
-            let history = JSON.parse(localStorage.getItem('quran_history') || '[{"id":2,"name":"Al-Baqarah"},{"id":18,"name":"Al-Kahf"},{"id":36,"name":"Ya-Sin"}]');
+            let history = JSON.parse(localStorage.getItem('quran_history') || '[]');
             
+            if(history.length === 0) {
+                container.innerHTML = `<div style="grid-column: span 3; padding: 15px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">لم تبدأ القراءة بعد، اختر سورة لبدء القراءة</div>`;
+                return;
+            }
+
             container.innerHTML = history.slice(0, 3).map(item => `
                 <div class="last-read-card" onclick="openSurah(${item.id})">
-                    <div class="lr-title">${item.name}</div>
-                    <div class="lr-desc">السورة رقم ${item.id}</div>
+                    <div class="lr-title">سورة ${item.name}</div>
+                    <div class="lr-desc">الآية رقم ${item.ayah || 1}</div>
                 </div>
             `).join('');
         }
 
-        function saveToHistory(surah) {
+        function saveToHistory(surahId, ayahNum = 1) {
+            const surah = surahsData.find(s => s.id === surahId);
+            if(!surah) return;
             let history = JSON.parse(localStorage.getItem('quran_history') || '[]');
-            history = history.filter(item => item.id !== surah.id);
-            history.unshift({id: surah.id, name: surah.en});
-            if(history.length > 5) history.pop();
+            history = history.filter(item => item.id !== surahId);
+            history.unshift({id: surahId, name: surah.name, ayah: ayahNum});
+            if(history.length > 3) history.pop();
             localStorage.setItem('quran_history', JSON.stringify(history));
             renderLastRead();
         }
 
-        async function openSurah(surahId) {
+        async function openSurah(surahId, targetAyah = 1) {
             const surah = surahsData.find(s => s.id === surahId);
             if(!surah) return;
 
-            saveToHistory(surah);
+            saveToHistory(surahId, targetAyah);
 
             document.getElementById('readerSurahName').textContent = `سورة ${surah.name}`;
             document.getElementById('readerSurahInfo').textContent = `${surah.type} • ${surah.verses} آيات`;
@@ -654,17 +624,27 @@
             switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
 
             try {
+                // جلب الآيات العربية بشكل أساسي ومستقل لضمان عدم تعطل القراءة
                 const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}`);
                 const data = await res.json();
-                const englishRes = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/en.sahih`);
-                const englishData = await englishRes.json();
+
+                // محاولة جلب الترجمة الإنجليزية بشكل مستقل وآمن
+                let enAyahs = [];
+                try {
+                    const englishRes = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/en.sahih`);
+                    const englishData = await englishRes.json();
+                    if(englishData.code === 200) {
+                        enAyahs = englishData.data.ayahs;
+                    }
+                } catch(err) {
+                    console.log("Translation load failed, showing Arabic text only.");
+                }
 
                 if(data.code === 200) {
                     const ayahs = data.data.ayahs;
-                    const enAyahs = englishData.data ? englishData.data.ayahs : [];
                     
                     container.innerHTML = ayahs.map((ayah, idx) => `
-                        <div class="ayah-box">
+                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}" onclick="saveToHistory(${surahId}, ${ayah.numberInSurah})">
                             <div class="ayah-number-badge">الآية ${ayah.numberInSurah}</div>
                             <div class="ayah-text arabic-text">${ayah.text}</div>
                             <div class="ayah-translation trans-text">${enAyahs[idx] ? enAyahs[idx].text : ''}</div>
@@ -689,12 +669,23 @@
         function togglePlayPause() {
             if(audioPlayer.paused) {
                 audioPlayer.play().catch(e => alert('اضغط لتأكيد تشغيل الصوت'));
-                document.getElementById('playBtn').textContent = '❚❚';
             } else {
                 audioPlayer.pause();
-                document.getElementById('playBtn').textContent = '▶';
             }
         }
+
+        // ربط أزرار التشغيل بأحداث الصوت الفعلية حصرياً
+        audioPlayer.onplay = function() {
+            document.getElementById('playBtn').textContent = '❚❚';
+        };
+
+        audioPlayer.onpause = function() {
+            document.getElementById('playBtn').textContent = '▶';
+        };
+
+        audioPlayer.onended = function() {
+            document.getElementById('playBtn').textContent = '▶';
+        };
 
         function changeReciter(serverUrl) {
             selectedReciterServer = serverUrl;
@@ -720,10 +711,6 @@
                 document.getElementById('audioProgress').value = progress;
                 document.getElementById('timeIndicator').textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
             }
-        };
-
-        audioPlayer.onended = function() {
-            document.getElementById('playBtn').textContent = '▶';
         };
 
         function formatTime(secs) {
