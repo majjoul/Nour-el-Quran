@@ -95,8 +95,6 @@
         .page-section { display: none; }
         .page-section.active-page { display: block; }
 
-        .section-subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 700; }
-        
         .search-box {
             width: 100%;
             padding: 12px 16px;
@@ -147,11 +145,47 @@
             color: var(--primary);
             font-weight: 700;
             margin-bottom: 4px;
-            direction: ltr; /* لضمان عرض الأرقام الأوروبية بشكل صحيح تماماً */
+            direction: ltr;
         }
         .time-date {
             font-size: 0.85rem;
             color: var(--text-muted);
+        }
+
+        /* ستايل بطاقة الأذكار المتحركة (مربعة/مستطيلة أنيقة وغير عريضة) */
+        .dhikr-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .dhikr-title-badge {
+            font-size: 0.75rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .dhikr-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            color: var(--text-main);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.8;
+            opacity: 1;
+            transition: opacity 0.5s ease-in-out;
         }
 
         .ayah-box {
@@ -356,7 +390,7 @@
     </header>
 
     <div class="container">
-        <!-- 1. الصفحة الرئيسية (الوقت بالأرقام الأوروبية فوق اسم التطبيق، بدون صور وبدون إحصائيات) -->
+        <!-- 1. الصفحة الرئيسية -->
         <div id="pageHome" class="page-section active-page">
             
             <!-- لوحة الوقت في الأعلى وبالأرقام الأوروبية -->
@@ -365,10 +399,16 @@
                 <div class="time-date" id="liveDate">جاري تحديث التاريخ...</div>
             </div>
 
-            <!-- اسم التطبيق وتحته الوصف البسيط تحت لوحة الوقت -->
+            <!-- اسم التطبيق وتحته الوصف -->
             <div class="surah-header-card" style="text-align: center;">
                 <div class="sh-title">نور القرآن</div>
                 <div class="sh-info">تطبيقك الإسلامي الشامل لقراءة واستماع القرآن الكريم</div>
+            </div>
+
+            <!-- شاشة الأذكار المتحركة المتتالية (بحجم أنيق ومربع غير عريض) -->
+            <div class="dhikr-card">
+                <div class="dhikr-title-badge">✨ ذكر مبارك</div>
+                <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
             </div>
 
         </div>
@@ -622,6 +662,17 @@
             {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية"}
         ];
 
+        // قائمة الأذكار المتحركة
+        const dhikrList = [
+            "سبحان الله وبحمده، سبحان الله العظيم",
+            "لا إله إلا الله وحده لا شريك له",
+            "استغفر الله العظيم واتوب إليه",
+            "اللهم صل وسلم على نبينا محمد",
+            "لا حول ولا قوة إلا بالله العلي العظيم",
+            "سبحان الله والحمد لله ولا إله إلا الله والله أكبر"
+        ];
+        let currentDhikrIndex = 0;
+
         const audioPlayer = document.getElementById('audioPlayer');
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/afs/";
         let currentPlayingSurahId = 1;
@@ -632,9 +683,21 @@
         populateSelectDropdowns();
         updateClock();
         setInterval(updateClock, 1000);
+        setInterval(rotateDhikr, 4000); // تغيير الذكر كل 4 ثوانٍ بسلاسة
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function rotateDhikr() {
+            const el = document.getElementById('dhikrTicker');
+            if(!el) return;
+            el.style.opacity = 0;
+            setTimeout(() => {
+                currentDhikrIndex = (currentDhikrIndex + 1) % dhikrList.length;
+                el.textContent = dhikrList[currentDhikrIndex];
+                el.style.opacity = 1;
+            }, 500);
         }
 
         function populateSelectDropdowns() {
@@ -649,7 +712,6 @@
 
         function updateClock() {
             const now = new Date();
-            // استخدام اللغة الإنجليزية (en-US) لضمان عرض الأرقام الأوروبية (0-9) بشكل دائم
             const timeString = now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
             const dateString = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             
