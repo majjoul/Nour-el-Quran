@@ -624,11 +624,9 @@
             switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
 
             try {
-                // جلب الآيات العربية بشكل أساسي ومستقل لضمان عدم تعطل القراءة
                 const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}`);
                 const data = await res.json();
 
-                // محاولة جلب الترجمة الإنجليزية بشكل مستقل وآمن
                 let enAyahs = [];
                 try {
                     const englishRes = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/en.sahih`);
@@ -637,7 +635,7 @@
                         enAyahs = englishData.data.ayahs;
                     }
                 } catch(err) {
-                    console.log("Translation load failed, showing Arabic text only.");
+                    console.log("Translation load failed.");
                 }
 
                 if(data.code === 200) {
@@ -674,7 +672,6 @@
             }
         }
 
-        // ربط أزرار التشغيل بأحداث الصوت الفعلية حصرياً
         audioPlayer.onplay = function() {
             document.getElementById('playBtn').textContent = '❚❚';
         };
