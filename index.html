@@ -737,6 +737,11 @@
             <div class="card-list">
                 <h2 style="color: var(--primary); margin-bottom: 15px;">🔒 لوحة تحكم الإدارة</h2>
                 
+                <!-- صندوق عرض الأخطاء المباشر على الشاشة -->
+                <div id="adminErrorLogBox" style="background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; padding: 12px; border-radius: 10px; margin-bottom: 15px; font-size: 0.85rem; display: none; direction: ltr; text-align: left; max-height: 150px; overflow-y: auto;">
+                    <strong>Debug Errors:</strong><br><span id="errorLogText"></span>
+                </div>
+
                 <div class="admin-login-box" id="adminLoginBox">
                     <p style="color: var(--text-muted); margin-bottom: 15px;">سجّل الدخول بإيميل وكلمة مرور حساب الإدارة:</p>
                     <input type="email" id="adminNameInput" class="admin-input" placeholder="البريد الإلكتروني..." autocomplete="username" dir="ltr"><br>
@@ -902,6 +907,15 @@
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
         }[c]));
 
+        function showDebugError(errorMsg) {
+            const box = document.getElementById('adminErrorLogBox');
+            const textSpan = document.getElementById('errorLogText');
+            if (box && textSpan) {
+                box.style.display = 'block';
+                textSpan.innerHTML += `<br>> ${esc(errorMsg)}`;
+            }
+        }
+
         let reciters = [
             { id: 1, name: "محمد اللحيدان", server: "https://server8.mp3quran.net/lhdan/" },
             { id: 2, name: "ياسر الدوسري", server: "https://server11.mp3quran.net/yasser/" },
@@ -947,14 +961,15 @@
 
         async function loadRecitersFromDB() {
             try {
-                const { data } = await supabaseClient.from('reciters').select('*').order('sort', { ascending: true });
+                const { data, error } = await supabaseClient.from('reciters').select('*').order('sort', { ascending: true });
+                if (error) showDebugError("LoadReciters: " + error.message);
                 if (data && data.length > 0) {
                     reciters = data;
                     currentReciter = reciters[0];
                     document.getElementById('currentReciterDisplay').textContent = currentReciter.name;
                     renderReciters();
                 }
-            } catch (e) {}
+            } catch (e) { showDebugError("LoadReciters Catch: " + e.message); }
         }
         loadRecitersFromDB();
 
@@ -1016,7 +1031,8 @@
             try {
                 const { data: { session } } = await supabaseClient.auth.getSession();
                 if (session) {
-                    const { data: role } = await supabaseClient.rpc('my_role');
+                    const { data: role, error } = await supabaseClient.rpc('my_role');
+                    if (error) showDebugError("my_role RPC Error: " + error.message);
                     if (role === 'owner' || role === 'mod') {
                         currentAdminName = session.user.email;
                         currentAdminRole = role;
@@ -1029,7 +1045,7 @@
                     currentAdminName = null;
                     currentAdminRole = null;
                 }
-            } catch (e) { currentAdminName = null; currentAdminRole = null; }
+            } catch (e) { showDebugError("initAdminAuth: " + e.message); currentAdminName = null; currentAdminRole = null; }
             checkAdminSession();
         }
         initAdminAuth();
@@ -1037,11 +1053,12 @@
         async function logAdminAction(actionText) {
             if (!currentAdminName) return;
             try {
-                await supabaseClient.from('admin_logs').insert([{
+                const { error } = await supabaseClient.from('admin_logs').insert([{
                     admin_name: currentAdminName,
                     action_desc: actionText
                 }]);
-            } catch (e) {}
+                if (error) showDebugError("logAdminAction: " + error.message);
+            } catch (e) { showDebugError("logAdminAction Catch: " + e.message); }
         }
 
         async function checkAdminPassword() {
@@ -1051,9 +1068,15 @@
             if (!email || !pass) { alert('اكتب البريد وكلمة المرور!'); return; }
 
             const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password: pass });
-            if (error || !data.session) { alert('البريد أو كلمة المرور غير صحيحة!'); return; }
+            if (error || !data.session) { 
+                showDebugError("Login Error: " + (error ? error.message : "No session"));
+                alert('البريد أو كلمة المرور غير صحيحة!'); 
+                return; 
+            }
 
-            const { data: role } = await supabaseClient.rpc('my_role');
+            const { data: role, error: roleErr } = await supabaseClient.rpc('my_role');
+            if (roleErr) showDebugError("my_role Error after login: " + roleErr.message);
+
             if (role !== 'owner' && role !== 'mod') {
                 await supabaseClient.auth.signOut();
                 alert('هذا الحساب ليس من المشرفين.');
@@ -1073,6 +1096,7 @@
             if (!container) return;
             const { data, error } = await supabaseClient.rpc('admin_list');
             if (error || !data) {
+                showDebugError("admin_list RPC: " + (error ? error.message : "No data"));
                 container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem;">تعذر جلب القائمة</div>';
                 return;
             }
@@ -1096,6 +1120,7 @@
 
             const { error } = await supabaseClient.rpc('admin_add', { p_email: email, p_role: role });
             if (error) {
+                showDebugError("admin_add RPC: " + error.message);
                 if (error.message.includes('user_not_found')) alert('خطأ: هذا البريد لم يقم بإنشاء حساب في التطبيق بعد!');
                 else alert('حدث خطأ: ' + error.message);
                 return;
@@ -1109,7 +1134,7 @@
         async function removeAdmin(email) {
             if (!confirm(`هل أنت متأكد من إزالة صلاحية الإدارة عن ${email}؟`)) return;
             const { error } = await supabaseClient.rpc('admin_remove', { p_email: email });
-            if (error) { alert('تعذر الحذف: ' + error.message); return; }
+            if (error) { showDebugError("admin_remove RPC: " + error.message); alert('تعذر الحذف: ' + error.message); return; }
             await logAdminAction(`حذف مشرف: ${email}`);
             fetchAdminsList();
         }
@@ -1127,7 +1152,7 @@
                 run_at: isoTime,
                 created_by: currentAdminName
             }]);
-            if (error) { alert('تعذر جدولة البث: ' + error.message); return; }
+            if (error) { showDebugError("scheduleBroadcast: " + error.message); alert('تعذر جدولة البث: ' + error.message); return; }
             await logAdminAction(`جدولة بث سورة ${surahNames[surahIndex]} في ${new Date(runAtVal).toLocaleString('ar-SA')}`);
             alert('تمت جدولة البث بنجاح! سيعمل تلقائياً في الموعد المحدد ⏰');
             fetchScheduledBroadcasts();
@@ -1136,7 +1161,8 @@
         async function fetchScheduledBroadcasts() {
             const container = document.getElementById('scheduledListContainer');
             if (!container) return;
-            const { data } = await supabaseClient.from('broadcast_schedule').select('*').order('run_at', { ascending: false }).limit(10);
+            const { data, error } = await supabaseClient.from('broadcast_schedule').select('*').order('run_at', { ascending: false }).limit(10);
+            if (error) showDebugError("fetchScheduledBroadcasts: " + error.message);
             if (!data || data.length === 0) {
                 container.innerHTML = '<div style="font-size:0.85rem; color:var(--text-muted);">لا توجد بثوث مجدولة</div>';
                 return;
@@ -1156,6 +1182,7 @@
             if (!container) return;
             const { data, error } = await supabaseClient.rpc('play_stats', { p_days: 30 });
             if (error || !data) {
+                showDebugError("play_stats RPC: " + (error ? error.message : "No data"));
                 container.innerHTML = '<div style="color:var(--text-muted); font-size:0.85rem;">لا توجد بيانات إحصائية بعد</div>';
                 return;
             }
@@ -1191,6 +1218,7 @@
                     .order('created_at', { ascending: false })
                     .limit(20);
 
+                if (error) showDebugError("fetchAdminLogs: " + error.message);
                 if (error || !data || data.length === 0) {
                     container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:10px;">لا توجد سجلات حتى الآن</div>';
                     return;
@@ -1204,6 +1232,7 @@
                 html += `</tbody></table>`;
                 container.innerHTML = html;
             } catch (e) {
+                showDebugError("fetchAdminLogs Catch: " + e.message);
                 container.innerHTML = '<div style="text-align:center; color:#b91c1c;">خطأ في تحميل السجلات</div>';
             }
         }
@@ -1240,7 +1269,8 @@
 
         async function fetchAppSettings() {
             try {
-                const { data } = await supabaseClient.from('app_settings').select('*');
+                const { data, error } = await supabaseClient.from('app_settings').select('*');
+                if (error) showDebugError("fetchAppSettings: " + error.message);
                 if (data) {
                     data.forEach(item => {
                         if (item.key === 'global_theme') document.body.setAttribute('data-theme', item.value);
@@ -1267,7 +1297,7 @@
                         }
                     });
                 }
-            } catch (e) {}
+            } catch (e) { showDebugError("fetchAppSettings Catch: " + e.message); }
         }
         fetchAppSettings();
 
@@ -1298,7 +1328,9 @@
                         } catch(e) {}
                     }
                 }
-            }).subscribe();
+            }).subscribe((status, err) => {
+                if (err) showDebugError("Realtime subscription error: " + JSON.stringify(err));
+            });
 
         function showBroadcastBanner(text) {
             const banner = document.getElementById('adminBroadcastBanner');
@@ -1324,7 +1356,12 @@
 
             if (audioPlayer.src !== targetAudioSrc) audioPlayer.src = targetAudioSrc;
             
-            const seek = () => { audioPlayer.currentTime = targetTime; audioPlayer.play().catch(() => {}); };
+            const seek = () => { 
+                audioPlayer.currentTime = targetTime; 
+                audioPlayer.play().catch(err => {
+                    showDebugError("Autoplay / Audio play error: " + err.message);
+                }); 
+            };
             if (audioPlayer.readyState >= 1) seek();
             else audioPlayer.addEventListener('loadedmetadata', seek, { once: true });
         }
@@ -1346,7 +1383,7 @@
                     .upsert({ key: 'global_audio_broadcast', value: payloadData });
 
                 if (error) {
-                    console.error("Supabase Broadcast Error:", error);
+                    showDebugError("startGlobalAudioBroadcast Supabase Error: " + error.message);
                     alert('تعذر بدء البث بسبب خطأ في الصلاحيات: ' + error.message);
                     return;
                 }
@@ -1354,7 +1391,7 @@
                 await logAdminAction(`بدء بث مباشر: سورة ${surahNames[surahIndex]}`);
                 alert('تم بدء البث المباشر للجميع بنجاح! 🔴');
             } catch (e) {
-                console.error("Catch Error:", e);
+                showDebugError("startGlobalAudioBroadcast Catch: " + e.message);
                 alert('تعذر بدء البث، تحقق من الاتصال.');
             }
         }
@@ -1367,6 +1404,7 @@
                     .upsert({ key: 'global_audio_broadcast', value: payloadData });
 
                 if (error) {
+                    showDebugError("stopGlobalAudioBroadcast Error: " + error.message);
                     alert('تعذر إيقاف البث: ' + error.message);
                     return;
                 }
@@ -1375,27 +1413,33 @@
                 document.getElementById('liveConcaveBox').style.display = 'none';
                 await logAdminAction('إيقاف البث الحي');
                 alert('تم إيقاف البث الحي بنجاح.');
-            } catch (e) { alert('تعذر إيقاف البث.'); }
+            } catch (e) { 
+                showDebugError("stopGlobalAudioBroadcast Catch: " + e.message);
+                alert('تعذر إيقاف البث.'); 
+            }
         }
 
         async function adjustGlobalVolume(amount) {
             const newVol = Math.min(1, Math.max(0.1, audioPlayer.volume + amount));
             audioPlayer.volume = newVol;
             try {
-                const { data } = await supabaseClient.from('app_settings').select('value').eq('key', 'global_audio_broadcast').single();
+                const { data, error } = await supabaseClient.from('app_settings').select('value').eq('key', 'global_audio_broadcast').single();
+                if (error) { showDebugError("adjustGlobalVolume query: " + error.message); return; }
                 if (!data) return;
                 const cur = JSON.parse(data.value);
                 if (!cur.active) return;
                 cur.volume = newVol;
-                await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: JSON.stringify(cur) });
+                const { error: upsErr } = await supabaseClient.from('app_settings').upsert({ key: 'global_audio_broadcast', value: JSON.stringify(cur) });
+                if (upsErr) showDebugError("adjustGlobalVolume upsert: " + upsErr.message);
                 await logAdminAction(`تعديل مستوى صوت البث إلى ${Math.round(newVol * 100)}%`);
-            } catch (e) {}
+            } catch (e) { showDebugError("adjustGlobalVolume Catch: " + e.message); }
         }
 
         async function fetchSuggestionsFromSupabase() {
             const container = document.getElementById('suggestionsInboxList');
             if (!container) return;
-            const { data } = await supabaseClient.from('suggestions').select('*').order('created_at', { ascending: false });
+            const { data, error } = await supabaseClient.from('suggestions').select('*').order('created_at', { ascending: false });
+            if (error) showDebugError("fetchSuggestions: " + error.message);
             if (data) {
                 if (data.length === 0) {
                     container.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:0.85rem; padding:10px;">لا توجد مقترحات</div>';
@@ -1415,7 +1459,8 @@
 
         async function deleteSuggestion(id) {
             if (!confirm('هل أنت متأكد من الحذف؟')) return;
-            await supabaseClient.from('suggestions').delete().eq('id', id);
+            const { error } = await supabaseClient.from('suggestions').delete().eq('id', id);
+            if (error) { showDebugError("deleteSuggestion: " + error.message); return; }
             await logAdminAction(`حذف مقترح رقم #${id}`);
             fetchSuggestionsFromSupabase();
         }
@@ -1424,20 +1469,26 @@
             const text = document.getElementById('suggestionText').value.trim();
             if (!text) { alert('اكتب مقترحك أولاً'); return; }
             const { error } = await supabaseClient.from('suggestions').insert([{ rating: selectedRating, text, is_read: false }]);
-            if (error) { alert('عذراً، تم تجاوز الحد المسموح للإرسال حالياً، حاول لاحقاً.'); return; }
+            if (error) { 
+                showDebugError("submitSuggestion: " + error.message);
+                alert('عذراً، تم تجاوز الحد المسموح للإرسال حالياً، حاول لاحقاً.'); 
+                return; 
+            }
             document.getElementById('successMsg').style.display = 'block';
             document.getElementById('suggestionText').value = '';
             setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 4000);
         }
 
         async function setAppPrimaryColor(primaryHex, lightHex) {
-            await supabaseClient.from('app_settings').upsert({ key: 'primary_color_hex', value: JSON.stringify({ primary: primaryHex, light: lightHex }) });
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'primary_color_hex', value: JSON.stringify({ primary: primaryHex, light: lightHex }) });
+            if (error) showDebugError("setAppPrimaryColor: " + error.message);
             applyCustomColors(primaryHex, lightHex);
             await logAdminAction(`تغيير لون التطبيق الأساسي إلى (${primaryHex})`);
         }
 
         async function setGlobalTheme(themeMode) {
-            await supabaseClient.from('app_settings').upsert({ key: 'global_theme', value: themeMode });
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'global_theme', value: themeMode });
+            if (error) showDebugError("setGlobalTheme: " + error.message);
             document.body.setAttribute('data-theme', themeMode);
             await logAdminAction(`تغيير الوضع العام إلى (${themeMode})`);
         }
@@ -1445,7 +1496,8 @@
         async function sendBroadcastMessage() {
             const text = document.getElementById('broadcastText').value.trim();
             if (!text) return;
-            await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: text });
+            const { error } = await supabaseClient.from('app_settings').upsert({ key: 'broadcast_msg', value: text });
+            if (error) { showDebugError("sendBroadcastMessage: " + error.message); return; }
             await logAdminAction(`إرسال رسالة عاجلة: "${text}"`);
             alert('تم نشر الرسالة لجميع الزوار بدون إظهار الإيميل!');
             document.getElementById('broadcastText').value = '';
@@ -1593,7 +1645,9 @@
             audioPlayer.play().catch(() => {});
             document.getElementById('nowPlayingText').textContent = `يُتلى الآن: سورة ${surahNames[index]} — ${currentReciter.name}`;
             
-            supabaseClient.from('plays').insert([{ surah: index, reciter: currentReciter.id }]).then(() => {});
+            supabaseClient.from('plays').insert([{ surah: index, reciter: currentReciter.id }]).then(({error}) => {
+                if (error) showDebugError("Play insert error: " + error.message);
+            });
 
             if ('mediaSession' in navigator) {
                 try {
@@ -1650,6 +1704,7 @@
 
         audioPlayer.addEventListener('error', function() {
             const t = document.getElementById('errorToast');
+            showDebugError("Audio Element Error Code: " + audioPlayer.error?.code);
             if (!t || !audioPlayer.getAttribute('src')) return;
             t.style.display = 'block';
             setTimeout(() => { t.style.display = 'none'; }, 4000);
