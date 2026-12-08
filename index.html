@@ -434,6 +434,19 @@
             min-width: 0;
         }
 
+        .ayah-notice-banner {
+            display: none;
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
         .ayah-box {
             background: var(--card-bg);
             border: 2px solid var(--border-color);
@@ -839,6 +852,30 @@
                 </div>
             </div>
 
+            <div class="card-list" style="margin-bottom:14px;">
+                <button type="button" class="pill-btn" onclick="resumeReading()">
+                    متابعة من آخر موضع قراءة
+                </button>
+
+                <div style="margin-top:14px;">
+                    <input
+                        id="ayahSearchInput"
+                        type="search"
+                        placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
+                        oninput="searchAyahs(this.value)"
+                        style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);color:var(--text-main);"
+                    >
+                    <div id="searchResultCount" style="font-size:.8rem;color:var(--text-muted);margin-top:8px;"></div>
+                </div>
+            </div>
+
+            <div class="card-list">
+                <h3 style="color:var(--primary);margin-bottom:12px;">⭐ الآيات المفضلة</h3>
+                <div id="favoritesList"></div>
+            </div>
+
+            <div id="ayahAudioNotice" class="ayah-notice-banner"></div>
+
             <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <div id="ayahsContainer">جاري تحميل الآيات...</div>
         </div>
@@ -847,7 +884,7 @@
             <div class="listen-now-card">
                 <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px;">Listen Now</div>
                 <div class="listen-surah-title" id="listenSurahName">الفاتحة</div>
-                <div class="listen-reciter-name" id="listenReciterName">سورة الفاتحة</div>
+                <div class="listen-reciter-name" id="listenReciterName">سورة الفاتحة • أنس العمادي</div>
                 
                 <input type="range" id="audioProgress" class="progress-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
                 <div class="player-time-row">
@@ -928,7 +965,7 @@
         <div id="pageSettings" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق</h3>
-                <button class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
+                <button type="button" class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
             </div>
         </div>
     </div>
@@ -950,7 +987,7 @@
     <div class="quick-tools-panel" id="quickToolsPanel">
         <div class="qt-header">
             <span>Quick Tools (أدوات القراءة)</span>
-            <button onclick="toggleQuickTools(false)" style="background:none; border:none; cursor:pointer; font-size:1.2rem; color:var(--text-main);">✕</button>
+            <button type="button" onclick="toggleQuickTools(false)" style="background:none; border:none; cursor:pointer; font-size:1.2rem; color:var(--text-main);">✕</button>
         </div>
 
         <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">Content Display</div>
@@ -978,23 +1015,23 @@
     <audio id="ayahAudioPlayer" preload="auto"></audio>
 
     <nav class="bottom-nav">
-        <button class="nav-item active" onclick="switchTab('home', event)">
+        <button type="button" class="nav-item active" onclick="switchTab('home', event)">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
             <span>الرئيسية</span>
         </button>
-        <button class="nav-item" onclick="switchTab('reader', event)">
+        <button type="button" class="nav-item" onclick="switchTab('reader', event)">
             <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
             <span>المصحف</span>
         </button>
-        <button class="nav-item" onclick="switchTab('listen', event)">
+        <button type="button" class="nav-item" onclick="switchTab('listen', event)">
             <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
             <span>استماع</span>
         </button>
-        <button class="nav-item" onclick="switchTab('rating', event)">
+        <button type="button" class="nav-item" onclick="switchTab('rating', event)">
             <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
             <span>تقييم</span>
         </button>
-        <button class="nav-item" onclick="switchTab('settings', event)">
+        <button type="button" class="nav-item" onclick="switchTab('settings', event)">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <span>الإعدادات</span>
         </button>
@@ -1150,6 +1187,8 @@
         let currentReaderAyahs = [];
         let activeAyahNum = null;
         let activeAyahGlobalNum = null;
+        let readerLoadRequest = 0;
+        let noticeTimer = null;
 
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
@@ -1164,6 +1203,7 @@
         document.body.setAttribute('data-theme', savedTheme);
 
         refreshPickerTriggersUI();
+        refreshListenSubtitle();
         renderRatingUI();
         loadPublicComments();
         updateClock();
@@ -1182,6 +1222,13 @@
             return sheikhsList.find(s => s.url === url) || sheikhsList[0];
         }
 
+        function refreshListenSubtitle() {
+            const surah = surahsData.find(s => s.id === Number(currentPlayingSurahId)) || surahsData[0];
+            const sheikh = getSheikhObjByUrl(selectedReciterServer);
+            const subEl = document.getElementById('listenReciterName');
+            if (subEl) subEl.textContent = `سورة ${surah.name} • ${sheikh.name}`;
+        }
+
         function refreshPickerTriggersUI() {
             const sheikhObj = getSheikhObjByUrl(selectedReciterServer);
             const readerSheikhLabel = document.getElementById('readerSheikhTriggerLabel');
@@ -1196,6 +1243,24 @@
             const listenSurah = surahsData.find(s => s.id === Number(currentPlayingSurahId)) || surahsData[0];
             const listenSurahLabel = document.getElementById('listenSurahTriggerLabel');
             if (listenSurahLabel) listenSurahLabel.textContent = formatSurahOptionLabel(listenSurah);
+
+            refreshListenSubtitle();
+        }
+
+        function showAyahNotice(message) {
+            const el = document.getElementById('ayahAudioNotice');
+            if (!el) return;
+            el.textContent = message;
+            el.style.display = 'block';
+            clearTimeout(noticeTimer);
+            noticeTimer = setTimeout(() => {
+                el.style.display = 'none';
+            }, 4000);
+        }
+
+        function hideAyahNotice() {
+            const el = document.getElementById('ayahAudioNotice');
+            if (el) el.style.display = 'none';
         }
 
         function showAppPicker(title, items, selectedValue, onSelectCallback) {
@@ -1282,7 +1347,7 @@
 
         function refreshAyahButtonsUI() {
             document.querySelectorAll('.ayah-box').forEach(box => box.classList.remove('playing-ayah'));
-            document.querySelectorAll('.ayah-listen-btn').forEach(btn => {
+            document.querySelectorAll('.ayah-listen-btn[id^="ayah-btn-"]').forEach(btn => {
                 btn.classList.remove('active');
                 btn.innerHTML = `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>استماع</span>`;
             });
@@ -1307,6 +1372,7 @@
         }
 
         function startAyahAudioSource(edition, globalNum) {
+            hideAyahNotice();
             ayahAudioPlayer.src = buildAyahAudioUrl(edition, globalNum);
             ayahAudioPlayer.load();
 
@@ -1314,6 +1380,7 @@
             if (playPromise && typeof playPromise.then === 'function') {
                 playPromise.catch(() => {
                     stopAyahPlayback();
+                    showAyahNotice('تعذر تشغيل صوت هذه الآية حالياً، يمكنك الاستماع للسورة كاملة من تبويب الاستماع.');
                 });
             }
         }
@@ -1330,6 +1397,7 @@
             const sheikhObj = getSheikhObjByUrl(selectedReciterServer);
             if (!sheikhObj.ayahEdition) {
                 stopAyahPlayback();
+                showAyahNotice(`القارئ (${sheikhObj.name}) يدعم تشغيل السورة كاملة فقط ولا يتوفر له صوت آيات منفردة.`);
                 return;
             }
 
@@ -1342,6 +1410,7 @@
 
         ayahAudioPlayer.onerror = function() {
             stopAyahPlayback();
+            showAyahNotice('تعذر تحميل ملف صوت الآية، تحقق من الاتصال أو جرّب قارئاً آخر.');
         };
 
         ayahAudioPlayer.onended = function() {
@@ -1401,7 +1470,7 @@
                 const { error } = await supabaseClient
                     .from(COMMENTS_TABLE)
                     .insert([{
-                        rating: selectedRating || 6,
+                        rating: selectedRating || null,
                         comment_text: text,
                         created_label: dateLabel
                     }]);
@@ -1442,8 +1511,11 @@
                 }
 
                 listEl.innerHTML = allComments.map(c => {
-                    const ratingVal = Number(c.rating) || 6;
-                    const starsVisual = '★'.repeat(ratingVal) + '☆'.repeat(Math.max(0, 6 - ratingVal));
+                    const hasRating = c.rating !== null && c.rating !== undefined && Number(c.rating) > 0;
+                    const ratingVal = hasRating ? Number(c.rating) : 0;
+                    const starsVisual = hasRating
+                        ? `${'★'.repeat(ratingVal) + '☆'.repeat(Math.max(0, 6 - ratingVal))} (${ratingVal}/6)`
+                        : 'بدون تقييم';
                     const safeText = String(c.comment_text || '')
                         .replace(/&/g, '&amp;')
                         .replace(/</g, '&lt;')
@@ -1453,7 +1525,7 @@
                     return `
                         <div class="comment-item">
                             <div class="comment-top">
-                                <span class="comment-stars">${starsVisual} (${ratingVal}/6)</span>
+                                <span class="comment-stars">${starsVisual}</span>
                                 <div class="comment-meta">
                                     <span>${c.created_label || ''}</span>
                                 </div>
@@ -1506,24 +1578,38 @@
             currentPlayingSurahId = Number(surahId);
             refreshPickerTriggersUI();
             document.getElementById('listenSurahName').textContent = surah.name;
-            document.getElementById('listenReciterName').textContent = `سورة ${surah.name}`;
             
             const paddedId = String(surah.id).padStart(3, '0');
             audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
-            audioPlayer.play().catch(() => {});
-            document.getElementById('playBtn').textContent = '❚❚';
+            const playPromise = audioPlayer.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    document.getElementById('playBtn').textContent = '❚❚';
+                }).catch(() => {
+                    document.getElementById('playBtn').textContent = '▶';
+                });
+            }
         }
 
         function togglePlayPause() {
+            const playBtn = document.getElementById('playBtn');
             if(audioPlayer.paused) {
                 stopAyahPlayback();
                 if(!audioPlayer.src) {
-                    selectAndPlaySurah(1);
+                    selectAndPlaySurah(currentPlayingSurahId || 1);
                 } else {
-                    audioPlayer.play().catch(() => {});
+                    const playPromise = audioPlayer.play();
+                    if (playPromise && typeof playPromise.then === 'function') {
+                        playPromise.then(() => {
+                            playBtn.textContent = '❚❚';
+                        }).catch(() => {
+                            playBtn.textContent = '▶';
+                        });
+                    }
                 }
             } else {
                 audioPlayer.pause();
+                playBtn.textContent = '▶';
             }
         }
 
@@ -1532,6 +1618,10 @@
         };
 
         audioPlayer.onpause = function() {
+            document.getElementById('playBtn').textContent = '▶';
+        };
+
+        audioPlayer.onerror = function() {
             document.getElementById('playBtn').textContent = '▶';
         };
 
@@ -1551,14 +1641,20 @@
                 const paddedId = String(currentPlayingSurahId).padStart(3, '0');
                 audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
                 audioPlayer.addEventListener('loadedmetadata', () => {
-                    audioPlayer.currentTime = t;
-                    audioPlayer.play().catch(() => {});
+                    if (!isNaN(t) && t < audioPlayer.duration) {
+                        audioPlayer.currentTime = t;
+                    }
+                    audioPlayer.play().catch(() => {
+                        document.getElementById('playBtn').textContent = '▶';
+                    });
                 }, { once: true });
             }
         }
 
         function skipAudio(seconds) {
-            audioPlayer.currentTime += seconds;
+            if (!isNaN(audioPlayer.currentTime)) {
+                audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime + seconds);
+            }
         }
 
         function seekAudio(val) {
@@ -1582,13 +1678,33 @@
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
+        function isAyahFavorite(surahId, ayahNum) {
+            return favorites.some(
+                f => Number(f.surahId) === Number(surahId) && Number(f.ayahNum) === Number(ayahNum)
+            );
+        }
+
+        function updateFavoriteButtonUI(ayahNum) {
+            const btn = document.getElementById(`fav-btn-${ayahNum}`);
+            if (!btn) return;
+            const saved = isAyahFavorite(currentReaderSurahId, ayahNum);
+            btn.textContent = saved ? '★ محفوظة' : '☆ حفظ';
+        }
+
         async function loadReaderSurah(surahId) {
             const surah = surahsData.find(s => s.id == surahId);
-            if(!surah) return;
+            if(!surah) return false;
 
+            const requestId = ++readerLoadRequest;
             currentReaderSurahId = Number(surahId);
             refreshPickerTriggersUI();
             stopAyahPlayback();
+            hideAyahNotice();
+
+            const searchInput = document.getElementById('ayahSearchInput');
+            const searchCount = document.getElementById('searchResultCount');
+            if (searchInput) searchInput.value = '';
+            if (searchCount) searchCount.textContent = '';
 
             document.getElementById('readerSurahName').textContent = `سورة ${surah.name}`;
             document.getElementById('readerSurahInfo').textContent = `${surah.verses} آيات • ${surah.type === 'مكية' ? 'مكة المكرمة' : 'المدينة المنورة'}`;
@@ -1603,29 +1719,54 @@
                 const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/editions/quran-simple,en.sahih`);
                 const j = await res.json();
 
-                if(j.code === 200) {
-                    const ayahs = j.data[0].ayahs;
-                    const enAyahs = j.data[1].ayahs;
-                    currentReaderAyahs = ayahs;
-                    
-                    container.innerHTML = ayahs.map((ayah, idx) => `
-                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}">
+                if (requestId !== readerLoadRequest) return false;
+
+                if (!res.ok || j.code !== 200 || !j.data?.[0]?.ayahs) {
+                    throw new Error('تعذر تحميل بيانات السورة');
+                }
+
+                const ayahs = j.data[0].ayahs;
+                const enAyahs = j.data[1]?.ayahs || [];
+                currentReaderAyahs = ayahs;
+                
+                container.innerHTML = ayahs.map((ayah, idx) => {
+                    const favLabel = isAyahFavorite(currentReaderSurahId, ayah.numberInSurah) ? '★ محفوظة' : '☆ حفظ';
+                    const enText = enAyahs[idx] ? enAyahs[idx].text : '';
+                    return `
+                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}" data-en="${encodeURIComponent(enText)}">
                             <div class="ayah-header-row">
                                 <span class="ayah-number-badge">الآية ${ayah.numberInSurah}</span>
-                                <button type="button" class="ayah-listen-btn" id="ayah-btn-${ayah.numberInSurah}" onclick="toggleAyahListen(${ayah.numberInSurah}, false)">
-                                    <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                    <span>استماع</span>
-                                </button>
+                                <div style="display:flex;gap:7px;align-items:center;">
+                                    <button
+                                        type="button"
+                                        class="ayah-listen-btn"
+                                        id="ayah-btn-${ayah.numberInSurah}"
+                                        onclick="toggleAyahListen(${ayah.numberInSurah}, false)">
+                                        <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                                        <span>استماع</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="ayah-listen-btn"
+                                        id="fav-btn-${ayah.numberInSurah}"
+                                        style="background:var(--primary-light);color:var(--primary);"
+                                        onclick="toggleFavorite(${ayah.numberInSurah})">
+                                        ${favLabel}
+                                    </button>
+                                </div>
                             </div>
                             <div class="ayah-text arabic-text">${ayah.text}</div>
-                            <div class="ayah-translation trans-text">${enAyahs[idx] ? enAyahs[idx].text : ''}</div>
+                            <div class="ayah-translation trans-text">${enText}</div>
                         </div>
-                    `).join('');
+                    `;
+                }).join('');
 
-                    updateDisplayOptions();
-                }
+                updateDisplayOptions();
+                return true;
             } catch(e) {
+                if (requestId !== readerLoadRequest) return false;
                 container.innerHTML = '<div style="text-align:center; color:#b91c1c; padding:20px;">تعذر تحميل الآيات، تحقق من اتصالك بالإنترنت.</div>';
+                return false;
             }
         }
 
@@ -1686,6 +1827,203 @@
             document.documentElement.style.setProperty('--trans-font-size', val + 'px');
             document.getElementById('transSizeVal').textContent = val;
         }
+
+        /* =================================
+           NOUR AL-QURAN 2.1
+        ================================= */
+
+        let favorites = JSON.parse(
+            localStorage.getItem('nour_favorites') || '[]'
+        );
+
+        function saveReadingPosition(ayahNum) {
+            const position = {
+                surahId: currentReaderSurahId,
+                ayahNum: Number(ayahNum)
+            };
+
+            localStorage.setItem(
+                'nour_last_reading',
+                JSON.stringify(position)
+            );
+        }
+
+        function scrollToAyahAfterRender(ayahNum) {
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    const ayah = document.getElementById(`ayah-${ayahNum}`);
+                    if (ayah) {
+                        ayah.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                    }
+                });
+            });
+        }
+
+        async function resumeReading() {
+            const saved = JSON.parse(
+                localStorage.getItem('nour_last_reading') || 'null'
+            );
+
+            if (!saved) {
+                alert('لا يوجد موضع قراءة محفوظ حتى الآن.');
+                return;
+            }
+
+            switchTab(
+                'reader',
+                document.querySelectorAll('.bottom-nav .nav-item')[1]
+            );
+
+            const loaded = await loadReaderSurah(saved.surahId);
+            if (loaded) {
+                scrollToAyahAfterRender(saved.ayahNum);
+            }
+        }
+
+        function toggleFavorite(ayahNum) {
+            const ayah = currentReaderAyahs.find(
+                a => a.numberInSurah === Number(ayahNum)
+            );
+
+            if (!ayah) return;
+
+            const existingIndex = favorites.findIndex(
+                f => f.surahId === currentReaderSurahId &&
+                     f.ayahNum === Number(ayahNum)
+            );
+
+            if (existingIndex !== -1) {
+                favorites.splice(existingIndex, 1);
+                alert('تم حذف الآية من المفضلة.');
+            } else {
+                favorites.push({
+                    surahId: currentReaderSurahId,
+                    ayahNum: Number(ayahNum),
+                    text: ayah.text
+                });
+
+                alert('تم حفظ الآية في المفضلة.');
+            }
+
+            localStorage.setItem(
+                'nour_favorites',
+                JSON.stringify(favorites)
+            );
+
+            updateFavoriteButtonUI(ayahNum);
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('favoritesList');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            if (favorites.length === 0) {
+                container.textContent = 'لم تحفظ أي آيات حتى الآن.';
+                return;
+            }
+
+            favorites.forEach(fav => {
+                const surah = surahsData.find(
+                    s => s.id === fav.surahId
+                );
+
+                if (!surah) return;
+
+                const item = document.createElement('div');
+                item.className = 'comment-item';
+                item.style.marginBottom = '10px';
+
+                const text = document.createElement('div');
+                text.className = 'ayah-text';
+                text.textContent = fav.text;
+
+                const info = document.createElement('div');
+                info.className = 'comment-meta';
+                info.textContent =
+                    `سورة ${surah.name} - الآية ${fav.ayahNum}`;
+
+                const openBtn = document.createElement('button');
+                openBtn.type = 'button';
+                openBtn.className = 'pill-btn';
+                openBtn.style.marginTop = '10px';
+                openBtn.textContent = 'الانتقال إلى الآية';
+
+                openBtn.onclick = async () => {
+                    switchTab(
+                        'reader',
+                        document.querySelectorAll('.bottom-nav .nav-item')[1]
+                    );
+
+                    const loaded = await loadReaderSurah(fav.surahId);
+                    if (loaded) {
+                        scrollToAyahAfterRender(fav.ayahNum);
+                    }
+                };
+
+                item.append(text, info, openBtn);
+                container.appendChild(item);
+            });
+        }
+
+        function searchAyahs(query) {
+            const boxes = document.querySelectorAll('.ayah-box');
+            const normalizedQuery = query.trim().toLowerCase();
+
+            let count = 0;
+
+            boxes.forEach(box => {
+                const arText = box.querySelector('.arabic-text')
+                    ?.textContent.toLowerCase() || '';
+                const enText = box.querySelector('.ayah-translation')
+                    ?.textContent.toLowerCase() || '';
+
+                const matches = !normalizedQuery ||
+                    arText.includes(normalizedQuery) ||
+                    enText.includes(normalizedQuery);
+
+                box.style.display = matches ? '' : 'none';
+
+                if (matches && normalizedQuery) count++;
+            });
+
+            const result = document.getElementById('searchResultCount');
+
+            if (result) {
+                result.textContent = normalizedQuery
+                    ? `عدد الآيات المطابقة: ${count}`
+                    : '';
+            }
+        }
+
+        let readingSaveTimer;
+
+        window.addEventListener('scroll', () => {
+            if (!document.getElementById('pageReader')
+                ?.classList.contains('active-page')) return;
+
+            clearTimeout(readingSaveTimer);
+
+            readingSaveTimer = setTimeout(() => {
+                const ayahs = [...document.querySelectorAll('.ayah-box')]
+                    .filter(el => el.style.display !== 'none' && el.getBoundingClientRect().bottom > 0);
+
+                if (ayahs.length) {
+                    const number = Number(
+                        ayahs[0].id.replace('ayah-', '')
+                    );
+
+                    if (number) saveReadingPosition(number);
+                }
+            }, 500);
+        });
+
+        renderFavorites();
     </script>
 </body>
 </html>
