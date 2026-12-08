@@ -737,22 +737,25 @@
 
         .qt-action-btn {
             width: 100%;
-            background: var(--primary-light);
-            color: var(--primary);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px 14px;
-            font-size: 0.92rem;
-            font-weight: 700;
+            background: transparent;
+            color: var(--text-main);
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            border-radius: 0;
+            padding: 10px 0;
+            font-size: 0.95rem;
+            font-weight: 400;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             margin-bottom: 14px;
+            direction: ltr;
+            text-align: left;
         }
         .qt-action-btn:hover {
-            border-color: var(--primary);
+            color: var(--primary);
         }
         .qt-action-left {
             display: flex;
@@ -760,9 +763,9 @@
             gap: 8px;
         }
         .qt-action-btn svg {
-            width: 19px;
-            height: 19px;
-            fill: currentColor;
+            width: 18px;
+            height: 18px;
+            fill: var(--text-muted);
             flex-shrink: 0;
         }
 
@@ -1030,7 +1033,7 @@
         <button type="button" class="qt-action-btn" onclick="openSavedPageFromTools()">
             <span class="qt-action-left">
                 <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
-                <span>المحفوظات والمفضلة</span>
+                <span>Saved &amp; Favorites</span>
             </span>
             <span id="qtSavedCountBadge">0</span>
         </button>
