@@ -519,7 +519,7 @@
         }
         .pill-btn:hover { opacity: 0.95; }
 
-        /* صفحة التقييم من 6 نجوم وقائمة التعليقات الخاصة بالكاتب */
+        /* صفحة التقييم من 6 نجوم وقائمة التعليقات العامة */
         .rating-summary-box {
             display: flex;
             justify-content: space-between;
@@ -608,19 +608,6 @@
             align-items: center;
             gap: 8px;
             color: var(--text-muted);
-        }
-        .delete-comment-btn {
-            background: none;
-            border: none;
-            color: #b91c1c;
-            cursor: pointer;
-            font-size: 0.78rem;
-            font-weight: 700;
-            padding: 2px 6px;
-            border-radius: 6px;
-        }
-        .delete-comment-btn:hover {
-            background: rgba(185, 28, 28, 0.1);
         }
         .comment-body {
             font-size: 0.92rem;
@@ -924,17 +911,17 @@
             </div>
         </div>
 
-        <!-- 4. صفحة التقييم والتعليقات (من 6 نجوم - خاصة بكاتب التعليق فقط) -->
+        <!-- 4. صفحة التقييم والتعليقات العامة (من 6 نجوم) -->
         <div id="pageRating" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 8px; text-align: center;">تقييم التطبيق</h3>
                 <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 12px;">
-                    اختر تقييمك من 6 نجوم واكتب ملاحظتك أو تعليقك (تعليقاتك خاصة بك أنت فقط)
+                    اختر تقييمك من 6 نجوم واكتب ملاحظتك أو تعليقك ليظهر للجميع
                 </p>
 
                 <div class="rating-summary-box">
                     <span>تقييمك الحالي: <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
-                    <span>تعليقاتك: <strong id="commentsCountBadge">0</strong></span>
+                    <span>عدد التعليقات: <strong id="commentsCountBadge">0</strong></span>
                 </div>
 
                 <div class="stars-row" id="starsContainer">
@@ -952,7 +939,7 @@
             </div>
 
             <div class="card-list">
-                <h3 style="color:var(--primary); margin-bottom: 12px;">تعليقاتي</h3>
+                <h3 style="color:var(--primary); margin-bottom: 12px;">تعليقات الزوار</h3>
                 <div id="commentsList" class="comments-list"></div>
             </div>
         </div>
@@ -1036,6 +1023,7 @@
         </button>
     </nav>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const surahsData = [
             {id: 1, name: "الفاتحة", en: "Al-Fatihah", verses: 7, type: "مكية"},
@@ -1154,8 +1142,6 @@
             {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية"}
         ];
 
-        const FALLBACK_AYAH_EDITION = "ar.alafasy";
-
         const sheikhsList = [
             { name: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/", ayahEdition: "ar.alafasy" },
             { name: "ماهر المعيقلي", url: "https://server12.mp3quran.net/maher/", ayahEdition: "ar.mahermuaiqly" },
@@ -1187,38 +1173,29 @@
         let currentReaderAyahs = [];
         let activeAyahNum = null;
         let activeAyahGlobalNum = null;
-        let ayahUsedFallback = false;
 
-        // معرف خاص بالمستخدم الحالي لحصر رؤية التعليقات بالكاتب فقط
-        const currentUserId = getOrCreateUserId();
-        let selectedRating = Number(localStorage.getItem(`user_rating_6_${currentUserId}`) || 0);
-        let commentsData = JSON.parse(localStorage.getItem('nour_quran_comments') || '[]');
+        // إعدادات Supabase للتعليقات العامة
+        const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
+        const SUPABASE_ANON_KEY = "Sb_publishable_wRBmejnEW8wnua4-jPXVDg_MmmHL2n4";
+        const COMMENTS_TABLE = "nour_quran_comments";
+        const supabaseClient = window.supabase
+            ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+            : null;
+
+        let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
         refreshPickerTriggersUI();
         renderRatingUI();
-        renderCommentsList();
+        loadPublicComments();
         updateClock();
         setInterval(updateClock, 1000);
         setInterval(rotateDhikr, 4000);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
-        }
-
-        function getOrCreateUserId() {
-            let uid = localStorage.getItem('nour_quran_user_id');
-            if (!uid) {
-                uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
-                localStorage.setItem('nour_quran_user_id', uid);
-            }
-            return uid;
-        }
-
-        function getMyComments() {
-            return commentsData.filter(c => c.authorId === currentUserId);
         }
 
         function formatSurahOptionLabel(s) {
@@ -1348,25 +1325,19 @@
         function stopAyahPlayback() {
             activeAyahNum = null;
             activeAyahGlobalNum = null;
-            ayahUsedFallback = false;
             ayahAudioPlayer.pause();
             ayahAudioPlayer.currentTime = 0;
             refreshAyahButtonsUI();
         }
 
-        function startAyahAudioSource(edition, globalNum, ayahNum, isFallback) {
-            ayahUsedFallback = isFallback;
+        function startAyahAudioSource(edition, globalNum) {
             ayahAudioPlayer.src = buildAyahAudioUrl(edition, globalNum);
             ayahAudioPlayer.load();
 
             const playPromise = ayahAudioPlayer.play();
             if (playPromise && typeof playPromise.then === 'function') {
                 playPromise.catch(() => {
-                    if (!isFallback && edition !== FALLBACK_AYAH_EDITION) {
-                        startAyahAudioSource(FALLBACK_AYAH_EDITION, globalNum, ayahNum, true);
-                    } else {
-                        stopAyahPlayback();
-                    }
+                    stopAyahPlayback();
                 });
             }
         }
@@ -1380,26 +1351,21 @@
             const ayahObj = currentReaderAyahs.find(a => a.numberInSurah === Number(ayahNum));
             if (!ayahObj) return;
 
+            const sheikhObj = getSheikhObjByUrl(selectedReciterServer);
+            if (!sheikhObj.ayahEdition) {
+                stopAyahPlayback();
+                return;
+            }
+
             audioPlayer.pause();
             activeAyahNum = Number(ayahNum);
             activeAyahGlobalNum = ayahObj.number;
             refreshAyahButtonsUI();
-
-            const sheikhObj = getSheikhObjByUrl(selectedReciterServer);
-            if (sheikhObj.ayahEdition) {
-                startAyahAudioSource(sheikhObj.ayahEdition, ayahObj.number, activeAyahNum, false);
-            } else {
-                startAyahAudioSource(FALLBACK_AYAH_EDITION, ayahObj.number, activeAyahNum, true);
-            }
+            startAyahAudioSource(sheikhObj.ayahEdition, ayahObj.number);
         }
 
         ayahAudioPlayer.onerror = function() {
-            if (activeAyahNum === null || activeAyahGlobalNum === null) return;
-            if (!ayahUsedFallback) {
-                startAyahAudioSource(FALLBACK_AYAH_EDITION, activeAyahGlobalNum, activeAyahNum, true);
-            } else {
-                stopAyahPlayback();
-            }
+            stopAyahPlayback();
         };
 
         ayahAudioPlayer.onended = function() {
@@ -1408,7 +1374,7 @@
 
         function setRating(stars) {
             selectedRating = stars;
-            localStorage.setItem(`user_rating_6_${currentUserId}`, String(stars));
+            localStorage.setItem('user_rating_6', String(stars));
             renderRatingUI();
         }
 
@@ -1430,7 +1396,7 @@
             }
         }
 
-        function addComment() {
+        async function addComment() {
             const input = document.getElementById('commentInput');
             const text = input.value.trim();
 
@@ -1442,59 +1408,81 @@
                 alert('اكتب تعليقك أو ملاحظتك قبل الإرسال.');
                 return;
             }
-
-            const newComment = {
-                id: Date.now(),
-                authorId: currentUserId,
-                rating: selectedRating || 6,
-                text,
-                date: new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })
-            };
-
-            commentsData.unshift(newComment);
-            localStorage.setItem('nour_quran_comments', JSON.stringify(commentsData));
-            input.value = '';
-            renderCommentsList();
-        }
-
-        function deleteComment(id) {
-            commentsData = commentsData.filter(item => !(item.id === id && item.authorId === currentUserId));
-            localStorage.setItem('nour_quran_comments', JSON.stringify(commentsData));
-            renderCommentsList();
-        }
-
-        function renderCommentsList() {
-            const listEl = document.getElementById('commentsList');
-            const countEl = document.getElementById('commentsCountBadge');
-            const myComments = getMyComments();
-            countEl.textContent = String(myComments.length);
-
-            if (!myComments.length) {
-                listEl.innerHTML = '<div class="empty-comments">لا توجد تعليقات خاصة بك بعد. أي تعليق تكتبه يظهر لك وحدك فقط.</div>';
+            if (!supabaseClient) {
+                alert('تعذر الاتصال بقاعدة بيانات Supabase.');
                 return;
             }
 
-            listEl.innerHTML = myComments.map(c => {
-                const starsVisual = '★'.repeat(c.rating) + '☆'.repeat(Math.max(0, 6 - c.rating));
-                const safeText = c.text
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;');
+            const dateLabel = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
 
-                return `
-                    <div class="comment-item">
-                        <div class="comment-top">
-                            <span class="comment-stars">${starsVisual} (${c.rating}/6)</span>
-                            <div class="comment-meta">
-                                <span>${c.date}</span>
-                                <button type="button" class="delete-comment-btn" onclick="deleteComment(${c.id})">حذف</button>
+            try {
+                const { error } = await supabaseClient
+                    .from(COMMENTS_TABLE)
+                    .insert([{
+                        rating: selectedRating || 6,
+                        comment_text: text,
+                        created_label: dateLabel
+                    }]);
+
+                if (error) throw error;
+
+                input.value = '';
+                await loadPublicComments();
+            } catch (err) {
+                alert('تعذر إرسال التعليق، تحقق من إعدادات جدول Supabase.');
+            }
+        }
+
+        async function loadPublicComments() {
+            const listEl = document.getElementById('commentsList');
+            const countEl = document.getElementById('commentsCountBadge');
+
+            if (!supabaseClient) {
+                countEl.textContent = '0';
+                listEl.innerHTML = '<div class="empty-comments">تعذر تهيئة اتصال Supabase.</div>';
+                return;
+            }
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from(COMMENTS_TABLE)
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                const allComments = data || [];
+                countEl.textContent = String(allComments.length);
+
+                if (!allComments.length) {
+                    listEl.innerHTML = '<div class="empty-comments">لا توجد تعليقات بعد. كن أول من يشارك رأيه.</div>';
+                    return;
+                }
+
+                listEl.innerHTML = allComments.map(c => {
+                    const ratingVal = Number(c.rating) || 6;
+                    const starsVisual = '★'.repeat(ratingVal) + '☆'.repeat(Math.max(0, 6 - ratingVal));
+                    const safeText = String(c.comment_text || '')
+                        .replace(/&/g, '&amp;')
+                        .replace(/</g, '&lt;')
+                        .replace(/>/g, '&gt;')
+                        .replace(/"/g, '&quot;');
+
+                    return `
+                        <div class="comment-item">
+                            <div class="comment-top">
+                                <span class="comment-stars">${starsVisual} (${ratingVal}/6)</span>
+                                <div class="comment-meta">
+                                    <span>${c.created_label || ''}</span>
+                                </div>
                             </div>
+                            <div class="comment-body">${safeText}</div>
                         </div>
-                        <div class="comment-body">${safeText}</div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+            } catch (err) {
+                listEl.innerHTML = '<div class="empty-comments">تعذر تحميل التعليقات العامة حالياً.</div>';
+            }
         }
 
         function rotateDhikr() {
@@ -1667,7 +1655,10 @@
                 }
             }
             if(tabId === 'listen') document.getElementById('pageListen').classList.add('active-page');
-            if(tabId === 'rating') document.getElementById('pageRating').classList.add('active-page');
+            if(tabId === 'rating') {
+                document.getElementById('pageRating').classList.add('active-page');
+                loadPublicComments();
+            }
             if(tabId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
             
             if(el) el.classList.add('active');
