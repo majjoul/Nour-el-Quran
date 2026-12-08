@@ -735,6 +735,37 @@
             font-size: 0.95rem;
         }
 
+        .qt-action-btn {
+            width: 100%;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .qt-action-btn:hover {
+            border-color: var(--primary);
+        }
+        .qt-action-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .qt-action-btn svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
         .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
         .switch input { opacity: 0; width: 0; height: 0; }
         .slider-round {
@@ -852,7 +883,18 @@
                 </div>
             </div>
 
+            <div id="ayahAudioNotice" class="ayah-notice-banner"></div>
+
+            <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div id="ayahsContainer">جاري تحميل الآيات...</div>
+        </div>
+
+        <div id="pageSaved" class="page-section">
             <div class="card-list" style="margin-bottom:14px;">
+                <h3 style="color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:8px;">
+                    <svg style="width:19px;height:19px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                    <span>متابعة القراءة والبحث</span>
+                </h3>
                 <button type="button" class="pill-btn" onclick="resumeReading()">
                     متابعة من آخر موضع قراءة
                 </button>
@@ -873,11 +915,6 @@
                 <h3 style="color:var(--primary);margin-bottom:12px;">⭐ الآيات المفضلة</h3>
                 <div id="favoritesList"></div>
             </div>
-
-            <div id="ayahAudioNotice" class="ayah-notice-banner"></div>
-
-            <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            <div id="ayahsContainer">جاري تحميل الآيات...</div>
         </div>
 
         <div id="pageListen" class="page-section">
@@ -989,6 +1026,14 @@
             <span>Quick Tools (أدوات القراءة)</span>
             <button type="button" onclick="toggleQuickTools(false)" style="background:none; border:none; cursor:pointer; font-size:1.2rem; color:var(--text-main);">✕</button>
         </div>
+
+        <button type="button" class="qt-action-btn" onclick="openSavedPageFromTools()">
+            <span class="qt-action-left">
+                <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                <span>المحفوظات والمفضلة</span>
+            </span>
+            <span id="qtSavedCountBadge">0</span>
+        </button>
 
         <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px;">Content Display</div>
         <div class="qt-row">
@@ -1781,6 +1826,10 @@
                     loadReaderSurah(1); 
                 }
             }
+            if(tabId === 'saved') {
+                document.getElementById('pageSaved').classList.add('active-page');
+                renderFavorites();
+            }
             if(tabId === 'listen') document.getElementById('pageListen').classList.add('active-page');
             if(tabId === 'rating') {
                 document.getElementById('pageRating').classList.add('active-page');
@@ -1792,10 +1841,16 @@
             window.scrollTo({top:0, behavior:'smooth'});
         }
 
+        function openSavedPageFromTools() {
+            toggleQuickTools(false);
+            switchTab('saved', null);
+        }
+
         function toggleQuickTools(show) {
             const panel = document.getElementById('quickToolsPanel');
             const overlay = document.getElementById('quickToolsOverlay');
             if(show) {
+                updateSavedBadge();
                 overlay.style.display = 'block';
                 setTimeout(() => panel.classList.add('show'), 10);
             } else {
@@ -1835,6 +1890,11 @@
         let favorites = JSON.parse(
             localStorage.getItem('nour_favorites') || '[]'
         );
+
+        function updateSavedBadge() {
+            const badge = document.getElementById('qtSavedCountBadge');
+            if (badge) badge.textContent = String(favorites.length);
+        }
 
         function saveReadingPosition(ayahNum) {
             const position = {
@@ -1914,6 +1974,7 @@
             );
 
             updateFavoriteButtonUI(ayahNum);
+            updateSavedBadge();
             renderFavorites();
         }
 
@@ -1921,6 +1982,7 @@
             const container = document.getElementById('favoritesList');
             if (!container) return;
 
+            updateSavedBadge();
             container.innerHTML = '';
 
             if (favorites.length === 0) {
