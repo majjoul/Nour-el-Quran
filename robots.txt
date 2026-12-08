@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://majjoul.github.io/Nour-el-Quran/sitemap.xml
