@@ -529,54 +529,6 @@
         }
         .pill-btn:hover { opacity: 0.95; }
 
-        .admin-field-label {
-            display: block;
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin: 12px 0 6px 0;
-        }
-        .admin-input, .admin-select {
-            width: 100%;
-            padding: 11px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
-            color: var(--text-main);
-            font-size: 0.92rem;
-            outline: none;
-        }
-        .admin-input:focus, .admin-select:focus {
-            border-color: var(--primary);
-        }
-        .admin-color-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .admin-color-picker {
-            width: 56px;
-            height: 44px;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            background: var(--bg-color);
-            cursor: pointer;
-            padding: 3px;
-        }
-        .preset-colors-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 8px;
-        }
-        .preset-color-dot {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            border: 2px solid var(--border-color);
-            cursor: pointer;
-        }
-
         .rating-summary-box {
             display: flex;
             justify-content: space-between;
@@ -781,6 +733,47 @@
             padding: 10px 0;
             border-bottom: 1px solid var(--border-color);
             font-size: 0.95rem;
+            gap: 12px;
+        }
+
+        .qt-plain-input {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            text-align: left;
+            outline: none;
+            max-width: 170px;
+        }
+        .qt-plain-input::placeholder {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        .qt-plain-select {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+        .qt-plain-color {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+        }
+        .qt-plain-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
         }
 
         .qt-action-btn {
@@ -1052,41 +1045,9 @@
 
         <div id="pageSettings" class="page-section">
             <div class="card-list">
-                <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق (على جهازك)</h3>
+                <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق</h3>
                 <button type="button" class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
-            </div>
-
-            <div class="card-list">
-                <h3 style="color:var(--primary); margin-bottom: 6px;">إعدادات المظهر العامة (تظهر للجميع)</h3>
-                <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 12px;">
-                    أي تعديل تحفظه هنا يُطبّق تلقائياً على جميع زوار التطبيق.
-                </p>
-
-                <label class="admin-field-label" for="globalPrimaryColor">اللون الرئيسي للتطبيق:</label>
-                <div class="admin-color-row">
-                    <input type="color" id="globalPrimaryColor" class="admin-color-picker" value="#784826" oninput="previewGlobalColor(this.value)">
-                    <input type="text" id="globalPrimaryColorHex" class="admin-input" value="#784826" readonly style="direction:ltr; text-align:center; font-weight:700;">
-                </div>
-                <div class="preset-colors-row">
-                    <button type="button" class="preset-color-dot" style="background:#784826;" onclick="pickPresetColor('#784826')" title="بني تراثي"></button>
-                    <button type="button" class="preset-color-dot" style="background:#1b5e20;" onclick="pickPresetColor('#1b5e20')" title="أخضر زمردي"></button>
-                    <button type="button" class="preset-color-dot" style="background:#0f4c81;" onclick="pickPresetColor('#0f4c81')" title="أزرق ملكي"></button>
-                    <button type="button" class="preset-color-dot" style="background:#6d28d9;" onclick="pickPresetColor('#6d28d9')" title="بنفسجي"></button>
-                    <button type="button" class="preset-color-dot" style="background:#0f766e;" onclick="pickPresetColor('#0f766e')" title="فيروزي داكن"></button>
-                </div>
-
-                <label class="admin-field-label" for="globalThemeMode">وضع العرض العام للجميع:</label>
-                <select id="globalThemeMode" class="admin-select" onchange="previewGlobalMode(this.value)">
-                    <option value="light">الوضع النهاري ☀️</option>
-                    <option value="dark">الوضع الليلي 🌙</option>
-                </select>
-
-                <label class="admin-field-label" for="globalAdminPin">الرمز السري للإدارة:</label>
-                <input type="password" id="globalAdminPin" class="admin-input" placeholder="أدخل الرمز السري للحفظ">
-
-                <button type="button" class="pill-btn" style="margin-top: 14px;" onclick="saveGlobalAppearance()">
-                    حفظ وتطبيق للجميع
-                </button>
+                <button type="button" class="pill-btn" style="margin-top: 10px;" onclick="toggleQuickTools(true)">إعدادات المظهر العامة (للجميع)</button>
             </div>
         </div>
     </div>
@@ -1137,6 +1098,30 @@
         <div class="qt-row" style="flex-direction: column; align-items: flex-start; gap: 6px;">
             <span style="font-size: 0.85rem;">Translation Font Size (<span id="transSizeVal">16</span>px)</span>
             <input type="range" class="range-slider" min="12" max="24" value="16" oninput="changeTransFont(this.value)">
+        </div>
+
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin: 15px 0 8px 0;">Global Appearance (للجميع)</div>
+        <div class="qt-row">
+            <span>لون التطبيق الرئيسي</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span id="globalPrimaryColorHex" style="font-size:0.82rem;color:var(--text-muted);direction:ltr;">#784826</span>
+                <input type="color" id="globalPrimaryColor" class="qt-plain-color" value="#784826" oninput="previewGlobalColor(this.value)">
+            </div>
+        </div>
+        <div class="qt-row">
+            <span>الوضع العام للجميع</span>
+            <select id="globalThemeMode" class="qt-plain-select" onchange="previewGlobalMode(this.value)">
+                <option value="light">نهاري</option>
+                <option value="dark">ليلي</option>
+            </select>
+        </div>
+        <div class="qt-row">
+            <span>الرمز السري</span>
+            <input type="password" id="globalAdminPin" class="qt-plain-input" placeholder="أدخل الرمز">
+        </div>
+        <div class="qt-row">
+            <span>حفظ للجميع</span>
+            <button type="button" class="qt-plain-btn" onclick="saveGlobalAppearance()">حفظ</button>
         </div>
     </div>
 
@@ -1344,7 +1329,7 @@
                 const colorInput = document.getElementById('globalPrimaryColor');
                 const hexInput = document.getElementById('globalPrimaryColorHex');
                 if (colorInput) colorInput.value = color;
-                if (hexInput) hexInput.value = color;
+                if (hexInput) hexInput.textContent = color;
             }
             if (mode === 'dark' || mode === 'light') {
                 document.body.setAttribute('data-theme', mode);
@@ -1356,13 +1341,7 @@
         function previewGlobalColor(color) {
             document.documentElement.style.setProperty('--primary', color);
             const hexInput = document.getElementById('globalPrimaryColorHex');
-            if (hexInput) hexInput.value = color;
-        }
-
-        function pickPresetColor(color) {
-            const colorInput = document.getElementById('globalPrimaryColor');
-            if (colorInput) colorInput.value = color;
-            previewGlobalColor(color);
+            if (hexInput) hexInput.textContent = color;
         }
 
         function previewGlobalMode(mode) {
