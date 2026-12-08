@@ -436,12 +436,6 @@
             flex: 1;
             min-width: 0;
         }
-        .ayah-status-note {
-            margin-top: 8px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            min-height: 18px;
-        }
 
         .ayah-box {
             background: var(--card-bg);
@@ -865,12 +859,11 @@
                     <span class="sheikh-inline-label">الشيخ:</span>
                     <div class="sheikh-picker-wrap">
                         <button type="button" class="custom-picker-trigger" id="readerSheikhTrigger" onclick="openSheikhPicker('reader')">
-                            <span class="custom-picker-value" id="readerSheikhTriggerLabel">محمد اللحيدان</span>
+                            <span class="custom-picker-value" id="readerSheikhTriggerLabel">مشاري العفاسي</span>
                             <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
                         </button>
                     </div>
                 </div>
-                <div class="ayah-status-note" id="readerAudioStatus"></div>
             </div>
 
             <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -913,7 +906,7 @@
                         <span>القارئ الحالي</span>
                     </div>
                     <button type="button" class="custom-picker-trigger" id="listenReciterTrigger" onclick="openSheikhPicker('listen')">
-                        <span class="custom-picker-value" id="listenReciterTriggerLabel">محمد اللحيدان</span>
+                        <span class="custom-picker-value" id="listenReciterTriggerLabel">مشاري العفاسي</span>
                         <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
                     </button>
                 </div>
@@ -1161,21 +1154,18 @@
             {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية"}
         ];
 
-        const sheikhsList = [
-            { name: "محمد اللحيدان", url: "https://server8.mp3quran.net/lhdan/", edition: "ar.muhammadayyoub" },
-            { name: "ياسر الدوسري", url: "https://server11.mp3quran.net/yasser/", edition: "ar.yasseraldossari" },
-            { name: "محمد أيوب", url: "https://server8.mp3quran.net/ayyub/", edition: "ar.muhammadayyoub" },
-            { name: "ماهر المعيقلي", url: "https://server12.mp3quran.net/maher/", edition: "ar.mahermuaiqly" },
-            { name: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/", edition: "ar.alafasy" },
-            { name: "ناصر القطامي", url: "https://server6.mp3quran.net/qtm/", edition: "ar.alafasy" },
-            { name: "سعود الشريم", url: "https://server7.mp3quran.net/shur/", edition: "ar.saoodshuraym" },
-            { name: "هزاع البلوشي", url: "https://server11.mp3quran.net/hazza/", edition: "ar.alafasy" }
-        ];
+        const FALLBACK_AYAH_EDITION = "ar.alafasy";
 
-        const reciterEditionMap = sheikhsList.reduce((acc, s) => {
-            acc[s.url] = s.edition;
-            return acc;
-        }, {});
+        const sheikhsList = [
+            { name: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/", ayahEdition: "ar.alafasy" },
+            { name: "ماهر المعيقلي", url: "https://server12.mp3quran.net/maher/", ayahEdition: "ar.mahermuaiqly" },
+            { name: "ياسر الدوسري", url: "https://server11.mp3quran.net/yasser/", ayahEdition: "ar.yasseraldossari" },
+            { name: "سعود الشريم", url: "https://server7.mp3quran.net/shur/", ayahEdition: "ar.saoodshuraym" },
+            { name: "محمد أيوب", url: "https://server8.mp3quran.net/ayyub/", ayahEdition: "ar.muhammadayyoub" },
+            { name: "محمد اللحيدان", url: "https://server8.mp3quran.net/lhdan/", ayahEdition: null },
+            { name: "ناصر القطامي", url: "https://server6.mp3quran.net/qtm/", ayahEdition: null },
+            { name: "هزاع البلوشي", url: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
+        ];
 
         const dhikrList = [
             "سبحان الله وبحمده، سبحان الله العظيم",
@@ -1196,6 +1186,8 @@
         let currentReaderSurahId = 1;
         let currentReaderAyahs = [];
         let activeAyahNum = null;
+        let activeAyahGlobalNum = null;
+        let ayahUsedFallback = false;
 
         // حالة التقييم والتعليقات
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
@@ -1219,17 +1211,16 @@
             return `${s.id}. سورة ${s.name} (${s.en}) - ${s.verses} آيات`;
         }
 
-        function getSheikhNameByUrl(url) {
-            const found = sheikhsList.find(s => s.url === url);
-            return found ? found.name : sheikhsList[0].name;
+        function getSheikhObjByUrl(url) {
+            return sheikhsList.find(s => s.url === url) || sheikhsList[0];
         }
 
         function refreshPickerTriggersUI() {
-            const sheikhName = getSheikhNameByUrl(selectedReciterServer);
+            const sheikhObj = getSheikhObjByUrl(selectedReciterServer);
             const readerSheikhLabel = document.getElementById('readerSheikhTriggerLabel');
             const listenReciterLabel = document.getElementById('listenReciterTriggerLabel');
-            if (readerSheikhLabel) readerSheikhLabel.textContent = sheikhName;
-            if (listenReciterLabel) listenReciterLabel.textContent = sheikhName;
+            if (readerSheikhLabel) readerSheikhLabel.textContent = sheikhObj.name;
+            if (listenReciterLabel) listenReciterLabel.textContent = sheikhObj.name;
 
             const readerSurah = surahsData.find(s => s.id === Number(currentReaderSurahId)) || surahsData[0];
             const readerSurahLabel = document.getElementById('readerSurahTriggerLabel');
@@ -1318,14 +1309,8 @@
             }
         }
 
-        function getAyahAudioUrl(globalAyahNumber) {
-            const edition = reciterEditionMap[selectedReciterServer] || "ar.alafasy";
+        function buildAyahAudioUrl(edition, globalAyahNumber) {
             return `https://cdn.islamic.network/quran/audio/128/${edition}/${globalAyahNumber}.mp3`;
-        }
-
-        function setReaderStatus(msg) {
-            const el = document.getElementById('readerAudioStatus');
-            if (el) el.textContent = msg || '';
         }
 
         function refreshAyahButtonsUI() {
@@ -1348,10 +1333,28 @@
 
         function stopAyahPlayback() {
             activeAyahNum = null;
+            activeAyahGlobalNum = null;
+            ayahUsedFallback = false;
             ayahAudioPlayer.pause();
             ayahAudioPlayer.currentTime = 0;
             refreshAyahButtonsUI();
-            setReaderStatus('');
+        }
+
+        function startAyahAudioSource(edition, globalNum, ayahNum, isFallback) {
+            ayahUsedFallback = isFallback;
+            ayahAudioPlayer.src = buildAyahAudioUrl(edition, globalNum);
+            ayahAudioPlayer.load();
+
+            const playPromise = ayahAudioPlayer.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.catch(() => {
+                    if (!isFallback && edition !== FALLBACK_AYAH_EDITION) {
+                        startAyahAudioSource(FALLBACK_AYAH_EDITION, globalNum, ayahNum, true);
+                    } else {
+                        stopAyahPlayback();
+                    }
+                });
+            }
         }
 
         function toggleAyahListen(ayahNum, forceRestart = false) {
@@ -1365,28 +1368,24 @@
 
             audioPlayer.pause();
             activeAyahNum = Number(ayahNum);
+            activeAyahGlobalNum = ayahObj.number;
             refreshAyahButtonsUI();
 
-            const audioUrl = getAyahAudioUrl(ayahObj.number);
-            setReaderStatus(`جاري تشغيل الآية ${activeAyahNum}...`);
-            ayahAudioPlayer.src = audioUrl;
-            ayahAudioPlayer.load();
-
-            const playPromise = ayahAudioPlayer.play();
-            if (playPromise && typeof playPromise.then === 'function') {
-                playPromise.then(() => {
-                    setReaderStatus(`يستمع الآن للآية ${activeAyahNum}`);
-                }).catch(() => {
-                    stopAyahPlayback();
-                    setReaderStatus('تعذر تشغيل صوت الآية، جرّب قارئاً آخر.');
-                });
+            const sheikhObj = getSheikhObjByUrl(selectedReciterServer);
+            if (sheikhObj.ayahEdition) {
+                startAyahAudioSource(sheikhObj.ayahEdition, ayahObj.number, activeAyahNum, false);
+            } else {
+                startAyahAudioSource(FALLBACK_AYAH_EDITION, ayahObj.number, activeAyahNum, true);
             }
         }
 
         ayahAudioPlayer.onerror = function() {
-            if (activeAyahNum === null) return;
-            stopAyahPlayback();
-            setReaderStatus('ملف صوت الآية غير متاح حالياً لهذا القارئ.');
+            if (activeAyahNum === null || activeAyahGlobalNum === null) return;
+            if (!ayahUsedFallback) {
+                startAyahAudioSource(FALLBACK_AYAH_EDITION, activeAyahGlobalNum, activeAyahNum, true);
+            } else {
+                stopAyahPlayback();
+            }
         };
 
         ayahAudioPlayer.onended = function() {
