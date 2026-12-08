@@ -258,88 +258,44 @@
             fill: currentColor;
         }
 
-        /* شريط التحكم بالآية المحددة وتكرارها واختيار الشيوخ */
-        .selected-ayah-bar {
+        /* شريط اختيار الشيخ في صفحة المصحف */
+        .sheikh-bar {
             background: var(--card-bg);
-            border: 2px solid var(--primary);
+            border: 1px solid var(--border-color);
             border-radius: 18px;
             padding: 14px 16px;
             margin-bottom: 16px;
             box-shadow: var(--shadow);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .selected-ayah-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .selected-ayah-info {
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--primary);
         }
         .sheikh-inline-row {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
             width: 100%;
         }
         .sheikh-inline-label {
-            font-size: 0.82rem;
+            font-size: 0.88rem;
             font-weight: 700;
-            color: var(--text-muted);
+            color: var(--primary);
             white-space: nowrap;
         }
         .sheikh-select {
             flex: 1;
             min-width: 0;
-            padding: 8px 12px;
+            padding: 9px 12px;
             border-radius: 12px;
             border: 1px solid var(--border-color);
             background: var(--bg-color);
             color: var(--text-main);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 700;
             outline: none;
         }
-        .ayah-controls-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        .mini-action-btn {
-            background: var(--primary);
-            color: #fff;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .mini-action-btn.secondary {
-            background: var(--primary-light);
-            color: var(--primary);
-            border: 1px solid var(--border-color);
-        }
-        .repeat-select {
-            padding: 7px 10px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
-            color: var(--text-main);
-            font-size: 0.82rem;
-            font-weight: 700;
-            outline: none;
+        .ayah-status-note {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            min-height: 18px;
         }
 
         .ayah-box {
@@ -349,9 +305,8 @@
             padding: 20px;
             margin-bottom: 16px;
             box-shadow: var(--shadow);
-            cursor: pointer;
         }
-        .ayah-box.selected-ayah {
+        .ayah-box.playing-ayah {
             border-color: var(--primary);
             background: var(--primary-light);
         }
@@ -376,14 +331,20 @@
             background: var(--primary);
             color: #fff;
             border: none;
-            padding: 5px 12px;
+            padding: 6px 13px;
             border-radius: 10px;
-            font-size: 0.78rem;
+            font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
+        }
+        .ayah-listen-btn.active {
+            background: #3d2c1d;
+        }
+        [data-theme="dark"] .ayah-listen-btn.active {
+            background: #5a3d24;
         }
         .ayah-text {
             font-family: 'Amiri', serif;
@@ -752,15 +713,10 @@
                 </select>
             </div>
 
-            <!-- شريط الآية المحددة واختيار الشيوخ وتكرار الآية -->
-            <div class="selected-ayah-bar">
-                <div class="selected-ayah-top">
-                    <div class="selected-ayah-info" id="selectedAyahLabel">
-                        الآية المحددة: الآية 1
-                    </div>
-                </div>
+            <!-- خيار اختيار الشيخ -->
+            <div class="sheikh-bar">
                 <div class="sheikh-inline-row">
-                    <label class="sheikh-inline-label" for="readerSheikhSelect">الشيوخ:</label>
+                    <label class="sheikh-inline-label" for="readerSheikhSelect">الشيخ:</label>
                     <select id="readerSheikhSelect" class="sheikh-select" onchange="syncReciterFromReader(this.value)">
                         <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
                         <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
@@ -772,23 +728,7 @@
                         <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
                     </select>
                 </div>
-                <div class="ayah-controls-group">
-                    <button type="button" class="mini-action-btn" id="playSelectedAyahBtn" onclick="playSelectedAyah(true)">
-                        <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        <span>استماع للآية</span>
-                    </button>
-                    <button type="button" class="mini-action-btn secondary" onclick="stopAyahPlayback()">
-                        <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-                        <span>إيقاف</span>
-                    </button>
-                    <select id="ayahRepeatSelect" class="repeat-select" onchange="updateAyahRepeatSetting(this.value)" title="تكرار الآية">
-                        <option value="1">تكرار: 1</option>
-                        <option value="2">تكرار: 2</option>
-                        <option value="3">تكرار: 3</option>
-                        <option value="5">تكرار: 5</option>
-                        <option value="0">تكرار مستمر ∞</option>
-                    </select>
-                </div>
+                <div class="ayah-status-note" id="readerAudioStatus"></div>
             </div>
 
             <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -1096,13 +1036,10 @@
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/lhdan/";
         let currentPlayingSurahId = 1;
 
-        // حالة الآية المحددة وتكرارها
+        // حالة تشغيل الآية الفردية
         let currentReaderSurahId = 1;
         let currentReaderAyahs = [];
-        let selectedAyahNumberInSurah = 1;
-        let ayahRepeatTarget = Number(localStorage.getItem('ayah_repeat_target') || 1);
-        let ayahRepeatDone = 0;
-        let isPlayingSingleAyah = false;
+        let activeAyahNum = null;
 
         // حالة التقييم والتعليقات
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
@@ -1134,8 +1071,8 @@
             selectedReciterServer = serverUrl;
             localStorage.setItem('preferred_reciter', serverUrl);
             syncReciterSelectors(serverUrl);
-            if (isPlayingSingleAyah) {
-                playSelectedAyah(false);
+            if (activeAyahNum !== null) {
+                toggleAyahListen(activeAyahNum, true);
             }
         }
 
@@ -1144,62 +1081,74 @@
             return `https://cdn.islamic.network/quran/audio/128/${edition}/${globalAyahNumber}.mp3`;
         }
 
-        function selectAyah(ayahNum, autoPlay = false) {
-            selectedAyahNumberInSurah = Number(ayahNum);
-            document.querySelectorAll('.ayah-box').forEach(box => box.classList.remove('selected-ayah'));
-            const box = document.getElementById(`ayah-${selectedAyahNumberInSurah}`);
-            if (box) box.classList.add('selected-ayah');
+        function setReaderStatus(msg) {
+            const el = document.getElementById('readerAudioStatus');
+            if (el) el.textContent = msg || '';
+        }
 
-            const surah = surahsData.find(s => s.id == currentReaderSurahId);
-            document.getElementById('selectedAyahLabel').textContent =
-                `الآية المحددة: ${surah ? 'سورة ' + surah.name + ' • ' : ''}الآية ${selectedAyahNumberInSurah}`;
+        function refreshAyahButtonsUI() {
+            document.querySelectorAll('.ayah-box').forEach(box => box.classList.remove('playing-ayah'));
+            document.querySelectorAll('.ayah-listen-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.innerHTML = `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>استماع</span>`;
+            });
 
-            if (autoPlay) {
-                playSelectedAyah(true);
+            if (activeAyahNum !== null) {
+                const box = document.getElementById(`ayah-${activeAyahNum}`);
+                const btn = document.getElementById(`ayah-btn-${activeAyahNum}`);
+                if (box) box.classList.add('playing-ayah');
+                if (btn) {
+                    btn.classList.add('active');
+                    btn.innerHTML = `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg><span>إيقاف</span>`;
+                }
             }
-        }
-
-        function updateAyahRepeatSetting(val) {
-            ayahRepeatTarget = Number(val);
-            ayahRepeatDone = 0;
-            localStorage.setItem('ayah_repeat_target', String(ayahRepeatTarget));
-        }
-
-        function setSelectedAyahBtnContent(text) {
-            document.getElementById('playSelectedAyahBtn').innerHTML =
-                `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${text}</span>`;
-        }
-
-        function playSelectedAyah(resetCounter = true) {
-            const ayahObj = currentReaderAyahs.find(a => a.numberInSurah === selectedAyahNumberInSurah);
-            if (!ayahObj) return;
-
-            audioPlayer.pause();
-            isPlayingSingleAyah = true;
-            if (resetCounter) ayahRepeatDone = 0;
-
-            ayahAudioPlayer.src = getAyahAudioUrl(ayahObj.number);
-            ayahAudioPlayer.play().catch(() => {});
-            const repeatText = ayahRepeatTarget === 0 ? '∞' : `${ayahRepeatDone + 1}/${ayahRepeatTarget}`;
-            setSelectedAyahBtnContent(`يقرأ (${repeatText})`);
         }
 
         function stopAyahPlayback() {
-            isPlayingSingleAyah = false;
-            ayahRepeatDone = 0;
+            activeAyahNum = null;
             ayahAudioPlayer.pause();
             ayahAudioPlayer.currentTime = 0;
-            setSelectedAyahBtnContent('استماع للآية');
+            refreshAyahButtonsUI();
+            setReaderStatus('');
         }
 
-        ayahAudioPlayer.onended = function() {
-            if (!isPlayingSingleAyah) return;
-            ayahRepeatDone++;
-            if (ayahRepeatTarget === 0 || ayahRepeatDone < ayahRepeatTarget) {
-                playSelectedAyah(false);
-            } else {
+        function toggleAyahListen(ayahNum, forceRestart = false) {
+            if (!forceRestart && activeAyahNum === ayahNum && !ayahAudioPlayer.paused) {
                 stopAyahPlayback();
+                return;
             }
+
+            const ayahObj = currentReaderAyahs.find(a => a.numberInSurah === Number(ayahNum));
+            if (!ayahObj) return;
+
+            audioPlayer.pause();
+            activeAyahNum = Number(ayahNum);
+            refreshAyahButtonsUI();
+
+            const audioUrl = getAyahAudioUrl(ayahObj.number);
+            setReaderStatus(`جاري تشغيل الآية ${activeAyahNum}...`);
+            ayahAudioPlayer.src = audioUrl;
+            ayahAudioPlayer.load();
+
+            const playPromise = ayahAudioPlayer.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    setReaderStatus(`يستمع الآن للآية ${activeAyahNum}`);
+                }).catch(() => {
+                    stopAyahPlayback();
+                    setReaderStatus('تعذر تشغيل صوت الآية، جرّب قارئاً آخر.');
+                });
+            }
+        }
+
+        ayahAudioPlayer.onerror = function() {
+            if (activeAyahNum === null) return;
+            stopAyahPlayback();
+            setReaderStatus('ملف صوت الآية غير متاح حالياً لهذا القارئ.');
+        };
+
+        ayahAudioPlayer.onended = function() {
+            stopAyahPlayback();
         };
 
         function setRating(stars) {
@@ -1310,8 +1259,6 @@
             
             if(readerSelect) readerSelect.innerHTML = optionsHTML;
             if(listenSelect) listenSelect.innerHTML = optionsHTML;
-
-            document.getElementById('ayahRepeatSelect').value = String(ayahRepeatTarget);
         }
 
         function updateClock() {
@@ -1440,10 +1387,10 @@
                     currentReaderAyahs = ayahs;
                     
                     container.innerHTML = ayahs.map((ayah, idx) => `
-                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}" onclick="selectAyah(${ayah.numberInSurah}, false)">
+                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}">
                             <div class="ayah-header-row">
                                 <span class="ayah-number-badge">الآية ${ayah.numberInSurah}</span>
-                                <button type="button" class="ayah-listen-btn" onclick="event.stopPropagation(); selectAyah(${ayah.numberInSurah}, true);">
+                                <button type="button" class="ayah-listen-btn" id="ayah-btn-${ayah.numberInSurah}" onclick="toggleAyahListen(${ayah.numberInSurah}, false)">
                                     <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                                     <span>استماع</span>
                                 </button>
@@ -1453,7 +1400,6 @@
                         </div>
                     `).join('');
 
-                    selectAyah(1, false);
                     updateDisplayOptions();
                 }
             } catch(e) {
