@@ -60,6 +60,32 @@
 
         body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 95px; }
 
+        .app-toast {
+            position: fixed;
+            top: 76px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            max-width: 90%;
+            width: 360px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--primary);
+            border-radius: 16px;
+            padding: 12px 16px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+            z-index: 3000;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .app-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
         header {
             background: var(--card-bg);
             padding: 16px 20px;
@@ -86,6 +112,18 @@
             margin-bottom: 6px;
         }
         .section-heading-row svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .card-heading-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .card-heading-inline svg {
             width: 17px;
             height: 17px;
             fill: currentColor;
@@ -554,16 +592,20 @@
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            font-size: 1.35rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
         }
+        .star-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
         .star-btn.active {
             background: var(--primary-light);
             border-color: var(--primary);
-            color: #d97706;
+            color: var(--primary);
             transform: translateY(-2px);
         }
         .rating-label {
@@ -609,8 +651,16 @@
             font-size: 0.8rem;
         }
         .comment-stars {
-            color: #d97706;
+            color: var(--primary);
             font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-stars svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
         }
         .comment-meta {
             display: flex;
@@ -687,8 +737,9 @@
             display: flex; align-items: center; justify-content: center;
             cursor: pointer;
         }
-        .control-btn.main { width: 52px; height: 52px; background: var(--primary); color: #fff; font-size: 1.2rem; }
+        .control-btn.main { width: 52px; height: 52px; background: var(--primary); color: #fff; }
         .control-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .control-btn.main svg { width: 22px; height: 22px; }
 
         #quickToolsOverlay {
             position: fixed;
@@ -725,6 +776,21 @@
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
         }
+        .qt-close-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+        }
+        .qt-close-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
 
         .qt-row {
             display: flex;
@@ -749,14 +815,14 @@
             color: var(--text-muted);
             font-size: 0.85rem;
         }
-        .qt-plain-select {
-            background: transparent;
+        .qt-sheet-trigger {
+            background: none;
             border: none;
             color: var(--text-muted);
             font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
-            outline: none;
+            padding: 0;
         }
         .qt-plain-color {
             width: 28px;
@@ -846,16 +912,18 @@
 </head>
 <body data-theme="light">
 
+    <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
+
     <header>
         <div class="header-title">
             <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
             <span>نور القرآن</span>
         </div>
         <div class="header-actions">
-            <button class="top-tools-btn" onclick="shareApp()" title="مشاركة التطبيق">
+            <button type="button" class="top-tools-btn" onclick="shareApp()" title="مشاركة التطبيق">
                 <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
             </button>
-            <button class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
+            <button type="button" class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
                 <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
             </button>
         </div>
@@ -879,19 +947,19 @@
             </div>
 
             <div class="quick-nav-grid">
-                <button class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
                     <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
                     المصحف الشريف
                 </button>
-                <button class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
                     <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
                     الاستماع الصوتي
                 </button>
-                <button class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3])">
                     <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     تقييم التطبيق
                 </button>
-                <button class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[4])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[4])">
                     <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
                     إعدادات المظهر
                 </button>
@@ -956,7 +1024,12 @@
             </div>
 
             <div class="card-list">
-                <h3 style="color:var(--primary);margin-bottom:12px;">⭐ الآيات المفضلة</h3>
+                <h3 style="color:var(--primary);margin-bottom:12px;">
+                    <span class="card-heading-inline">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <span>الآيات المفضلة</span>
+                    </span>
+                </h3>
                 <div id="favoritesList"></div>
             </div>
         </div>
@@ -974,13 +1047,15 @@
                 </div>
 
                 <div class="player-controls-row">
-                    <button class="control-btn" onclick="skipAudio(-10)" title="إرجاع 10 ثوانٍ">
+                    <button type="button" class="control-btn" onclick="skipAudio(-10)" title="إرجاع 10 ثوانٍ">
                         <svg viewBox="0 0 24 24"><path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.16-3.16-1.88-5.12-1.88-4.41 0-8 3.59-8 8s3.59 8 8 8c3.13 0 5.84-1.81 7.15-4.43l1.82.84C20.12 22.84 16.09 25 11.5 25c-7.18 0-13-5.82-13-13s5.82-13 13-13zm1 5v5l-4.5-2.5 4.5-2.5z"/></svg>
                     </button>
                     
-                    <button class="control-btn main" id="playBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">▶</button>
+                    <button type="button" class="control-btn main" id="playBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">
+                        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
                     
-                    <button class="control-btn" onclick="skipAudio(10)" title="تقديم 10 ثوانٍ">
+                    <button type="button" class="control-btn" onclick="skipAudio(10)" title="تقديم 10 ثوانٍ">
                         <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88-4.41 0-8 3.59-8 8s3.59 8 8 8c3.13 0 5.84-1.81 7.15-4.43l1.82.84C3.88 22.84 7.91 25 12.5 25c7.18 0 13-5.82 13-13s-5.82-13-13-13zm-1 5v5l4.5-2.5-4.5-2.5z"/></svg>
                     </button>
                 </div>
@@ -1024,12 +1099,12 @@
                 </div>
 
                 <div class="stars-row" id="starsContainer">
-                    <button type="button" class="star-btn" data-star="1" onclick="setRating(1)" title="1 من 6">★</button>
-                    <button type="button" class="star-btn" data-star="2" onclick="setRating(2)" title="2 من 6">★</button>
-                    <button type="button" class="star-btn" data-star="3" onclick="setRating(3)" title="3 من 6">★</button>
-                    <button type="button" class="star-btn" data-star="4" onclick="setRating(4)" title="4 من 6">★</button>
-                    <button type="button" class="star-btn" data-star="5" onclick="setRating(5)" title="5 من 6">★</button>
-                    <button type="button" class="star-btn" data-star="6" onclick="setRating(6)" title="6 من 6">★</button>
+                    <button type="button" class="star-btn" data-star="1" onclick="setRating(1)" title="1 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="2" onclick="setRating(2)" title="2 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="3" onclick="setRating(3)" title="3 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="4" onclick="setRating(4)" title="4 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="5" onclick="setRating(5)" title="5 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="6" onclick="setRating(6)" title="6 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
                 </div>
                 <div class="rating-label" id="ratingTextLabel">اضغط على نجمة لتحديد التقييم (من 1 إلى 6)</div>
 
@@ -1069,7 +1144,9 @@
     <div class="quick-tools-panel" id="quickToolsPanel">
         <div class="qt-header">
             <span>Quick Tools (أدوات القراءة)</span>
-            <button type="button" onclick="toggleQuickTools(false)" style="background:none; border:none; cursor:pointer; font-size:1.2rem; color:var(--text-main);">✕</button>
+            <button type="button" class="qt-close-btn" onclick="toggleQuickTools(false)" aria-label="إغلاق">
+                <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
         </div>
 
         <button type="button" class="qt-action-btn" onclick="openSavedPageFromTools()">
@@ -1110,10 +1187,7 @@
         </div>
         <div class="qt-row">
             <span>الوضع العام للجميع</span>
-            <select id="globalThemeMode" class="qt-plain-select" onchange="previewGlobalMode(this.value)">
-                <option value="light">نهاري</option>
-                <option value="dark">ليلي</option>
-            </select>
+            <button type="button" id="globalThemeModeBtn" class="qt-sheet-trigger" onclick="openGlobalModePicker()">نهاري</button>
         </div>
         <div class="qt-row">
             <span>الرمز السري</span>
@@ -1303,6 +1377,7 @@
         let activeAyahGlobalNum = null;
         let readerLoadRequest = 0;
         let noticeTimer = null;
+        let toastTimer = null;
 
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
@@ -1313,13 +1388,44 @@
             : null;
 
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
+        let globalAppearanceMode = 'light';
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
+        const SVG_ICONS = {
+            play: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`,
+            stop: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>`,
+            pause: `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`,
+            starFilled: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`,
+            starOutline: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>`
+        };
+
+        function setMainPlayButtonIcon(isPlaying) {
+            const playBtn = document.getElementById('playBtn');
+            if (!playBtn) return;
+            playBtn.innerHTML = isPlaying ? SVG_ICONS.pause : SVG_ICONS.play.replace('class="btn-icon-svg"', '');
+        }
+
+        function showAppNotice(message) {
+            const toast = document.getElementById('appToast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
         /* =================================
            GLOBAL THEME & COLOR (SUPABASE)
         ================================= */
+        function syncGlobalModeButtonLabel(mode) {
+            const btn = document.getElementById('globalThemeModeBtn');
+            if (btn) btn.textContent = mode === 'dark' ? 'ليلي' : 'نهاري';
+        }
+
         function applyGlobalAppearance(color, mode) {
             if (color) {
                 document.documentElement.style.setProperty('--primary', color);
@@ -1332,9 +1438,9 @@
                 if (hexInput) hexInput.textContent = color;
             }
             if (mode === 'dark' || mode === 'light') {
+                globalAppearanceMode = mode;
                 document.body.setAttribute('data-theme', mode);
-                const modeSelect = document.getElementById('globalThemeMode');
-                if (modeSelect) modeSelect.value = mode;
+                syncGlobalModeButtonLabel(mode);
             }
         }
 
@@ -1345,7 +1451,19 @@
         }
 
         function previewGlobalMode(mode) {
+            globalAppearanceMode = mode;
             document.body.setAttribute('data-theme', mode);
+            syncGlobalModeButtonLabel(mode);
+        }
+
+        function openGlobalModePicker() {
+            const items = [
+                { label: 'نهاري', value: 'light' },
+                { label: 'ليلي', value: 'dark' }
+            ];
+            showAppPicker('الوضع العام للجميع', items, globalAppearanceMode, (mode) => {
+                previewGlobalMode(mode);
+            });
         }
 
         async function loadGlobalAppearance() {
@@ -1365,15 +1483,15 @@
 
         async function saveGlobalAppearance() {
             const color = document.getElementById('globalPrimaryColor').value;
-            const mode = document.getElementById('globalThemeMode').value;
+            const mode = globalAppearanceMode;
             const pin = document.getElementById('globalAdminPin').value.trim();
 
             if (!pin) {
-                alert('أدخل الرمز السري للإدارة أولاً.');
+                showAppNotice('أدخل الرمز السري للإدارة أولاً');
                 return;
             }
             if (!supabaseClient) {
-                alert('تعذر الاتصال بقاعدة البيانات.');
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
 
@@ -1390,12 +1508,12 @@
                     applyGlobalAppearance(color, mode);
                     localStorage.setItem('user_theme', mode);
                     document.getElementById('globalAdminPin').value = '';
-                    alert('تم حفظ اللون والمظهر وتطبيقه لجميع الزوار بنجاح!');
+                    showAppNotice('تم حفظ اللون والمظهر وتطبيقه لجميع الزوار بنجاح');
                 } else {
-                    alert('الرمز السري غير صحيح!');
+                    showAppNotice('الرمز السري غير صحيح');
                 }
             } catch (err) {
-                alert('حدث خطأ أثناء الحفظ: ' + formatErrorText(err));
+                showAppNotice('حدث خطأ أثناء الحفظ: ' + formatErrorText(err));
             }
         }
 
@@ -1547,7 +1665,7 @@
             document.querySelectorAll('.ayah-box').forEach(box => box.classList.remove('playing-ayah'));
             document.querySelectorAll('.ayah-listen-btn[id^="ayah-btn-"]').forEach(btn => {
                 btn.classList.remove('active');
-                btn.innerHTML = `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>استماع</span>`;
+                btn.innerHTML = `${SVG_ICONS.play}<span>استماع</span>`;
             });
 
             if (activeAyahNum !== null) {
@@ -1556,7 +1674,7 @@
                 if (box) box.classList.add('playing-ayah');
                 if (btn) {
                     btn.classList.add('active');
-                    btn.innerHTML = `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg><span>إيقاف</span>`;
+                    btn.innerHTML = `${SVG_ICONS.stop}<span>إيقاف</span>`;
                 }
             }
         }
@@ -1650,15 +1768,15 @@
             const text = input.value.trim();
 
             if (!text && selectedRating === 0) {
-                alert('اختر تقييماً من 6 نجوم أو اكتب تعليقاً أولاً.');
+                showAppNotice('اختر تقييماً من 6 نجوم أو اكتب تعليقاً أولاً');
                 return;
             }
             if (!text) {
-                alert('اكتب تعليقك أو ملاحظتك قبل الإرسال.');
+                showAppNotice('اكتب تعليقك أو ملاحظتك قبل الإرسال');
                 return;
             }
             if (!supabaseClient) {
-                alert('Supabase client not initialized.');
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
 
@@ -1677,8 +1795,9 @@
 
                 input.value = '';
                 await loadPublicComments();
+                showAppNotice('تم إرسال تعليقك بنجاح');
             } catch (err) {
-                alert('Error: ' + formatErrorText(err));
+                showAppNotice('تعذر الإرسال: ' + formatErrorText(err));
             }
         }
 
@@ -1711,9 +1830,9 @@
                 listEl.innerHTML = allComments.map(c => {
                     const hasRating = c.rating !== null && c.rating !== undefined && Number(c.rating) > 0;
                     const ratingVal = hasRating ? Number(c.rating) : 0;
-                    const starsVisual = hasRating
-                        ? `${'★'.repeat(ratingVal) + '☆'.repeat(Math.max(0, 6 - ratingVal))} (${ratingVal}/6)`
-                        : 'بدون تقييم';
+                    const starsIcons = hasRating
+                        ? Array.from({ length: 6 }, (_, i) => i < ratingVal ? SVG_ICONS.starFilled : SVG_ICONS.starOutline).join('') + `<span>(${ratingVal}/6)</span>`
+                        : '<span>بدون تقييم</span>';
                     const safeText = String(c.comment_text || '')
                         .replace(/&/g, '&amp;')
                         .replace(/</g, '&lt;')
@@ -1723,7 +1842,7 @@
                     return `
                         <div class="comment-item">
                             <div class="comment-top">
-                                <span class="comment-stars">${starsVisual}</span>
+                                <span class="comment-stars">${starsIcons}</span>
                                 <div class="comment-meta">
                                     <span>${c.created_label || ''}</span>
                                 </div>
@@ -1766,7 +1885,7 @@
         function shareApp() {
             const d = { title: 'نور القرآن', text: 'اقرأ واستمع للقرآن الكريم', url: 'https://majjoul.github.io/Nour-el-Quran/' };
             if (navigator.share) navigator.share(d).catch(() => {});
-            else navigator.clipboard?.writeText(d.url).then(() => alert('تم نسخ الرابط!'));
+            else navigator.clipboard?.writeText(d.url).then(() => showAppNotice('تم نسخ الرابط'));
         }
 
         function selectAndPlaySurah(surahId) {
@@ -1782,15 +1901,14 @@
             const playPromise = audioPlayer.play();
             if (playPromise && typeof playPromise.then === 'function') {
                 playPromise.then(() => {
-                    document.getElementById('playBtn').textContent = '❚❚';
+                    setMainPlayButtonIcon(true);
                 }).catch(() => {
-                    document.getElementById('playBtn').textContent = '▶';
+                    setMainPlayButtonIcon(false);
                 });
             }
         }
 
         function togglePlayPause() {
-            const playBtn = document.getElementById('playBtn');
             if(audioPlayer.paused) {
                 stopAyahPlayback();
                 if(!audioPlayer.src) {
@@ -1799,32 +1917,32 @@
                     const playPromise = audioPlayer.play();
                     if (playPromise && typeof playPromise.then === 'function') {
                         playPromise.then(() => {
-                            playBtn.textContent = '❚❚';
+                            setMainPlayButtonIcon(true);
                         }).catch(() => {
-                            playBtn.textContent = '▶';
+                            setMainPlayButtonIcon(false);
                         });
                     }
                 }
             } else {
                 audioPlayer.pause();
-                playBtn.textContent = '▶';
+                setMainPlayButtonIcon(false);
             }
         }
 
         audioPlayer.onplay = function() {
-            document.getElementById('playBtn').textContent = '❚❚';
+            setMainPlayButtonIcon(true);
         };
 
         audioPlayer.onpause = function() {
-            document.getElementById('playBtn').textContent = '▶';
+            setMainPlayButtonIcon(false);
         };
 
         audioPlayer.onerror = function() {
-            document.getElementById('playBtn').textContent = '▶';
+            setMainPlayButtonIcon(false);
         };
 
         audioPlayer.onended = function() {
-            document.getElementById('playBtn').textContent = '▶';
+            setMainPlayButtonIcon(false);
             if (currentPlayingSurahId < 114) { 
                 selectAndPlaySurah(currentPlayingSurahId + 1);
             }
@@ -1843,7 +1961,7 @@
                         audioPlayer.currentTime = t;
                     }
                     audioPlayer.play().catch(() => {
-                        document.getElementById('playBtn').textContent = '▶';
+                        setMainPlayButtonIcon(false);
                     });
                 }, { once: true });
             }
@@ -1882,11 +2000,17 @@
             );
         }
 
+        function getFavoriteButtonContent(saved) {
+            return saved
+                ? `${SVG_ICONS.starFilled}<span>محفوظة</span>`
+                : `${SVG_ICONS.starOutline}<span>حفظ</span>`;
+        }
+
         function updateFavoriteButtonUI(ayahNum) {
             const btn = document.getElementById(`fav-btn-${ayahNum}`);
             if (!btn) return;
             const saved = isAyahFavorite(currentReaderSurahId, ayahNum);
-            btn.textContent = saved ? '★ محفوظة' : '☆ حفظ';
+            btn.innerHTML = getFavoriteButtonContent(saved);
         }
 
         async function loadReaderSurah(surahId) {
@@ -1928,7 +2052,7 @@
                 currentReaderAyahs = ayahs;
                 
                 container.innerHTML = ayahs.map((ayah, idx) => {
-                    const favLabel = isAyahFavorite(currentReaderSurahId, ayah.numberInSurah) ? '★ محفوظة' : '☆ حفظ';
+                    const favHtml = getFavoriteButtonContent(isAyahFavorite(currentReaderSurahId, ayah.numberInSurah));
                     const enText = enAyahs[idx] ? enAyahs[idx].text : '';
                     return `
                         <div class="ayah-box" id="ayah-${ayah.numberInSurah}" data-en="${encodeURIComponent(enText)}">
@@ -1940,8 +2064,7 @@
                                         class="ayah-listen-btn"
                                         id="ayah-btn-${ayah.numberInSurah}"
                                         onclick="toggleAyahListen(${ayah.numberInSurah}, false)">
-                                        <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                        <span>استماع</span>
+                                        ${SVG_ICONS.play}<span>استماع</span>
                                     </button>
                                     <button
                                         type="button"
@@ -1949,7 +2072,7 @@
                                         id="fav-btn-${ayah.numberInSurah}"
                                         style="background:var(--primary-light);color:var(--primary);"
                                         onclick="toggleFavorite(${ayah.numberInSurah})">
-                                        ${favLabel}
+                                        ${favHtml}
                                     </button>
                                 </div>
                             </div>
@@ -2082,7 +2205,7 @@
             );
 
             if (!saved) {
-                alert('لا يوجد موضع قراءة محفوظ حتى الآن.');
+                showAppNotice('لا يوجد موضع قراءة محفوظ حتى الآن');
                 return;
             }
 
@@ -2111,7 +2234,7 @@
 
             if (existingIndex !== -1) {
                 favorites.splice(existingIndex, 1);
-                alert('تم حذف الآية من المفضلة.');
+                showAppNotice('تم حذف الآية من المفضلة');
             } else {
                 favorites.push({
                     surahId: currentReaderSurahId,
@@ -2119,7 +2242,7 @@
                     text: ayah.text
                 });
 
-                alert('تم حفظ الآية في المفضلة.');
+                showAppNotice('تم حفظ الآية في المفضلة');
             }
 
             localStorage.setItem(
