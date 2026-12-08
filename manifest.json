@@ -1,0 +1,20 @@
+{
+  "name": "نور القرآن - اقرأ واستمع للقرآن الكريم",
+  "short_name": "نور القرآن",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fcf8f2",
+  "theme_color": "#784826",
+  "icons": [
+    {
+      "src": "https://majjoul.github.io/Nour-el-Quran/icon-512.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://majjoul.github.io/Nour-el-Quran/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
