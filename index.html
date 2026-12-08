@@ -300,6 +300,37 @@
             overflow: hidden;
         }
 
+        .card-title-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--primary);
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .card-title-row svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .saved-empty-msg {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding: 6px 2px;
+        }
+
+        .saved-ayah-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            text-align: right;
+        }
+
         .time-display-card {
             background: var(--card-bg);
             border: 2px solid var(--border-color);
@@ -516,8 +547,9 @@
             background: var(--primary);
             color: #fff;
             border: none;
-            padding: 12px 16px;
+            padding: 11px 16px;
             border-radius: 14px;
+            font-size: 0.9rem;
             font-weight: 700;
             cursor: pointer;
             width: 100%;
@@ -616,6 +648,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            font-size: 0.82rem;
             color: var(--text-muted);
         }
         .comment-body {
@@ -721,7 +754,7 @@
             margin-bottom: 16px;
             font-weight: 700;
             color: var(--primary);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             border-bottom: 1px solid var(--border-color);
             padding-bottom: 10px;
         }
@@ -732,30 +765,27 @@
             align-items: center;
             padding: 10px 0;
             border-bottom: 1px solid var(--border-color);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         .qt-action-btn {
             width: 100%;
-            background: transparent;
-            color: var(--text-main);
-            border: none;
-            border-bottom: 1px solid var(--border-color);
-            border-radius: 0;
-            padding: 10px 0;
-            font-size: 0.95rem;
-            font-weight: 400;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 11px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
             margin-bottom: 14px;
-            direction: ltr;
-            text-align: left;
         }
         .qt-action-btn:hover {
-            color: var(--primary);
+            border-color: var(--primary);
         }
         .qt-action-left {
             display: flex;
@@ -765,7 +795,7 @@
         .qt-action-btn svg {
             width: 18px;
             height: 18px;
-            fill: var(--text-muted);
+            fill: currentColor;
             flex-shrink: 0;
         }
 
@@ -894,10 +924,10 @@
 
         <div id="pageSaved" class="page-section">
             <div class="card-list" style="margin-bottom:14px;">
-                <h3 style="color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:8px;">
-                    <svg style="width:19px;height:19px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                <div class="card-title-row">
+                    <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
                     <span>متابعة القراءة والبحث</span>
-                </h3>
+                </div>
                 <button type="button" class="pill-btn" onclick="resumeReading()">
                     متابعة من آخر موضع قراءة
                 </button>
@@ -908,14 +938,17 @@
                         type="search"
                         placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
                         oninput="searchAyahs(this.value)"
-                        style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);color:var(--text-main);"
+                        style="width:100%;padding:11px 12px;font-size:0.9rem;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);color:var(--text-main);"
                     >
-                    <div id="searchResultCount" style="font-size:.8rem;color:var(--text-muted);margin-top:8px;"></div>
+                    <div id="searchResultCount" style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;"></div>
                 </div>
             </div>
 
             <div class="card-list">
-                <h3 style="color:var(--primary);margin-bottom:12px;">⭐ الآيات المفضلة</h3>
+                <div class="card-title-row">
+                    <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                    <span>الآيات المحفوظة</span>
+                </div>
                 <div id="favoritesList"></div>
             </div>
         </div>
@@ -1033,7 +1066,7 @@
         <button type="button" class="qt-action-btn" onclick="openSavedPageFromTools()">
             <span class="qt-action-left">
                 <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
-                <span>Saved &amp; Favorites</span>
+                <span>المحفوظات</span>
             </span>
             <span id="qtSavedCountBadge">0</span>
         </button>
@@ -1260,6 +1293,10 @@
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function bookmarkIconSvg() {
+            return `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>`;
         }
 
         function formatSurahOptionLabel(s) {
@@ -1732,11 +1769,15 @@
             );
         }
 
+        function setFavoriteButtonContent(btn, saved) {
+            if (!btn) return;
+            btn.innerHTML = `${bookmarkIconSvg()}<span>${saved ? 'محفوظة' : 'حفظ'}</span>`;
+        }
+
         function updateFavoriteButtonUI(ayahNum) {
             const btn = document.getElementById(`fav-btn-${ayahNum}`);
             if (!btn) return;
-            const saved = isAyahFavorite(currentReaderSurahId, ayahNum);
-            btn.textContent = saved ? '★ محفوظة' : '☆ حفظ';
+            setFavoriteButtonContent(btn, isAyahFavorite(currentReaderSurahId, ayahNum));
         }
 
         async function loadReaderSurah(surahId) {
@@ -1778,7 +1819,8 @@
                 currentReaderAyahs = ayahs;
                 
                 container.innerHTML = ayahs.map((ayah, idx) => {
-                    const favLabel = isAyahFavorite(currentReaderSurahId, ayah.numberInSurah) ? '★ محفوظة' : '☆ حفظ';
+                    const isSaved = isAyahFavorite(currentReaderSurahId, ayah.numberInSurah);
+                    const favLabel = isSaved ? 'محفوظة' : 'حفظ';
                     const enText = enAyahs[idx] ? enAyahs[idx].text : '';
                     return `
                         <div class="ayah-box" id="ayah-${ayah.numberInSurah}" data-en="${encodeURIComponent(enText)}">
@@ -1799,7 +1841,7 @@
                                         id="fav-btn-${ayah.numberInSurah}"
                                         style="background:var(--primary-light);color:var(--primary);"
                                         onclick="toggleFavorite(${ayah.numberInSurah})">
-                                        ${favLabel}
+                                        ${bookmarkIconSvg()}<span>${favLabel}</span>
                                     </button>
                                 </div>
                             </div>
@@ -1960,7 +2002,7 @@
 
             if (existingIndex !== -1) {
                 favorites.splice(existingIndex, 1);
-                alert('تم حذف الآية من المفضلة.');
+                alert('تم حذف الآية من المحفوظات.');
             } else {
                 favorites.push({
                     surahId: currentReaderSurahId,
@@ -1968,7 +2010,7 @@
                     text: ayah.text
                 });
 
-                alert('تم حفظ الآية في المفضلة.');
+                alert('تم حفظ الآية.');
             }
 
             localStorage.setItem(
@@ -1989,7 +2031,10 @@
             container.innerHTML = '';
 
             if (favorites.length === 0) {
-                container.textContent = 'لم تحفظ أي آيات حتى الآن.';
+                const empty = document.createElement('div');
+                empty.className = 'saved-empty-msg';
+                empty.textContent = 'لم تحفظ أي آيات حتى الآن.';
+                container.appendChild(empty);
                 return;
             }
 
@@ -2005,13 +2050,12 @@
                 item.style.marginBottom = '10px';
 
                 const text = document.createElement('div');
-                text.className = 'ayah-text';
+                text.className = 'saved-ayah-text';
                 text.textContent = fav.text;
 
                 const info = document.createElement('div');
                 info.className = 'comment-meta';
-                info.textContent =
-                    `سورة ${surah.name} - الآية ${fav.ayahNum}`;
+                info.textContent = `سورة ${surah.name} - الآية ${fav.ayahNum}`;
 
                 const openBtn = document.createElement('button');
                 openBtn.type = 'button';
