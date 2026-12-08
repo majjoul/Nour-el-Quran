@@ -519,7 +519,7 @@
         }
         .pill-btn:hover { opacity: 0.95; }
 
-        /* صفحة التقييم من 6 نجوم وقائمة التعليقات */
+        /* صفحة التقييم من 6 نجوم وقائمة التعليقات الخاصة بالكاتب */
         .rating-summary-box {
             display: flex;
             justify-content: space-between;
@@ -924,17 +924,17 @@
             </div>
         </div>
 
-        <!-- 4. صفحة التقييم والتعليقات (من 6 نجوم) -->
+        <!-- 4. صفحة التقييم والتعليقات (من 6 نجوم - خاصة بكاتب التعليق فقط) -->
         <div id="pageRating" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 8px; text-align: center;">تقييم التطبيق</h3>
                 <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 12px;">
-                    اختر تقييمك من 6 نجوم واكتب ملاحظتك أو تعليقك
+                    اختر تقييمك من 6 نجوم واكتب ملاحظتك أو تعليقك (تعليقاتك خاصة بك أنت فقط)
                 </p>
 
                 <div class="rating-summary-box">
                     <span>تقييمك الحالي: <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
-                    <span>عدد التعليقات: <strong id="commentsCountBadge">0</strong></span>
+                    <span>تعليقاتك: <strong id="commentsCountBadge">0</strong></span>
                 </div>
 
                 <div class="stars-row" id="starsContainer">
@@ -952,7 +952,7 @@
             </div>
 
             <div class="card-list">
-                <h3 style="color:var(--primary); margin-bottom: 12px;">قائمة التعليقات</h3>
+                <h3 style="color:var(--primary); margin-bottom: 12px;">تعليقاتي</h3>
                 <div id="commentsList" class="comments-list"></div>
             </div>
         </div>
@@ -1189,8 +1189,9 @@
         let activeAyahGlobalNum = null;
         let ayahUsedFallback = false;
 
-        // حالة التقييم والتعليقات
-        let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
+        // معرف خاص بالمستخدم الحالي لحصر رؤية التعليقات بالكاتب فقط
+        const currentUserId = getOrCreateUserId();
+        let selectedRating = Number(localStorage.getItem(`user_rating_6_${currentUserId}`) || 0);
         let commentsData = JSON.parse(localStorage.getItem('nour_quran_comments') || '[]');
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
@@ -1205,6 +1206,19 @@
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function getOrCreateUserId() {
+            let uid = localStorage.getItem('nour_quran_user_id');
+            if (!uid) {
+                uid = 'u_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+                localStorage.setItem('nour_quran_user_id', uid);
+            }
+            return uid;
+        }
+
+        function getMyComments() {
+            return commentsData.filter(c => c.authorId === currentUserId);
         }
 
         function formatSurahOptionLabel(s) {
@@ -1394,7 +1408,7 @@
 
         function setRating(stars) {
             selectedRating = stars;
-            localStorage.setItem('user_rating_6', String(stars));
+            localStorage.setItem(`user_rating_6_${currentUserId}`, String(stars));
             renderRatingUI();
         }
 
@@ -1431,6 +1445,7 @@
 
             const newComment = {
                 id: Date.now(),
+                authorId: currentUserId,
                 rating: selectedRating || 6,
                 text,
                 date: new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })
@@ -1443,7 +1458,7 @@
         }
 
         function deleteComment(id) {
-            commentsData = commentsData.filter(item => item.id !== id);
+            commentsData = commentsData.filter(item => !(item.id === id && item.authorId === currentUserId));
             localStorage.setItem('nour_quran_comments', JSON.stringify(commentsData));
             renderCommentsList();
         }
@@ -1451,14 +1466,15 @@
         function renderCommentsList() {
             const listEl = document.getElementById('commentsList');
             const countEl = document.getElementById('commentsCountBadge');
-            countEl.textContent = String(commentsData.length);
+            const myComments = getMyComments();
+            countEl.textContent = String(myComments.length);
 
-            if (!commentsData.length) {
-                listEl.innerHTML = '<div class="empty-comments">لا توجد تعليقات بعد. كن أول من يشارك رأيه أو ملاحظته.</div>';
+            if (!myComments.length) {
+                listEl.innerHTML = '<div class="empty-comments">لا توجد تعليقات خاصة بك بعد. أي تعليق تكتبه يظهر لك وحدك فقط.</div>';
                 return;
             }
 
-            listEl.innerHTML = commentsData.map(c => {
+            listEl.innerHTML = myComments.map(c => {
                 const starsVisual = '★'.repeat(c.rating) + '☆'.repeat(Math.max(0, 6 - c.rating));
                 const safeText = c.text
                     .replace(/&/g, '&amp;')
