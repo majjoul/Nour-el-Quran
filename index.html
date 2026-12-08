@@ -161,6 +161,189 @@
         .page-section { display: none; }
         .page-section.active-page { display: block; }
 
+        /* Saved & Favorites Styled Like Reference Card */
+        .saved-top-banner {
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+        .saved-banner-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+        .saved-banner-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .saved-banner-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+        .saved-banner-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .saved-banner-sub {
+            font-size: 0.82rem;
+            opacity: 0.9;
+            margin-top: 2px;
+        }
+        .saved-banner-btn {
+            background: #e9a848;
+            color: #2b1a0e;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 18px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .saved-banner-btn:hover {
+            opacity: 0.94;
+        }
+
+        .saved-subtabs {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 4px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+        }
+        .saved-subtab-btn {
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            padding: 10px 2px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .saved-subtab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .saved-list-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 6px 14px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+        .saved-row-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 4px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+        .saved-row-item:last-child {
+            border-bottom: none;
+        }
+        .saved-row-item:hover {
+            opacity: 0.9;
+        }
+        .saved-row-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            min-width: 0;
+            flex: 1;
+        }
+        .saved-badge-frame {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .saved-badge-frame svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        .saved-row-main {
+            min-width: 0;
+            flex: 1;
+        }
+        .saved-row-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 3px;
+        }
+        .saved-row-meta {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+        .saved-row-ayah {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--text-main);
+        }
+        .saved-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .saved-icon-action {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .saved-icon-action:hover {
+            background: var(--primary-light);
+        }
+        .saved-icon-action svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+
         .custom-picker-trigger {
             width: 100%;
             padding: 12px 14px;
@@ -216,7 +399,7 @@
             bottom: 0;
             max-width: 800px;
             margin: 0 auto;
-            max-height: 76vh;
+            max-height: 82vh;
             background: var(--card-bg);
             border-top: 2px solid var(--border-color);
             border-radius: 24px 24px 0 0;
@@ -266,10 +449,10 @@
 
         .picker-options-list {
             overflow-y: auto;
-            padding: 10px 14px;
+            padding: 12px 16px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             flex: 1;
         }
 
@@ -326,6 +509,68 @@
             border-top: 1px solid var(--border-color);
             background: var(--card-bg);
             flex-shrink: 0;
+        }
+
+        .color-swatches-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .color-swatch-btn {
+            width: 100%;
+            height: 36px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+        }
+        .color-swatch-btn.active {
+            border-color: var(--text-main);
+            transform: scale(1.04);
+        }
+        .hue-slider {
+            width: 100%;
+            height: 12px;
+            border-radius: 999px;
+            appearance: none;
+            background: linear-gradient(to right, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+            outline: none;
+            cursor: pointer;
+            margin: 6px 0 12px 0;
+        }
+        .color-preview-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-top: 6px;
+        }
+        .color-preview-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .color-hex-field {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 6px 10px;
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+            width: 110px;
+            direction: ltr;
+            text-align: center;
+            outline: none;
+        }
+        .color-hex-field:focus {
+            border-color: var(--primary);
         }
 
         .card-list {
@@ -824,13 +1069,21 @@
             cursor: pointer;
             padding: 0;
         }
-        .qt-plain-color {
-            width: 28px;
-            height: 28px;
+        .qt-color-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
             border: none;
-            background: transparent;
             cursor: pointer;
             padding: 0;
+        }
+        .qt-color-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            display: inline-block;
         }
         .qt-plain-btn {
             background: none;
@@ -1002,35 +1255,44 @@
         </div>
 
         <div id="pageSaved" class="page-section">
-            <div class="card-list" style="margin-bottom:14px;">
-                <h3 style="color:var(--primary); margin-bottom:10px; display:flex; align-items:center; gap:8px;">
-                    <svg style="width:19px;height:19px;fill:currentColor;" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
-                    <span>متابعة القراءة والبحث</span>
-                </h3>
-                <button type="button" class="pill-btn" onclick="resumeReading()">
-                    متابعة من آخر موضع قراءة
-                </button>
+            <div class="saved-top-banner">
+                <div class="saved-banner-info">
+                    <div class="saved-banner-icon">
+                        <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
+                    </div>
+                    <div>
+                        <div class="saved-banner-title" id="lastReadSurahTitle">سورة الفاتحة</div>
+                        <div class="saved-banner-sub" id="lastReadAyahSub">آخر موضع قراءة • الآية 1</div>
+                    </div>
+                </div>
+                <button type="button" class="saved-banner-btn" onclick="resumeReading()">متابعة</button>
+            </div>
 
-                <div style="margin-top:14px;">
+            <div class="saved-subtabs" role="tablist">
+                <button type="button" class="saved-subtab-btn active" id="subtabFavorites" onclick="switchSavedSubtab('favorites')">المفضلة</button>
+                <button type="button" class="saved-subtab-btn" id="subtabBookmarks" onclick="switchSavedSubtab('bookmarks')">المحفوظات</button>
+                <button type="button" class="saved-subtab-btn" id="subtabSearch" onclick="switchSavedSubtab('search')">بحث</button>
+            </div>
+
+            <div id="savedPanelFavorites">
+                <div class="saved-list-card" id="favoritesList"></div>
+            </div>
+
+            <div id="savedPanelBookmarks" style="display:none;">
+                <div class="saved-list-card" id="bookmarksList"></div>
+            </div>
+
+            <div id="savedPanelSearch" style="display:none;">
+                <div class="saved-list-card" style="padding:14px;">
                     <input
                         id="ayahSearchInput"
                         type="search"
                         placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
                         oninput="searchAyahs(this.value)"
-                        style="width:100%;padding:12px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);color:var(--text-main);"
+                        style="width:100%;padding:12px 14px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);color:var(--text-main);outline:none;"
                     >
-                    <div id="searchResultCount" style="font-size:.8rem;color:var(--text-muted);margin-top:8px;"></div>
+                    <div id="searchResultCount" style="font-size:.82rem;color:var(--text-muted);margin-top:8px;"></div>
                 </div>
-            </div>
-
-            <div class="card-list">
-                <h3 style="color:var(--primary);margin-bottom:12px;">
-                    <span class="card-heading-inline">
-                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                        <span>الآيات المفضلة</span>
-                    </span>
-                </h3>
-                <div id="favoritesList"></div>
             </div>
         </div>
 
@@ -1180,10 +1442,10 @@
         <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin: 15px 0 8px 0;">Global Appearance (للجميع)</div>
         <div class="qt-row">
             <span>لون التطبيق الرئيسي</span>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <button type="button" class="qt-color-trigger" onclick="openGlobalColorPicker()">
                 <span id="globalPrimaryColorHex" style="font-size:0.82rem;color:var(--text-muted);direction:ltr;">#784826</span>
-                <input type="color" id="globalPrimaryColor" class="qt-plain-color" value="#784826" oninput="previewGlobalColor(this.value)">
-            </div>
+                <span id="globalPrimaryColorDot" class="qt-color-dot" style="background:#784826;"></span>
+            </button>
         </div>
         <div class="qt-row">
             <span>الوضع العام للجميع</span>
@@ -1356,6 +1618,11 @@
             { name: "هزاع البلوشي", url: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
         ];
 
+        const presetColors = [
+            "#784826", "#6b2929", "#1d5c46", "#1e4b7a", "#5a3d7a", "#8c5319",
+            "#2d6a4f", "#3d5a80", "#9b2226", "#6f4518", "#3f4246", "#c28859"
+        ];
+
         const dhikrList = [
             "سبحان الله وبحمده، سبحان الله العظيم",
             "لا إله إلا الله وحده لا شريك له",
@@ -1389,6 +1656,7 @@
 
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let globalAppearanceMode = 'light';
+        let globalPrimaryColorValue = '#784826';
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -1398,7 +1666,10 @@
             stop: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>`,
             pause: `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`,
             starFilled: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`,
-            starOutline: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>`
+            starOutline: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>`,
+            bookmarkFilled: `<svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>`,
+            bookmarkOutline: `<svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></svg>`,
+            chevronLeft: `<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`
         };
 
         function setMainPlayButtonIcon(isPlaying) {
@@ -1418,24 +1689,28 @@
             }, 3000);
         }
 
-        /* =================================
-           GLOBAL THEME & COLOR (SUPABASE)
-        ================================= */
         function syncGlobalModeButtonLabel(mode) {
             const btn = document.getElementById('globalThemeModeBtn');
             if (btn) btn.textContent = mode === 'dark' ? 'ليلي' : 'نهاري';
         }
 
+        function syncGlobalColorUI(color) {
+            const cleanHex = /^#[0-9a-fA-F]{6}$/.test(color) ? color.toLowerCase() : '#784826';
+            globalPrimaryColorValue = cleanHex;
+            document.documentElement.style.setProperty('--primary', cleanHex);
+
+            const metaTheme = document.getElementById('metaThemeColor');
+            if (metaTheme) metaTheme.setAttribute('content', cleanHex);
+
+            const hexLabel = document.getElementById('globalPrimaryColorHex');
+            const dotEl = document.getElementById('globalPrimaryColorDot');
+            if (hexLabel) hexLabel.textContent = cleanHex;
+            if (dotEl) dotEl.style.background = cleanHex;
+        }
+
         function applyGlobalAppearance(color, mode) {
             if (color) {
-                document.documentElement.style.setProperty('--primary', color);
-                const metaTheme = document.getElementById('metaThemeColor');
-                if (metaTheme) metaTheme.setAttribute('content', color);
-
-                const colorInput = document.getElementById('globalPrimaryColor');
-                const hexInput = document.getElementById('globalPrimaryColorHex');
-                if (colorInput) colorInput.value = color;
-                if (hexInput) hexInput.textContent = color;
+                syncGlobalColorUI(color);
             }
             if (mode === 'dark' || mode === 'light') {
                 globalAppearanceMode = mode;
@@ -1444,16 +1719,85 @@
             }
         }
 
-        function previewGlobalColor(color) {
-            document.documentElement.style.setProperty('--primary', color);
-            const hexInput = document.getElementById('globalPrimaryColorHex');
-            if (hexInput) hexInput.textContent = color;
+        function hslToHex(h, s, l) {
+            s /= 100;
+            l /= 100;
+            const c = (1 - Math.abs(2 * l - 1)) * s;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = l - c / 2;
+            let r = 0, g = 0, b = 0;
+            if (h >= 0 && h < 60) { r = c; g = x; }
+            else if (h >= 60 && h < 120) { r = x; g = c; }
+            else if (h >= 120 && h < 180) { g = c; b = x; }
+            else if (h >= 180 && h < 240) { g = x; b = c; }
+            else if (h >= 240 && h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            const toHex = n => Math.round((n + m) * 255).toString(16).padStart(2, '0');
+            return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
         }
 
-        function previewGlobalMode(mode) {
-            globalAppearanceMode = mode;
-            document.body.setAttribute('data-theme', mode);
-            syncGlobalModeButtonLabel(mode);
+        function openGlobalColorPicker() {
+            const backdrop = document.getElementById('appPickerBackdrop');
+            const sheet = document.getElementById('appPickerSheet');
+            const titleEl = document.getElementById('appPickerTitle');
+            const listEl = document.getElementById('appPickerList');
+
+            let draftColor = globalPrimaryColorValue;
+
+            titleEl.textContent = 'اختر لون التطبيق الرئيسي';
+            listEl.innerHTML = `
+                <div style="font-size:0.82rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">ألوان جاهزة</div>
+                <div class="color-swatches-grid" id="colorSwatchesGrid">
+                    ${presetColors.map(hex => `
+                        <button type="button" class="color-swatch-btn ${hex.toLowerCase() === draftColor ? 'active' : ''}" data-hex="${hex}" style="background:${hex};" aria-label="${hex}"></button>
+                    `).join('')}
+                </div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--text-muted);">تدرج اللون</div>
+                <input type="range" id="customColorHueRange" class="hue-slider" min="0" max="360" value="25">
+                <div class="color-preview-bar">
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <span id="draftColorPreviewBox" class="color-preview-box" style="background:${draftColor};"></span>
+                        <span style="font-size:0.85rem;font-weight:700;">اللون المختار</span>
+                    </div>
+                    <input type="text" id="draftColorHexInput" class="color-hex-field" value="${draftColor}" maxlength="7">
+                </div>
+            `;
+
+            const previewBox = document.getElementById('draftColorPreviewBox');
+            const hexInput = document.getElementById('draftColorHexInput');
+            const hueSlider = document.getElementById('customColorHueRange');
+
+            function updateDraftColor(newHex) {
+                draftColor = newHex.toLowerCase();
+                previewBox.style.background = draftColor;
+                hexInput.value = draftColor;
+                syncGlobalColorUI(draftColor);
+                listEl.querySelectorAll('.color-swatch-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-hex').toLowerCase() === draftColor);
+                });
+            }
+
+            listEl.querySelectorAll('.color-swatch-btn').forEach(btn => {
+                btn.onclick = () => updateDraftColor(btn.getAttribute('data-hex'));
+            });
+
+            hueSlider.oninput = (e) => {
+                const hexFromHue = hslToHex(Number(e.target.value), 55, 42);
+                updateDraftColor(hexFromHue);
+            };
+
+            hexInput.oninput = (e) => {
+                const val = e.target.value.trim();
+                if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+                    updateDraftColor(val);
+                }
+            };
+
+            backdrop.style.display = 'block';
+            setTimeout(() => {
+                backdrop.classList.add('show');
+                sheet.classList.add('show');
+            }, 10);
         }
 
         function openGlobalModePicker() {
@@ -1462,7 +1806,9 @@
                 { label: 'ليلي', value: 'dark' }
             ];
             showAppPicker('الوضع العام للجميع', items, globalAppearanceMode, (mode) => {
-                previewGlobalMode(mode);
+                globalAppearanceMode = mode;
+                document.body.setAttribute('data-theme', mode);
+                syncGlobalModeButtonLabel(mode);
             });
         }
 
@@ -1482,7 +1828,7 @@
         }
 
         async function saveGlobalAppearance() {
-            const color = document.getElementById('globalPrimaryColor').value;
+            const color = globalPrimaryColorValue;
             const mode = globalAppearanceMode;
             const pin = document.getElementById('globalAdminPin').value.trim();
 
@@ -2000,10 +2346,22 @@
             );
         }
 
+        function isAyahBookmarked(surahId, ayahNum) {
+            return bookmarks.some(
+                b => Number(b.surahId) === Number(surahId) && Number(b.ayahNum) === Number(ayahNum)
+            );
+        }
+
         function getFavoriteButtonContent(saved) {
             return saved
-                ? `${SVG_ICONS.starFilled}<span>محفوظة</span>`
-                : `${SVG_ICONS.starOutline}<span>حفظ</span>`;
+                ? `${SVG_ICONS.starFilled}<span>مفضلة</span>`
+                : `${SVG_ICONS.starOutline}<span>مفضلة</span>`;
+        }
+
+        function getBookmarkButtonContent(saved) {
+            return saved
+                ? `${SVG_ICONS.bookmarkFilled}<span>محفوظة</span>`
+                : `${SVG_ICONS.bookmarkOutline}<span>حفظ</span>`;
         }
 
         function updateFavoriteButtonUI(ayahNum) {
@@ -2011,6 +2369,13 @@
             if (!btn) return;
             const saved = isAyahFavorite(currentReaderSurahId, ayahNum);
             btn.innerHTML = getFavoriteButtonContent(saved);
+        }
+
+        function updateBookmarkButtonUI(ayahNum) {
+            const btn = document.getElementById(`bmk-btn-${ayahNum}`);
+            if (!btn) return;
+            const saved = isAyahBookmarked(currentReaderSurahId, ayahNum);
+            btn.innerHTML = getBookmarkButtonContent(saved);
         }
 
         async function loadReaderSurah(surahId) {
@@ -2053,12 +2418,13 @@
                 
                 container.innerHTML = ayahs.map((ayah, idx) => {
                     const favHtml = getFavoriteButtonContent(isAyahFavorite(currentReaderSurahId, ayah.numberInSurah));
+                    const bmkHtml = getBookmarkButtonContent(isAyahBookmarked(currentReaderSurahId, ayah.numberInSurah));
                     const enText = enAyahs[idx] ? enAyahs[idx].text : '';
                     return `
                         <div class="ayah-box" id="ayah-${ayah.numberInSurah}" data-en="${encodeURIComponent(enText)}">
                             <div class="ayah-header-row">
                                 <span class="ayah-number-badge">الآية ${ayah.numberInSurah}</span>
-                                <div style="display:flex;gap:7px;align-items:center;">
+                                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
                                     <button
                                         type="button"
                                         class="ayah-listen-btn"
@@ -2069,8 +2435,16 @@
                                     <button
                                         type="button"
                                         class="ayah-listen-btn"
+                                        id="bmk-btn-${ayah.numberInSurah}"
+                                        style="background:var(--primary-light);color:var(--primary);border:1px solid var(--border-color);"
+                                        onclick="toggleBookmark(${ayah.numberInSurah})">
+                                        ${bmkHtml}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="ayah-listen-btn"
                                         id="fav-btn-${ayah.numberInSurah}"
-                                        style="background:var(--primary-light);color:var(--primary);"
+                                        style="background:var(--primary-light);color:var(--primary);border:1px solid var(--border-color);"
                                         onclick="toggleFavorite(${ayah.numberInSurah})">
                                         ${favHtml}
                                     </button>
@@ -2104,7 +2478,7 @@
             }
             if(tabId === 'saved') {
                 document.getElementById('pageSaved').classList.add('active-page');
-                renderFavorites();
+                renderSavedPage();
             }
             if(tabId === 'listen') document.getElementById('pageListen').classList.add('active-page');
             if(tabId === 'rating') {
@@ -2161,16 +2535,33 @@
         }
 
         /* =================================
-           NOUR AL-QURAN 2.1
+           SAVED, FAVORITES & LAST READING
         ================================= */
 
-        let favorites = JSON.parse(
-            localStorage.getItem('nour_favorites') || '[]'
-        );
+        let favorites = JSON.parse(localStorage.getItem('nour_favorites') || '[]');
+        let bookmarks = JSON.parse(localStorage.getItem('nour_bookmarks') || '[]');
+        let currentSavedSubtab = 'favorites';
 
         function updateSavedBadge() {
             const badge = document.getElementById('qtSavedCountBadge');
-            if (badge) badge.textContent = String(favorites.length);
+            if (badge) badge.textContent = String(favorites.length + bookmarks.length);
+        }
+
+        function refreshLastReadBanner() {
+            const saved = JSON.parse(localStorage.getItem('nour_last_reading') || 'null');
+            const titleEl = document.getElementById('lastReadSurahTitle');
+            const subEl = document.getElementById('lastReadAyahSub');
+            if (!titleEl || !subEl) return;
+
+            if (!saved) {
+                titleEl.textContent = 'سورة الفاتحة';
+                subEl.textContent = 'لا يوجد موضع محفوظ بعد • ابدأ القراءة';
+                return;
+            }
+
+            const surah = surahsData.find(s => s.id === Number(saved.surahId)) || surahsData[0];
+            titleEl.textContent = `سورة ${surah.name}`;
+            subEl.textContent = `الآية رقم ${saved.ayahNum} • ${surah.type}`;
         }
 
         function saveReadingPosition(ayahNum) {
@@ -2178,11 +2569,8 @@
                 surahId: currentReaderSurahId,
                 ayahNum: Number(ayahNum)
             };
-
-            localStorage.setItem(
-                'nour_last_reading',
-                JSON.stringify(position)
-            );
+            localStorage.setItem('nour_last_reading', JSON.stringify(position));
+            refreshLastReadBanner();
         }
 
         function scrollToAyahAfterRender(ayahNum) {
@@ -2199,115 +2587,171 @@
             });
         }
 
-        async function resumeReading() {
-            const saved = JSON.parse(
-                localStorage.getItem('nour_last_reading') || 'null'
-            );
+        async function navigateToSurahAyah(surahId, ayahNum) {
+            switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
+            const loaded = await loadReaderSurah(surahId);
+            if (loaded) {
+                scrollToAyahAfterRender(ayahNum);
+            }
+        }
 
+        async function resumeReading() {
+            const saved = JSON.parse(localStorage.getItem('nour_last_reading') || 'null');
             if (!saved) {
                 showAppNotice('لا يوجد موضع قراءة محفوظ حتى الآن');
                 return;
             }
+            await navigateToSurahAyah(saved.surahId, saved.ayahNum);
+        }
 
-            switchTab(
-                'reader',
-                document.querySelectorAll('.bottom-nav .nav-item')[1]
-            );
+        function switchSavedSubtab(tab) {
+            currentSavedSubtab = tab;
+            document.getElementById('subtabFavorites').classList.toggle('active', tab === 'favorites');
+            document.getElementById('subtabBookmarks').classList.toggle('active', tab === 'bookmarks');
+            document.getElementById('subtabSearch').classList.toggle('active', tab === 'search');
 
-            const loaded = await loadReaderSurah(saved.surahId);
-            if (loaded) {
-                scrollToAyahAfterRender(saved.ayahNum);
-            }
+            document.getElementById('savedPanelFavorites').style.display = tab === 'favorites' ? 'block' : 'none';
+            document.getElementById('savedPanelBookmarks').style.display = tab === 'bookmarks' ? 'block' : 'none';
+            document.getElementById('savedPanelSearch').style.display = tab === 'search' ? 'block' : 'none';
         }
 
         function toggleFavorite(ayahNum) {
-            const ayah = currentReaderAyahs.find(
-                a => a.numberInSurah === Number(ayahNum)
-            );
-
+            const ayah = currentReaderAyahs.find(a => a.numberInSurah === Number(ayahNum));
             if (!ayah) return;
 
             const existingIndex = favorites.findIndex(
-                f => f.surahId === currentReaderSurahId &&
-                     f.ayahNum === Number(ayahNum)
+                f => f.surahId === currentReaderSurahId && f.ayahNum === Number(ayahNum)
             );
 
             if (existingIndex !== -1) {
                 favorites.splice(existingIndex, 1);
-                showAppNotice('تم حذف الآية من المفضلة');
+                showAppNotice('تمت إزالة الآية من المفضلة');
             } else {
                 favorites.push({
                     surahId: currentReaderSurahId,
                     ayahNum: Number(ayahNum),
                     text: ayah.text
                 });
-
-                showAppNotice('تم حفظ الآية في المفضلة');
+                showAppNotice('تمت إضافة الآية إلى المفضلة');
             }
 
-            localStorage.setItem(
-                'nour_favorites',
-                JSON.stringify(favorites)
-            );
-
+            localStorage.setItem('nour_favorites', JSON.stringify(favorites));
             updateFavoriteButtonUI(ayahNum);
             updateSavedBadge();
-            renderFavorites();
+            renderSavedPage();
         }
 
-        function renderFavorites() {
-            const container = document.getElementById('favoritesList');
+        function toggleBookmark(ayahNum) {
+            const ayah = currentReaderAyahs.find(a => a.numberInSurah === Number(ayahNum));
+            if (!ayah) return;
+
+            const existingIndex = bookmarks.findIndex(
+                b => b.surahId === currentReaderSurahId && b.ayahNum === Number(ayahNum)
+            );
+
+            if (existingIndex !== -1) {
+                bookmarks.splice(existingIndex, 1);
+                showAppNotice('تمت إزالة الآية من المحفوظات');
+            } else {
+                bookmarks.push({
+                    surahId: currentReaderSurahId,
+                    ayahNum: Number(ayahNum),
+                    text: ayah.text
+                });
+                showAppNotice('تم حفظ الآية في المحفوظات');
+            }
+
+            localStorage.setItem('nour_bookmarks', JSON.stringify(bookmarks));
+            updateBookmarkButtonUI(ayahNum);
+            updateSavedBadge();
+            renderSavedPage();
+        }
+
+        function buildSavedItemsList(containerId, listData, mode, emptyText) {
+            const container = document.getElementById(containerId);
             if (!container) return;
 
-            updateSavedBadge();
             container.innerHTML = '';
 
-            if (favorites.length === 0) {
-                container.textContent = 'لم تحفظ أي آيات حتى الآن.';
+            if (!listData.length) {
+                container.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:20px 10px;font-size:0.9rem;">${emptyText}</div>`;
                 return;
             }
 
-            favorites.forEach(fav => {
-                const surah = surahsData.find(
-                    s => s.id === fav.surahId
-                );
-
+            listData.forEach((itemData, idx) => {
+                const surah = surahsData.find(s => s.id === Number(itemData.surahId));
                 if (!surah) return;
 
-                const item = document.createElement('div');
-                item.className = 'comment-item';
-                item.style.marginBottom = '10px';
+                const row = document.createElement('div');
+                row.className = 'saved-row-item';
+                row.onclick = () => navigateToSurahAyah(itemData.surahId, itemData.ayahNum);
 
-                const text = document.createElement('div');
-                text.className = 'ayah-text';
-                text.textContent = fav.text;
+                const left = document.createElement('div');
+                left.className = 'saved-row-left';
 
-                const info = document.createElement('div');
-                info.className = 'comment-meta';
-                info.textContent =
-                    `سورة ${surah.name} - الآية ${fav.ayahNum}`;
+                const badge = document.createElement('div');
+                badge.className = 'saved-badge-frame';
+                badge.innerHTML = mode === 'favorites' ? SVG_ICONS.starFilled : SVG_ICONS.bookmarkFilled;
 
-                const openBtn = document.createElement('button');
-                openBtn.type = 'button';
-                openBtn.className = 'pill-btn';
-                openBtn.style.marginTop = '10px';
-                openBtn.textContent = 'الانتقال إلى الآية';
+                const main = document.createElement('div');
+                main.className = 'saved-row-main';
 
-                openBtn.onclick = async () => {
-                    switchTab(
-                        'reader',
-                        document.querySelectorAll('.bottom-nav .nav-item')[1]
-                    );
+                const title = document.createElement('div');
+                title.className = 'saved-row-title';
+                title.textContent = `${surah.id}. سورة ${surah.name}`;
 
-                    const loaded = await loadReaderSurah(fav.surahId);
-                    if (loaded) {
-                        scrollToAyahAfterRender(fav.ayahNum);
+                const meta = document.createElement('div');
+                meta.className = 'saved-row-meta';
+                meta.textContent = `الآية ${itemData.ayahNum} • ${surah.type}`;
+
+                const ayahText = document.createElement('div');
+                ayahText.className = 'saved-row-ayah';
+                ayahText.textContent = itemData.text;
+
+                main.append(title, meta, ayahText);
+                left.append(badge, main);
+
+                const actions = document.createElement('div');
+                actions.className = 'saved-row-actions';
+
+                const removeBtn = document.createElement('button');
+                removeBtn.type = 'button';
+                removeBtn.className = 'saved-icon-action';
+                removeBtn.title = 'حذف';
+                removeBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>`;
+                removeBtn.onclick = (ev) => {
+                    ev.stopPropagation();
+                    if (mode === 'favorites') {
+                        favorites.splice(idx, 1);
+                        localStorage.setItem('nour_favorites', JSON.stringify(favorites));
+                        updateFavoriteButtonUI(itemData.ayahNum);
+                        showAppNotice('تم حذف الآية من المفضلة');
+                    } else {
+                        bookmarks.splice(idx, 1);
+                        localStorage.setItem('nour_bookmarks', JSON.stringify(bookmarks));
+                        updateBookmarkButtonUI(itemData.ayahNum);
+                        showAppNotice('تم حذف الآية من المحفوظات');
                     }
+                    updateSavedBadge();
+                    renderSavedPage();
                 };
 
-                item.append(text, info, openBtn);
-                container.appendChild(item);
+                const goIcon = document.createElement('span');
+                goIcon.style.color = 'var(--text-muted)';
+                goIcon.style.display = 'inline-flex';
+                goIcon.innerHTML = SVG_ICONS.chevronLeft;
+
+                actions.append(removeBtn, goIcon);
+                row.append(left, actions);
+                container.appendChild(row);
             });
+        }
+
+        function renderSavedPage() {
+            updateSavedBadge();
+            refreshLastReadBanner();
+            buildSavedItemsList('favoritesList', favorites, 'favorites', 'لا توجد آيات في المفضلة حالياً.');
+            buildSavedItemsList('bookmarksList', bookmarks, 'bookmarks', 'لا توجد آيات في المحفوظات حالياً.');
         }
 
         function searchAyahs(query) {
@@ -2362,7 +2806,7 @@
             }, 500);
         });
 
-        renderFavorites();
+        renderSavedPage();
     </script>
 </body>
 </html>
