@@ -1613,8 +1613,24 @@
         ];
 
         const presetColors = [
-            "#784826", "#6b2929", "#1d5c46", "#1e4b7a", "#5a3d7a", "#8c5319",
-            "#2d6a4f", "#3d5a80", "#9b2226", "#6f4518", "#3f4246", "#c28859"
+            "#784826", // بني دافئ
+            "#6b2929", // عنابي داكن
+            "#5c162e", // برغندي
+            "#4a5d23", // زيتي داكن
+            "#2f4f2f", // زتوني عميق
+            "#1b365d", // أزرق داكن
+            "#162447", // كحلي ليلي
+            "#1f4e5f", // بترولي غامق
+            "#4a2545", // توتي داكن
+            "#3b285c", // بنفسجي ملكي غامق
+            "#5a2a27", // طوبي داكن
+            "#4a3525", // قهوة داكنة
+            "#2c3e50", // أردوازي غامق
+            "#1e4d3b", // أخضر غابي
+            "#6e260e", // صدئي داكن
+            "#3d314a", // باذنجاني داكن
+            "#263238", // رمادي فحمي
+            "#543824"  // خشبي غامق
         ];
 
         const dhikrList = [
@@ -1740,7 +1756,7 @@
 
             titleEl.textContent = 'اختر لون التطبيق الرئيسي';
             listEl.innerHTML = `
-                <div style="font-size:0.82rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">ألوان جاهزة</div>
+                <div style="font-size:0.82rem;font-weight:700;color:var(--text-muted);margin-bottom:4px;">ألوان غامقة جاهزة</div>
                 <div class="color-swatches-grid" id="colorSwatchesGrid">
                     ${presetColors.map(hex => `
                         <button type="button" class="color-swatch-btn ${hex.toLowerCase() === draftColor ? 'active' : ''}" data-hex="${hex}" style="background:${hex};" aria-label="${hex}"></button>
@@ -1776,7 +1792,7 @@
             });
 
             hueSlider.oninput = (e) => {
-                const hexFromHue = hslToHex(Number(e.target.value), 55, 42);
+                const hexFromHue = hslToHex(Number(e.target.value), 58, 28);
                 updateDraftColor(hexFromHue);
             };
 
