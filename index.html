@@ -119,20 +119,173 @@
         .page-section { display: none; }
         .page-section.active-page { display: block; }
 
-        .search-box, .small-select {
+        /* زر القائمة المنسدلة التابع للتطبيق */
+        .custom-picker-trigger {
             width: 100%;
-            max-width: 100%;
-            min-width: 0;
             padding: 12px 14px;
             border-radius: 14px;
             border: 1px solid var(--border-color);
-            background: var(--card-bg);
+            background: var(--bg-color);
             color: var(--text-main);
-            margin-bottom: 15px;
-            font-size: 0.92rem;
-            outline: none;
-            box-shadow: var(--shadow);
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-align: right;
+        }
+        .custom-picker-trigger:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .custom-picker-trigger svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--primary);
+            flex-shrink: 0;
+        }
+        .custom-picker-value {
+            overflow: hidden;
             text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* طبقة التضبيب والتعتيم الخلفية للقوائم المنسدلة */
+        .picker-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 14, 9, 0.45);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: 2500;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .picker-backdrop.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .picker-sheet {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-width: 800px;
+            margin: 0 auto;
+            max-height: 76vh;
+            background: var(--card-bg);
+            border-top: 2px solid var(--border-color);
+            border-radius: 24px 24px 0 0;
+            z-index: 2501;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.22);
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .picker-sheet.show {
+            transform: translateY(0);
+        }
+
+        .picker-sheet-handle {
+            width: 42px;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--border-color);
+            margin: 10px auto 4px auto;
+            flex-shrink: 0;
+        }
+
+        .picker-sheet-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 18px 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .picker-sheet-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .picker-close-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 5px 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .picker-options-list {
+            overflow-y: auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .picker-option-item {
+            width: 100%;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 13px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+            text-align: right;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            font-weight: 500;
+        }
+        .picker-option-item:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .picker-option-item.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .picker-option-item.selected .radio-circle {
+            border-color: var(--primary);
+        }
+        .picker-option-item.selected .radio-circle::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .picker-sheet-footer {
+            padding: 12px 18px 16px 18px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+            flex-shrink: 0;
         }
 
         .card-list {
@@ -279,17 +432,9 @@
             color: var(--primary);
             white-space: nowrap;
         }
-        .sheikh-select {
+        .sheikh-picker-wrap {
             flex: 1;
             min-width: 0;
-            padding: 9px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
-            color: var(--text-main);
-            font-size: 0.88rem;
-            font-weight: 700;
-            outline: none;
         }
         .ayah-status-note {
             margin-top: 8px;
@@ -708,25 +853,22 @@
                     <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
                     <span>اختر سورة القراءة</span>
                 </div>
-                <select id="readerSurahSelect" class="search-box" style="margin-bottom: 0;" onchange="loadReaderSurah(this.value)">
-                    <!-- يتم تعبئتها تلقائياً -->
-                </select>
+                <button type="button" class="custom-picker-trigger" id="readerSurahTrigger" onclick="openSurahPicker('reader')">
+                    <span class="custom-picker-value" id="readerSurahTriggerLabel">1. سورة الفاتحة (Al-Fatihah) - 7 آيات</span>
+                    <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
             </div>
 
-            <!-- خيار اختيار الشيخ -->
+            <!-- خيار اختيار الشيخ بقائمة منسدلة تابعة للتطبيق -->
             <div class="sheikh-bar">
                 <div class="sheikh-inline-row">
-                    <label class="sheikh-inline-label" for="readerSheikhSelect">الشيخ:</label>
-                    <select id="readerSheikhSelect" class="sheikh-select" onchange="syncReciterFromReader(this.value)">
-                        <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
-                        <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
-                        <option value="https://server8.mp3quran.net/ayyub/">محمد أيوب</option>
-                        <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
-                        <option value="https://server8.mp3quran.net/afs/">مشاري العفاسي</option>
-                        <option value="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
-                        <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
-                        <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
-                    </select>
+                    <span class="sheikh-inline-label">الشيخ:</span>
+                    <div class="sheikh-picker-wrap">
+                        <button type="button" class="custom-picker-trigger" id="readerSheikhTrigger" onclick="openSheikhPicker('reader')">
+                            <span class="custom-picker-value" id="readerSheikhTriggerLabel">محمد اللحيدان</span>
+                            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                        </button>
+                    </div>
                 </div>
                 <div class="ayah-status-note" id="readerAudioStatus"></div>
             </div>
@@ -770,16 +912,10 @@
                         <svg viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>
                         <span>القارئ الحالي</span>
                     </div>
-                    <select id="reciterSelect" class="search-box" style="margin-bottom: 0;" onchange="changeReciter(this.value)">
-                        <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
-                        <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
-                        <option value="https://server8.mp3quran.net/ayyub/">محمد أيوب</option>
-                        <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
-                        <option value="https://server8.mp3quran.net/afs/">مشاري العفاسي</option>
-                        <option value="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
-                        <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
-                        <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
-                    </select>
+                    <button type="button" class="custom-picker-trigger" id="listenReciterTrigger" onclick="openSheikhPicker('listen')">
+                        <span class="custom-picker-value" id="listenReciterTriggerLabel">محمد اللحيدان</span>
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
                 </div>
 
                 <div class="card-list" style="margin-bottom: 0; padding: 14px;">
@@ -787,9 +923,10 @@
                         <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
                         <span>اختر سورة للاستماع</span>
                     </div>
-                    <select id="listenSurahSelect" class="search-box" style="margin-bottom: 0;" onchange="selectAndPlaySurah(this.value)">
-                        <!-- يتم تعبئتها تلقائياً -->
-                    </select>
+                    <button type="button" class="custom-picker-trigger" id="listenSurahTrigger" onclick="openSurahPicker('listen')">
+                        <span class="custom-picker-value" id="listenSurahTriggerLabel">1. سورة الفاتحة (Al-Fatihah) - 7 آيات</span>
+                        <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                    </button>
                 </div>
             </div>
         </div>
@@ -833,6 +970,20 @@
                 <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق</h3>
                 <button class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
             </div>
+        </div>
+    </div>
+
+    <!-- قائمة الاختيار المنسدلة التابعة للتطبيق مع تضبيب الخلفية -->
+    <div id="appPickerBackdrop" class="picker-backdrop" onclick="closeAppPicker()"></div>
+    <div id="appPickerSheet" class="picker-sheet" role="dialog" aria-modal="true">
+        <div class="picker-sheet-handle"></div>
+        <div class="picker-sheet-header">
+            <span class="picker-sheet-title" id="appPickerTitle">اختر</span>
+            <button type="button" class="picker-close-btn" onclick="closeAppPicker()">إغلاق</button>
+        </div>
+        <div class="picker-options-list" id="appPickerList"></div>
+        <div class="picker-sheet-footer">
+            <button type="button" class="pill-btn" onclick="closeAppPicker()">تم</button>
         </div>
     </div>
 
@@ -1010,16 +1161,21 @@
             {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية"}
         ];
 
-        const reciterEditionMap = {
-            "https://server8.mp3quran.net/lhdan/": "ar.muhammadayyoub",
-            "https://server11.mp3quran.net/yasser/": "ar.yasseraldossari",
-            "https://server8.mp3quran.net/ayyub/": "ar.muhammadayyoub",
-            "https://server12.mp3quran.net/maher/": "ar.mahermuaiqly",
-            "https://server8.mp3quran.net/afs/": "ar.alafasy",
-            "https://server6.mp3quran.net/qtm/": "ar.alafasy",
-            "https://server7.mp3quran.net/shur/": "ar.saoodshuraym",
-            "https://server11.mp3quran.net/hazza/": "ar.alafasy"
-        };
+        const sheikhsList = [
+            { name: "محمد اللحيدان", url: "https://server8.mp3quran.net/lhdan/", edition: "ar.muhammadayyoub" },
+            { name: "ياسر الدوسري", url: "https://server11.mp3quran.net/yasser/", edition: "ar.yasseraldossari" },
+            { name: "محمد أيوب", url: "https://server8.mp3quran.net/ayyub/", edition: "ar.muhammadayyoub" },
+            { name: "ماهر المعيقلي", url: "https://server12.mp3quran.net/maher/", edition: "ar.mahermuaiqly" },
+            { name: "مشاري العفاسي", url: "https://server8.mp3quran.net/afs/", edition: "ar.alafasy" },
+            { name: "ناصر القطامي", url: "https://server6.mp3quran.net/qtm/", edition: "ar.alafasy" },
+            { name: "سعود الشريم", url: "https://server7.mp3quran.net/shur/", edition: "ar.saoodshuraym" },
+            { name: "هزاع البلوشي", url: "https://server11.mp3quran.net/hazza/", edition: "ar.alafasy" }
+        ];
+
+        const reciterEditionMap = sheikhsList.reduce((acc, s) => {
+            acc[s.url] = s.edition;
+            return acc;
+        }, {});
 
         const dhikrList = [
             "سبحان الله وبحمده، سبحان الله العظيم",
@@ -1033,7 +1189,7 @@
 
         const audioPlayer = document.getElementById('audioPlayer');
         const ayahAudioPlayer = document.getElementById('ayahAudioPlayer');
-        let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/lhdan/";
+        let selectedReciterServer = localStorage.getItem('preferred_reciter') || sheikhsList[0].url;
         let currentPlayingSurahId = 1;
 
         // حالة تشغيل الآية الفردية
@@ -1048,8 +1204,7 @@
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
-        populateSelectDropdowns();
-        syncReciterSelectors(selectedReciterServer);
+        refreshPickerTriggersUI();
         renderRatingUI();
         renderCommentsList();
         updateClock();
@@ -1060,17 +1215,104 @@
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
         }
 
-        function syncReciterSelectors(serverUrl) {
-            const listenReciter = document.getElementById('reciterSelect');
-            const readerSheikh = document.getElementById('readerSheikhSelect');
-            if (listenReciter) listenReciter.value = serverUrl;
-            if (readerSheikh) readerSheikh.value = serverUrl;
+        function formatSurahOptionLabel(s) {
+            return `${s.id}. سورة ${s.name} (${s.en}) - ${s.verses} آيات`;
+        }
+
+        function getSheikhNameByUrl(url) {
+            const found = sheikhsList.find(s => s.url === url);
+            return found ? found.name : sheikhsList[0].name;
+        }
+
+        function refreshPickerTriggersUI() {
+            const sheikhName = getSheikhNameByUrl(selectedReciterServer);
+            const readerSheikhLabel = document.getElementById('readerSheikhTriggerLabel');
+            const listenReciterLabel = document.getElementById('listenReciterTriggerLabel');
+            if (readerSheikhLabel) readerSheikhLabel.textContent = sheikhName;
+            if (listenReciterLabel) listenReciterLabel.textContent = sheikhName;
+
+            const readerSurah = surahsData.find(s => s.id === Number(currentReaderSurahId)) || surahsData[0];
+            const readerSurahLabel = document.getElementById('readerSurahTriggerLabel');
+            if (readerSurahLabel) readerSurahLabel.textContent = formatSurahOptionLabel(readerSurah);
+
+            const listenSurah = surahsData.find(s => s.id === Number(currentPlayingSurahId)) || surahsData[0];
+            const listenSurahLabel = document.getElementById('listenSurahTriggerLabel');
+            if (listenSurahLabel) listenSurahLabel.textContent = formatSurahOptionLabel(listenSurah);
+        }
+
+        function showAppPicker(title, items, selectedValue, onSelectCallback) {
+            const backdrop = document.getElementById('appPickerBackdrop');
+            const sheet = document.getElementById('appPickerSheet');
+            const titleEl = document.getElementById('appPickerTitle');
+            const listEl = document.getElementById('appPickerList');
+
+            titleEl.textContent = title;
+            listEl.innerHTML = '';
+
+            let selectedButtonEl = null;
+
+            items.forEach(item => {
+                const isSelected = String(item.value) === String(selectedValue);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `picker-option-item${isSelected ? ' selected' : ''}`;
+                btn.innerHTML = `<span>${item.label}</span><span class="radio-circle"></span>`;
+                btn.onclick = () => {
+                    onSelectCallback(item.value);
+                    closeAppPicker();
+                };
+                if (isSelected) selectedButtonEl = btn;
+                listEl.appendChild(btn);
+            });
+
+            backdrop.style.display = 'block';
+            setTimeout(() => {
+                backdrop.classList.add('show');
+                sheet.classList.add('show');
+                if (selectedButtonEl) {
+                    selectedButtonEl.scrollIntoView({ block: 'center', behavior: 'instant' });
+                }
+            }, 10);
+        }
+
+        function closeAppPicker() {
+            const backdrop = document.getElementById('appPickerBackdrop');
+            const sheet = document.getElementById('appPickerSheet');
+            sheet.classList.remove('show');
+            backdrop.classList.remove('show');
+            setTimeout(() => {
+                backdrop.style.display = 'none';
+            }, 260);
+        }
+
+        function openSheikhPicker(context) {
+            const items = sheikhsList.map(s => ({ label: s.name, value: s.url }));
+            showAppPicker('اختر الشيخ / القارئ', items, selectedReciterServer, (url) => {
+                if (context === 'reader') {
+                    syncReciterFromReader(url);
+                } else {
+                    changeReciter(url);
+                }
+            });
+        }
+
+        function openSurahPicker(context) {
+            const items = surahsData.map(s => ({ label: formatSurahOptionLabel(s), value: s.id }));
+            const currentVal = context === 'reader' ? currentReaderSurahId : currentPlayingSurahId;
+            const title = context === 'reader' ? 'اختر سورة القراءة' : 'اختر سورة للاستماع';
+            showAppPicker(title, items, currentVal, (surahId) => {
+                if (context === 'reader') {
+                    loadReaderSurah(surahId);
+                } else {
+                    selectAndPlaySurah(surahId);
+                }
+            });
         }
 
         function syncReciterFromReader(serverUrl) {
             selectedReciterServer = serverUrl;
             localStorage.setItem('preferred_reciter', serverUrl);
-            syncReciterSelectors(serverUrl);
+            refreshPickerTriggersUI();
             if (activeAyahNum !== null) {
                 toggleAyahListen(activeAyahNum, true);
             }
@@ -1251,16 +1493,6 @@
             }, 500);
         }
 
-        function populateSelectDropdowns() {
-            const readerSelect = document.getElementById('readerSurahSelect');
-            const listenSelect = document.getElementById('listenSurahSelect');
-            
-            const optionsHTML = surahsData.map(s => `<option value="${s.id}">${s.id}. سورة ${s.name} (${s.en}) - ${s.verses} آيات</option>`).join('');
-            
-            if(readerSelect) readerSelect.innerHTML = optionsHTML;
-            if(listenSelect) listenSelect.innerHTML = optionsHTML;
-        }
-
         function updateClock() {
             const now = new Date();
             const timeString = now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -1283,6 +1515,7 @@
             if(!surah) return;
             stopAyahPlayback();
             currentPlayingSurahId = Number(surahId);
+            refreshPickerTriggersUI();
             document.getElementById('listenSurahName').textContent = surah.name;
             document.getElementById('listenReciterName').textContent = `سورة ${surah.name}`;
             
@@ -1317,14 +1550,13 @@
             document.getElementById('playBtn').textContent = '▶';
             if (currentPlayingSurahId < 114) { 
                 selectAndPlaySurah(currentPlayingSurahId + 1);
-                document.getElementById('listenSurahSelect').value = currentPlayingSurahId;
             }
         };
 
         function changeReciter(serverUrl) {
             selectedReciterServer = serverUrl;
             localStorage.setItem('preferred_reciter', serverUrl);
-            syncReciterSelectors(serverUrl);
+            refreshPickerTriggersUI();
             if (currentPlayingSurahId && !audioPlayer.paused) {
                 const t = audioPlayer.currentTime;
                 const paddedId = String(currentPlayingSurahId).padStart(3, '0');
@@ -1366,6 +1598,7 @@
             if(!surah) return;
 
             currentReaderSurahId = Number(surahId);
+            refreshPickerTriggersUI();
             stopAyahPlayback();
 
             document.getElementById('readerSurahName').textContent = `سورة ${surah.name}`;
