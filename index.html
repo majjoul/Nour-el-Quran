@@ -161,7 +161,6 @@
         .page-section { display: none; }
         .page-section.active-page { display: block; }
 
-        /* Saved & Favorites Styled Like Reference Card */
         .saved-top-banner {
             background: var(--primary);
             color: #ffffff;
@@ -1269,17 +1268,12 @@
             </div>
 
             <div class="saved-subtabs" role="tablist">
-                <button type="button" class="saved-subtab-btn active" id="subtabFavorites" onclick="switchSavedSubtab('favorites')">المفضلة</button>
-                <button type="button" class="saved-subtab-btn" id="subtabBookmarks" onclick="switchSavedSubtab('bookmarks')">المحفوظات</button>
+                <button type="button" class="saved-subtab-btn active" id="subtabSaved" onclick="switchSavedSubtab('saved')">المحفوظات</button>
                 <button type="button" class="saved-subtab-btn" id="subtabSearch" onclick="switchSavedSubtab('search')">بحث</button>
             </div>
 
-            <div id="savedPanelFavorites">
-                <div class="saved-list-card" id="favoritesList"></div>
-            </div>
-
-            <div id="savedPanelBookmarks" style="display:none;">
-                <div class="saved-list-card" id="bookmarksList"></div>
+            <div id="savedPanelSaved">
+                <div class="saved-list-card" id="savedAyahsList"></div>
             </div>
 
             <div id="savedPanelSearch" style="display:none;">
@@ -1414,7 +1408,7 @@
         <button type="button" class="qt-action-btn" onclick="openSavedPageFromTools()">
             <span class="qt-action-left">
                 <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
-                <span>Saved &amp; Favorites</span>
+                <span>المحفوظات</span>
             </span>
             <span id="qtSavedCountBadge">0</span>
         </button>
@@ -1667,8 +1661,8 @@
             pause: `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`,
             starFilled: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`,
             starOutline: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg>`,
-            bookmarkFilled: `<svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>`,
-            bookmarkOutline: `<svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></svg>`,
+            bookmarkFilled: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>`,
+            bookmarkOutline: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></svg>`,
             chevronLeft: `<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`
         };
 
@@ -2340,42 +2334,23 @@
             return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
         }
 
-        function isAyahFavorite(surahId, ayahNum) {
-            return favorites.some(
+        function isAyahSaved(surahId, ayahNum) {
+            return savedAyahs.some(
                 f => Number(f.surahId) === Number(surahId) && Number(f.ayahNum) === Number(ayahNum)
             );
         }
 
-        function isAyahBookmarked(surahId, ayahNum) {
-            return bookmarks.some(
-                b => Number(b.surahId) === Number(surahId) && Number(b.ayahNum) === Number(ayahNum)
-            );
-        }
-
-        function getFavoriteButtonContent(saved) {
-            return saved
-                ? `${SVG_ICONS.starFilled}<span>مفضلة</span>`
-                : `${SVG_ICONS.starOutline}<span>مفضلة</span>`;
-        }
-
-        function getBookmarkButtonContent(saved) {
+        function getSaveButtonContent(saved) {
             return saved
                 ? `${SVG_ICONS.bookmarkFilled}<span>محفوظة</span>`
                 : `${SVG_ICONS.bookmarkOutline}<span>حفظ</span>`;
         }
 
-        function updateFavoriteButtonUI(ayahNum) {
-            const btn = document.getElementById(`fav-btn-${ayahNum}`);
+        function updateSaveButtonUI(ayahNum) {
+            const btn = document.getElementById(`save-btn-${ayahNum}`);
             if (!btn) return;
-            const saved = isAyahFavorite(currentReaderSurahId, ayahNum);
-            btn.innerHTML = getFavoriteButtonContent(saved);
-        }
-
-        function updateBookmarkButtonUI(ayahNum) {
-            const btn = document.getElementById(`bmk-btn-${ayahNum}`);
-            if (!btn) return;
-            const saved = isAyahBookmarked(currentReaderSurahId, ayahNum);
-            btn.innerHTML = getBookmarkButtonContent(saved);
+            const saved = isAyahSaved(currentReaderSurahId, ayahNum);
+            btn.innerHTML = getSaveButtonContent(saved);
         }
 
         async function loadReaderSurah(surahId) {
@@ -2417,14 +2392,13 @@
                 currentReaderAyahs = ayahs;
                 
                 container.innerHTML = ayahs.map((ayah, idx) => {
-                    const favHtml = getFavoriteButtonContent(isAyahFavorite(currentReaderSurahId, ayah.numberInSurah));
-                    const bmkHtml = getBookmarkButtonContent(isAyahBookmarked(currentReaderSurahId, ayah.numberInSurah));
+                    const saveHtml = getSaveButtonContent(isAyahSaved(currentReaderSurahId, ayah.numberInSurah));
                     const enText = enAyahs[idx] ? enAyahs[idx].text : '';
                     return `
                         <div class="ayah-box" id="ayah-${ayah.numberInSurah}" data-en="${encodeURIComponent(enText)}">
                             <div class="ayah-header-row">
                                 <span class="ayah-number-badge">الآية ${ayah.numberInSurah}</span>
-                                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                                <div style="display:flex;gap:7px;align-items:center;">
                                     <button
                                         type="button"
                                         class="ayah-listen-btn"
@@ -2435,18 +2409,10 @@
                                     <button
                                         type="button"
                                         class="ayah-listen-btn"
-                                        id="bmk-btn-${ayah.numberInSurah}"
+                                        id="save-btn-${ayah.numberInSurah}"
                                         style="background:var(--primary-light);color:var(--primary);border:1px solid var(--border-color);"
-                                        onclick="toggleBookmark(${ayah.numberInSurah})">
-                                        ${bmkHtml}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        class="ayah-listen-btn"
-                                        id="fav-btn-${ayah.numberInSurah}"
-                                        style="background:var(--primary-light);color:var(--primary);border:1px solid var(--border-color);"
-                                        onclick="toggleFavorite(${ayah.numberInSurah})">
-                                        ${favHtml}
+                                        onclick="toggleSaveAyah(${ayah.numberInSurah})">
+                                        ${saveHtml}
                                     </button>
                                 </div>
                             </div>
@@ -2535,16 +2501,24 @@
         }
 
         /* =================================
-           SAVED, FAVORITES & LAST READING
+           SAVED AYAHS & LAST READING
         ================================= */
 
-        let favorites = JSON.parse(localStorage.getItem('nour_favorites') || '[]');
-        let bookmarks = JSON.parse(localStorage.getItem('nour_bookmarks') || '[]');
-        let currentSavedSubtab = 'favorites';
+        const legacyFavorites = JSON.parse(localStorage.getItem('nour_favorites') || '[]');
+        const legacyBookmarks = JSON.parse(localStorage.getItem('nour_bookmarks') || '[]');
+        let savedAyahs = JSON.parse(localStorage.getItem('nour_saved_ayahs') || 'null');
+
+        if (!Array.isArray(savedAyahs)) {
+            const merged = [...legacyFavorites, ...legacyBookmarks];
+            savedAyahs = merged.filter((item, index, arr) =>
+                arr.findIndex(x => Number(x.surahId) === Number(item.surahId) && Number(x.ayahNum) === Number(item.ayahNum)) === index
+            );
+            localStorage.setItem('nour_saved_ayahs', JSON.stringify(savedAyahs));
+        }
 
         function updateSavedBadge() {
             const badge = document.getElementById('qtSavedCountBadge');
-            if (badge) badge.textContent = String(favorites.length + bookmarks.length);
+            if (badge) badge.textContent = String(savedAyahs.length);
         }
 
         function refreshLastReadBanner() {
@@ -2605,80 +2579,54 @@
         }
 
         function switchSavedSubtab(tab) {
-            currentSavedSubtab = tab;
-            document.getElementById('subtabFavorites').classList.toggle('active', tab === 'favorites');
-            document.getElementById('subtabBookmarks').classList.toggle('active', tab === 'bookmarks');
+            document.getElementById('subtabSaved').classList.toggle('active', tab === 'saved');
             document.getElementById('subtabSearch').classList.toggle('active', tab === 'search');
 
-            document.getElementById('savedPanelFavorites').style.display = tab === 'favorites' ? 'block' : 'none';
-            document.getElementById('savedPanelBookmarks').style.display = tab === 'bookmarks' ? 'block' : 'none';
+            document.getElementById('savedPanelSaved').style.display = tab === 'saved' ? 'block' : 'none';
             document.getElementById('savedPanelSearch').style.display = tab === 'search' ? 'block' : 'none';
         }
 
-        function toggleFavorite(ayahNum) {
+        function toggleSaveAyah(ayahNum) {
             const ayah = currentReaderAyahs.find(a => a.numberInSurah === Number(ayahNum));
             if (!ayah) return;
 
-            const existingIndex = favorites.findIndex(
+            const existingIndex = savedAyahs.findIndex(
                 f => f.surahId === currentReaderSurahId && f.ayahNum === Number(ayahNum)
             );
 
             if (existingIndex !== -1) {
-                favorites.splice(existingIndex, 1);
-                showAppNotice('تمت إزالة الآية من المفضلة');
-            } else {
-                favorites.push({
-                    surahId: currentReaderSurahId,
-                    ayahNum: Number(ayahNum),
-                    text: ayah.text
-                });
-                showAppNotice('تمت إضافة الآية إلى المفضلة');
-            }
-
-            localStorage.setItem('nour_favorites', JSON.stringify(favorites));
-            updateFavoriteButtonUI(ayahNum);
-            updateSavedBadge();
-            renderSavedPage();
-        }
-
-        function toggleBookmark(ayahNum) {
-            const ayah = currentReaderAyahs.find(a => a.numberInSurah === Number(ayahNum));
-            if (!ayah) return;
-
-            const existingIndex = bookmarks.findIndex(
-                b => b.surahId === currentReaderSurahId && b.ayahNum === Number(ayahNum)
-            );
-
-            if (existingIndex !== -1) {
-                bookmarks.splice(existingIndex, 1);
+                savedAyahs.splice(existingIndex, 1);
                 showAppNotice('تمت إزالة الآية من المحفوظات');
             } else {
-                bookmarks.push({
+                savedAyahs.push({
                     surahId: currentReaderSurahId,
                     ayahNum: Number(ayahNum),
                     text: ayah.text
                 });
-                showAppNotice('تم حفظ الآية في المحفوظات');
+                showAppNotice('تم حفظ الآية بنجاح');
             }
 
-            localStorage.setItem('nour_bookmarks', JSON.stringify(bookmarks));
-            updateBookmarkButtonUI(ayahNum);
+            localStorage.setItem('nour_saved_ayahs', JSON.stringify(savedAyahs));
+            updateSaveButtonUI(ayahNum);
             updateSavedBadge();
             renderSavedPage();
         }
 
-        function buildSavedItemsList(containerId, listData, mode, emptyText) {
-            const container = document.getElementById(containerId);
+        function renderSavedPage() {
+            updateSavedBadge();
+            refreshLastReadBanner();
+
+            const container = document.getElementById('savedAyahsList');
             if (!container) return;
 
             container.innerHTML = '';
 
-            if (!listData.length) {
-                container.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:20px 10px;font-size:0.9rem;">${emptyText}</div>`;
+            if (!savedAyahs.length) {
+                container.innerHTML = '<div style="text-align:center;color:var(--text-muted);padding:20px 10px;font-size:0.9rem;">لا توجد آيات محفوظة حالياً.</div>';
                 return;
             }
 
-            listData.forEach((itemData, idx) => {
+            savedAyahs.forEach((itemData, idx) => {
                 const surah = surahsData.find(s => s.id === Number(itemData.surahId));
                 if (!surah) return;
 
@@ -2691,7 +2639,7 @@
 
                 const badge = document.createElement('div');
                 badge.className = 'saved-badge-frame';
-                badge.innerHTML = mode === 'favorites' ? SVG_ICONS.starFilled : SVG_ICONS.bookmarkFilled;
+                badge.innerHTML = SVG_ICONS.bookmarkFilled;
 
                 const main = document.createElement('div');
                 main.className = 'saved-row-main';
@@ -2721,17 +2669,10 @@
                 removeBtn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>`;
                 removeBtn.onclick = (ev) => {
                     ev.stopPropagation();
-                    if (mode === 'favorites') {
-                        favorites.splice(idx, 1);
-                        localStorage.setItem('nour_favorites', JSON.stringify(favorites));
-                        updateFavoriteButtonUI(itemData.ayahNum);
-                        showAppNotice('تم حذف الآية من المفضلة');
-                    } else {
-                        bookmarks.splice(idx, 1);
-                        localStorage.setItem('nour_bookmarks', JSON.stringify(bookmarks));
-                        updateBookmarkButtonUI(itemData.ayahNum);
-                        showAppNotice('تم حذف الآية من المحفوظات');
-                    }
+                    savedAyahs.splice(idx, 1);
+                    localStorage.setItem('nour_saved_ayahs', JSON.stringify(savedAyahs));
+                    updateSaveButtonUI(itemData.ayahNum);
+                    showAppNotice('تم حذف الآية من المحفوظات');
                     updateSavedBadge();
                     renderSavedPage();
                 };
@@ -2745,13 +2686,6 @@
                 row.append(left, actions);
                 container.appendChild(row);
             });
-        }
-
-        function renderSavedPage() {
-            updateSavedBadge();
-            refreshLastReadBanner();
-            buildSavedItemsList('favoritesList', favorites, 'favorites', 'لا توجد آيات في المفضلة حالياً.');
-            buildSavedItemsList('bookmarksList', bookmarks, 'bookmarks', 'لا توجد آيات في المحفوظات حالياً.');
         }
 
         function searchAyahs(query) {
