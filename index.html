@@ -174,7 +174,7 @@
             transition: opacity 0.5s ease-in-out;
         }
 
-        /* بطاقة آية اليوم */
+        /* بطاقة آية اليوم بدون أي كلمة علوية إضافية */
         .verse-of-day-card {
             background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
             border: 1px solid var(--border-color);
@@ -197,7 +197,7 @@
             font-weight: 700;
         }
 
-        /* أزرار التنقل السريع الأربعة بتصميم SVG فخم */
+        /* أزرار التنقل السريع الأربعة بأيقونات SVG أصلية */
         .quick-nav-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -275,6 +275,124 @@
             cursor: pointer;
             width: 100%;
             text-align: center;
+        }
+        .pill-btn:hover { opacity: 0.95; }
+
+        /* صفحة التقييم من 6 نجوم وقائمة التعليقات */
+        .rating-summary-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
+            font-size: 0.85rem;
+            color: var(--text-main);
+        }
+        .stars-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0 8px 0;
+        }
+        .star-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            font-size: 1.35rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .star-btn.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: #d97706;
+            transform: translateY(-2px);
+        }
+        .rating-label {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            min-height: 20px;
+        }
+        .comment-textarea {
+            width: 100%;
+            min-height: 95px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 12px;
+        }
+        .comment-textarea:focus {
+            border-color: var(--primary);
+        }
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .comment-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+        .comment-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+        }
+        .comment-stars {
+            color: #d97706;
+            font-weight: 700;
+        }
+        .comment-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+        }
+        .delete-comment-btn {
+            background: none;
+            border: none;
+            color: #b91c1c;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+        .delete-comment-btn:hover {
+            background: rgba(185, 28, 28, 0.1);
+        }
+        .comment-body {
+            font-size: 0.92rem;
+            line-height: 1.7;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .empty-comments {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            padding: 18px 10px;
         }
 
         /* ستايل صفحة الاستماع */
@@ -409,10 +527,10 @@
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.7rem; gap: 3px; flex: 1;
+            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.68rem; gap: 3px; flex: 1;
         }
         .nav-item.active { color: var(--primary); font-weight: 700; }
-        .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
+        .nav-item svg { width: 19px; height: 19px; fill: currentColor; }
     </style>
 </head>
 <body data-theme="light">
@@ -447,7 +565,7 @@
                 <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
             </div>
 
-            <!-- بطاقة آية اليوم -->
+            <!-- بطاقة آية اليوم بدون أي عناوين علوية -->
             <div class="verse-of-day-card">
                 <div class="vod-text">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
                 <div class="vod-source">سورة الرعد • الآية 28</div>
@@ -463,13 +581,13 @@
                     <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
                     الاستماع الصوتي
                 </button>
-                <button class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[3])">
+                <button class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3])">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    تقييم التطبيق
+                </button>
+                <button class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[4])">
                     <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
                     إعدادات المظهر
-                </button>
-                <button class="quick-nav-btn" onclick="shareApp()">
-                    <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
-                    مشاركة التطبيق
                 </button>
             </div>
 
@@ -546,7 +664,40 @@
             </div>
         </div>
 
-        <!-- 4. صفحة الإعدادات -->
+        <!-- 4. صفحة التقييم والتعليقات (من 6 نجوم) -->
+        <div id="pageRating" class="page-section">
+            <div class="card-list">
+                <h3 style="color:var(--primary); margin-bottom: 8px; text-align: center;">تقييم التطبيق</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 12px;">
+                    اختر تقييمك من 6 نجوم واكتب ملاحظتك أو تعليقك
+                </p>
+
+                <div class="rating-summary-box">
+                    <span>تقييمك الحالي: <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
+                    <span>عدد التعليقات: <strong id="commentsCountBadge">0</strong></span>
+                </div>
+
+                <div class="stars-row" id="starsContainer">
+                    <button type="button" class="star-btn" data-star="1" onclick="setRating(1)" title="1 من 6">★</button>
+                    <button type="button" class="star-btn" data-star="2" onclick="setRating(2)" title="2 من 6">★</button>
+                    <button type="button" class="star-btn" data-star="3" onclick="setRating(3)" title="3 من 6">★</button>
+                    <button type="button" class="star-btn" data-star="4" onclick="setRating(4)" title="4 من 6">★</button>
+                    <button type="button" class="star-btn" data-star="5" onclick="setRating(5)" title="5 من 6">★</button>
+                    <button type="button" class="star-btn" data-star="6" onclick="setRating(6)" title="6 من 6">★</button>
+                </div>
+                <div class="rating-label" id="ratingTextLabel">اضغط على نجمة لتحديد التقييم (من 1 إلى 6)</div>
+
+                <textarea id="commentInput" class="comment-textarea" placeholder="اكتب تعليقك أو ملاحظتك أو اقتراحك هنا..."></textarea>
+                <button type="button" class="pill-btn" onclick="addComment()">إرسال التقييم والتعليق</button>
+            </div>
+
+            <div class="card-list">
+                <h3 style="color:var(--primary); margin-bottom: 12px;">قائمة التعليقات</h3>
+                <div id="commentsList" class="comments-list"></div>
+            </div>
+        </div>
+
+        <!-- 5. صفحة الإعدادات -->
         <div id="pageSettings" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 10px;">🌙 مظهر التطبيق</h3>
@@ -599,6 +750,10 @@
         <button class="nav-item" onclick="switchTab('listen', event)">
             <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
             <span>استماع</span>
+        </button>
+        <button class="nav-item" onclick="switchTab('rating', event)">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <span>تقييم</span>
         </button>
         <button class="nav-item" onclick="switchTab('settings', event)">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
@@ -738,16 +893,110 @@
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/afs/";
         let currentPlayingSurahId = 1;
 
+        let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
+        let commentsData = JSON.parse(localStorage.getItem('nour_quran_comments') || '[]');
+
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
         populateSelectDropdowns();
+        renderRatingUI();
+        renderCommentsList();
         updateClock();
         setInterval(updateClock, 1000);
         setInterval(rotateDhikr, 4000);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function setRating(stars) {
+            selectedRating = stars;
+            localStorage.setItem('user_rating_6', String(stars));
+            renderRatingUI();
+        }
+
+        function renderRatingUI() {
+            const buttons = document.querySelectorAll('.star-btn');
+            buttons.forEach(btn => {
+                const val = Number(btn.getAttribute('data-star'));
+                btn.classList.toggle('active', val <= selectedRating);
+            });
+
+            const summaryEl = document.getElementById('currentRatingSummary');
+            const labelEl = document.getElementById('ratingTextLabel');
+            if (selectedRating > 0) {
+                summaryEl.textContent = `${selectedRating} من 6 نجوم`;
+                labelEl.textContent = `تقييمك المختار: ${selectedRating} / 6`;
+            } else {
+                summaryEl.textContent = 'لم يتم التقييم بعد';
+                labelEl.textContent = 'اضغط على نجمة لتحديد التقييم (من 1 إلى 6)';
+            }
+        }
+
+        function addComment() {
+            const input = document.getElementById('commentInput');
+            const text = input.value.trim();
+
+            if (!text && selectedRating === 0) {
+                alert('اختر تقييماً من 6 نجوم أو اكتب تعليقاً أولاً.');
+                return;
+            }
+            if (!text) {
+                alert('اكتب تعليقك أو ملاحظتك قبل الإرسال.');
+                return;
+            }
+
+            const newComment = {
+                id: Date.now(),
+                rating: selectedRating || 6,
+                text,
+                date: new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' })
+            };
+
+            commentsData.unshift(newComment);
+            localStorage.setItem('nour_quran_comments', JSON.stringify(commentsData));
+            input.value = '';
+            renderCommentsList();
+        }
+
+        function deleteComment(id) {
+            commentsData = commentsData.filter(item => item.id !== id);
+            localStorage.setItem('nour_quran_comments', JSON.stringify(commentsData));
+            renderCommentsList();
+        }
+
+        function renderCommentsList() {
+            const listEl = document.getElementById('commentsList');
+            const countEl = document.getElementById('commentsCountBadge');
+            countEl.textContent = String(commentsData.length);
+
+            if (!commentsData.length) {
+                listEl.innerHTML = '<div class="empty-comments">لا توجد تعليقات بعد. كن أول من يشارك رأيه أو ملاحظته.</div>';
+                return;
+            }
+
+            listEl.innerHTML = commentsData.map(c => {
+                const starsVisual = '★'.repeat(c.rating) + '☆'.repeat(Math.max(0, 6 - c.rating));
+                const safeText = c.text
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+
+                return `
+                    <div class="comment-item">
+                        <div class="comment-top">
+                            <span class="comment-stars">${starsVisual} (${c.rating}/6)</span>
+                            <div class="comment-meta">
+                                <span>${c.date}</span>
+                                <button type="button" class="delete-comment-btn" onclick="deleteComment(${c.id})">حذف</button>
+                            </div>
+                        </div>
+                        <div class="comment-body">${safeText}</div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function rotateDhikr() {
@@ -916,6 +1165,7 @@
                 }
             }
             if(tabId === 'listen') document.getElementById('pageListen').classList.add('active-page');
+            if(tabId === 'rating') document.getElementById('pageRating').classList.add('active-page');
             if(tabId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
             
             if(el) el.classList.add('active');
