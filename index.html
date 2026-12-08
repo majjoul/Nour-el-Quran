@@ -119,7 +119,6 @@
         .page-section { display: none; }
         .page-section.active-page { display: block; }
 
-        /* زر القائمة المنسدلة التابع للتطبيق */
         .custom-picker-trigger {
             width: 100%;
             padding: 12px 14px;
@@ -152,7 +151,6 @@
             white-space: nowrap;
         }
 
-        /* طبقة التضبيب والتعتيم الخلفية للقوائم المنسدلة */
         .picker-backdrop {
             position: fixed;
             inset: 0;
@@ -298,7 +296,6 @@
             overflow: hidden;
         }
 
-        /* لوحة الوقت وفي زاويتها العلوية اليسرى اسم التطبيق مصغر */
         .time-display-card {
             background: var(--card-bg);
             border: 2px solid var(--border-color);
@@ -332,7 +329,6 @@
             color: var(--text-muted);
         }
 
-        /* ستايل بطاقة الأذكار المتحركة */
         .dhikr-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -355,7 +351,6 @@
             transition: opacity 0.5s ease-in-out;
         }
 
-        /* بطاقة آية اليوم */
         .verse-of-day-card {
             background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
             border: 1px solid var(--border-color);
@@ -378,7 +373,6 @@
             font-weight: 700;
         }
 
-        /* أزرار التنقل السريع الأربعة بأيقونات SVG أصلية */
         .quick-nav-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -411,7 +405,6 @@
             fill: currentColor;
         }
 
-        /* شريط اختيار الشيخ في صفحة المصحف */
         .sheikh-bar {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -519,7 +512,6 @@
         }
         .pill-btn:hover { opacity: 0.95; }
 
-        /* صفحة التقييم من 6 نجوم وقائمة التعليقات العامة */
         .rating-summary-box {
             display: flex;
             justify-content: space-between;
@@ -621,9 +613,9 @@
             color: var(--text-muted);
             font-size: 0.88rem;
             padding: 18px 10px;
+            direction: ltr;
         }
 
-        /* ستايل صفحة الاستماع */
         .listen-now-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -741,7 +733,6 @@
 
         .range-slider { width: 100%; accent-color: var(--primary); margin-top: 6px; cursor: pointer; }
 
-        /* الشريط السفلي */
         .bottom-nav {
             position: fixed;
             bottom: 0; left: 0; right: 0;
@@ -779,28 +770,22 @@
     </header>
 
     <div class="container">
-        <!-- 1. الصفحة الرئيسية -->
         <div id="pageHome" class="page-section active-page">
-            
-            <!-- لوحة الوقت وفي زاويتها العلوية اليسرى اسم التطبيق مصغر -->
             <div class="time-display-card">
                 <div class="mini-app-title">نور القرآن</div>
                 <div class="time-clock" id="liveClock">00:00:00</div>
                 <div class="time-date" id="liveDate">جاري تحديث التاريخ...</div>
             </div>
 
-            <!-- بطاقة الأذكار المتحركة تحت الوقت مباشرة -->
             <div class="dhikr-card">
                 <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
             </div>
 
-            <!-- بطاقة آية اليوم -->
             <div class="verse-of-day-card">
                 <div class="vod-text">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
                 <div class="vod-source">سورة الرعد • الآية 28</div>
             </div>
 
-            <!-- أزرار التنقل السريع الأربعة بأيقونات SVG أصلية -->
             <div class="quick-nav-grid">
                 <button class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
                     <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
@@ -819,10 +804,8 @@
                     إعدادات المظهر
                 </button>
             </div>
-
         </div>
 
-        <!-- 2. صفحة قراءة القرآن (المصحف) -->
         <div id="pageReader" class="page-section">
             <div class="surah-header-card" style="background: linear-gradient(180deg, var(--primary-light) 0%, var(--card-bg) 100%); border: 1px solid var(--border-color); border-radius: 22px; padding: 24px 20px; text-align: center; margin-bottom: 20px; box-shadow: var(--shadow);">
                 <div class="sh-title" id="readerSurahName" style="font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 2px; font-weight: 700;">سورة الفاتحة</div>
@@ -840,7 +823,6 @@
                 </button>
             </div>
 
-            <!-- خيار اختيار الشيخ بقائمة منسدلة تابعة للتطبيق -->
             <div class="sheikh-bar">
                 <div class="sheikh-inline-row">
                     <span class="sheikh-inline-label">الشيخ:</span>
@@ -854,11 +836,9 @@
             </div>
 
             <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-            
             <div id="ayahsContainer">جاري تحميل الآيات...</div>
         </div>
 
-        <!-- 3. صفحة الاستماع للقرآن -->
         <div id="pageListen" class="page-section">
             <div class="listen-now-card">
                 <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px;">Listen Now</div>
@@ -876,9 +856,7 @@
                         <svg viewBox="0 0 24 24"><path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.16-3.16-1.88-5.12-1.88-4.41 0-8 3.59-8 8s3.59 8 8 8c3.13 0 5.84-1.81 7.15-4.43l1.82.84C20.12 22.84 16.09 25 11.5 25c-7.18 0-13-5.82-13-13s5.82-13 13-13zm1 5v5l-4.5-2.5 4.5-2.5z"/></svg>
                     </button>
                     
-                    <button class="control-btn main" id="playBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">
-                        ▶
-                    </button>
+                    <button class="control-btn main" id="playBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">▶</button>
                     
                     <button class="control-btn" onclick="skipAudio(10)" title="تقديم 10 ثوانٍ">
                         <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 4.41 0-8 3.59-8 8s3.59 8 8 8c3.13 0 5.84-1.81 7.15-4.43l1.82.84C3.88 22.84 7.91 25 12.5 25c7.18 0 13-5.82 13-13s-5.82-13-13-13zm-1 5v5l4.5-2.5-4.5-2.5z"/></svg>
@@ -911,7 +889,6 @@
             </div>
         </div>
 
-        <!-- 4. صفحة التقييم والتعليقات العامة (من 6 نجوم) -->
         <div id="pageRating" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 8px; text-align: center;">تقييم التطبيق</h3>
@@ -944,7 +921,6 @@
             </div>
         </div>
 
-        <!-- 5. صفحة الإعدادات -->
         <div id="pageSettings" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق</h3>
@@ -953,7 +929,6 @@
         </div>
     </div>
 
-    <!-- قائمة الاختيار المنسدلة التابعة للتطبيق مع تضبيب الخلفية -->
     <div id="appPickerBackdrop" class="picker-backdrop" onclick="closeAppPicker()"></div>
     <div id="appPickerSheet" class="picker-sheet" role="dialog" aria-modal="true">
         <div class="picker-sheet-handle"></div>
@@ -967,7 +942,6 @@
         </div>
     </div>
 
-    <!-- لوحة Quick Tools المنزلقة -->
     <div id="quickToolsOverlay" onclick="toggleQuickTools(false)"></div>
     <div class="quick-tools-panel" id="quickToolsPanel">
         <div class="qt-header">
@@ -999,7 +973,6 @@
     <audio id="audioPlayer" preload="auto"></audio>
     <audio id="ayahAudioPlayer" preload="auto"></audio>
 
-    <!-- الشريط السفلي -->
     <nav class="bottom-nav">
         <button class="nav-item active" onclick="switchTab('home', event)">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -1168,13 +1141,11 @@
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || sheikhsList[0].url;
         let currentPlayingSurahId = 1;
 
-        // حالة تشغيل الآية الفردية
         let currentReaderSurahId = 1;
         let currentReaderAyahs = [];
         let activeAyahNum = null;
         let activeAyahGlobalNum = null;
 
-        // إعدادات Supabase للتعليقات العامة
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "Sb_publishable_wRBmejnEW8wnua4-jPXVDg_MmmHL2n4";
         const COMMENTS_TABLE = "nour_quran_comments";
@@ -1396,6 +1367,12 @@
             }
         }
 
+        function formatErrorText(err) {
+            if (!err) return 'Unknown error';
+            if (typeof err === 'string') return err;
+            return err.message || err.details || err.hint || JSON.stringify(err);
+        }
+
         async function addComment() {
             const input = document.getElementById('commentInput');
             const text = input.value.trim();
@@ -1409,7 +1386,7 @@
                 return;
             }
             if (!supabaseClient) {
-                alert('تعذر الاتصال بقاعدة بيانات Supabase.');
+                alert('Supabase client not initialized.');
                 return;
             }
 
@@ -1429,7 +1406,7 @@
                 input.value = '';
                 await loadPublicComments();
             } catch (err) {
-                alert('تعذر إرسال التعليق، تحقق من إعدادات جدول Supabase.');
+                alert('Error: ' + formatErrorText(err));
             }
         }
 
@@ -1439,7 +1416,7 @@
 
             if (!supabaseClient) {
                 countEl.textContent = '0';
-                listEl.innerHTML = '<div class="empty-comments">تعذر تهيئة اتصال Supabase.</div>';
+                listEl.innerHTML = '<div class="empty-comments">Supabase client not initialized.</div>';
                 return;
             }
 
@@ -1481,7 +1458,11 @@
                     `;
                 }).join('');
             } catch (err) {
-                listEl.innerHTML = '<div class="empty-comments">تعذر تحميل التعليقات العامة حالياً.</div>';
+                const safeErr = formatErrorText(err)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+                listEl.innerHTML = `<div class="empty-comments">${safeErr}</div>`;
             }
         }
 
