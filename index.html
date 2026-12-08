@@ -258,7 +258,7 @@
             fill: currentColor;
         }
 
-        /* شريط التحكم بالآية المحددة وتكرارها */
+        /* شريط التحكم بالآية المحددة وتكرارها واختيار الشيوخ */
         .selected-ayah-bar {
             background: var(--card-bg);
             border: 2px solid var(--primary);
@@ -267,15 +267,44 @@
             margin-bottom: 16px;
             box-shadow: var(--shadow);
             display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .selected-ayah-top {
+            display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
         }
         .selected-ayah-info {
             font-size: 0.9rem;
             font-weight: 700;
             color: var(--primary);
+        }
+        .sheikh-inline-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        .sheikh-inline-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+        .sheikh-select {
+            flex: 1;
+            min-width: 0;
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 700;
+            outline: none;
         }
         .ayah-controls-group {
             display: flex;
@@ -389,81 +418,6 @@
             gap: 8px;
         }
         .pill-btn:hover { opacity: 0.95; }
-
-        /* قسم الورد اليومي المحسّن */
-        .wird-card {
-            background: linear-gradient(180deg, var(--primary-light) 0%, var(--card-bg) 55%);
-        }
-        .wird-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 10px;
-        }
-        .wird-field {
-            min-width: 0;
-        }
-        .wird-field-label {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            font-weight: 700;
-            margin-bottom: 5px;
-            display: block;
-        }
-        .wird-input {
-            width: 100%;
-            max-width: 100%;
-            min-width: 0;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--text-main);
-            font-size: 0.88rem;
-            outline: none;
-            text-overflow: ellipsis;
-        }
-        .wird-input:focus {
-            border-color: var(--primary);
-        }
-        .wird-actions-row {
-            display: flex;
-            align-items: stretch;
-            gap: 10px;
-            margin-top: 14px;
-        }
-        .wird-stop-btn {
-            background: var(--bg-color);
-            color: var(--primary);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px 16px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-        .wird-stop-btn:hover {
-            border-color: var(--primary);
-            background: var(--primary-light);
-        }
-        .wird-status {
-            margin-top: 12px;
-            padding: 8px 12px;
-            border-radius: 12px;
-            background: var(--primary-light);
-            font-size: 0.84rem;
-            color: var(--primary);
-            font-weight: 700;
-            text-align: center;
-        }
-        .wird-status:empty {
-            display: none;
-        }
 
         /* صفحة التقييم من 6 نجوم وقائمة التعليقات */
         .rating-summary-box {
@@ -798,10 +752,25 @@
                 </select>
             </div>
 
-            <!-- شريط الاستماع للآية المحددة وتكرارها -->
+            <!-- شريط الآية المحددة واختيار الشيوخ وتكرار الآية -->
             <div class="selected-ayah-bar">
-                <div class="selected-ayah-info" id="selectedAyahLabel">
-                    الآية المحددة: الآية 1
+                <div class="selected-ayah-top">
+                    <div class="selected-ayah-info" id="selectedAyahLabel">
+                        الآية المحددة: الآية 1
+                    </div>
+                </div>
+                <div class="sheikh-inline-row">
+                    <label class="sheikh-inline-label" for="readerSheikhSelect">الشيوخ:</label>
+                    <select id="readerSheikhSelect" class="sheikh-select" onchange="syncReciterFromReader(this.value)">
+                        <option value="https://server8.mp3quran.net/lhdan/">محمد اللحيدان</option>
+                        <option value="https://server11.mp3quran.net/yasser/">ياسر الدوسري</option>
+                        <option value="https://server8.mp3quran.net/ayyub/">محمد أيوب</option>
+                        <option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option>
+                        <option value="https://server8.mp3quran.net/afs/">مشاري العفاسي</option>
+                        <option value="https://server6.mp3quran.net/qtm/">ناصر القطامي</option>
+                        <option value="https://server7.mp3quran.net/shur/">سعود الشريم</option>
+                        <option value="https://server11.mp3quran.net/hazza/">هزاع البلوشي</option>
+                    </select>
                 </div>
                 <div class="ayah-controls-group">
                     <button type="button" class="mini-action-btn" id="playSelectedAyahBtn" onclick="playSelectedAyah(true)">
@@ -881,48 +850,6 @@
                     <select id="listenSurahSelect" class="search-box" style="margin-bottom: 0;" onchange="selectAndPlaySurah(this.value)">
                         <!-- يتم تعبئتها تلقائياً -->
                     </select>
-                </div>
-
-                <!-- قسم تسميع / استماع الورد اليومي -->
-                <div class="card-list wird-card" style="margin-bottom: 0;">
-                    <div class="section-heading-row" style="font-size: 0.98rem; margin-bottom: 4px;">
-                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                        <span>تسميع الورد اليومي</span>
-                    </div>
-                    <div class="wird-grid">
-                        <div class="wird-field">
-                            <label class="wird-field-label" for="wirdSurahSelect">سورة الورد</label>
-                            <select id="wirdSurahSelect" class="wird-input" onchange="saveWirdSettings()"></select>
-                        </div>
-                        <div class="wird-field">
-                            <label class="wird-field-label" for="wirdStartAyah">من الآية</label>
-                            <input type="number" id="wirdStartAyah" class="wird-input" min="1" value="1" onchange="saveWirdSettings()">
-                        </div>
-                        <div class="wird-field">
-                            <label class="wird-field-label" for="wirdCountInput">عدد الآيات</label>
-                            <input type="number" id="wirdCountInput" class="wird-input" min="1" max="286" value="5" onchange="saveWirdSettings()">
-                        </div>
-                        <div class="wird-field">
-                            <label class="wird-field-label" for="wirdRepeatSelect">تكرار كل آية</label>
-                            <select id="wirdRepeatSelect" class="wird-input" onchange="saveWirdSettings()">
-                                <option value="1">1 مرة</option>
-                                <option value="2">2 مرة</option>
-                                <option value="3">3 مرات</option>
-                                <option value="5">5 مرات</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="wird-actions-row">
-                        <button type="button" class="pill-btn" onclick="startWirdListening()">
-                            <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            <span>بدء تسميع الورد</span>
-                        </button>
-                        <button type="button" class="wird-stop-btn" onclick="stopWirdListening()">
-                            <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-                            <span>إيقاف</span>
-                        </button>
-                    </div>
-                    <div class="wird-status" id="wirdStatusText"></div>
                 </div>
             </div>
         </div>
@@ -1166,7 +1093,7 @@
 
         const audioPlayer = document.getElementById('audioPlayer');
         const ayahAudioPlayer = document.getElementById('ayahAudioPlayer');
-        let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/afs/";
+        let selectedReciterServer = localStorage.getItem('preferred_reciter') || "https://server8.mp3quran.net/lhdan/";
         let currentPlayingSurahId = 1;
 
         // حالة الآية المحددة وتكرارها
@@ -1177,12 +1104,6 @@
         let ayahRepeatDone = 0;
         let isPlayingSingleAyah = false;
 
-        // حالة تسميع الورد اليومي
-        let wirdQueue = [];
-        let wirdQueueIndex = 0;
-        let wirdCurrentRepeat = 0;
-        let isPlayingWird = false;
-
         // حالة التقييم والتعليقات
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let commentsData = JSON.parse(localStorage.getItem('nour_quran_comments') || '[]');
@@ -1191,7 +1112,7 @@
         document.body.setAttribute('data-theme', savedTheme);
 
         populateSelectDropdowns();
-        loadWirdSettings();
+        syncReciterSelectors(selectedReciterServer);
         renderRatingUI();
         renderCommentsList();
         updateClock();
@@ -1200,6 +1121,22 @@
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function syncReciterSelectors(serverUrl) {
+            const listenReciter = document.getElementById('reciterSelect');
+            const readerSheikh = document.getElementById('readerSheikhSelect');
+            if (listenReciter) listenReciter.value = serverUrl;
+            if (readerSheikh) readerSheikh.value = serverUrl;
+        }
+
+        function syncReciterFromReader(serverUrl) {
+            selectedReciterServer = serverUrl;
+            localStorage.setItem('preferred_reciter', serverUrl);
+            syncReciterSelectors(serverUrl);
+            if (isPlayingSingleAyah) {
+                playSelectedAyah(false);
+            }
         }
 
         function getAyahAudioUrl(globalAyahNumber) {
@@ -1237,7 +1174,6 @@
             const ayahObj = currentReaderAyahs.find(a => a.numberInSurah === selectedAyahNumberInSurah);
             if (!ayahObj) return;
 
-            stopWirdListening(false);
             audioPlayer.pause();
             isPlayingSingleAyah = true;
             if (resetCounter) ayahRepeatDone = 0;
@@ -1257,23 +1193,6 @@
         }
 
         ayahAudioPlayer.onended = function() {
-            if (isPlayingWird) {
-                const maxRep = Number(document.getElementById('wirdRepeatSelect').value || 1);
-                wirdCurrentRepeat++;
-                if (wirdCurrentRepeat < maxRep) {
-                    playCurrentWirdItem();
-                } else {
-                    wirdCurrentRepeat = 0;
-                    wirdQueueIndex++;
-                    if (wirdQueueIndex < wirdQueue.length) {
-                        playCurrentWirdItem();
-                    } else {
-                        stopWirdListening(true);
-                    }
-                }
-                return;
-            }
-
             if (!isPlayingSingleAyah) return;
             ayahRepeatDone++;
             if (ayahRepeatTarget === 0 || ayahRepeatDone < ayahRepeatTarget) {
@@ -1282,82 +1201,6 @@
                 stopAyahPlayback();
             }
         };
-
-        function saveWirdSettings() {
-            const settings = {
-                surahId: document.getElementById('wirdSurahSelect').value,
-                startAyah: document.getElementById('wirdStartAyah').value,
-                count: document.getElementById('wirdCountInput').value,
-                repeat: document.getElementById('wirdRepeatSelect').value
-            };
-            localStorage.setItem('nour_quran_wird', JSON.stringify(settings));
-        }
-
-        function loadWirdSettings() {
-            try {
-                const saved = JSON.parse(localStorage.getItem('nour_quran_wird') || '{}');
-                if (saved.surahId) document.getElementById('wirdSurahSelect').value = saved.surahId;
-                if (saved.startAyah) document.getElementById('wirdStartAyah').value = saved.startAyah;
-                if (saved.count) document.getElementById('wirdCountInput').value = saved.count;
-                if (saved.repeat) document.getElementById('wirdRepeatSelect').value = saved.repeat;
-            } catch (e) {}
-        }
-
-        async function startWirdListening() {
-            const surahId = Number(document.getElementById('wirdSurahSelect').value || 1);
-            const startAyah = Math.max(1, Number(document.getElementById('wirdStartAyah').value || 1));
-            const count = Math.max(1, Number(document.getElementById('wirdCountInput').value || 1));
-            const surah = surahsData.find(s => s.id === surahId);
-            if (!surah) return;
-
-            const statusEl = document.getElementById('wirdStatusText');
-            statusEl.textContent = 'جاري تجهيز آيات الورد...';
-
-            try {
-                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}`);
-                const data = await res.json();
-                if (data.code !== 200) throw new Error();
-
-                const allAyahs = data.data.ayahs;
-                const endIdx = Math.min(allAyahs.length, startAyah - 1 + count);
-                wirdQueue = allAyahs.slice(startAyah - 1, endIdx);
-
-                if (!wirdQueue.length) {
-                    statusEl.textContent = 'رقم الآية خارج نطاق السورة.';
-                    return;
-                }
-
-                stopAyahPlayback();
-                audioPlayer.pause();
-                isPlayingWird = true;
-                wirdQueueIndex = 0;
-                wirdCurrentRepeat = 0;
-                playCurrentWirdItem();
-            } catch (e) {
-                statusEl.textContent = 'تعذر تحميل الورد، تحقق من الاتصال بالإنترنت.';
-            }
-        }
-
-        function playCurrentWirdItem() {
-            const item = wirdQueue[wirdQueueIndex];
-            if (!item) return;
-            const surah = surahsData.find(s => s.id === Number(document.getElementById('wirdSurahSelect').value));
-            const maxRep = Number(document.getElementById('wirdRepeatSelect').value || 1);
-
-            ayahAudioPlayer.src = getAyahAudioUrl(item.number);
-            ayahAudioPlayer.play().catch(() => {});
-            document.getElementById('wirdStatusText').textContent =
-                `يسمّع الآن: سورة ${surah ? surah.name : ''} • الآية ${item.numberInSurah} (${wirdQueueIndex + 1}/${wirdQueue.length}) — تكرار ${wirdCurrentRepeat + 1}/${maxRep}`;
-        }
-
-        function stopWirdListening(completed = false) {
-            isPlayingWird = false;
-            wirdQueue = [];
-            wirdQueueIndex = 0;
-            wirdCurrentRepeat = 0;
-            ayahAudioPlayer.pause();
-            document.getElementById('wirdStatusText').textContent = completed ? 'اكتمل تسميع الورد بنجاح' : '';
-        }
 
         function setRating(stars) {
             selectedRating = stars;
@@ -1462,13 +1305,11 @@
         function populateSelectDropdowns() {
             const readerSelect = document.getElementById('readerSurahSelect');
             const listenSelect = document.getElementById('listenSurahSelect');
-            const wirdSelect = document.getElementById('wirdSurahSelect');
             
             const optionsHTML = surahsData.map(s => `<option value="${s.id}">${s.id}. سورة ${s.name} (${s.en}) - ${s.verses} آيات</option>`).join('');
             
             if(readerSelect) readerSelect.innerHTML = optionsHTML;
             if(listenSelect) listenSelect.innerHTML = optionsHTML;
-            if(wirdSelect) wirdSelect.innerHTML = optionsHTML;
 
             document.getElementById('ayahRepeatSelect').value = String(ayahRepeatTarget);
         }
@@ -1494,7 +1335,6 @@
             const surah = surahsData.find(s => s.id == surahId);
             if(!surah) return;
             stopAyahPlayback();
-            stopWirdListening(false);
             currentPlayingSurahId = Number(surahId);
             document.getElementById('listenSurahName').textContent = surah.name;
             document.getElementById('listenReciterName').textContent = `سورة ${surah.name}`;
@@ -1508,7 +1348,6 @@
         function togglePlayPause() {
             if(audioPlayer.paused) {
                 stopAyahPlayback();
-                stopWirdListening(false);
                 if(!audioPlayer.src) {
                     selectAndPlaySurah(1);
                 } else {
@@ -1538,6 +1377,7 @@
         function changeReciter(serverUrl) {
             selectedReciterServer = serverUrl;
             localStorage.setItem('preferred_reciter', serverUrl);
+            syncReciterSelectors(serverUrl);
             if (currentPlayingSurahId && !audioPlayer.paused) {
                 const t = audioPlayer.currentTime;
                 const paddedId = String(currentPlayingSurahId).padStart(3, '0');
