@@ -10,6 +10,10 @@
     <meta name="google-site-verification" content="NayGzNf83VwJIT7VfpUUPZxUe_Cxga26qpfMW4Tu9jA">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#784826">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="نور القرآن">
+    <link rel="apple-touch-icon" href="https://majjoul.github.io/Nour-el-Quran/icon-512.png">
     <link rel="canonical" href="https://majjoul.github.io/Nour-el-Quran/">
     <meta property="og:title" content="نور القرآن - اقرأ واستمع للقرآن الكريم">
     <meta property="og:description" content="اقرأ القرآن الكريم مع الترجمة واستمع لنخبة من القراء، مجاناً.">
@@ -118,6 +122,66 @@
         .container { max-width: 800px; margin: 20px auto; padding: 0 16px; }
         .page-section { display: none; }
         .page-section.active-page { display: block; }
+
+        .install-banner-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .install-banner-info {
+            text-align: right;
+        }
+        .install-banner-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2px;
+        }
+        .install-banner-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .install-action-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .install-action-btn svg {
+            width: 17px;
+            height: 17px;
+            fill: currentColor;
+        }
+        .install-guide-box {
+            margin-top: 12px;
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 0.84rem;
+            line-height: 1.7;
+            color: var(--text-main);
+            display: none;
+        }
+        .install-guide-box.show {
+            display: block;
+        }
 
         .custom-picker-trigger {
             width: 100%;
@@ -786,6 +850,19 @@
                 <div class="vod-source">سورة الرعد • الآية 28</div>
             </div>
 
+            <!-- زر تثبيت التطبيق على شاشة الجوال -->
+            <div class="install-banner-card" id="homeInstallCard">
+                <div class="install-banner-info">
+                    <div class="install-banner-title" id="homeInstallTitle">تثبيت التطبيق على الجوال</div>
+                    <div class="install-banner-sub" id="homeInstallSub">أضف نور القرآن إلى الشاشة الرئيسية للوصول السريع</div>
+                </div>
+                <button type="button" class="install-action-btn" id="homeInstallBtn" onclick="handleInstallClick()">
+                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    <span id="homeInstallBtnText">تثبيت</span>
+                </button>
+            </div>
+            <div class="install-guide-box" id="installGuideBox"></div>
+
             <div class="quick-nav-grid">
                 <button class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
                     <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
@@ -922,6 +999,18 @@
         </div>
 
         <div id="pageSettings" class="page-section">
+            <div class="card-list">
+                <h3 style="color:var(--primary); margin-bottom: 10px;">تثبيت التطبيق</h3>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">
+                    ثبّت التطبيق على شاشة الجوال لفتحه كبرنامج مستقل.
+                </p>
+                <button type="button" class="pill-btn" id="settingsInstallBtn" onclick="handleInstallClick()">
+                    <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    <span id="settingsInstallBtnText">تحميل على شاشة الجوال</span>
+                </button>
+                <div class="install-guide-box" id="settingsInstallGuideBox"></div>
+            </div>
+
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق</h3>
                 <button class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
@@ -1155,9 +1244,13 @@
 
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
 
+        // إعداد التثبيت على شاشة الجوال (PWA)
+        let deferredInstallPrompt = null;
+
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
 
+        refreshInstallUI();
         refreshPickerTriggersUI();
         renderRatingUI();
         loadPublicComments();
@@ -1165,8 +1258,86 @@
         setInterval(updateClock, 1000);
         setInterval(rotateDhikr, 4000);
 
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            refreshInstallUI();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            refreshInstallUI(true);
+        });
+
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+        }
+
+        function isAppStandalone() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function isIosDevice() {
+            return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+        }
+
+        function refreshInstallUI(justInstalled = false) {
+            const homeBtnText = document.getElementById('homeInstallBtnText');
+            const settingsBtnText = document.getElementById('settingsInstallBtnText');
+            const homeTitle = document.getElementById('homeInstallTitle');
+            const homeSub = document.getElementById('homeInstallSub');
+
+            if (isAppStandalone() || justInstalled) {
+                if (homeTitle) homeTitle.textContent = 'التطبيق مثبت على جهازك';
+                if (homeSub) homeSub.textContent = 'أنت تستخدم نور القرآن من الشاشة الرئيسية';
+                if (homeBtnText) homeBtnText.textContent = 'مثبت';
+                if (settingsBtnText) settingsBtnText.textContent = 'مثبت على الجهاز';
+                return;
+            }
+
+            if (deferredInstallPrompt) {
+                if (homeBtnText) homeBtnText.textContent = 'تثبيت الآن';
+                if (settingsBtnText) settingsBtnText.textContent = 'تثبيت التطبيق الآن';
+            } else {
+                if (homeBtnText) homeBtnText.textContent = 'إضافة للشاشة';
+                if (settingsBtnText) settingsBtnText.textContent = 'تحميل على شاشة الجوال';
+            }
+        }
+
+        function showInstallInstructions() {
+            const text = isIosDevice()
+                ? 'لإضافة نور القرآن إلى شاشة الآيفون: اضغط على زر المشاركة (مربع بداخله سهم للأعلى) في Safari ثم اختر "إضافة إلى الشاشة الرئيسية" (Add to Home Screen).'
+                : 'لإضافة التطبيق إلى شاشة الجوال: افتح قائمة المتصفح (⋮) واختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".';
+
+            const homeGuide = document.getElementById('installGuideBox');
+            const settingsGuide = document.getElementById('settingsInstallGuideBox');
+            if (homeGuide) {
+                homeGuide.textContent = text;
+                homeGuide.classList.add('show');
+            }
+            if (settingsGuide) {
+                settingsGuide.textContent = text;
+                settingsGuide.classList.add('show');
+            }
+        }
+
+        async function handleInstallClick() {
+            if (isAppStandalone()) {
+                alert('التطبيق مثبت مسبقاً على جهازك.');
+                return;
+            }
+
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult && choiceResult.outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                    refreshInstallUI(true);
+                }
+                return;
+            }
+
+            showInstallInstructions();
         }
 
         function formatSurahOptionLabel(s) {
