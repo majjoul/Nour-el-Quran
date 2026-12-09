@@ -86,52 +86,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        .broadcast-red-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-            color: #ffffff;
-            padding: 4px 10px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
-            direction: ltr;
-        }
-        .broadcast-red-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #ffffff;
-            animation: broadcastPulse 1.2s infinite;
-        }
-        @keyframes broadcastPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.35; transform: scale(0.8); }
-        }
-
-        .broadcast-pre-alert {
-            display: none;
-            background: rgba(220, 38, 38, 0.08);
-            border: 1px solid rgba(220, 38, 38, 0.35);
-            color: #991b1b;
-            border-radius: 12px;
-            padding: 10px 12px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-            text-align: right;
-            line-height: 1.5;
-        }
-        [data-theme="dark"] .broadcast-pre-alert {
-            background: rgba(239, 68, 68, 0.14);
-            border-color: rgba(248, 113, 113, 0.4);
-            color: #fca5a5;
-        }
-
         header {
             background: var(--card-bg);
             padding: 16px 20px;
@@ -1232,20 +1186,6 @@
                 <div class="vod-source">سورة الرعد • الآية 28</div>
             </div>
 
-            <div id="publicBroadcastCard" class="card-list" style="display:none; border: 2px solid #dc2626;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-                    <span style="font-weight:700; color:var(--primary); font-size:0.95rem;">بث صوتي عام</span>
-                    <span class="broadcast-red-badge"><span class="broadcast-red-dot"></span>AUDIO BROADCAST</span>
-                </div>
-                <div id="broadcastPreAlert" class="broadcast-pre-alert"></div>
-                <div id="broadcastTitleDisplay" style="font-family:'Amiri',serif; font-size:1.25rem; font-weight:700; color:var(--text-main); margin-bottom:4px;"></div>
-                <div id="broadcastSpeakerDisplay" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;"></div>
-                <div id="broadcastStatusText" style="font-size:0.8rem; font-weight:700; color:#dc2626; margin-bottom:12px;"></div>
-                <button type="button" id="togglePublicBroadcastBtn" class="pill-btn" onclick="togglePublicBroadcast()">
-                    إيقاف البث مؤقتاً
-                </button>
-            </div>
-
             <div class="quick-nav-grid">
                 <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
                     <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
@@ -1501,36 +1441,6 @@
             <span>حفظ للجميع</span>
             <button type="button" class="qt-plain-btn" onclick="saveGlobalAppearance()">حفظ</button>
         </div>
-
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin: 15px 0 8px 0;">البث العام الصوتي (للإدارة)</div>
-        <div class="qt-row">
-            <span>تفعيل البث للجميع</span>
-            <label class="switch"><input type="checkbox" id="adminBroadcastActive"><span class="slider-round"></span></label>
-        </div>
-        <div class="qt-row">
-            <span>عنوان البث</span>
-            <input type="text" id="adminBroadcastTitle" class="qt-plain-input" placeholder="مثال: تلاوة عامة">
-        </div>
-        <div class="qt-row">
-            <span>قارئ البث</span>
-            <button type="button" id="adminBroadcastReciterBtn" class="qt-sheet-trigger" onclick="openBroadcastReciterPicker()">أنس العمادي</button>
-        </div>
-        <div class="qt-row">
-            <span>سورة البث</span>
-            <button type="button" id="adminBroadcastSurahBtn" class="qt-sheet-trigger" onclick="openBroadcastSurahPicker()">1. سورة الفاتحة</button>
-        </div>
-        <div class="qt-row">
-            <span>رابط صوتي مخصص (اختياري)</span>
-            <input type="url" id="adminBroadcastUrl" class="qt-plain-input" placeholder="يُترك فارغاً لاستخدام القارئ والسورة">
-        </div>
-        <div class="qt-row">
-            <span>الرمز السري للبث</span>
-            <input type="password" id="adminBroadcastPin" class="qt-plain-input" placeholder="أدخل الرمز">
-        </div>
-        <div class="qt-row">
-            <span>حفظ حالة البث</span>
-            <button type="button" class="qt-plain-btn" onclick="savePublicBroadcast()">حفظ البث</button>
-        </div>
     </div>
 
     <audio id="audioPlayer" preload="auto"></audio>
@@ -1723,8 +1633,6 @@
 
         const audioPlayer = document.getElementById('audioPlayer');
         const ayahAudioPlayer = document.getElementById('ayahAudioPlayer');
-        const publicBroadcastPlayer = new Audio();
-        publicBroadcastPlayer.preload = "auto";
 
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || sheikhsList[0].url;
         let currentPlayingSurahId = 1;
@@ -1741,7 +1649,6 @@
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
         const COMMENTS_TABLE = "nour_quran_comments";
         const SETTINGS_TABLE = "app_settings";
-        const BROADCAST_TABLE = "public_audio_broadcast";
         const supabaseClient = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
@@ -1749,23 +1656,6 @@
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let globalAppearanceMode = 'light';
         let globalPrimaryColorValue = '#784826';
-
-        let adminBroadcastReciterUrl = sheikhsList[0].url;
-        let adminBroadcastSurahId = 1;
-
-        let currentBroadcastState = {
-            is_live: false,
-            title: "",
-            speaker: "",
-            audio_url: "",
-            reciter_url: "",
-            surah_id: 1,
-            updated_at: ""
-        };
-        let lastAnnouncedBroadcastKey = "";
-        let isPublicBroadcastPlaying = false;
-        let userMutedBroadcast = false;
-        let pendingAutoplayBroadcast = false;
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -1787,280 +1677,6 @@
             playBtn.innerHTML = isPlaying ? SVG_ICONS.pause : SVG_ICONS.play.replace('class="btn-icon-svg"', '');
         }
 
-        function buildReciterSurahAudioUrl(reciterUrl, surahId) {
-            const base = reciterUrl || sheikhsList[0].url;
-            const paddedId = String(Number(surahId) || 1).padStart(3, '0');
-            return `${base}${paddedId}.mp3`;
-        }
-
-        function resolveBroadcastAudioSource(state) {
-            if (state.audio_url && state.audio_url.trim()) {
-                return state.audio_url.trim();
-            }
-            return buildReciterSurahAudioUrl(state.reciter_url || sheikhsList[0].url, state.surah_id || 1);
-        }
-
-        function refreshAdminBroadcastPickersUI() {
-            const reciterObj = getSheikhObjByUrl(adminBroadcastReciterUrl);
-            const surahObj = surahsData.find(s => s.id === Number(adminBroadcastSurahId)) || surahsData[0];
-
-            const reciterBtn = document.getElementById('adminBroadcastReciterBtn');
-            const surahBtn = document.getElementById('adminBroadcastSurahBtn');
-            if (reciterBtn) reciterBtn.textContent = reciterObj.name;
-            if (surahBtn) surahBtn.textContent = `${surahObj.id}. سورة ${surahObj.name}`;
-        }
-
-        function openBroadcastReciterPicker() {
-            const items = sheikhsList.map(s => ({ label: s.name, value: s.url }));
-            showAppPicker('اختر قارئ البث العام', items, adminBroadcastReciterUrl, (url) => {
-                adminBroadcastReciterUrl = url;
-                refreshAdminBroadcastPickersUI();
-            });
-        }
-
-        function openBroadcastSurahPicker() {
-            const items = surahsData.map(s => ({ label: formatSurahOptionLabel(s), value: s.id }));
-            showAppPicker('اختر سورة البث العام', items, adminBroadcastSurahId, (surahId) => {
-                adminBroadcastSurahId = Number(surahId);
-                refreshAdminBroadcastPickersUI();
-            });
-        }
-
-        function updateBroadcastStatusUI(statusMessage, showPreAlert = false, preAlertText = '') {
-            const statusEl = document.getElementById('broadcastStatusText');
-            const preAlertEl = document.getElementById('broadcastPreAlert');
-            const btn = document.getElementById('togglePublicBroadcastBtn');
-
-            if (statusEl) statusEl.textContent = statusMessage || '';
-            if (preAlertEl) {
-                if (showPreAlert && preAlertText) {
-                    preAlertEl.textContent = preAlertText;
-                    preAlertEl.style.display = 'block';
-                } else {
-                    preAlertEl.style.display = 'none';
-                }
-            }
-            if (btn) {
-                btn.textContent = isPublicBroadcastPlaying ? 'إيقاف البث مؤقتاً' : 'استئناف البث الصوتي';
-            }
-        }
-
-        function renderPublicBroadcastCard() {
-            const card = document.getElementById('publicBroadcastCard');
-            const titleEl = document.getElementById('broadcastTitleDisplay');
-            const speakerEl = document.getElementById('broadcastSpeakerDisplay');
-            if (!card || !titleEl || !speakerEl) return;
-
-            const audioSrc = resolveBroadcastAudioSource(currentBroadcastState);
-            const active = Boolean(currentBroadcastState.is_live && audioSrc);
-            if (!active) {
-                card.style.display = 'none';
-                pendingAutoplayBroadcast = false;
-                if (isPublicBroadcastPlaying) {
-                    publicBroadcastPlayer.pause();
-                    publicBroadcastPlayer.src = '';
-                    isPublicBroadcastPlaying = false;
-                }
-                return;
-            }
-
-            const sheikhObj = getSheikhObjByUrl(currentBroadcastState.reciter_url || sheikhsList[0].url);
-            const surahObj = surahsData.find(s => s.id === Number(currentBroadcastState.surah_id || 1)) || surahsData[0];
-
-            card.style.display = 'block';
-            titleEl.textContent = currentBroadcastState.title || `سورة ${surahObj.name}`;
-            speakerEl.textContent = currentBroadcastState.speaker
-                ? `القارئ: ${currentBroadcastState.speaker}`
-                : `القارئ: ${sheikhObj.name} • سورة ${surahObj.name}`;
-
-            if (isPublicBroadcastPlaying) {
-                updateBroadcastStatusUI('البث الصوتي المباشر قيد التشغيل الآن عند الجميع', false, '');
-            } else if (pendingAutoplayBroadcast) {
-                updateBroadcastStatusUI(
-                    'تنبيه: البث الصوتي جاهز للبدء تلقائياً عند أول لمسة أو تفاعل في الشاشة',
-                    true,
-                    'إعلام بدء البث: تم تفعيل البث الصوتي العام، وسيبدأ الصوت فوراً عند أول لمسة أو تفاعل في التطبيق.'
-                );
-            } else {
-                updateBroadcastStatusUI('البث متوقف مؤقتاً من جانبك', false, '');
-            }
-        }
-
-        function attemptAutoPlayBroadcast(forceRestart = false) {
-            if (userMutedBroadcast) return;
-            const audioSrc = resolveBroadcastAudioSource(currentBroadcastState);
-            if (!currentBroadcastState.is_live || !audioSrc) return;
-
-            audioPlayer.pause();
-            setMainPlayButtonIcon(false);
-            stopAyahPlayback();
-
-            if (forceRestart || publicBroadcastPlayer.src !== audioSrc) {
-                publicBroadcastPlayer.src = audioSrc;
-                publicBroadcastPlayer.load();
-            }
-
-            const promise = publicBroadcastPlayer.play();
-            if (promise && typeof promise.then === 'function') {
-                promise.then(() => {
-                    isPublicBroadcastPlaying = true;
-                    pendingAutoplayBroadcast = false;
-                    updateBroadcastStatusUI('البث الصوتي المباشر قيد التشغيل الآن عند الجميع', false, '');
-                }).catch(() => {
-                    isPublicBroadcastPlaying = false;
-                    pendingAutoplayBroadcast = true;
-                    updateBroadcastStatusUI(
-                        'تنبيه: البث الصوتي جاهز للبدء تلقائياً عند أول لمسة أو تفاعل في الشاشة',
-                        true,
-                        'إعلام بدء البث: تم تفعيل البث الصوتي العام، وسيبدأ الصوت فوراً عند أول لمسة أو تفاعل في التطبيق.'
-                    );
-                });
-            }
-        }
-
-        function togglePublicBroadcast() {
-            const audioSrc = resolveBroadcastAudioSource(currentBroadcastState);
-            if (!currentBroadcastState.is_live || !audioSrc) {
-                showAppNotice('لا يوجد بث صوتي عام مفعّل حالياً');
-                return;
-            }
-
-            if (isPublicBroadcastPlaying) {
-                publicBroadcastPlayer.pause();
-                isPublicBroadcastPlaying = false;
-                userMutedBroadcast = true;
-                pendingAutoplayBroadcast = false;
-                updateBroadcastStatusUI('تم إيقاف البث مؤقتاً من جانبك', false, '');
-            } else {
-                userMutedBroadcast = false;
-                attemptAutoPlayBroadcast(false);
-            }
-        }
-
-        publicBroadcastPlayer.onended = () => {
-            isPublicBroadcastPlaying = false;
-            updateBroadcastStatusUI('انتهت التلاوة الحالية في البث', false, '');
-        };
-
-        publicBroadcastPlayer.onerror = () => {
-            isPublicBroadcastPlaying = false;
-            updateBroadcastStatusUI('تعذر تشغيل البث الصوتي حالياً', false, '');
-        };
-
-        ['pointerdown', 'keydown', 'touchstart', 'click'].forEach(evtName => {
-            document.addEventListener(evtName, () => {
-                if (pendingAutoplayBroadcast && currentBroadcastState.is_live && !userMutedBroadcast) {
-                    attemptAutoPlayBroadcast(false);
-                }
-            }, { passive: true });
-        });
-
-        function fillAdminBroadcastInputs(state) {
-            const activeEl = document.getElementById('adminBroadcastActive');
-            const titleEl = document.getElementById('adminBroadcastTitle');
-            const urlEl = document.getElementById('adminBroadcastUrl');
-
-            if (activeEl) activeEl.checked = Boolean(state.is_live);
-            if (titleEl) titleEl.value = state.title || '';
-            if (urlEl) urlEl.value = state.audio_url || '';
-
-            adminBroadcastReciterUrl = state.reciter_url || sheikhsList[0].url;
-            adminBroadcastSurahId = Number(state.surah_id || 1);
-            refreshAdminBroadcastPickersUI();
-        }
-
-        async function loadPublicBroadcast() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from(BROADCAST_TABLE)
-                    .select('is_live, title, speaker, audio_url, reciter_url, surah_id, updated_at')
-                    .eq('id', 1)
-                    .single();
-
-                if (!error && data) {
-                    const wasLive = Boolean(currentBroadcastState.is_live);
-                    const nowLive = Boolean(data.is_live);
-                    const nextKey = `${nowLive}|${data.audio_url || ''}|${data.reciter_url || ''}|${data.surah_id || 1}|${data.updated_at || ''}`;
-
-                    currentBroadcastState = {
-                        is_live: nowLive,
-                        title: data.title || '',
-                        speaker: data.speaker || '',
-                        audio_url: data.audio_url || '',
-                        reciter_url: data.reciter_url || '',
-                        surah_id: Number(data.surah_id || 1),
-                        updated_at: data.updated_at || ''
-                    };
-
-                    fillAdminBroadcastInputs(currentBroadcastState);
-
-                    if (nowLive) {
-                        if (!wasLive || nextKey !== lastAnnouncedBroadcastKey) {
-                            lastAnnouncedBroadcastKey = nextKey;
-                            userMutedBroadcast = false;
-                            const surahObj = surahsData.find(s => s.id === Number(currentBroadcastState.surah_id || 1)) || surahsData[0];
-                            const sheikhObj = getSheikhObjByUrl(currentBroadcastState.reciter_url || sheikhsList[0].url);
-                            const label = currentBroadcastState.title || `سورة ${surahObj.name}`;
-                            showAppNotice(`إعلام بث صوتي: ${label} (${sheikhObj.name}) يبدأ الآن`);
-                            renderPublicBroadcastCard();
-                            attemptAutoPlayBroadcast(true);
-                        } else {
-                            renderPublicBroadcastCard();
-                        }
-                    } else {
-                        lastAnnouncedBroadcastKey = "";
-                        userMutedBroadcast = false;
-                        renderPublicBroadcastCard();
-                    }
-                }
-            } catch (e) {}
-        }
-
-        async function savePublicBroadcast() {
-            const pin = document.getElementById('adminBroadcastPin').value.trim();
-            const isLive = document.getElementById('adminBroadcastActive').checked;
-            const title = document.getElementById('adminBroadcastTitle').value.trim();
-            const audioUrl = document.getElementById('adminBroadcastUrl').value.trim();
-            const sheikhObj = getSheikhObjByUrl(adminBroadcastReciterUrl);
-            const surahObj = surahsData.find(s => s.id === Number(adminBroadcastSurahId)) || surahsData[0];
-            const speakerLabel = `${sheikhObj.name} • سورة ${surahObj.name}`;
-
-            if (!pin) {
-                showAppNotice('أدخل الرمز السري للإدارة أولاً');
-                return;
-            }
-            if (!supabaseClient) {
-                showAppNotice('تعذر الاتصال بقاعدة البيانات');
-                return;
-            }
-
-            try {
-                const { data: success, error } = await supabaseClient.rpc('set_public_audio_broadcast', {
-                    p_pin: pin,
-                    p_is_live: isLive,
-                    p_title: title || `سورة ${surahObj.name}`,
-                    p_speaker: speakerLabel,
-                    p_audio_url: audioUrl,
-                    p_reciter_url: adminBroadcastReciterUrl,
-                    p_surah_id: Number(adminBroadcastSurahId)
-                });
-
-                if (error) throw error;
-
-                if (success) {
-                    document.getElementById('adminBroadcastPin').value = '';
-                    userMutedBroadcast = false;
-                    await loadPublicBroadcast();
-                    showAppNotice(isLive ? 'تم تفعيل البث العام وبدأ الإرسال للجميع' : 'تم إيقاف البث العام');
-                } else {
-                    showAppNotice('الرمز السري غير صحيح');
-                }
-            } catch (err) {
-                showAppNotice('تعذر حفظ البث: ' + formatErrorText(err));
-            }
-        }
-
         function showAppNotice(message) {
             const toast = document.getElementById('appToast');
             if (!toast) return;
@@ -2069,7 +1685,7 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
-            }, 3400);
+            }, 3000);
         }
 
         function syncGlobalModeButtonLabel(mode) {
@@ -2247,13 +1863,10 @@
         }
 
         refreshPickerTriggersUI();
-        refreshAdminBroadcastPickersUI();
         refreshListenSubtitle();
         renderRatingUI();
         loadPublicComments();
         loadGlobalAppearance();
-        loadPublicBroadcast();
-        setInterval(loadPublicBroadcast, 5000);
         updateClock();
         setInterval(updateClock, 1000);
         setInterval(rotateDhikr, 4000);
@@ -2450,12 +2063,6 @@
             }
 
             audioPlayer.pause();
-            if (isPublicBroadcastPlaying) {
-                publicBroadcastPlayer.pause();
-                isPublicBroadcastPlaying = false;
-                userMutedBroadcast = true;
-                updateBroadcastStatusUI('تم إيقاف البث مؤقتاً أثناء استماع الآية', false, '');
-            }
             activeAyahNum = Number(ayahNum);
             activeAyahGlobalNum = ayahObj.number;
             refreshAyahButtonsUI();
@@ -2630,12 +2237,6 @@
             const surah = surahsData.find(s => s.id == surahId);
             if(!surah) return;
             stopAyahPlayback();
-            if (isPublicBroadcastPlaying) {
-                publicBroadcastPlayer.pause();
-                isPublicBroadcastPlaying = false;
-                userMutedBroadcast = true;
-                updateBroadcastStatusUI('تم إيقاف البث مؤقتاً أثناء الاستماع للسورة', false, '');
-            }
             currentPlayingSurahId = Number(surahId);
             refreshPickerTriggersUI();
             document.getElementById('listenSurahName').textContent = surah.name;
@@ -2655,12 +2256,6 @@
         function togglePlayPause() {
             if(audioPlayer.paused) {
                 stopAyahPlayback();
-                if (isPublicBroadcastPlaying) {
-                    publicBroadcastPlayer.pause();
-                    isPublicBroadcastPlaying = false;
-                    userMutedBroadcast = true;
-                    updateBroadcastStatusUI('تم إيقاف البث مؤقتاً', false, '');
-                }
                 if(!audioPlayer.src) {
                     selectAndPlaySurah(currentPlayingSurahId || 1);
                 } else {
@@ -2845,10 +2440,7 @@
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
             
-            if(tabId === 'home') {
-                document.getElementById('pageHome').classList.add('active-page');
-                loadPublicBroadcast();
-            }
+            if(tabId === 'home') document.getElementById('pageHome').classList.add('active-page');
             if(tabId === 'reader') {
                 document.getElementById('pageReader').classList.add('active-page');
                 if(!document.getElementById('ayahsContainer').innerHTML.trim() || document.getElementById('ayahsContainer').innerHTML.includes('جاري تحميل')) {
@@ -2881,7 +2473,6 @@
             const overlay = document.getElementById('quickToolsOverlay');
             if(show) {
                 updateSavedBadge();
-                loadPublicBroadcast();
                 overlay.style.display = 'block';
                 setTimeout(() => panel.classList.add('show'), 10);
             } else {
