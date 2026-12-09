@@ -118,18 +118,6 @@
             flex-shrink: 0;
         }
 
-        .card-heading-inline {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .card-heading-inline svg {
-            width: 17px;
-            height: 17px;
-            fill: currentColor;
-            flex-shrink: 0;
-        }
-
         .btn-icon-svg {
             width: 15px;
             height: 15px;
@@ -1198,6 +1186,18 @@
                 <div class="vod-source">سورة الرعد • الآية 28</div>
             </div>
 
+            <div id="publicBroadcastCard" class="card-list" style="display:none; border: 2px solid var(--primary);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span style="font-weight:700; color:var(--primary); font-size:0.95rem;">بث صوتي عام مباشر</span>
+                    <span class="ayah-number-badge">مباشر</span>
+                </div>
+                <div id="broadcastTitleDisplay" style="font-family:'Amiri',serif; font-size:1.25rem; font-weight:700; color:var(--text-main); margin-bottom:4px;"></div>
+                <div id="broadcastSpeakerDisplay" style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;"></div>
+                <button type="button" id="togglePublicBroadcastBtn" class="pill-btn" onclick="togglePublicBroadcast()">
+                    تشغيل البث الصوتي
+                </button>
+            </div>
+
             <div class="quick-nav-grid">
                 <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
                     <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
@@ -1453,6 +1453,32 @@
             <span>حفظ للجميع</span>
             <button type="button" class="qt-plain-btn" onclick="saveGlobalAppearance()">حفظ</button>
         </div>
+
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin: 15px 0 8px 0;">البث العام الصوتي (للإدارة)</div>
+        <div class="qt-row">
+            <span>تفعيل البث للجميع</span>
+            <label class="switch"><input type="checkbox" id="adminBroadcastActive"><span class="slider-round"></span></label>
+        </div>
+        <div class="qt-row">
+            <span>عنوان البث</span>
+            <input type="text" id="adminBroadcastTitle" class="qt-plain-input" placeholder="مثال: درس أو تلاوة عامة">
+        </div>
+        <div class="qt-row">
+            <span>اسم المقدم / القارئ</span>
+            <input type="text" id="adminBroadcastSpeaker" class="qt-plain-input" placeholder="اختياري">
+        </div>
+        <div class="qt-row">
+            <span>رابط الصوت المباشر</span>
+            <input type="url" id="adminBroadcastUrl" class="qt-plain-input" placeholder="https://.../audio.mp3">
+        </div>
+        <div class="qt-row">
+            <span>الرمز السري للبث</span>
+            <input type="password" id="adminBroadcastPin" class="qt-plain-input" placeholder="أدخل الرمز">
+        </div>
+        <div class="qt-row">
+            <span>حفظ حالة البث</span>
+            <button type="button" class="qt-plain-btn" onclick="savePublicBroadcast()">حفظ البث</button>
+        </div>
     </div>
 
     <audio id="audioPlayer" preload="auto"></audio>
@@ -1613,24 +1639,24 @@
         ];
 
         const presetColors = [
-            "#784826", // بني دافئ
-            "#6b2929", // عنابي داكن
-            "#5c162e", // برغندي
-            "#4a5d23", // زيتي داكن
-            "#2f4f2f", // زتوني عميق
-            "#1b365d", // أزرق داكن
-            "#162447", // كحلي ليلي
-            "#1f4e5f", // بترولي غامق
-            "#4a2545", // توتي داكن
-            "#3b285c", // بنفسجي ملكي غامق
-            "#5a2a27", // طوبي داكن
-            "#4a3525", // قهوة داكنة
-            "#2c3e50", // أردوازي غامق
-            "#1e4d3b", // أخضر غابي
-            "#6e260e", // صدئي داكن
-            "#3d314a", // باذنجاني داكن
-            "#263238", // رمادي فحمي
-            "#543824"  // خشبي غامق
+            "#784826",
+            "#6b2929",
+            "#5c162e",
+            "#4a5d23",
+            "#2f4f2f",
+            "#1b365d",
+            "#162447",
+            "#1f4e5f",
+            "#4a2545",
+            "#3b285c",
+            "#5a2a27",
+            "#4a3525",
+            "#2c3e50",
+            "#1e4d3b",
+            "#6e260e",
+            "#3d314a",
+            "#263238",
+            "#543824"
         ];
 
         const dhikrList = [
@@ -1645,6 +1671,9 @@
 
         const audioPlayer = document.getElementById('audioPlayer');
         const ayahAudioPlayer = document.getElementById('ayahAudioPlayer');
+        const publicBroadcastPlayer = new Audio();
+        publicBroadcastPlayer.preload = "none";
+
         let selectedReciterServer = localStorage.getItem('preferred_reciter') || sheikhsList[0].url;
         let currentPlayingSurahId = 1;
 
@@ -1660,6 +1689,7 @@
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
         const COMMENTS_TABLE = "nour_quran_comments";
         const SETTINGS_TABLE = "app_settings";
+        const BROADCAST_TABLE = "public_audio_broadcast";
         const supabaseClient = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
@@ -1667,6 +1697,14 @@
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let globalAppearanceMode = 'light';
         let globalPrimaryColorValue = '#784826';
+
+        let currentBroadcastState = {
+            is_live: false,
+            title: "",
+            speaker: "",
+            audio_url: ""
+        };
+        let isPublicBroadcastPlaying = false;
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -1686,6 +1724,143 @@
             const playBtn = document.getElementById('playBtn');
             if (!playBtn) return;
             playBtn.innerHTML = isPlaying ? SVG_ICONS.pause : SVG_ICONS.play.replace('class="btn-icon-svg"', '');
+        }
+
+        function setBroadcastBtnLabel(playing) {
+            isPublicBroadcastPlaying = playing;
+            const btn = document.getElementById('togglePublicBroadcastBtn');
+            if (!btn) return;
+            btn.textContent = playing ? 'إيقاف البث الصوتي' : 'تشغيل البث الصوتي';
+        }
+
+        function renderPublicBroadcastCard() {
+            const card = document.getElementById('publicBroadcastCard');
+            const titleEl = document.getElementById('broadcastTitleDisplay');
+            const speakerEl = document.getElementById('broadcastSpeakerDisplay');
+            if (!card || !titleEl || !speakerEl) return;
+
+            const active = Boolean(currentBroadcastState.is_live && currentBroadcastState.audio_url);
+            if (!active) {
+                card.style.display = 'none';
+                if (isPublicBroadcastPlaying) {
+                    publicBroadcastPlayer.pause();
+                    publicBroadcastPlayer.src = '';
+                    setBroadcastBtnLabel(false);
+                }
+                return;
+            }
+
+            card.style.display = 'block';
+            titleEl.textContent = currentBroadcastState.title || 'بث صوتي عام';
+            speakerEl.textContent = currentBroadcastState.speaker ? `بإشراف / تقديم: ${currentBroadcastState.speaker}` : 'بث مباشر متاح للجميع';
+        }
+
+        function fillAdminBroadcastInputs(state) {
+            const activeEl = document.getElementById('adminBroadcastActive');
+            const titleEl = document.getElementById('adminBroadcastTitle');
+            const speakerEl = document.getElementById('adminBroadcastSpeaker');
+            const urlEl = document.getElementById('adminBroadcastUrl');
+
+            if (activeEl) activeEl.checked = Boolean(state.is_live);
+            if (titleEl) titleEl.value = state.title || '';
+            if (speakerEl) speakerEl.value = state.speaker || '';
+            if (urlEl) urlEl.value = state.audio_url || '';
+        }
+
+        function togglePublicBroadcast() {
+            if (!currentBroadcastState.is_live || !currentBroadcastState.audio_url) {
+                showAppNotice('لا يوجد بث صوتي عام مفعّل حالياً');
+                return;
+            }
+
+            if (isPublicBroadcastPlaying) {
+                publicBroadcastPlayer.pause();
+                setBroadcastBtnLabel(false);
+                return;
+            }
+
+            audioPlayer.pause();
+            setMainPlayButtonIcon(false);
+            stopAyahPlayback();
+
+            publicBroadcastPlayer.src = currentBroadcastState.audio_url;
+            publicBroadcastPlayer.play().then(() => {
+                setBroadcastBtnLabel(true);
+            }).catch(() => {
+                setBroadcastBtnLabel(false);
+                showAppNotice('تعذر تشغيل رابط البث، تأكد من أن الرابط صوتي مباشر وصحيح');
+            });
+        }
+
+        publicBroadcastPlayer.onended = () => setBroadcastBtnLabel(false);
+        publicBroadcastPlayer.onerror = () => {
+            setBroadcastBtnLabel(false);
+            showAppNotice('حدث خطأ أثناء تشغيل البث الصوتي');
+        };
+
+        async function loadPublicBroadcast() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from(BROADCAST_TABLE)
+                    .select('is_live, title, speaker, audio_url')
+                    .eq('id', 1)
+                    .single();
+
+                if (!error && data) {
+                    currentBroadcastState = {
+                        is_live: Boolean(data.is_live),
+                        title: data.title || '',
+                        speaker: data.speaker || '',
+                        audio_url: data.audio_url || ''
+                    };
+                    renderPublicBroadcastCard();
+                    fillAdminBroadcastInputs(currentBroadcastState);
+                }
+            } catch (e) {}
+        }
+
+        async function savePublicBroadcast() {
+            const pin = document.getElementById('adminBroadcastPin').value.trim();
+            const isLive = document.getElementById('adminBroadcastActive').checked;
+            const title = document.getElementById('adminBroadcastTitle').value.trim();
+            const speaker = document.getElementById('adminBroadcastSpeaker').value.trim();
+            const audioUrl = document.getElementById('adminBroadcastUrl').value.trim();
+
+            if (!pin) {
+                showAppNotice('أدخل الرمز السري للإدارة أولاً');
+                return;
+            }
+            if (isLive && !audioUrl) {
+                showAppNotice('أدخل رابط الصوت المباشر قبل تفعيل البث');
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                return;
+            }
+
+            try {
+                const { data: success, error } = await supabaseClient.rpc('set_public_audio_broadcast', {
+                    p_pin: pin,
+                    p_is_live: isLive,
+                    p_title: title,
+                    p_speaker: speaker,
+                    p_audio_url: audioUrl
+                });
+
+                if (error) throw error;
+
+                if (success) {
+                    document.getElementById('adminBroadcastPin').value = '';
+                    await loadPublicBroadcast();
+                    showAppNotice(isLive ? 'تم تفعيل البث الصوتي العام للجميع' : 'تم إيقاف البث الصوتي العام');
+                } else {
+                    showAppNotice('الرمز السري غير صحيح');
+                }
+            } catch (err) {
+                showAppNotice('تعذر حفظ البث: ' + formatErrorText(err));
+            }
         }
 
         function showAppNotice(message) {
@@ -1878,6 +2053,7 @@
         renderRatingUI();
         loadPublicComments();
         loadGlobalAppearance();
+        loadPublicBroadcast();
         updateClock();
         setInterval(updateClock, 1000);
         setInterval(rotateDhikr, 4000);
@@ -2074,6 +2250,10 @@
             }
 
             audioPlayer.pause();
+            if (isPublicBroadcastPlaying) {
+                publicBroadcastPlayer.pause();
+                setBroadcastBtnLabel(false);
+            }
             activeAyahNum = Number(ayahNum);
             activeAyahGlobalNum = ayahObj.number;
             refreshAyahButtonsUI();
@@ -2248,6 +2428,10 @@
             const surah = surahsData.find(s => s.id == surahId);
             if(!surah) return;
             stopAyahPlayback();
+            if (isPublicBroadcastPlaying) {
+                publicBroadcastPlayer.pause();
+                setBroadcastBtnLabel(false);
+            }
             currentPlayingSurahId = Number(surahId);
             refreshPickerTriggersUI();
             document.getElementById('listenSurahName').textContent = surah.name;
@@ -2267,6 +2451,10 @@
         function togglePlayPause() {
             if(audioPlayer.paused) {
                 stopAyahPlayback();
+                if (isPublicBroadcastPlaying) {
+                    publicBroadcastPlayer.pause();
+                    setBroadcastBtnLabel(false);
+                }
                 if(!audioPlayer.src) {
                     selectAndPlaySurah(currentPlayingSurahId || 1);
                 } else {
@@ -2451,7 +2639,10 @@
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
             
-            if(tabId === 'home') document.getElementById('pageHome').classList.add('active-page');
+            if(tabId === 'home') {
+                document.getElementById('pageHome').classList.add('active-page');
+                loadPublicBroadcast();
+            }
             if(tabId === 'reader') {
                 document.getElementById('pageReader').classList.add('active-page');
                 if(!document.getElementById('ayahsContainer').innerHTML.trim() || document.getElementById('ayahsContainer').innerHTML.includes('جاري تحميل')) {
@@ -2484,6 +2675,7 @@
             const overlay = document.getElementById('quickToolsOverlay');
             if(show) {
                 updateSavedBadge();
+                loadPublicBroadcast();
                 overlay.style.display = 'block';
                 setTimeout(() => panel.classList.add('show'), 10);
             } else {
