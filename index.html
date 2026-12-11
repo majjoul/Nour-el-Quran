@@ -86,6 +86,118 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        /* شاشة التقديم للتحديث الجديد */
+        .update-intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, var(--primary-light) 0%, var(--bg-color) 70%);
+            z-index: 4000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+        .update-intro-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+        .update-intro-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 26px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+        }
+        .intro-step {
+            display: none;
+            animation: introFadeIn 0.55s ease;
+        }
+        .intro-step.active {
+            display: block;
+        }
+        @keyframes introFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .intro-basmala {
+            font-family: 'Amiri', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.9;
+            margin-bottom: 10px;
+        }
+        .intro-sub-caption {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+        .intro-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 5px 14px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .intro-heading {
+            font-family: 'Amiri', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        .intro-desc {
+            font-size: 0.94rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            margin-bottom: 22px;
+        }
+        .intro-welcome-banner {
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: 18px;
+            padding: 18px 16px;
+            margin-bottom: 22px;
+        }
+        .intro-welcome-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.7;
+        }
+        .intro-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+        .intro-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border-color);
+        }
+        .intro-dot.active {
+            width: 22px;
+            border-radius: 999px;
+            background: var(--primary);
+        }
+        .intro-actions-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
         .maintenance-banner {
             display: none;
             background: var(--primary-light);
@@ -110,6 +222,30 @@
             font-size: 0.9rem;
             line-height: 1.7;
             color: var(--text-main);
+        }
+        .maintenance-eta-box {
+            display: none;
+            margin: 12px auto 0 auto;
+            padding: 7px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            width: fit-content;
+            max-width: 100%;
+        }
+        .maintenance-eta-box.show {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .maintenance-eta-box svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            flex-shrink: 0;
         }
         body.maintenance-locked .quick-nav-grid,
         body.maintenance-locked .bottom-nav {
@@ -842,6 +978,49 @@
             font-size: 0.85rem;
             color: var(--text-main);
         }
+        .admin-mode-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .admin-mode-bar.show {
+            display: flex;
+        }
+        .admin-exit-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 5px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .comment-delete-btn {
+            background: #991b1b;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .comment-delete-btn:hover {
+            opacity: 0.9;
+        }
         .stars-row {
             display: flex;
             justify-content: center;
@@ -1185,6 +1364,40 @@
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
 
+    <!-- شاشة التقديم عند انتهاء الصيانة / التحديث الجديد -->
+    <div id="updateIntroOverlay" class="update-intro-overlay" role="dialog" aria-modal="true">
+        <div class="update-intro-card">
+            <div class="intro-dots">
+                <span class="intro-dot active" id="introDot0"></span>
+                <span class="intro-dot" id="introDot1"></span>
+                <span class="intro-dot" id="introDot2"></span>
+            </div>
+
+            <div class="intro-step active" id="introStep0">
+                <div class="intro-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <div class="intro-sub-caption">نستفتح على بركة الله</div>
+            </div>
+
+            <div class="intro-step" id="introStep1">
+                <div class="intro-badge">تقديم التحديث الجديد</div>
+                <div class="intro-heading" id="introFeatureHeading">تجربة أسرع وأكثر سلاسة</div>
+                <div class="intro-desc">تم تجهيز تحسينات جديدة للقراءة والاستماع وإدارة المظهر لتجربة مريحة وهادئة في نور القرآن.</div>
+                <div class="intro-actions-row">
+                    <button type="button" class="pill-btn" onclick="goToIntroStep(2)">التالي</button>
+                </div>
+            </div>
+
+            <div class="intro-step" id="introStep2">
+                <div class="intro-welcome-banner">
+                    <div class="intro-welcome-title" id="introWelcomeText">مرحباً بك في التحديث الجديد لتطبيق نور القرآن</div>
+                </div>
+                <div class="intro-actions-row">
+                    <button type="button" class="pill-btn" onclick="closeUpdateIntro()">ابدأ التصفح</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <header>
         <div class="header-title">
             <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
@@ -1204,6 +1417,10 @@
         <div id="maintenanceBanner" class="maintenance-banner" role="alert">
             <div class="maintenance-title">التطبيق قيد الصيانة حالياً</div>
             <div id="maintenanceBannerText" class="maintenance-text">نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.</div>
+            <div id="maintenanceEtaBox" class="maintenance-eta-box">
+                <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                <span id="maintenanceEtaText"></span>
+            </div>
         </div>
 
         <div id="pageHome" class="page-section active-page">
@@ -1394,6 +1611,10 @@
 
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 12px;">تعليقات الزوار</h3>
+                <div id="adminCommentsBar" class="admin-mode-bar">
+                    <span>وضع الإدارة مفعّل (يمكنك حذف التعليقات)</span>
+                    <button type="button" class="admin-exit-btn" onclick="disableAdminMode()">خروج</button>
+                </div>
                 <div id="commentsList" class="comments-list"></div>
             </div>
         </div>
@@ -1403,6 +1624,7 @@
                 <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق</h3>
                 <button type="button" class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
                 <button type="button" class="pill-btn" style="margin-top: 10px;" onclick="toggleQuickTools(true)">إعدادات المظهر العامة (للجميع)</button>
+                <button type="button" class="pill-btn" style="margin-top: 10px; background: var(--primary-light); color: var(--primary); border: 1px solid var(--border-color);" onclick="openUpdateIntro()">مشاهدة تقديم التحديث</button>
             </div>
         </div>
     </div>
@@ -1457,7 +1679,7 @@
             <input type="range" class="range-slider" min="12" max="24" value="16" oninput="changeTransFont(this.value)">
         </div>
 
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin: 15px 0 8px 0;">Global Appearance (للجميع)</div>
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin: 15px 0 8px 0;">Global Appearance & Admin (للإدارة)</div>
         <div class="qt-row">
             <span>لون التطبيق الرئيسي</span>
             <button type="button" class="qt-color-trigger" onclick="openGlobalColorPicker()">
@@ -1478,12 +1700,24 @@
             <input type="text" id="globalMaintenanceMessage" class="qt-plain-input" placeholder="رسالة تظهر أثناء الصيانة">
         </div>
         <div class="qt-row">
+            <span>الوقت المتوقع للعودة</span>
+            <input type="text" id="globalMaintenanceEta" class="qt-plain-input" placeholder="مثال: الساعة 5:00 مساءً">
+        </div>
+        <div class="qt-row">
+            <span>اسم / رقم التحديث</span>
+            <input type="text" id="globalUpdateLabel" class="qt-plain-input" placeholder="مثال: التحديث الثاني">
+        </div>
+        <div class="qt-row">
             <span>الرمز السري</span>
             <input type="password" id="globalAdminPin" class="qt-plain-input" placeholder="أدخل الرمز">
         </div>
         <div class="qt-row">
             <span>حفظ للجميع</span>
             <button type="button" class="qt-plain-btn" onclick="saveGlobalAppearance()">حفظ</button>
+        </div>
+        <div class="qt-row">
+            <span>إدارة التعليقات</span>
+            <button type="button" id="adminCommentsToggleBtn" class="qt-plain-btn" onclick="enableAdminCommentsMode()">تفعيل</button>
         </div>
     </div>
 
@@ -1688,6 +1922,7 @@
         let readerLoadRequest = 0;
         let noticeTimer = null;
         let toastTimer = null;
+        let introTimer = null;
 
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
@@ -1702,6 +1937,8 @@
         let globalPrimaryColorValue = '#784826';
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.';
+        let currentUpdateLabel = 'التحديث الجديد';
+        let verifiedAdminPin = '';
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -1734,18 +1971,77 @@
             }, 3000);
         }
 
-        function applyMaintenanceState(active, message) {
+        function goToIntroStep(stepIndex) {
+            clearTimeout(introTimer);
+            [0, 1, 2].forEach(i => {
+                const stepEl = document.getElementById(`introStep${i}`);
+                const dotEl = document.getElementById(`introDot${i}`);
+                if (stepEl) stepEl.classList.toggle('active', i === stepIndex);
+                if (dotEl) dotEl.classList.toggle('active', i === stepIndex);
+            });
+
+            if (stepIndex === 0) {
+                introTimer = setTimeout(() => goToIntroStep(1), 1900);
+            }
+        }
+
+        function openUpdateIntro() {
+            const overlay = document.getElementById('updateIntroOverlay');
+            const headingEl = document.getElementById('introFeatureHeading');
+            const welcomeEl = document.getElementById('introWelcomeText');
+
+            if (headingEl) headingEl.textContent = `جديد ${currentUpdateLabel}`;
+            if (welcomeEl) welcomeEl.textContent = `مرحباً بك في ${currentUpdateLabel} لتطبيق نور القرآن`;
+
+            goToIntroStep(0);
+            overlay.style.display = 'flex';
+            requestAnimationFrame(() => {
+                overlay.classList.add('show');
+            });
+        }
+
+        function closeUpdateIntro() {
+            clearTimeout(introTimer);
+            const overlay = document.getElementById('updateIntroOverlay');
+            overlay.classList.remove('show');
+            localStorage.setItem('nour_seen_update_label', currentUpdateLabel);
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 450);
+        }
+
+        function applyMaintenanceState(active, message, eta, updateLabel) {
+            const previousActive = isMaintenanceActive;
             isMaintenanceActive = Boolean(active);
+
             if (message && String(message).trim()) {
                 maintenanceMessageText = String(message).trim();
+            }
+            const cleanEta = eta ? String(eta).trim() : '';
+            if (updateLabel && String(updateLabel).trim()) {
+                currentUpdateLabel = String(updateLabel).trim();
             }
 
             const banner = document.getElementById('maintenanceBanner');
             const bannerText = document.getElementById('maintenanceBannerText');
+            const etaBox = document.getElementById('maintenanceEtaBox');
+            const etaText = document.getElementById('maintenanceEtaText');
             const toggleInput = document.getElementById('globalMaintenanceToggle');
             const msgInput = document.getElementById('globalMaintenanceMessage');
+            const etaInput = document.getElementById('globalMaintenanceEta');
+            const updInput = document.getElementById('globalUpdateLabel');
 
             if (bannerText) bannerText.textContent = maintenanceMessageText;
+            if (etaBox && etaText) {
+                if (cleanEta) {
+                    etaText.textContent = `الوقت المتوقع للعودة: ${cleanEta}`;
+                    etaBox.classList.add('show');
+                } else {
+                    etaText.textContent = '';
+                    etaBox.classList.remove('show');
+                }
+            }
+
             if (banner) banner.classList.toggle('active', isMaintenanceActive);
             document.body.classList.toggle('maintenance-locked', isMaintenanceActive);
 
@@ -1753,8 +2049,15 @@
             if (msgInput && document.activeElement !== msgInput) {
                 msgInput.value = message || '';
             }
+            if (etaInput && document.activeElement !== etaInput) {
+                etaInput.value = cleanEta;
+            }
+            if (updInput && document.activeElement !== updInput) {
+                updInput.value = currentUpdateLabel;
+            }
 
             if (isMaintenanceActive) {
+                localStorage.setItem('nour_was_in_maintenance', '1');
                 audioPlayer.pause();
                 stopAyahPlayback();
                 setMainPlayButtonIcon(false);
@@ -1763,6 +2066,15 @@
                 document.querySelectorAll('.bottom-nav .nav-item').forEach((n, i) => {
                     n.classList.toggle('active', i === 0);
                 });
+            } else {
+                const wasInMaintenance = previousActive || localStorage.getItem('nour_was_in_maintenance') === '1';
+                const seenThisUpdate = localStorage.getItem('nour_seen_update_label') === currentUpdateLabel;
+                if (wasInMaintenance && !seenThisUpdate) {
+                    localStorage.removeItem('nour_was_in_maintenance');
+                    openUpdateIntro();
+                } else if (wasInMaintenance) {
+                    localStorage.removeItem('nour_was_in_maintenance');
+                }
             }
         }
 
@@ -1894,13 +2206,13 @@
             try {
                 const { data, error } = await supabaseClient
                     .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message')
+                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_eta, update_label')
                     .eq('id', 1)
                     .single();
 
                 if (!error && data) {
                     applyGlobalAppearance(data.primary_color, data.theme_mode);
-                    applyMaintenanceState(data.maintenance_mode, data.maintenance_message);
+                    applyMaintenanceState(data.maintenance_mode, data.maintenance_message, data.maintenance_eta, data.update_label);
                 }
             } catch (e) {}
         }
@@ -1910,6 +2222,8 @@
             const mode = globalAppearanceMode;
             const maintenanceMode = Boolean(document.getElementById('globalMaintenanceToggle')?.checked);
             const maintenanceMessage = (document.getElementById('globalMaintenanceMessage')?.value || '').trim();
+            const maintenanceEta = (document.getElementById('globalMaintenanceEta')?.value || '').trim();
+            const updateLabel = (document.getElementById('globalUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
             const pin = document.getElementById('globalAdminPin').value.trim();
 
             if (!pin) {
@@ -1927,14 +2241,19 @@
                     p_color: color,
                     p_mode: mode,
                     p_maintenance_mode: maintenanceMode,
-                    p_maintenance_message: maintenanceMessage
+                    p_maintenance_message: maintenanceMessage,
+                    p_maintenance_eta: maintenanceEta,
+                    p_update_label: updateLabel
                 });
 
                 if (error) throw error;
 
                 if (success) {
+                    if (!maintenanceMode) {
+                        localStorage.removeItem('nour_seen_update_label');
+                    }
                     applyGlobalAppearance(color, mode);
-                    applyMaintenanceState(maintenanceMode, maintenanceMessage);
+                    applyMaintenanceState(maintenanceMode, maintenanceMessage, maintenanceEta, updateLabel);
                     localStorage.setItem('user_theme', mode);
                     document.getElementById('globalAdminPin').value = '';
                     showAppNotice('تم حفظ الإعدادات وتطبيقها للجميع بنجاح');
@@ -1946,9 +2265,99 @@
             }
         }
 
+        function syncAdminUIState() {
+            const isAdmin = Boolean(verifiedAdminPin);
+            const bar = document.getElementById('adminCommentsBar');
+            const toggleBtn = document.getElementById('adminCommentsToggleBtn');
+            if (bar) bar.classList.toggle('show', isAdmin);
+            if (toggleBtn) toggleBtn.textContent = isAdmin ? 'مفعّل' : 'تفعيل';
+        }
+
+        async function enableAdminCommentsMode() {
+            if (verifiedAdminPin) {
+                toggleQuickTools(false);
+                if (!isMaintenanceActive) {
+                    switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3]);
+                } else {
+                    document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
+                    document.getElementById('pageRating').classList.add('active-page');
+                    loadPublicComments();
+                }
+                return;
+            }
+
+            const pin = document.getElementById('globalAdminPin').value.trim();
+            if (!pin) {
+                showAppNotice('أدخل الرمز السري في الخانة أعلاه أولاً');
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                return;
+            }
+
+            try {
+                const { data: ok, error } = await supabaseClient.rpc('verify_admin_pin', { p_pin: pin });
+                if (error) throw error;
+
+                if (ok) {
+                    verifiedAdminPin = pin;
+                    document.getElementById('globalAdminPin').value = '';
+                    syncAdminUIState();
+                    toggleQuickTools(false);
+                    document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
+                    document.getElementById('pageRating').classList.add('active-page');
+                    await loadPublicComments();
+                    showAppNotice('تم تفعيل وضع إدارة التعليقات');
+                } else {
+                    showAppNotice('الرمز السري غير صحيح');
+                }
+            } catch (err) {
+                showAppNotice('تعذر التحقق: ' + formatErrorText(err));
+            }
+        }
+
+        function disableAdminMode() {
+            verifiedAdminPin = '';
+            syncAdminUIState();
+            loadPublicComments();
+            showAppNotice('تم الخروج من وضع الإدارة');
+        }
+
+        async function deleteCommentByAdmin(commentId) {
+            if (!verifiedAdminPin) {
+                showAppNotice('فعّل وضع الإدارة أولاً');
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                return;
+            }
+
+            try {
+                const { data: deleted, error } = await supabaseClient.rpc('delete_comment_admin', {
+                    p_pin: verifiedAdminPin,
+                    p_comment_id: commentId
+                });
+                if (error) throw error;
+
+                if (deleted) {
+                    await loadPublicComments();
+                    showAppNotice('تم حذف التعليق بنجاح');
+                } else {
+                    verifiedAdminPin = '';
+                    syncAdminUIState();
+                    showAppNotice('انتهت صلاحية جلسة الإدارة أو الرمز غير صحيح');
+                }
+            } catch (err) {
+                showAppNotice('تعذر حذف التعليق: ' + formatErrorText(err));
+            }
+        }
+
         refreshPickerTriggersUI();
         refreshListenSubtitle();
         renderRatingUI();
+        syncAdminUIState();
         loadPublicComments();
         loadGlobalAppearance();
         updateClock();
@@ -2256,6 +2665,8 @@
                     return;
                 }
 
+                const isAdmin = Boolean(verifiedAdminPin);
+
                 listEl.innerHTML = allComments.map(c => {
                     const hasRating = c.rating !== null && c.rating !== undefined && Number(c.rating) > 0;
                     const ratingVal = hasRating ? Number(c.rating) : 0;
@@ -2267,6 +2678,10 @@
                         .replace(/</g, '&lt;')
                         .replace(/>/g, '&gt;')
                         .replace(/"/g, '&quot;');
+                    const safeId = JSON.stringify(c.id).replace(/"/g, '&quot;');
+                    const deleteBtnHtml = (isAdmin && c.id !== undefined && c.id !== null)
+                        ? `<button type="button" class="comment-delete-btn" onclick="deleteCommentByAdmin(${safeId})">حذف</button>`
+                        : '';
 
                     return `
                         <div class="comment-item">
@@ -2274,6 +2689,7 @@
                                 <span class="comment-stars">${starsIcons}</span>
                                 <div class="comment-meta">
                                     <span>${c.created_label || ''}</span>
+                                    ${deleteBtnHtml}
                                 </div>
                             </div>
                             <div class="comment-body">${safeText}</div>
@@ -2521,7 +2937,7 @@
         }
 
         function switchTab(tabId, el) {
-            if (isMaintenanceActive && tabId !== 'home') {
+            if (isMaintenanceActive && tabId !== 'home' && !verifiedAdminPin) {
                 showAppNotice('التطبيق قيد الصيانة حالياً');
                 return;
             }
@@ -2553,7 +2969,7 @@
         }
 
         function openSavedPageFromTools() {
-            if (isMaintenanceActive) {
+            if (isMaintenanceActive && !verifiedAdminPin) {
                 showAppNotice('التطبيق قيد الصيانة حالياً');
                 return;
             }
@@ -2566,6 +2982,7 @@
             const overlay = document.getElementById('quickToolsOverlay');
             if(show) {
                 updateSavedBadge();
+                syncAdminUIState();
                 overlay.style.display = 'block';
                 setTimeout(() => panel.classList.add('show'), 10);
             } else {
