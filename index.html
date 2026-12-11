@@ -86,6 +86,37 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        .maintenance-banner {
+            display: none;
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .maintenance-banner.active {
+            display: block;
+        }
+        .maintenance-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .maintenance-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+        body.maintenance-locked .quick-nav-grid,
+        body.maintenance-locked .bottom-nav {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
         header {
             background: var(--card-bg);
             padding: 16px 20px;
@@ -1170,6 +1201,11 @@
     </header>
 
     <div class="container">
+        <div id="maintenanceBanner" class="maintenance-banner" role="alert">
+            <div class="maintenance-title">التطبيق قيد الصيانة حالياً</div>
+            <div id="maintenanceBannerText" class="maintenance-text">نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.</div>
+        </div>
+
         <div id="pageHome" class="page-section active-page">
             <div class="time-display-card">
                 <div class="mini-app-title">نور القرآن</div>
@@ -1434,6 +1470,14 @@
             <button type="button" id="globalThemeModeBtn" class="qt-sheet-trigger" onclick="openGlobalModePicker()">نهاري</button>
         </div>
         <div class="qt-row">
+            <span>وضع الصيانة</span>
+            <label class="switch"><input type="checkbox" id="globalMaintenanceToggle"><span class="slider-round"></span></label>
+        </div>
+        <div class="qt-row">
+            <span>رسالة الصيانة</span>
+            <input type="text" id="globalMaintenanceMessage" class="qt-plain-input" placeholder="رسالة تظهر أثناء الصيانة">
+        </div>
+        <div class="qt-row">
             <span>الرمز السري</span>
             <input type="password" id="globalAdminPin" class="qt-plain-input" placeholder="أدخل الرمز">
         </div>
@@ -1656,6 +1700,8 @@
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let globalAppearanceMode = 'light';
         let globalPrimaryColorValue = '#784826';
+        let isMaintenanceActive = false;
+        let maintenanceMessageText = 'نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.';
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -1686,6 +1732,38 @@
             toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
             }, 3000);
+        }
+
+        function applyMaintenanceState(active, message) {
+            isMaintenanceActive = Boolean(active);
+            if (message && String(message).trim()) {
+                maintenanceMessageText = String(message).trim();
+            }
+
+            const banner = document.getElementById('maintenanceBanner');
+            const bannerText = document.getElementById('maintenanceBannerText');
+            const toggleInput = document.getElementById('globalMaintenanceToggle');
+            const msgInput = document.getElementById('globalMaintenanceMessage');
+
+            if (bannerText) bannerText.textContent = maintenanceMessageText;
+            if (banner) banner.classList.toggle('active', isMaintenanceActive);
+            document.body.classList.toggle('maintenance-locked', isMaintenanceActive);
+
+            if (toggleInput) toggleInput.checked = isMaintenanceActive;
+            if (msgInput && document.activeElement !== msgInput) {
+                msgInput.value = message || '';
+            }
+
+            if (isMaintenanceActive) {
+                audioPlayer.pause();
+                stopAyahPlayback();
+                setMainPlayButtonIcon(false);
+                document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
+                document.getElementById('pageHome').classList.add('active-page');
+                document.querySelectorAll('.bottom-nav .nav-item').forEach((n, i) => {
+                    n.classList.toggle('active', i === 0);
+                });
+            }
         }
 
         function syncGlobalModeButtonLabel(mode) {
@@ -1816,12 +1894,13 @@
             try {
                 const { data, error } = await supabaseClient
                     .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode')
+                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message')
                     .eq('id', 1)
                     .single();
 
                 if (!error && data) {
                     applyGlobalAppearance(data.primary_color, data.theme_mode);
+                    applyMaintenanceState(data.maintenance_mode, data.maintenance_message);
                 }
             } catch (e) {}
         }
@@ -1829,6 +1908,8 @@
         async function saveGlobalAppearance() {
             const color = globalPrimaryColorValue;
             const mode = globalAppearanceMode;
+            const maintenanceMode = Boolean(document.getElementById('globalMaintenanceToggle')?.checked);
+            const maintenanceMessage = (document.getElementById('globalMaintenanceMessage')?.value || '').trim();
             const pin = document.getElementById('globalAdminPin').value.trim();
 
             if (!pin) {
@@ -1844,16 +1925,19 @@
                 const { data: success, error } = await supabaseClient.rpc('update_app_settings', {
                     p_pin: pin,
                     p_color: color,
-                    p_mode: mode
+                    p_mode: mode,
+                    p_maintenance_mode: maintenanceMode,
+                    p_maintenance_message: maintenanceMessage
                 });
 
                 if (error) throw error;
 
                 if (success) {
                     applyGlobalAppearance(color, mode);
+                    applyMaintenanceState(maintenanceMode, maintenanceMessage);
                     localStorage.setItem('user_theme', mode);
                     document.getElementById('globalAdminPin').value = '';
-                    showAppNotice('تم حفظ اللون والمظهر وتطبيقه لجميع الزوار بنجاح');
+                    showAppNotice('تم حفظ الإعدادات وتطبيقها للجميع بنجاح');
                 } else {
                     showAppNotice('الرمز السري غير صحيح');
                 }
@@ -2437,6 +2521,11 @@
         }
 
         function switchTab(tabId, el) {
+            if (isMaintenanceActive && tabId !== 'home') {
+                showAppNotice('التطبيق قيد الصيانة حالياً');
+                return;
+            }
+
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
             
@@ -2464,6 +2553,10 @@
         }
 
         function openSavedPageFromTools() {
+            if (isMaintenanceActive) {
+                showAppNotice('التطبيق قيد الصيانة حالياً');
+                return;
+            }
             toggleQuickTools(false);
             switchTab('saved', null);
         }
@@ -2726,6 +2819,7 @@
         let readingSaveTimer;
 
         window.addEventListener('scroll', () => {
+            if (isMaintenanceActive) return;
             if (!document.getElementById('pageReader')
                 ?.classList.contains('active-page')) return;
 
