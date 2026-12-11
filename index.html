@@ -86,7 +86,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* شاشة التقديم للتحديث الجديد */
         .update-intro-overlay {
             position: fixed;
             inset: 0;
@@ -230,11 +229,12 @@
             background: var(--card-bg);
             border: 1px solid var(--primary);
             border-radius: 12px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: var(--primary);
             width: fit-content;
             max-width: 100%;
+            direction: ltr;
         }
         .maintenance-eta-box.show {
             display: inline-flex;
@@ -1364,7 +1364,6 @@
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
 
-    <!-- شاشة التقديم عند انتهاء الصيانة / التحديث الجديد -->
     <div id="updateIntroOverlay" class="update-intro-overlay" role="dialog" aria-modal="true">
         <div class="update-intro-card">
             <div class="intro-dots">
@@ -1380,7 +1379,7 @@
 
             <div class="intro-step" id="introStep1">
                 <div class="intro-badge">تقديم التحديث الجديد</div>
-                <div class="intro-heading" id="introFeatureHeading">تجربة أسرع وأكثر سلاسة</div>
+                <div class="intro-heading" id="introFeatureHeading">جديد التحديث</div>
                 <div class="intro-desc">تم تجهيز تحسينات جديدة للقراءة والاستماع وإدارة المظهر لتجربة مريحة وهادئة في نور القرآن.</div>
                 <div class="intro-actions-row">
                     <button type="button" class="pill-btn" onclick="goToIntroStep(2)">التالي</button>
@@ -1700,8 +1699,8 @@
             <input type="text" id="globalMaintenanceMessage" class="qt-plain-input" placeholder="رسالة تظهر أثناء الصيانة">
         </div>
         <div class="qt-row">
-            <span>الوقت المتوقع للعودة</span>
-            <input type="text" id="globalMaintenanceEta" class="qt-plain-input" placeholder="مثال: الساعة 5:00 مساءً">
+            <span>مدة المؤقت (ساعات / دقائق)</span>
+            <button type="button" id="globalDurationPickerBtn" class="qt-sheet-trigger" onclick="openMaintenanceDurationPicker()">بدون مؤقت</button>
         </div>
         <div class="qt-row">
             <span>اسم / رقم التحديث</span>
@@ -1879,24 +1878,9 @@
         ];
 
         const presetColors = [
-            "#784826",
-            "#6b2929",
-            "#5c162e",
-            "#4a5d23",
-            "#2f4f2f",
-            "#1b365d",
-            "#162447",
-            "#1f4e5f",
-            "#4a2545",
-            "#3b285c",
-            "#5a2a27",
-            "#4a3525",
-            "#2c3e50",
-            "#1e4d3b",
-            "#6e260e",
-            "#3d314a",
-            "#263238",
-            "#543824"
+            "#784826", "#6b2929", "#5c162e", "#4a5d23", "#2f4f2f", "#1b365d",
+            "#162447", "#1f4e5f", "#4a2545", "#3b285c", "#5a2a27", "#4a3525",
+            "#2c3e50", "#1e4d3b", "#6e260e", "#3d314a", "#263238", "#543824"
         ];
 
         const dhikrList = [
@@ -1923,6 +1907,7 @@
         let noticeTimer = null;
         let toastTimer = null;
         let introTimer = null;
+        let realtimeChannel = null;
 
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
@@ -1937,7 +1922,11 @@
         let globalPrimaryColorValue = '#784826';
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.';
+        let maintenanceDurationHours = 0;
+        let maintenanceDurationMinutes = 0;
+        let currentMaintenanceEndsAt = null;
         let currentUpdateLabel = 'التحديث الجديد';
+        let lastAppliedUpdateFingerprint = null;
         let verifiedAdminPin = '';
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
@@ -1969,6 +1958,10 @@
             toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
             }, 3000);
+        }
+
+        function getUpdateFingerprint(label, endsAt) {
+            return `${String(label || 'التحديث الجديد').trim()}__${String(endsAt || 'none')}`;
         }
 
         function goToIntroStep(stepIndex) {
@@ -2004,44 +1997,146 @@
             clearTimeout(introTimer);
             const overlay = document.getElementById('updateIntroOverlay');
             overlay.classList.remove('show');
-            localStorage.setItem('nour_seen_update_label', currentUpdateLabel);
+            localStorage.setItem('nour_seen_update_fingerprint', getUpdateFingerprint(currentUpdateLabel, currentMaintenanceEndsAt));
             setTimeout(() => {
                 overlay.style.display = 'none';
             }, 450);
         }
 
-        function applyMaintenanceState(active, message, eta, updateLabel) {
-            const previousActive = isMaintenanceActive;
+        function formatDurationSummary(hours, minutes) {
+            const h = Math.max(0, Number(hours) || 0);
+            const m = Math.max(0, Number(minutes) || 0);
+            if (h === 0 && m === 0) return 'بدون مؤقت';
+            const parts = [];
+            if (h > 0) parts.push(`${h} ${h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : 'ساعات'}`);
+            if (m > 0) parts.push(`${m} ${m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتان' : 'دقائق'}`);
+            return parts.join(' و ');
+        }
+
+        function syncDurationButtonLabel() {
+            const btn = document.getElementById('globalDurationPickerBtn');
+            if (btn) btn.textContent = formatDurationSummary(maintenanceDurationHours, maintenanceDurationMinutes);
+        }
+
+        function openMaintenanceDurationPicker() {
+            const backdrop = document.getElementById('appPickerBackdrop');
+            const sheet = document.getElementById('appPickerSheet');
+            const titleEl = document.getElementById('appPickerTitle');
+            const listEl = document.getElementById('appPickerList');
+
+            let draftH = maintenanceDurationHours;
+            let draftM = maintenanceDurationMinutes;
+
+            const hourOptions = Array.from({ length: 25 }, (_, i) => i);
+            const minuteOptions = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+
+            titleEl.textContent = 'تحديد مدة المؤقت (ساعات ودقائق)';
+            listEl.innerHTML = `
+                <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-bottom:4px;">الساعات</div>
+                <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;" id="hoursGrid">
+                    ${hourOptions.map(h => `
+                        <button type="button" class="picker-option-item ${draftH === h ? 'selected' : ''}" data-h="${h}" style="justify-content:center;padding:10px 6px;">${h} س</button>
+                    `).join('')}
+                </div>
+                <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-bottom:4px;">الدقائق</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;" id="minutesGrid">
+                    ${minuteOptions.map(m => `
+                        <button type="button" class="picker-option-item ${draftM === m ? 'selected' : ''}" data-m="${m}" style="justify-content:center;padding:10px 6px;">${m} د</button>
+                    `).join('')}
+                </div>
+                <div class="color-preview-bar">
+                    <span style="font-size:0.85rem;font-weight:700;">المدة المختارة:</span>
+                    <strong id="draftDurationPreview" style="color:var(--primary);font-size:0.9rem;">${formatDurationSummary(draftH, draftM)}</strong>
+                </div>
+            `;
+
+            function refreshDraftUI() {
+                maintenanceDurationHours = draftH;
+                maintenanceDurationMinutes = draftM;
+                syncDurationButtonLabel();
+                const prev = document.getElementById('draftDurationPreview');
+                if (prev) prev.textContent = formatDurationSummary(draftH, draftM);
+                listEl.querySelectorAll('#hoursGrid .picker-option-item').forEach(b => {
+                    b.classList.toggle('selected', Number(b.getAttribute('data-h')) === draftH);
+                });
+                listEl.querySelectorAll('#minutesGrid .picker-option-item').forEach(b => {
+                    b.classList.toggle('selected', Number(b.getAttribute('data-m')) === draftM);
+                });
+            }
+
+            listEl.querySelectorAll('#hoursGrid .picker-option-item').forEach(btn => {
+                btn.onclick = () => {
+                    draftH = Number(btn.getAttribute('data-h'));
+                    refreshDraftUI();
+                };
+            });
+
+            listEl.querySelectorAll('#minutesGrid .picker-option-item').forEach(btn => {
+                btn.onclick = () => {
+                    draftM = Number(btn.getAttribute('data-m'));
+                    refreshDraftUI();
+                };
+            });
+
+            backdrop.style.display = 'block';
+            setTimeout(() => {
+                backdrop.classList.add('show');
+                sheet.classList.add('show');
+            }, 10);
+        }
+
+        function formatRemainingCountdown(endIso) {
+            if (!endIso) return null;
+            const diffMs = new Date(endIso).getTime() - Date.now();
+            if (isNaN(diffMs) || diffMs <= 0) return '00:00:00';
+            const totalSec = Math.floor(diffMs / 1000);
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateMaintenanceCountdownUI() {
+            const etaBox = document.getElementById('maintenanceEtaBox');
+            const etaText = document.getElementById('maintenanceEtaText');
+            if (!etaBox || !etaText) return;
+
+            if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
+                etaText.textContent = '';
+                etaBox.classList.remove('show');
+                return;
+            }
+
+            const diffMs = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
+            if (diffMs > 0) {
+                etaText.textContent = `الوقت المتبقي للعودة: ${formatRemainingCountdown(currentMaintenanceEndsAt)}`;
+                etaBox.classList.add('show');
+            } else {
+                etaText.textContent = '';
+                etaBox.classList.remove('show');
+                applyMaintenanceState(false, maintenanceMessageText, null, currentUpdateLabel);
+                openUpdateIntro();
+            }
+        }
+
+        function applyMaintenanceState(active, message, endsAt, updateLabel) {
             isMaintenanceActive = Boolean(active);
 
             if (message && String(message).trim()) {
                 maintenanceMessageText = String(message).trim();
             }
-            const cleanEta = eta ? String(eta).trim() : '';
+            currentMaintenanceEndsAt = endsAt || null;
             if (updateLabel && String(updateLabel).trim()) {
                 currentUpdateLabel = String(updateLabel).trim();
             }
 
             const banner = document.getElementById('maintenanceBanner');
             const bannerText = document.getElementById('maintenanceBannerText');
-            const etaBox = document.getElementById('maintenanceEtaBox');
-            const etaText = document.getElementById('maintenanceEtaText');
             const toggleInput = document.getElementById('globalMaintenanceToggle');
             const msgInput = document.getElementById('globalMaintenanceMessage');
-            const etaInput = document.getElementById('globalMaintenanceEta');
             const updInput = document.getElementById('globalUpdateLabel');
 
             if (bannerText) bannerText.textContent = maintenanceMessageText;
-            if (etaBox && etaText) {
-                if (cleanEta) {
-                    etaText.textContent = `الوقت المتوقع للعودة: ${cleanEta}`;
-                    etaBox.classList.add('show');
-                } else {
-                    etaText.textContent = '';
-                    etaBox.classList.remove('show');
-                }
-            }
-
             if (banner) banner.classList.toggle('active', isMaintenanceActive);
             document.body.classList.toggle('maintenance-locked', isMaintenanceActive);
 
@@ -2049,15 +2144,13 @@
             if (msgInput && document.activeElement !== msgInput) {
                 msgInput.value = message || '';
             }
-            if (etaInput && document.activeElement !== etaInput) {
-                etaInput.value = cleanEta;
-            }
             if (updInput && document.activeElement !== updInput) {
                 updInput.value = currentUpdateLabel;
             }
 
+            updateMaintenanceCountdownUI();
+
             if (isMaintenanceActive) {
-                localStorage.setItem('nour_was_in_maintenance', '1');
                 audioPlayer.pause();
                 stopAyahPlayback();
                 setMainPlayButtonIcon(false);
@@ -2066,16 +2159,16 @@
                 document.querySelectorAll('.bottom-nav .nav-item').forEach((n, i) => {
                     n.classList.toggle('active', i === 0);
                 });
-            } else {
-                const wasInMaintenance = previousActive || localStorage.getItem('nour_was_in_maintenance') === '1';
-                const seenThisUpdate = localStorage.getItem('nour_seen_update_label') === currentUpdateLabel;
-                if (wasInMaintenance && !seenThisUpdate) {
-                    localStorage.removeItem('nour_was_in_maintenance');
-                    openUpdateIntro();
-                } else if (wasInMaintenance) {
-                    localStorage.removeItem('nour_was_in_maintenance');
-                }
+                return;
             }
+
+            const fingerprint = getUpdateFingerprint(currentUpdateLabel, currentMaintenanceEndsAt);
+            const seenThisUpdate = localStorage.getItem('nour_seen_update_fingerprint') === fingerprint;
+
+            if (lastAppliedUpdateFingerprint !== null && lastAppliedUpdateFingerprint !== fingerprint && !seenThisUpdate) {
+                openUpdateIntro();
+            }
+            lastAppliedUpdateFingerprint = fingerprint;
         }
 
         function syncGlobalModeButtonLabel(mode) {
@@ -2201,20 +2294,51 @@
             });
         }
 
+        function applySettingsPayload(data) {
+            if (!data) return;
+            applyGlobalAppearance(data.primary_color, data.theme_mode);
+            applyMaintenanceState(
+                data.maintenance_mode,
+                data.maintenance_message,
+                data.maintenance_ends_at,
+                data.update_label
+            );
+        }
+
         async function loadGlobalAppearance() {
             if (!supabaseClient) return;
             try {
                 const { data, error } = await supabaseClient
                     .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_eta, update_label')
+                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label')
                     .eq('id', 1)
                     .single();
 
                 if (!error && data) {
-                    applyGlobalAppearance(data.primary_color, data.theme_mode);
-                    applyMaintenanceState(data.maintenance_mode, data.maintenance_message, data.maintenance_eta, data.update_label);
+                    applySettingsPayload(data);
                 }
             } catch (e) {}
+        }
+
+        function subscribeRealtimeSettings() {
+            if (!supabaseClient || realtimeChannel) return;
+            realtimeChannel = supabaseClient
+                .channel('app_settings_realtime')
+                .on(
+                    'postgres_changes',
+                    {
+                        event: '*',
+                        schema: 'public',
+                        table: SETTINGS_TABLE,
+                        filter: 'id=eq.1'
+                    },
+                    (payload) => {
+                        if (payload && payload.new) {
+                            applySettingsPayload(payload.new);
+                        }
+                    }
+                )
+                .subscribe();
         }
 
         async function saveGlobalAppearance() {
@@ -2222,7 +2346,6 @@
             const mode = globalAppearanceMode;
             const maintenanceMode = Boolean(document.getElementById('globalMaintenanceToggle')?.checked);
             const maintenanceMessage = (document.getElementById('globalMaintenanceMessage')?.value || '').trim();
-            const maintenanceEta = (document.getElementById('globalMaintenanceEta')?.value || '').trim();
             const updateLabel = (document.getElementById('globalUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
             const pin = document.getElementById('globalAdminPin').value.trim();
 
@@ -2235,6 +2358,11 @@
                 return;
             }
 
+            const totalMinutes = (Number(maintenanceDurationHours) || 0) * 60 + (Number(maintenanceDurationMinutes) || 0);
+            const endsAtIso = (maintenanceMode && totalMinutes > 0)
+                ? new Date(Date.now() + totalMinutes * 60000).toISOString()
+                : null;
+
             try {
                 const { data: success, error } = await supabaseClient.rpc('update_app_settings', {
                     p_pin: pin,
@@ -2242,18 +2370,22 @@
                     p_mode: mode,
                     p_maintenance_mode: maintenanceMode,
                     p_maintenance_message: maintenanceMessage,
-                    p_maintenance_eta: maintenanceEta,
-                    p_update_label: updateLabel
+                    p_maintenance_eta: endsAtIso ? formatDurationSummary(maintenanceDurationHours, maintenanceDurationMinutes) : '',
+                    p_update_label: updateLabel,
+                    p_maintenance_ends_at: endsAtIso
                 });
 
                 if (error) throw error;
 
                 if (success) {
                     if (!maintenanceMode) {
-                        localStorage.removeItem('nour_seen_update_label');
+                        localStorage.removeItem('nour_seen_update_fingerprint');
+                        maintenanceDurationHours = 0;
+                        maintenanceDurationMinutes = 0;
+                        syncDurationButtonLabel();
                     }
                     applyGlobalAppearance(color, mode);
-                    applyMaintenanceState(maintenanceMode, maintenanceMessage, maintenanceEta, updateLabel);
+                    applyMaintenanceState(maintenanceMode, maintenanceMessage, endsAtIso, updateLabel);
                     localStorage.setItem('user_theme', mode);
                     document.getElementById('globalAdminPin').value = '';
                     showAppNotice('تم حفظ الإعدادات وتطبيقها للجميع بنجاح');
@@ -2354,15 +2486,19 @@
             }
         }
 
+        syncDurationButtonLabel();
         refreshPickerTriggersUI();
         refreshListenSubtitle();
         renderRatingUI();
         syncAdminUIState();
         loadPublicComments();
         loadGlobalAppearance();
+        subscribeRealtimeSettings();
         updateClock();
         setInterval(updateClock, 1000);
         setInterval(rotateDhikr, 4000);
+        setInterval(updateMaintenanceCountdownUI, 1000);
+        setInterval(loadGlobalAppearance, 6000);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
@@ -2982,6 +3118,7 @@
             const overlay = document.getElementById('quickToolsOverlay');
             if(show) {
                 updateSavedBadge();
+                syncDurationButtonLabel();
                 syncAdminUIState();
                 overlay.style.display = 'block';
                 setTimeout(() => panel.classList.add('show'), 10);
@@ -3014,10 +3151,6 @@
             document.documentElement.style.setProperty('--trans-font-size', val + 'px');
             document.getElementById('transSizeVal').textContent = val;
         }
-
-        /* =================================
-           SAVED AYAHS & LAST READING
-        ================================= */
 
         const legacyFavorites = JSON.parse(localStorage.getItem('nour_favorites') || '[]');
         const legacyBookmarks = JSON.parse(localStorage.getItem('nour_bookmarks') || '[]');
