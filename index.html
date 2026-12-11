@@ -26,11 +26,11 @@
 
     <style>
         :root {
+            --primary: var(--primary-custom, #784826);
             --bg-color: #fcf8f2;
             --card-bg: #ffffff;
             --text-main: #3d2c1d;
             --text-muted: #8c7355;
-            --primary: #784826;
             --primary-light: #f4ede2;
             --border-color: #e6d7c3;
             --shadow: 0 4px 20px -2px rgba(120, 72, 38, 0.05);
@@ -39,11 +39,11 @@
         }
 
         [data-theme="dark"] {
+            --primary: color-mix(in srgb, var(--primary-custom, #c28859) 60%, #fff 40%);
             --bg-color: #1a1410;
             --card-bg: #2a221b;
             --text-main: #f5eedc;
             --text-muted: #b39b7d;
-            --primary: #c28859;
             --primary-light: #3d2c1d;
             --border-color: #443528;
             --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
@@ -86,7 +86,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* شاشة التقديم للتحديث الجديد */
         .update-intro-overlay {
             position: fixed;
             inset: 0;
@@ -109,13 +108,13 @@
             background: var(--card-bg);
             border: 2px solid var(--border-color);
             border-radius: 26px;
-            padding: 32px 24px;
+            padding: 36px 24px;
             text-align: center;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
         }
         .intro-step {
             display: none;
-            animation: introFadeIn 0.55s ease;
+            animation: introFadeIn 0.5s ease;
         }
         .intro-step.active {
             display: block;
@@ -126,76 +125,27 @@
         }
         .intro-basmala {
             font-family: 'Amiri', serif;
-            font-size: 2.1rem;
+            font-size: 2.2rem;
             font-weight: 700;
             color: var(--primary);
             line-height: 1.9;
-            margin-bottom: 10px;
         }
-        .intro-sub-caption {
-            font-size: 0.92rem;
-            color: var(--text-muted);
+        .intro-app-heading {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
         }
-        .intro-badge {
+        .intro-version-badge {
             display: inline-block;
             background: var(--primary-light);
             color: var(--primary);
-            border: 1px solid var(--border-color);
-            border-radius: 999px;
-            padding: 5px 14px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-        .intro-heading {
-            font-family: 'Amiri', serif;
-            font-size: 1.7rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
-        .intro-desc {
-            font-size: 0.94rem;
-            line-height: 1.8;
-            color: var(--text-main);
-            margin-bottom: 22px;
-        }
-        .intro-welcome-banner {
-            background: var(--primary-light);
             border: 1px solid var(--primary);
-            border-radius: 18px;
-            padding: 18px 16px;
-            margin-bottom: 22px;
-        }
-        .intro-welcome-title {
-            font-family: 'Amiri', serif;
-            font-size: 1.55rem;
-            font-weight: 700;
-            color: var(--primary);
-            line-height: 1.7;
-        }
-        .intro-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-        .intro-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--border-color);
-        }
-        .intro-dot.active {
-            width: 22px;
             border-radius: 999px;
-            background: var(--primary);
-        }
-        .intro-actions-row {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
+            padding: 6px 16px;
+            font-size: 0.92rem;
+            font-weight: 700;
         }
 
         .maintenance-banner {
@@ -230,11 +180,12 @@
             background: var(--card-bg);
             border: 1px solid var(--primary);
             border-radius: 12px;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: var(--primary);
             width: fit-content;
             max-width: 100%;
+            direction: ltr;
         }
         .maintenance-eta-box.show {
             display: inline-flex;
@@ -251,6 +202,10 @@
         body.maintenance-locked .bottom-nav {
             opacity: 0.45;
             pointer-events: none;
+        }
+        body.admin-active .bottom-nav {
+            pointer-events: auto;
+            opacity: 1;
         }
 
         header {
@@ -373,31 +328,6 @@
         }
         .saved-banner-btn:hover {
             opacity: 0.94;
-        }
-
-        .saved-subtabs {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            border-bottom: 1px solid var(--border-color);
-            padding: 0 4px;
-            margin-bottom: 14px;
-            overflow-x: auto;
-        }
-        .saved-subtab-btn {
-            background: none;
-            border: none;
-            border-bottom: 2px solid transparent;
-            padding: 10px 2px;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .saved-subtab-btn.active {
-            color: var(--primary);
-            border-bottom-color: var(--primary);
         }
 
         .saved-list-card {
@@ -869,6 +799,15 @@
         .sheikh-picker-wrap {
             flex: 1;
             min-width: 0;
+        }
+
+        .reader-search-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
         }
 
         .ayah-notice-banner {
@@ -1364,36 +1303,14 @@
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
 
-    <!-- شاشة التقديم عند انتهاء الصيانة / التحديث الجديد -->
     <div id="updateIntroOverlay" class="update-intro-overlay" role="dialog" aria-modal="true">
         <div class="update-intro-card">
-            <div class="intro-dots">
-                <span class="intro-dot active" id="introDot0"></span>
-                <span class="intro-dot" id="introDot1"></span>
-                <span class="intro-dot" id="introDot2"></span>
-            </div>
-
             <div class="intro-step active" id="introStep0">
                 <div class="intro-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-                <div class="intro-sub-caption">نستفتح على بركة الله</div>
             </div>
-
             <div class="intro-step" id="introStep1">
-                <div class="intro-badge">تقديم التحديث الجديد</div>
-                <div class="intro-heading" id="introFeatureHeading">تجربة أسرع وأكثر سلاسة</div>
-                <div class="intro-desc">تم تجهيز تحسينات جديدة للقراءة والاستماع وإدارة المظهر لتجربة مريحة وهادئة في نور القرآن.</div>
-                <div class="intro-actions-row">
-                    <button type="button" class="pill-btn" onclick="goToIntroStep(2)">التالي</button>
-                </div>
-            </div>
-
-            <div class="intro-step" id="introStep2">
-                <div class="intro-welcome-banner">
-                    <div class="intro-welcome-title" id="introWelcomeText">مرحباً بك في التحديث الجديد لتطبيق نور القرآن</div>
-                </div>
-                <div class="intro-actions-row">
-                    <button type="button" class="pill-btn" onclick="closeUpdateIntro()">ابدأ التصفح</button>
-                </div>
+                <div class="intro-app-heading">نور القرآن</div>
+                <div class="intro-version-badge" id="introVersionText">التحديث الجديد</div>
             </div>
         </div>
     </div>
@@ -1488,6 +1405,17 @@
                 </div>
             </div>
 
+            <div class="reader-search-card">
+                <input
+                    id="ayahSearchInput"
+                    type="search"
+                    placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
+                    oninput="searchAyahs(this.value)"
+                    style="width:100%;padding:12px 14px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);color:var(--text-main);outline:none;"
+                >
+                <div id="searchResultCount" style="font-size:.82rem;color:var(--text-muted);margin-top:8px;"></div>
+            </div>
+
             <div id="ayahAudioNotice" class="ayah-notice-banner"></div>
 
             <div style="text-align:center; font-family:'Amiri', serif; font-size:1.6rem; color:var(--primary); margin-bottom:20px; display:none;" id="bismillahHeader">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -1508,27 +1436,7 @@
                 <button type="button" class="saved-banner-btn" onclick="resumeReading()">متابعة</button>
             </div>
 
-            <div class="saved-subtabs" role="tablist">
-                <button type="button" class="saved-subtab-btn active" id="subtabSaved" onclick="switchSavedSubtab('saved')">المحفوظات</button>
-                <button type="button" class="saved-subtab-btn" id="subtabSearch" onclick="switchSavedSubtab('search')">بحث</button>
-            </div>
-
-            <div id="savedPanelSaved">
-                <div class="saved-list-card" id="savedAyahsList"></div>
-            </div>
-
-            <div id="savedPanelSearch" style="display:none;">
-                <div class="saved-list-card" style="padding:14px;">
-                    <input
-                        id="ayahSearchInput"
-                        type="search"
-                        placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
-                        oninput="searchAyahs(this.value)"
-                        style="width:100%;padding:12px 14px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-color);color:var(--text-main);outline:none;"
-                    >
-                    <div id="searchResultCount" style="font-size:.82rem;color:var(--text-muted);margin-top:8px;"></div>
-                </div>
-            </div>
+            <div class="saved-list-card" id="savedAyahsList"></div>
         </div>
 
         <div id="pageListen" class="page-section">
@@ -1545,7 +1453,7 @@
 
                 <div class="player-controls-row">
                     <button type="button" class="control-btn" onclick="skipAudio(-10)" title="إرجاع 10 ثوانٍ">
-                        <svg viewBox="0 0 24 24"><path d="M11.5 8c2.65 0 5.05.99 6.9 2.6L22 7v9h-9l3.62-3.62c-1.39-1.16-3.16-1.88-5.12-1.88-4.41 0-8 3.59-8 8s3.59 8 8 8c3.13 0 5.84-1.81 7.15-4.43l1.82.84C20.12 22.84 16.09 25 11.5 25c-7.18 0-13-5.82-13-13s5.82-13 13-13zm1 5v5l-4.5-2.5 4.5-2.5z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M12.5 3C7.81 3 4 6.81 4 11.5H1l3.89 3.89.07.14L9 11.5H6c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5c-1.93 0-3.68-.84-4.88-2.17l-1.42 1.42C7.73 19.95 9.99 21 12.5 21 17.75 21 22 16.75 22 11.5S17.75 3 12.5 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H11.5z"/></svg>
                     </button>
                     
                     <button type="button" class="control-btn main" id="playBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">
@@ -1553,7 +1461,7 @@
                     </button>
                     
                     <button type="button" class="control-btn" onclick="skipAudio(10)" title="تقديم 10 ثوانٍ">
-                        <svg viewBox="0 0 24 24"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88-4.41 0-8 3.59-8 8s3.59 8 8 8c3.13 0 5.84-1.81 7.15-4.43l1.82.84C3.88 22.84 7.91 25 12.5 25c7.18 0 13-5.82 13-13s-5.82-13-13-13zm-1 5v5l4.5-2.5-4.5-2.5z"/></svg>
+                        <svg viewBox="0 0 24 24"><path d="M11.5 3c4.69 0 8.5 3.81 8.5 8.5H23l-3.89 3.89-.07.14L15 11.5h3c0-3.59-2.91-6.5-6.5-6.5S5 7.91 5 11.5 7.91 18 11.5 18c1.93 0 3.68-.84 4.88-2.17l1.42 1.42C16.27 19.95 14.01 21 11.5 21 6.25 21 2 16.75 2 11.5S6.25 3 11.5 3zm1 5v5l-3.5 2.08.72 1.21L13 13.75V8h-.5z"/></svg>
                     </button>
                 </div>
             </div>
@@ -1700,8 +1608,8 @@
             <input type="text" id="globalMaintenanceMessage" class="qt-plain-input" placeholder="رسالة تظهر أثناء الصيانة">
         </div>
         <div class="qt-row">
-            <span>الوقت المتوقع للعودة</span>
-            <input type="text" id="globalMaintenanceEta" class="qt-plain-input" placeholder="مثال: الساعة 5:00 مساءً">
+            <span>مدة المؤقت (ساعات / دقائق)</span>
+            <button type="button" id="globalDurationPickerBtn" class="qt-sheet-trigger" onclick="openMaintenanceDurationPicker()">بدون مؤقت</button>
         </div>
         <div class="qt-row">
             <span>اسم / رقم التحديث</span>
@@ -1879,24 +1787,9 @@
         ];
 
         const presetColors = [
-            "#784826",
-            "#6b2929",
-            "#5c162e",
-            "#4a5d23",
-            "#2f4f2f",
-            "#1b365d",
-            "#162447",
-            "#1f4e5f",
-            "#4a2545",
-            "#3b285c",
-            "#5a2a27",
-            "#4a3525",
-            "#2c3e50",
-            "#1e4d3b",
-            "#6e260e",
-            "#3d314a",
-            "#263238",
-            "#543824"
+            "#784826", "#6b2929", "#5c162e", "#4a5d23", "#2f4f2f", "#1b365d",
+            "#162447", "#1f4e5f", "#4a2545", "#3b285c", "#5a2a27", "#4a3525",
+            "#2c3e50", "#1e4d3b", "#6e260e", "#3d314a", "#263238", "#543824"
         ];
 
         const dhikrList = [
@@ -1922,7 +1815,9 @@
         let readerLoadRequest = 0;
         let noticeTimer = null;
         let toastTimer = null;
-        let introTimer = null;
+        let introStepTimer1 = null;
+        let introStepTimer2 = null;
+        let realtimeChannel = null;
 
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
@@ -1932,16 +1827,51 @@
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
 
+        const readLS = (k, fb) => {
+            try {
+                const raw = localStorage.getItem(k);
+                return raw === null ? fb : (JSON.parse(raw) ?? fb);
+            } catch {
+                return fb;
+            }
+        };
+
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let globalAppearanceMode = 'light';
         let globalPrimaryColorValue = '#784826';
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.';
+        let maintenanceDurationHours = 0;
+        let maintenanceDurationMinutes = 0;
+        let currentMaintenanceEndsAt = null;
+        let locallyExpiredEndsAt = null;
         let currentUpdateLabel = 'التحديث الجديد';
+        let lastSeenServerFingerprint = null;
         let verifiedAdminPin = '';
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
+
+        const escapeHtml = (str) => String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        const norm = (s) => String(s ?? '')
+            .normalize('NFD')
+            .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+            .replace(/[ٱأإآ]/g, 'ا')
+            .toLowerCase();
+
+        function stripLeadingBasmala(text) {
+            const words = String(text || '').trim().split(/\s+/);
+            const head = norm(words.slice(0, 4).join(' ')).replace(/\u0640/g, '');
+            return (words.length > 4 && head === 'بسم الله الرحمن الرحيم')
+                ? words.slice(4).join(' ')
+                : text;
+        }
 
         const SVG_ICONS = {
             play: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`,
@@ -1971,77 +1901,197 @@
             }, 3000);
         }
 
-        function goToIntroStep(stepIndex) {
-            clearTimeout(introTimer);
-            [0, 1, 2].forEach(i => {
-                const stepEl = document.getElementById(`introStep${i}`);
-                const dotEl = document.getElementById(`introDot${i}`);
-                if (stepEl) stepEl.classList.toggle('active', i === stepIndex);
-                if (dotEl) dotEl.classList.toggle('active', i === stepIndex);
-            });
+        function clearIntroTimers() {
+            clearTimeout(introStepTimer1);
+            clearTimeout(introStepTimer2);
+        }
 
-            if (stepIndex === 0) {
-                introTimer = setTimeout(() => goToIntroStep(1), 1900);
-            }
+        function closeUpdateIntro() {
+            clearIntroTimers();
+            const overlay = document.getElementById('updateIntroOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('show');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 350);
         }
 
         function openUpdateIntro() {
+            clearIntroTimers();
             const overlay = document.getElementById('updateIntroOverlay');
-            const headingEl = document.getElementById('introFeatureHeading');
-            const welcomeEl = document.getElementById('introWelcomeText');
+            const step0 = document.getElementById('introStep0');
+            const step1 = document.getElementById('introStep1');
+            const versionEl = document.getElementById('introVersionText');
+            if (!overlay || !step0 || !step1) return;
 
-            if (headingEl) headingEl.textContent = `جديد ${currentUpdateLabel}`;
-            if (welcomeEl) welcomeEl.textContent = `مرحباً بك في ${currentUpdateLabel} لتطبيق نور القرآن`;
+            if (versionEl) {
+                versionEl.textContent = currentUpdateLabel || 'التحديث الجديد';
+            }
 
-            goToIntroStep(0);
+            step0.classList.add('active');
+            step1.classList.remove('active');
+
             overlay.style.display = 'flex';
             requestAnimationFrame(() => {
                 overlay.classList.add('show');
             });
+
+            introStepTimer1 = setTimeout(() => {
+                step0.classList.remove('active');
+                step1.classList.add('active');
+            }, 1500);
+
+            introStepTimer2 = setTimeout(() => {
+                closeUpdateIntro();
+            }, 3300);
         }
 
-        function closeUpdateIntro() {
-            clearTimeout(introTimer);
-            const overlay = document.getElementById('updateIntroOverlay');
-            overlay.classList.remove('show');
-            localStorage.setItem('nour_seen_update_label', currentUpdateLabel);
+        function formatDurationSummary(hours, minutes) {
+            const h = Math.max(0, Number(hours) || 0);
+            const m = Math.max(0, Number(minutes) || 0);
+            if (h === 0 && m === 0) return 'بدون مؤقت';
+            const parts = [];
+            if (h > 0) parts.push(`${h} ${h === 1 ? 'ساعة' : h === 2 ? 'ساعتان' : 'ساعات'}`);
+            if (m > 0) parts.push(`${m} ${m === 1 ? 'دقيقة' : m === 2 ? 'دقيقتان' : 'دقائق'}`);
+            return parts.join(' و ');
+        }
+
+        function syncDurationButtonLabel() {
+            const btn = document.getElementById('globalDurationPickerBtn');
+            if (btn) btn.textContent = formatDurationSummary(maintenanceDurationHours, maintenanceDurationMinutes);
+        }
+
+        function openMaintenanceDurationPicker() {
+            const backdrop = document.getElementById('appPickerBackdrop');
+            const sheet = document.getElementById('appPickerSheet');
+            const titleEl = document.getElementById('appPickerTitle');
+            const listEl = document.getElementById('appPickerList');
+
+            let draftH = maintenanceDurationHours;
+            let draftM = maintenanceDurationMinutes;
+
+            const hourOptions = Array.from({ length: 25 }, (_, i) => i);
+            const minuteOptions = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+
+            titleEl.textContent = 'تحديد مدة المؤقت (ساعات ودقائق)';
+            listEl.innerHTML = `
+                <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-bottom:4px;">الساعات</div>
+                <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px;" id="hoursGrid">
+                    ${hourOptions.map(h => `
+                        <button type="button" class="picker-option-item ${draftH === h ? 'selected' : ''}" data-h="${h}" style="justify-content:center;padding:10px 6px;">${h} س</button>
+                    `).join('')}
+                </div>
+                <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-bottom:4px;">الدقائق</div>
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;" id="minutesGrid">
+                    ${minuteOptions.map(m => `
+                        <button type="button" class="picker-option-item ${draftM === m ? 'selected' : ''}" data-m="${m}" style="justify-content:center;padding:10px 6px;">${m} د</button>
+                    `).join('')}
+                </div>
+                <div class="color-preview-bar">
+                    <span style="font-size:0.85rem;font-weight:700;">المدة المختارة:</span>
+                    <strong id="draftDurationPreview" style="color:var(--primary);font-size:0.9rem;">${formatDurationSummary(draftH, draftM)}</strong>
+                </div>
+            `;
+
+            function refreshDraftUI() {
+                maintenanceDurationHours = draftH;
+                maintenanceDurationMinutes = draftM;
+                syncDurationButtonLabel();
+                const prev = document.getElementById('draftDurationPreview');
+                if (prev) prev.textContent = formatDurationSummary(draftH, draftM);
+                listEl.querySelectorAll('#hoursGrid .picker-option-item').forEach(b => {
+                    b.classList.toggle('selected', Number(b.getAttribute('data-h')) === draftH);
+                });
+                listEl.querySelectorAll('#minutesGrid .picker-option-item').forEach(b => {
+                    b.classList.toggle('selected', Number(b.getAttribute('data-m')) === draftM);
+                });
+            }
+
+            listEl.querySelectorAll('#hoursGrid .picker-option-item').forEach(btn => {
+                btn.onclick = () => {
+                    draftH = Number(btn.getAttribute('data-h'));
+                    refreshDraftUI();
+                };
+            });
+
+            listEl.querySelectorAll('#minutesGrid .picker-option-item').forEach(btn => {
+                btn.onclick = () => {
+                    draftM = Number(btn.getAttribute('data-m'));
+                    refreshDraftUI();
+                };
+            });
+
+            backdrop.style.display = 'block';
             setTimeout(() => {
-                overlay.style.display = 'none';
-            }, 450);
+                backdrop.classList.add('show');
+                sheet.classList.add('show');
+            }, 10);
         }
 
-        function applyMaintenanceState(active, message, eta, updateLabel) {
-            const previousActive = isMaintenanceActive;
-            isMaintenanceActive = Boolean(active);
+        function formatRemainingCountdown(endIso) {
+            if (!endIso) return null;
+            const diffMs = new Date(endIso).getTime() - Date.now();
+            if (isNaN(diffMs) || diffMs <= 0) return '00:00:00';
+            const totalSec = Math.floor(diffMs / 1000);
+            const hrs = Math.floor(totalSec / 3600);
+            const mins = Math.floor((totalSec % 3600) / 60);
+            const secs = totalSec % 60;
+            return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateMaintenanceCountdownUI() {
+            const etaBox = document.getElementById('maintenanceEtaBox');
+            const etaText = document.getElementById('maintenanceEtaText');
+            if (!etaBox || !etaText) return;
+
+            if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
+                etaText.textContent = '';
+                etaBox.classList.remove('show');
+                return;
+            }
+
+            const diffMs = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
+            if (diffMs > 0) {
+                etaText.textContent = `الوقت المتبقي للعودة: ${formatRemainingCountdown(currentMaintenanceEndsAt)}`;
+                etaBox.classList.add('show');
+            } else {
+                locallyExpiredEndsAt = currentMaintenanceEndsAt;
+                etaText.textContent = '';
+                etaBox.classList.remove('show');
+                applyMaintenanceState(false, maintenanceMessageText, null, currentUpdateLabel, true);
+            }
+        }
+
+        function applyMaintenanceState(active, message, endsAt, updateLabel, triggerLaunchIntro = false) {
+            const wasActive = isMaintenanceActive;
+            let effectiveActive = Boolean(active);
+
+            if (endsAt && locallyExpiredEndsAt && new Date(endsAt).getTime() === new Date(locallyExpiredEndsAt).getTime()) {
+                effectiveActive = false;
+                endsAt = null;
+            } else if (endsAt && new Date(endsAt).getTime() <= Date.now()) {
+                locallyExpiredEndsAt = endsAt;
+                effectiveActive = false;
+                endsAt = null;
+            }
+
+            isMaintenanceActive = effectiveActive;
 
             if (message && String(message).trim()) {
                 maintenanceMessageText = String(message).trim();
             }
-            const cleanEta = eta ? String(eta).trim() : '';
+            currentMaintenanceEndsAt = endsAt || null;
             if (updateLabel && String(updateLabel).trim()) {
                 currentUpdateLabel = String(updateLabel).trim();
             }
 
             const banner = document.getElementById('maintenanceBanner');
             const bannerText = document.getElementById('maintenanceBannerText');
-            const etaBox = document.getElementById('maintenanceEtaBox');
-            const etaText = document.getElementById('maintenanceEtaText');
             const toggleInput = document.getElementById('globalMaintenanceToggle');
             const msgInput = document.getElementById('globalMaintenanceMessage');
-            const etaInput = document.getElementById('globalMaintenanceEta');
             const updInput = document.getElementById('globalUpdateLabel');
 
             if (bannerText) bannerText.textContent = maintenanceMessageText;
-            if (etaBox && etaText) {
-                if (cleanEta) {
-                    etaText.textContent = `الوقت المتوقع للعودة: ${cleanEta}`;
-                    etaBox.classList.add('show');
-                } else {
-                    etaText.textContent = '';
-                    etaBox.classList.remove('show');
-                }
-            }
-
             if (banner) banner.classList.toggle('active', isMaintenanceActive);
             document.body.classList.toggle('maintenance-locked', isMaintenanceActive);
 
@@ -2049,15 +2099,13 @@
             if (msgInput && document.activeElement !== msgInput) {
                 msgInput.value = message || '';
             }
-            if (etaInput && document.activeElement !== etaInput) {
-                etaInput.value = cleanEta;
-            }
             if (updInput && document.activeElement !== updInput) {
                 updInput.value = currentUpdateLabel;
             }
 
-            if (isMaintenanceActive) {
-                localStorage.setItem('nour_was_in_maintenance', '1');
+            updateMaintenanceCountdownUI();
+
+            if (isMaintenanceActive && !verifiedAdminPin) {
                 audioPlayer.pause();
                 stopAyahPlayback();
                 setMainPlayButtonIcon(false);
@@ -2066,15 +2114,11 @@
                 document.querySelectorAll('.bottom-nav .nav-item').forEach((n, i) => {
                     n.classList.toggle('active', i === 0);
                 });
-            } else {
-                const wasInMaintenance = previousActive || localStorage.getItem('nour_was_in_maintenance') === '1';
-                const seenThisUpdate = localStorage.getItem('nour_seen_update_label') === currentUpdateLabel;
-                if (wasInMaintenance && !seenThisUpdate) {
-                    localStorage.removeItem('nour_was_in_maintenance');
-                    openUpdateIntro();
-                } else if (wasInMaintenance) {
-                    localStorage.removeItem('nour_was_in_maintenance');
-                }
+                return;
+            }
+
+            if (!isMaintenanceActive && (triggerLaunchIntro || wasActive)) {
+                openUpdateIntro();
             }
         }
 
@@ -2086,7 +2130,7 @@
         function syncGlobalColorUI(color) {
             const cleanHex = /^#[0-9a-fA-F]{6}$/.test(color) ? color.toLowerCase() : '#784826';
             globalPrimaryColorValue = cleanHex;
-            document.documentElement.style.setProperty('--primary', cleanHex);
+            document.documentElement.style.setProperty('--primary-custom', cleanHex);
 
             const metaTheme = document.getElementById('metaThemeColor');
             if (metaTheme) metaTheme.setAttribute('content', cleanHex);
@@ -2101,9 +2145,10 @@
             if (color) {
                 syncGlobalColorUI(color);
             }
-            if (mode === 'dark' || mode === 'light') {
+            if ((mode === 'dark' || mode === 'light') && !localStorage.getItem('user_theme_manual')) {
                 globalAppearanceMode = mode;
                 document.body.setAttribute('data-theme', mode);
+                localStorage.setItem('user_theme', mode);
                 syncGlobalModeButtonLabel(mode);
             }
         }
@@ -2201,20 +2246,76 @@
             });
         }
 
-        async function loadGlobalAppearance() {
+        function applySettingsPayload(data, isInitialLoad = false) {
+            if (!data) return;
+
+            const newFingerprint = [
+                data.primary_color || '',
+                data.theme_mode || '',
+                Boolean(data.maintenance_mode),
+                data.maintenance_message || '',
+                data.maintenance_ends_at || '',
+                data.update_label || ''
+            ].join('|');
+
+            if (!isInitialLoad && newFingerprint === lastSeenServerFingerprint) return;
+
+            if (!isInitialLoad && lastSeenServerFingerprint !== null && lastSeenServerFingerprint !== newFingerprint) {
+                const turnedOffMaintenance = isMaintenanceActive && !Boolean(data.maintenance_mode);
+                const versionChanged = (data.update_label || 'التحديث الجديد') !== currentUpdateLabel && !Boolean(data.maintenance_mode);
+                if (turnedOffMaintenance || versionChanged) {
+                    applyGlobalAppearance(data.primary_color, data.theme_mode);
+                    applyMaintenanceState(false, data.maintenance_message, data.maintenance_ends_at, data.update_label, true);
+                    lastSeenServerFingerprint = newFingerprint;
+                    return;
+                }
+            }
+
+            lastSeenServerFingerprint = newFingerprint;
+            applyGlobalAppearance(data.primary_color, data.theme_mode);
+            applyMaintenanceState(
+                data.maintenance_mode,
+                data.maintenance_message,
+                data.maintenance_ends_at,
+                data.update_label,
+                false
+            );
+        }
+
+        async function loadGlobalAppearance(isInitialLoad = false) {
             if (!supabaseClient) return;
             try {
                 const { data, error } = await supabaseClient
                     .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_eta, update_label')
+                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label')
                     .eq('id', 1)
                     .single();
 
                 if (!error && data) {
-                    applyGlobalAppearance(data.primary_color, data.theme_mode);
-                    applyMaintenanceState(data.maintenance_mode, data.maintenance_message, data.maintenance_eta, data.update_label);
+                    applySettingsPayload(data, isInitialLoad);
                 }
             } catch (e) {}
+        }
+
+        function subscribeRealtimeSettings() {
+            if (!supabaseClient || realtimeChannel) return;
+            realtimeChannel = supabaseClient
+                .channel('app_settings_realtime_channel')
+                .on(
+                    'postgres_changes',
+                    {
+                        event: '*',
+                        schema: 'public',
+                        table: SETTINGS_TABLE,
+                        filter: 'id=eq.1'
+                    },
+                    (payload) => {
+                        if (payload && payload.new) {
+                            applySettingsPayload(payload.new, false);
+                        }
+                    }
+                )
+                .subscribe();
         }
 
         async function saveGlobalAppearance() {
@@ -2222,7 +2323,6 @@
             const mode = globalAppearanceMode;
             const maintenanceMode = Boolean(document.getElementById('globalMaintenanceToggle')?.checked);
             const maintenanceMessage = (document.getElementById('globalMaintenanceMessage')?.value || '').trim();
-            const maintenanceEta = (document.getElementById('globalMaintenanceEta')?.value || '').trim();
             const updateLabel = (document.getElementById('globalUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
             const pin = document.getElementById('globalAdminPin').value.trim();
 
@@ -2235,6 +2335,8 @@
                 return;
             }
 
+            const totalMinutes = (Number(maintenanceDurationHours) || 0) * 60 + (Number(maintenanceDurationMinutes) || 0);
+
             try {
                 const { data: success, error } = await supabaseClient.rpc('update_app_settings', {
                     p_pin: pin,
@@ -2242,23 +2344,24 @@
                     p_mode: mode,
                     p_maintenance_mode: maintenanceMode,
                     p_maintenance_message: maintenanceMessage,
-                    p_maintenance_eta: maintenanceEta,
-                    p_update_label: updateLabel
+                    p_update_label: updateLabel,
+                    p_maintenance_minutes: maintenanceMode ? totalMinutes : 0
                 });
 
                 if (error) throw error;
 
                 if (success) {
+                    locallyExpiredEndsAt = null;
                     if (!maintenanceMode) {
-                        localStorage.removeItem('nour_seen_update_label');
+                        maintenanceDurationHours = 0;
+                        maintenanceDurationMinutes = 0;
+                        syncDurationButtonLabel();
                     }
-                    applyGlobalAppearance(color, mode);
-                    applyMaintenanceState(maintenanceMode, maintenanceMessage, maintenanceEta, updateLabel);
-                    localStorage.setItem('user_theme', mode);
                     document.getElementById('globalAdminPin').value = '';
+                    await loadGlobalAppearance(true);
                     showAppNotice('تم حفظ الإعدادات وتطبيقها للجميع بنجاح');
                 } else {
-                    showAppNotice('الرمز السري غير صحيح');
+                    showAppNotice('الرمز السري غير صحيح أو تم قفل المحاولات مؤقتاً');
                 }
             } catch (err) {
                 showAppNotice('حدث خطأ أثناء الحفظ: ' + formatErrorText(err));
@@ -2267,6 +2370,7 @@
 
         function syncAdminUIState() {
             const isAdmin = Boolean(verifiedAdminPin);
+            document.body.classList.toggle('admin-active', isAdmin);
             const bar = document.getElementById('adminCommentsBar');
             const toggleBtn = document.getElementById('adminCommentsToggleBtn');
             if (bar) bar.classList.toggle('show', isAdmin);
@@ -2310,7 +2414,7 @@
                     await loadPublicComments();
                     showAppNotice('تم تفعيل وضع إدارة التعليقات');
                 } else {
-                    showAppNotice('الرمز السري غير صحيح');
+                    showAppNotice('الرمز السري غير صحيح أو تم قفل المحاولات مؤقتاً');
                 }
             } catch (err) {
                 showAppNotice('تعذر التحقق: ' + formatErrorText(err));
@@ -2354,15 +2458,19 @@
             }
         }
 
+        syncDurationButtonLabel();
         refreshPickerTriggersUI();
         refreshListenSubtitle();
         renderRatingUI();
         syncAdminUIState();
         loadPublicComments();
-        loadGlobalAppearance();
+        loadGlobalAppearance(true);
+        subscribeRealtimeSettings();
         updateClock();
         setInterval(updateClock, 1000);
         setInterval(rotateDhikr, 4000);
+        setInterval(updateMaintenanceCountdownUI, 1000);
+        setInterval(() => loadGlobalAppearance(false), 30000);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
@@ -2433,7 +2541,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `picker-option-item${isSelected ? ' selected' : ''}`;
-                btn.innerHTML = `<span>${item.label}</span><span class="radio-circle"></span>`;
+                btn.innerHTML = `<span>${escapeHtml(item.label)}</span><span class="radio-circle"></span>`;
                 btn.onclick = () => {
                     onSelectCallback(item.value);
                     closeAppPicker();
@@ -2597,8 +2705,13 @@
 
         function formatErrorText(err) {
             if (!err) return 'Unknown error';
-            if (typeof err === 'string') return err;
-            return err.message || err.details || err.hint || JSON.stringify(err);
+            const rawMsg = typeof err === 'string'
+                ? err
+                : (err.message || err.details || err.hint || JSON.stringify(err));
+            if (String(rawMsg).includes('30 seconds before posting another comment')) {
+                return 'يرجى الانتظار 30 ثانية قبل إرسال تعليق جديد.';
+            }
+            return rawMsg;
         }
 
         async function addComment() {
@@ -2669,16 +2782,13 @@
 
                 listEl.innerHTML = allComments.map(c => {
                     const hasRating = c.rating !== null && c.rating !== undefined && Number(c.rating) > 0;
-                    const ratingVal = hasRating ? Number(c.rating) : 0;
+                    const ratingVal = hasRating ? Math.min(6, Math.max(1, Number(c.rating))) : 0;
                     const starsIcons = hasRating
-                        ? Array.from({ length: 6 }, (_, i) => i < ratingVal ? SVG_ICONS.starFilled : SVG_ICONS.starOutline).join('') + `<span>(${ratingVal}/6)</span>`
+                        ? Array.from({ length: 6 }, (_, i) => i < ratingVal ? SVG_ICONS.starFilled : SVG_ICONS.starOutline).join('') + `<span>(${escapeHtml(ratingVal)}/6)</span>`
                         : '<span>بدون تقييم</span>';
-                    const safeText = String(c.comment_text || '')
-                        .replace(/&/g, '&amp;')
-                        .replace(/</g, '&lt;')
-                        .replace(/>/g, '&gt;')
-                        .replace(/"/g, '&quot;');
-                    const safeId = JSON.stringify(c.id).replace(/"/g, '&quot;');
+                    const safeText = escapeHtml(c.comment_text);
+                    const safeDateLabel = escapeHtml(c.created_label);
+                    const safeId = escapeHtml(JSON.stringify(c.id));
                     const deleteBtnHtml = (isAdmin && c.id !== undefined && c.id !== null)
                         ? `<button type="button" class="comment-delete-btn" onclick="deleteCommentByAdmin(${safeId})">حذف</button>`
                         : '';
@@ -2688,7 +2798,7 @@
                             <div class="comment-top">
                                 <span class="comment-stars">${starsIcons}</span>
                                 <div class="comment-meta">
-                                    <span>${c.created_label || ''}</span>
+                                    <span>${safeDateLabel}</span>
                                     ${deleteBtnHtml}
                                 </div>
                             </div>
@@ -2697,11 +2807,7 @@
                     `;
                 }).join('');
             } catch (err) {
-                const safeErr = formatErrorText(err)
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;');
-                listEl.innerHTML = `<div class="empty-comments">${safeErr}</div>`;
+                listEl.innerHTML = `<div class="empty-comments">${escapeHtml(formatErrorText(err))}</div>`;
             }
         }
 
@@ -2877,13 +2983,13 @@
             document.getElementById('readerSurahInfo').textContent = `${surah.verses} آيات • ${surah.type === 'مكية' ? 'مكة المكرمة' : 'المدينة المنورة'}`;
             
             const bismillahEl = document.getElementById('bismillahHeader');
-            bismillahEl.style.display = (surahId == 9 || surahId == 1) ? 'none' : 'block';
+            bismillahEl.style.display = (currentReaderSurahId === 9 || currentReaderSurahId === 1) ? 'none' : 'block';
             
             const container = document.getElementById('ayahsContainer');
             container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحميل الآيات...</div>';
 
             try {
-                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surahId}/editions/quran-simple,en.sahih`);
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${currentReaderSurahId}/editions/quran-simple,en.sahih`);
                 const j = await res.json();
 
                 if (requestId !== readerLoadRequest) return false;
@@ -2892,7 +2998,12 @@
                     throw new Error('تعذر تحميل بيانات السورة');
                 }
 
-                const ayahs = j.data[0].ayahs;
+                const ayahs = j.data[0].ayahs.map((ayah, idx) => {
+                    if (idx === 0 && currentReaderSurahId !== 1 && currentReaderSurahId !== 9) {
+                        return { ...ayah, text: stripLeadingBasmala(ayah.text) };
+                    }
+                    return ayah;
+                });
                 const enAyahs = j.data[1]?.ayahs || [];
                 currentReaderAyahs = ayahs;
                 
@@ -2900,7 +3011,7 @@
                     const saveHtml = getSaveButtonContent(isAyahSaved(currentReaderSurahId, ayah.numberInSurah));
                     const enText = enAyahs[idx] ? enAyahs[idx].text : '';
                     return `
-                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}" data-en="${encodeURIComponent(enText)}">
+                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}">
                             <div class="ayah-header-row">
                                 <span class="ayah-number-badge">الآية ${ayah.numberInSurah}</span>
                                 <div style="display:flex;gap:7px;align-items:center;">
@@ -2921,8 +3032,8 @@
                                     </button>
                                 </div>
                             </div>
-                            <div class="ayah-text arabic-text">${ayah.text}</div>
-                            <div class="ayah-translation trans-text">${enText}</div>
+                            <div class="ayah-text arabic-text">${escapeHtml(ayah.text)}</div>
+                            <div class="ayah-translation trans-text">${escapeHtml(enText)}</div>
                         </div>
                     `;
                 }).join('');
@@ -2982,6 +3093,7 @@
             const overlay = document.getElementById('quickToolsOverlay');
             if(show) {
                 updateSavedBadge();
+                syncDurationButtonLabel();
                 syncAdminUIState();
                 overlay.style.display = 'block';
                 setTimeout(() => panel.classList.add('show'), 10);
@@ -2992,6 +3104,7 @@
         }
 
         function toggleTheme() {
+            localStorage.setItem('user_theme_manual', '1');
             const current = document.body.getAttribute('data-theme');
             const next = (current === 'light') ? 'dark' : 'light';
             document.body.setAttribute('data-theme', next);
@@ -3015,16 +3128,15 @@
             document.getElementById('transSizeVal').textContent = val;
         }
 
-        /* =================================
-           SAVED AYAHS & LAST READING
-        ================================= */
-
-        const legacyFavorites = JSON.parse(localStorage.getItem('nour_favorites') || '[]');
-        const legacyBookmarks = JSON.parse(localStorage.getItem('nour_bookmarks') || '[]');
-        let savedAyahs = JSON.parse(localStorage.getItem('nour_saved_ayahs') || 'null');
+        const legacyFavorites = readLS('nour_favorites', []);
+        const legacyBookmarks = readLS('nour_bookmarks', []);
+        let savedAyahs = readLS('nour_saved_ayahs', null);
 
         if (!Array.isArray(savedAyahs)) {
-            const merged = [...legacyFavorites, ...legacyBookmarks];
+            const merged = [
+                ...(Array.isArray(legacyFavorites) ? legacyFavorites : []),
+                ...(Array.isArray(legacyBookmarks) ? legacyBookmarks : [])
+            ];
             savedAyahs = merged.filter((item, index, arr) =>
                 arr.findIndex(x => Number(x.surahId) === Number(item.surahId) && Number(x.ayahNum) === Number(item.ayahNum)) === index
             );
@@ -3037,7 +3149,7 @@
         }
 
         function refreshLastReadBanner() {
-            const saved = JSON.parse(localStorage.getItem('nour_last_reading') || 'null');
+            const saved = readLS('nour_last_reading', null);
             const titleEl = document.getElementById('lastReadSurahTitle');
             const subEl = document.getElementById('lastReadAyahSub');
             if (!titleEl || !subEl) return;
@@ -3055,7 +3167,7 @@
 
         function saveReadingPosition(ayahNum) {
             const position = {
-                surahId: currentReaderSurahId,
+                surahId: Number(currentReaderSurahId),
                 ayahNum: Number(ayahNum)
             };
             localStorage.setItem('nour_last_reading', JSON.stringify(position));
@@ -3085,7 +3197,7 @@
         }
 
         async function resumeReading() {
-            const saved = JSON.parse(localStorage.getItem('nour_last_reading') || 'null');
+            const saved = readLS('nour_last_reading', null);
             if (!saved) {
                 showAppNotice('لا يوجد موضع قراءة محفوظ حتى الآن');
                 return;
@@ -3093,20 +3205,14 @@
             await navigateToSurahAyah(saved.surahId, saved.ayahNum);
         }
 
-        function switchSavedSubtab(tab) {
-            document.getElementById('subtabSaved').classList.toggle('active', tab === 'saved');
-            document.getElementById('subtabSearch').classList.toggle('active', tab === 'search');
-
-            document.getElementById('savedPanelSaved').style.display = tab === 'saved' ? 'block' : 'none';
-            document.getElementById('savedPanelSearch').style.display = tab === 'search' ? 'block' : 'none';
-        }
-
         function toggleSaveAyah(ayahNum) {
-            const ayah = currentReaderAyahs.find(a => a.numberInSurah === Number(ayahNum));
+            const targetAyahNum = Number(ayahNum);
+            const targetSurahId = Number(currentReaderSurahId);
+            const ayah = currentReaderAyahs.find(a => Number(a.numberInSurah) === targetAyahNum);
             if (!ayah) return;
 
             const existingIndex = savedAyahs.findIndex(
-                f => f.surahId === currentReaderSurahId && f.ayahNum === Number(ayahNum)
+                f => Number(f.surahId) === targetSurahId && Number(f.ayahNum) === targetAyahNum
             );
 
             if (existingIndex !== -1) {
@@ -3114,15 +3220,15 @@
                 showAppNotice('تمت إزالة الآية من المحفوظات');
             } else {
                 savedAyahs.push({
-                    surahId: currentReaderSurahId,
-                    ayahNum: Number(ayahNum),
+                    surahId: targetSurahId,
+                    ayahNum: targetAyahNum,
                     text: ayah.text
                 });
                 showAppNotice('تم حفظ الآية بنجاح');
             }
 
             localStorage.setItem('nour_saved_ayahs', JSON.stringify(savedAyahs));
-            updateSaveButtonUI(ayahNum);
+            updateSaveButtonUI(targetAyahNum);
             updateSavedBadge();
             renderSavedPage();
         }
@@ -3205,15 +3311,13 @@
 
         function searchAyahs(query) {
             const boxes = document.querySelectorAll('.ayah-box');
-            const normalizedQuery = query.trim().toLowerCase();
+            const normalizedQuery = norm(query.trim());
 
             let count = 0;
 
             boxes.forEach(box => {
-                const arText = box.querySelector('.arabic-text')
-                    ?.textContent.toLowerCase() || '';
-                const enText = box.querySelector('.ayah-translation')
-                    ?.textContent.toLowerCase() || '';
+                const arText = norm(box.querySelector('.arabic-text')?.textContent || '');
+                const enText = norm(box.querySelector('.ayah-translation')?.textContent || '');
 
                 const matches = !normalizedQuery ||
                     arText.includes(normalizedQuery) ||
@@ -3237,8 +3341,8 @@
 
         window.addEventListener('scroll', () => {
             if (isMaintenanceActive) return;
-            if (!document.getElementById('pageReader')
-                ?.classList.contains('active-page')) return;
+            if (!document.getElementById('pageReader')?.classList.contains('active-page')) return;
+            if (window.scrollY <= 200) return;
 
             clearTimeout(readingSaveTimer);
 
@@ -3247,10 +3351,7 @@
                     .filter(el => el.style.display !== 'none' && el.getBoundingClientRect().bottom > 0);
 
                 if (ayahs.length) {
-                    const number = Number(
-                        ayahs[0].id.replace('ayah-', '')
-                    );
-
+                    const number = Number(ayahs[0].id.replace('ayah-', ''));
                     if (number) saveReadingPosition(number);
                 }
             }, 500);
@@ -3259,4 +3360,4 @@
         renderSavedPage();
     </script>
 </body>
-    </html>
+</html>
