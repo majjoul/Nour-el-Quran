@@ -283,7 +283,7 @@
         .top-tools-btn:hover { color: var(--primary); border-color: var(--primary); background: var(--primary-light); }
         .top-tools-btn svg { width: 20px; height: 20px; fill: currentColor; }
 
-        .container { max-width: 800px; margin: 20px auto; padding: 0 16px; }
+        .container { max-width: 800px; margin: 16px auto; padding: 0 14px; }
         .page-section { display: none; }
         .page-section.active-page { display: block; }
 
@@ -676,91 +676,98 @@
         .card-list {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 16px;
+            border-radius: 16px;
+            padding: 14px;
             box-shadow: var(--shadow);
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             overflow: hidden;
         }
 
-        /* كادر مواقيت الصلاة مكان الوقت السابق مع بقاء عبارة نور القرآن داخله */
+        /* بطاقة مواقيت الصلاة المدمجة والمريحة للعين مع بقاء عبارة نور القرآن داخلها */
         .prayer-hero-card {
             background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: 18px;
-            padding: 28px 18px 18px 18px;
-            margin-bottom: 20px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 14px;
             box-shadow: var(--shadow);
-            position: relative;
+        }
+        .prayer-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
         }
         .mini-app-title {
-            position: absolute;
-            top: 12px;
-            left: 16px;
             font-family: 'Amiri', serif;
-            font-size: 0.85rem;
+            font-size: 0.92rem;
             color: var(--primary);
             font-weight: 700;
-            opacity: 0.85;
         }
-        .prayer-meta-row {
+        .prayer-loc-inline {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            padding: 9px 0;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.92rem;
-            gap: 10px;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
         }
         .prayer-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            margin: 12px 0 10px 0;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 6px;
+            margin: 10px 0 8px 0;
         }
         .prayer-slot {
             background: var(--bg-color);
             border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 9px 6px;
+            border-radius: 10px;
+            padding: 6px 4px;
             text-align: center;
         }
         .prayer-slot-name {
-            font-size: 0.76rem;
+            font-size: 0.7rem;
             color: var(--text-muted);
             margin-bottom: 2px;
         }
         .prayer-slot-time {
-            font-size: 0.98rem;
+            font-size: 0.82rem;
             font-weight: 700;
             color: var(--primary);
             direction: ltr;
         }
         .prayer-disclaimer {
-            font-size: 0.74rem;
+            font-size: 0.68rem;
             color: var(--text-muted);
-            line-height: 1.6;
+            line-height: 1.45;
             text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            .prayer-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
         .dhikr-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 20px;
+            border-radius: 16px;
+            padding: 14px 16px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             box-shadow: var(--shadow);
         }
         .dhikr-text {
             font-family: 'Amiri', serif;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             color: var(--text-main);
-            min-height: 45px;
+            min-height: 36px;
             display: flex;
             align-items: center;
             justify-content: center;
-            line-height: 1.8;
+            line-height: 1.7;
             opacity: 1;
             transition: opacity 0.5s ease-in-out;
         }
@@ -768,10 +775,10 @@
         .verse-of-day-card {
             background: linear-gradient(135deg, var(--card-bg) 0%, var(--primary-light) 100%);
             border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 22px 20px;
+            border-radius: 16px;
+            padding: 16px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             box-shadow: var(--shadow);
             cursor: pointer;
         }
@@ -780,34 +787,34 @@
         }
         .vod-text {
             font-family: 'Amiri', serif;
-            font-size: 1.35rem;
+            font-size: 1.22rem;
             color: var(--text-main);
-            line-height: 2.2;
-            margin-bottom: 8px;
+            line-height: 2;
+            margin-bottom: 6px;
         }
         .vod-source {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             font-weight: 700;
         }
         .vod-hint {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: var(--primary);
-            margin-top: 8px;
+            margin-top: 6px;
             opacity: 0.85;
         }
 
         .quick-nav-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 20px;
+            gap: 10px;
+            margin-bottom: 14px;
         }
         .quick-nav-btn {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 14px;
+            border-radius: 14px;
+            padding: 12px;
             text-align: center;
             color: var(--primary);
             font-weight: 700;
@@ -816,16 +823,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
-            font-size: 0.95rem;
+            gap: 8px;
+            font-size: 0.9rem;
         }
         .quick-nav-btn:hover {
             background: var(--primary-light);
             border-color: var(--primary);
         }
         .quick-nav-btn svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             fill: currentColor;
         }
 
@@ -1252,14 +1259,14 @@
         .qt-sheet-trigger {
             background: none;
             border: none;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            color: var(--primary);
+            font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
             padding: 0;
         }
         .qt-sheet-trigger:hover {
-            color: var(--primary);
+            opacity: 0.85;
         }
         .qt-color-trigger {
             display: inline-flex;
@@ -1398,14 +1405,12 @@
 
         <div id="pageHome" class="page-section active-page">
             <div class="prayer-hero-card" id="prayerTimesCard">
-                <div class="mini-app-title">نور القرآن</div>
-                <div class="prayer-meta-row">
-                    <span>الموقع</span>
-                    <button type="button" id="prayerLocationTriggerBtn" class="qt-sheet-trigger" onclick="requestUserPrayerLocation()">السماح بتحديد الموقع</button>
-                </div>
-                <div class="prayer-meta-row">
-                    <span>طريقة الحساب</span>
-                    <button type="button" id="prayerMethodTriggerBtn" class="qt-sheet-trigger" onclick="openPrayerMethodPicker()">اتحاد المنظمات الإسلامية بفرنسا</button>
+                <div class="prayer-card-top">
+                    <span class="mini-app-title">نور القرآن</span>
+                    <div class="prayer-loc-inline">
+                        <span>الموقع:</span>
+                        <button type="button" id="prayerLocationTriggerBtn" class="qt-sheet-trigger" onclick="requestUserPrayerLocation()">السماح بتحديد الموقع</button>
+                    </div>
                 </div>
                 <div class="prayer-grid" id="prayerTimesGrid">
                     <div class="prayer-slot"><div class="prayer-slot-name">الفجر</div><div class="prayer-slot-time" id="ptFajr">--:--</div></div>
@@ -1416,7 +1421,7 @@
                     <div class="prayer-slot"><div class="prayer-slot-name">العشاء</div><div class="prayer-slot-time" id="ptIsha">--:--</div></div>
                 </div>
                 <div class="prayer-disclaimer" id="prayerDisclaimerText">
-                    المصدر: AlAdhan API — للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.
+                    للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.
                 </div>
             </div>
 
@@ -1906,6 +1911,7 @@
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
         const COMMENTS_TABLE = "nour_quran_comments";
         const SETTINGS_TABLE = "app_settings";
+        const PRAYER_CACHE_TABLE = "prayer_times_cache";
         const supabaseClient = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
@@ -3471,7 +3477,6 @@
             }, 500);
         });
 
-        // آية اليوم المحفوظة عند الضغط عليها
         const dailyVersesPool = [
             { text: '" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "', source: 'سورة الرعد • الآية 28' },
             { text: '" فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا "', source: 'سورة الشرح • الآيتان 5–6' },
@@ -3503,21 +3508,15 @@
             showAppNotice('تم تغيير آية اليوم وحفظها');
         }
 
-        // أوقات الصلاة من AlAdhan API بصلاحية تحديد الموقع وقائمة التطبيق المنسدلة
-        const prayerMethodsList = [
-            { id: 12, label: 'اتحاد المنظمات الإسلامية بفرنسا (UOIF)' },
-            { id: 3, label: 'رابطة العالم الإسلامي' },
-            { id: 4, label: 'أم القرى - مكة المكرمة' },
-            { id: 5, label: 'الهيئة العامة المصرية للمساحة' },
-            { id: 2, label: 'الجمعية الإسلامية لأمريكا الشمالية (ISNA)' }
-        ];
-
+        // مواقيت الصلاة مع صلاحية تحديد الموقع وكاش Supabase اليومي لتخفيف الحمل
+        const DEFAULT_PRAYER_METHOD = 12;
         const PRAYER_PREF_KEY = 'nour_prayer_geo_pref';
+        const PRAYER_LOCAL_CACHE_KEY = 'nour_prayer_daily_cache';
+
         let prayerGeoPref = readLS(PRAYER_PREF_KEY, {
             lat: null,
             lon: null,
-            placeLabel: '',
-            method: 12
+            placeLabel: ''
         });
 
         function cleanPrayerTime(raw) {
@@ -3525,29 +3524,41 @@
             return String(raw).split(' ')[0].slice(0, 5);
         }
 
-        function syncPrayerMetaButtons() {
-            const locBtn = document.getElementById('prayerLocationTriggerBtn');
-            const methodBtn = document.getElementById('prayerMethodTriggerBtn');
-            if (locBtn) {
-                locBtn.textContent = prayerGeoPref.placeLabel
-                    ? `${prayerGeoPref.placeLabel} • تحديث`
-                    : 'السماح بتحديد الموقع';
-            }
-            if (methodBtn) {
-                const found = prayerMethodsList.find(m => m.id === Number(prayerGeoPref.method));
-                methodBtn.textContent = found ? found.label : `طريقة ${prayerGeoPref.method}`;
+        function getTodayDateKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getLocationCacheKey(lat, lon) {
+            return `${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}_m${DEFAULT_PRAYER_METHOD}`;
+        }
+
+        function renderPrayerTimings(timings, methodName) {
+            const map = {
+                ptFajr: cleanPrayerTime(timings?.Fajr),
+                ptSunrise: cleanPrayerTime(timings?.Sunrise),
+                ptDhuhr: cleanPrayerTime(timings?.Dhuhr),
+                ptAsr: cleanPrayerTime(timings?.Asr),
+                ptMaghrib: cleanPrayerTime(timings?.Maghrib),
+                ptIsha: cleanPrayerTime(timings?.Isha)
+            };
+            Object.entries(map).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            });
+            const discEl = document.getElementById('prayerDisclaimerText');
+            if (discEl) {
+                const srcLabel = methodName ? `${methodName} • ` : '';
+                discEl.textContent = `${srcLabel}للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.`;
             }
         }
 
-        function openPrayerMethodPicker() {
-            const items = prayerMethodsList.map(m => ({ label: m.label, value: m.id }));
-            showAppPicker('اختر طريقة حساب أوقات الصلاة', items, prayerGeoPref.method, (methodId) => {
-                prayerGeoPref = { ...prayerGeoPref, method: Number(methodId) };
-                localStorage.setItem(PRAYER_PREF_KEY, JSON.stringify(prayerGeoPref));
-                syncPrayerMetaButtons();
-                loadPrayerTimes();
-                showAppNotice('تم تحديث طريقة الحساب');
-            });
+        function syncPrayerLocationButton() {
+            const locBtn = document.getElementById('prayerLocationTriggerBtn');
+            if (!locBtn) return;
+            locBtn.textContent = prayerGeoPref.placeLabel
+                ? `${prayerGeoPref.placeLabel} • تحديث`
+                : 'السماح بتحديد الموقع';
         }
 
         async function resolvePlaceName(lat, lon) {
@@ -3562,6 +3573,36 @@
             }
         }
 
+        async function readSupabasePrayerCache(locKey, dateKey) {
+            if (!supabaseClient) return null;
+            try {
+                const { data, error } = await supabaseClient
+                    .from(PRAYER_CACHE_TABLE)
+                    .select('timings, method_name')
+                    .eq('location_key', locKey)
+                    .eq('prayer_date', dateKey)
+                    .maybeSingle();
+                if (!error && data?.timings) {
+                    return { timings: data.timings, methodName: data.method_name || '' };
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        async function writeSupabasePrayerCache(locKey, dateKey, timings, methodName) {
+            if (!supabaseClient) return;
+            try {
+                await supabaseClient
+                    .from(PRAYER_CACHE_TABLE)
+                    .upsert([{
+                        location_key: locKey,
+                        prayer_date: dateKey,
+                        timings,
+                        method_name: methodName || ''
+                    }], { onConflict: 'location_key,prayer_date' });
+            } catch (_) {}
+        }
+
         function requestUserPrayerLocation() {
             if (!navigator.geolocation) {
                 showAppNotice('المتصفح لا يدعم تحديد الموقع');
@@ -3573,15 +3614,10 @@
                     const lat = Number(pos.coords.latitude.toFixed(4));
                     const lon = Number(pos.coords.longitude.toFixed(4));
                     const placeLabel = await resolvePlaceName(lat, lon);
-                    prayerGeoPref = {
-                        ...prayerGeoPref,
-                        lat,
-                        lon,
-                        placeLabel
-                    };
+                    prayerGeoPref = { lat, lon, placeLabel };
                     localStorage.setItem(PRAYER_PREF_KEY, JSON.stringify(prayerGeoPref));
-                    syncPrayerMetaButtons();
-                    loadPrayerTimes();
+                    syncPrayerLocationButton();
+                    loadPrayerTimes(true);
                     showAppNotice(`تم تحديد الموقع: ${placeLabel}`);
                 },
                 () => {
@@ -3591,49 +3627,65 @@
             );
         }
 
-        async function loadPrayerTimes() {
-            syncPrayerMetaButtons();
+        async function loadPrayerTimes(forceRefresh = false) {
+            syncPrayerLocationButton();
             const discEl = document.getElementById('prayerDisclaimerText');
             if (prayerGeoPref.lat === null || prayerGeoPref.lon === null) {
                 if (discEl) {
-                    discEl.textContent = 'اضغط على "السماح بتحديد الموقع" لجلب أوقات الصلاة لموقعك عبر AlAdhan API، مع مطابقتها دائماً مع الأذان المحلي.';
+                    discEl.textContent = 'اضغط على "السماح بتحديد الموقع" لجلب أوقات الصلاة لموقعك، مع مطابقتها دائماً مع الأذان المحلي.';
                 }
                 return;
             }
 
+            const dateKey = getTodayDateKey();
+            const locKey = getLocationCacheKey(prayerGeoPref.lat, prayerGeoPref.lon);
+
+            if (!forceRefresh) {
+                const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
+                if (localCache && localCache.locKey === locKey && localCache.dateKey === dateKey && localCache.timings) {
+                    renderPrayerTimings(localCache.timings, localCache.methodName);
+                    return;
+                }
+
+                const sbCache = await readSupabasePrayerCache(locKey, dateKey);
+                if (sbCache?.timings) {
+                    localStorage.setItem(PRAYER_LOCAL_CACHE_KEY, JSON.stringify({
+                        locKey,
+                        dateKey,
+                        timings: sbCache.timings,
+                        methodName: sbCache.methodName
+                    }));
+                    renderPrayerTimings(sbCache.timings, sbCache.methodName);
+                    return;
+                }
+            }
+
             try {
-                const url = `https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(prayerGeoPref.lat)}&longitude=${encodeURIComponent(prayerGeoPref.lon)}&method=${Number(prayerGeoPref.method) || 12}`;
-                const res = await fetch(url, { cache: 'no-store' });
+                const url = `https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(prayerGeoPref.lat)}&longitude=${encodeURIComponent(prayerGeoPref.lon)}&method=${DEFAULT_PRAYER_METHOD}`;
+                const res = await fetch(url);
                 const json = await res.json();
                 if (!res.ok || json.code !== 200 || !json.data?.timings) {
                     throw new Error('Bad response');
                 }
-                const t = json.data.timings;
-                const map = {
-                    ptFajr: cleanPrayerTime(t.Fajr),
-                    ptSunrise: cleanPrayerTime(t.Sunrise),
-                    ptDhuhr: cleanPrayerTime(t.Dhuhr),
-                    ptAsr: cleanPrayerTime(t.Asr),
-                    ptMaghrib: cleanPrayerTime(t.Maghrib),
-                    ptIsha: cleanPrayerTime(t.Isha)
-                };
-                Object.entries(map).forEach(([id, val]) => {
-                    const el = document.getElementById(id);
-                    if (el) el.textContent = val;
-                });
-                const methodName = json.data?.meta?.method?.name || 'AlAdhan API';
-                if (discEl) {
-                    discEl.textContent = `المصدر: ${methodName} — للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.`;
-                }
+                const timings = json.data.timings;
+                const methodName = json.data?.meta?.method?.name || '';
+                localStorage.setItem(PRAYER_LOCAL_CACHE_KEY, JSON.stringify({
+                    locKey,
+                    dateKey,
+                    timings,
+                    methodName
+                }));
+                renderPrayerTimings(timings, methodName);
+                await writeSupabasePrayerCache(locKey, dateKey, timings, methodName);
             } catch (_) {
                 if (discEl) {
-                    discEl.textContent = 'تعذر جلب أوقات الصلاة حالياً من AlAdhan API؛ يُرجى الاعتماد على الأذان المحلي أو التقويم الرسمي.';
+                    discEl.textContent = 'تعذر جلب أوقات الصلاة حالياً؛ يُرجى الاعتماد على الأذان المحلي أو التقويم الرسمي.';
                 }
             }
         }
 
         renderVerseOfDay();
-        loadPrayerTimes();
+        loadPrayerTimes(false);
         renderSavedPage();
     </script>
 </body>
