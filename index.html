@@ -18,7 +18,7 @@
     <link rel="canonical" href="https://majjoul.github.io/Nour-el-Quran/">
     <meta property="og:site_name" content="نور القرآن - Nour el Quran">
     <meta property="og:title" content="نور القرآن | قراءة واستماع القرآن الكريم - Nour el Quran">
-    <meta property="og:description" content="تطبيق نور القرآن (Nour el Quran) لقراءة القرآن الكريم مع الترجمة والاستماع لتلاوات نخبة من القراء مجاناً بتصميم دافئ ومريح للعين.">
+    <meta property="og:description" content="تطبيق نور القرآن (Nour el-Quran) لقراءة القرآن الكريم مع الترجمة والاستماع لتلاوات نخبة من القراء مجاناً بتصميم دافئ ومريح للعين.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://majjoul.github.io/Nour-el-Quran/">
     <meta property="og:image" content="https://majjoul.github.io/Nour-el-Quran/icon-512.png">
@@ -1355,7 +1355,7 @@
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.68rem; gap: 3px; flex: 1;
+            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.65rem; gap: 3px; flex: 1;
         }
         .nav-item.active { color: var(--primary); font-weight: 700; }
         .nav-item svg { width: 19px; height: 19px; fill: currentColor; }
@@ -1403,9 +1403,40 @@
         </div>
 
         <div id="pageHome" class="page-section active-page">
+            <div class="dhikr-card">
+                <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
+            </div>
+
+            <div class="verse-of-day-card" id="verseOfDayCard" onclick="cycleVerseOfDay()" title="اضغط لتغيير الآية وحفظها">
+                <div class="vod-text" id="vodText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
+                <div class="vod-source" id="vodSource">سورة الرعد • الآية 28</div>
+                <div class="vod-hint">اضغط لتغيير الآية وحفظها تلقائياً</div>
+            </div>
+
+            <div class="quick-nav-grid">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
+                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    المصحف الشريف
+                </button>
+                <button type="button" class="quick-nav-btn" onclick="switchTab('prayer', document.querySelectorAll('.bottom-nav .nav-item')[2])">
+                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                    المواقيت والأذان
+                </button>
+                <button type="button" class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[3])">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                    الاستماع الصوتي
+                </button>
+                <button type="button" class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[4])">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    تقييم التطبيق
+                </button>
+            </div>
+        </div>
+
+        <div id="pagePrayer" class="page-section">
             <div class="prayer-hero-card" id="prayerTimesCard">
                 <div class="prayer-card-top">
-                    <span class="mini-app-title">نور القرآن</span>
+                    <span class="mini-app-title">مواقيت الصلاة</span>
                     <div class="prayer-loc-inline">
                         <span>الموقع:</span>
                         <button type="button" id="prayerLocationTriggerBtn" class="qt-sheet-trigger" onclick="requestUserPrayerLocation()">السماح بتحديد الموقع</button>
@@ -1429,7 +1460,7 @@
             <div class="card-list" id="adhanNotificationsCard" style="margin-top: 12px;">
                 <div class="section-heading-row">
                     <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-                    <span>إشعارات الصلاة وصوت الأذان</span>
+                    <span>إعدادات الأذان والإشعارات</span>
                 </div>
 
                 <div class="qt-row">
@@ -1452,35 +1483,6 @@
                     <span>اختبار صوت الأذان</span>
                     <button type="button" class="qt-plain-btn" onclick="testAdhanSound()">تجربة</button>
                 </div>
-            </div>
-
-            <div class="dhikr-card">
-                <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
-            </div>
-
-            <div class="verse-of-day-card" id="verseOfDayCard" onclick="cycleVerseOfDay()" title="اضغط لتغيير الآية وحفظها">
-                <div class="vod-text" id="vodText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
-                <div class="vod-source" id="vodSource">سورة الرعد • الآية 28</div>
-                <div class="vod-hint">اضغط لتغيير الآية وحفظها تلقائياً</div>
-            </div>
-
-            <div class="quick-nav-grid">
-                <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
-                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-                    المصحف الشريف
-                </button>
-                <button type="button" class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
-                    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                    الاستماع الصوتي
-                </button>
-                <button type="button" class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3])">
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    تقييم التطبيق
-                </button>
-                <button type="button" class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[4])">
-                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-                    إعدادات المظهر
-                </button>
             </div>
         </div>
 
@@ -1757,6 +1759,10 @@
         <button type="button" class="nav-item" onclick="switchTab('reader', event)">
             <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
             <span>المصحف</span>
+        </button>
+        <button type="button" class="nav-item" onclick="switchTab('prayer', event)">
+            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            <span>المواقيت</span>
         </button>
         <button type="button" class="nav-item" onclick="switchTab('listen', event)">
             <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
@@ -2536,7 +2542,7 @@
             if (verifiedAdminPin) {
                 toggleQuickTools(false);
                 if (!isMaintenanceActive) {
-                    switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3]);
+                    switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[4]);
                 } else {
                     document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
                     document.getElementById('pageRating').classList.add('active-page');
@@ -3206,6 +3212,11 @@
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
             
             if(tabId === 'home') document.getElementById('pageHome').classList.add('active-page');
+            if(tabId === 'prayer') {
+                document.getElementById('pagePrayer').classList.add('active-page');
+                syncAdhanUI();
+                loadPrayerTimes(false);
+            }
             if(tabId === 'reader') {
                 document.getElementById('pageReader').classList.add('active-page');
                 if(!document.getElementById('ayahsContainer').innerHTML.trim() || document.getElementById('ayahsContainer').innerHTML.includes('جاري تحميل')) {
@@ -3723,7 +3734,7 @@
         }
 
         // إشعارات مواقيت الصلاة وصوت الأذان + الربط مع Supabase
-        const ADHAN_AUDIO_URL = "ضع_هنا_رابط_صوت_الأذان_المباشر.mp3";
+        const ADHAN_AUDIO_URL = "https://islamdownload.net/wp-content/uploads-by-id/123801/Madina-Adzan-Fajr.mp3";
         const ADHAN_PREFS_KEY = "nour_adhan_prefs_v2";
         const VAPID_PUBLIC_KEY = "ضع_هنا_VAPID_PUBLIC_KEY";
         const PRAYER_SUBS_TABLE = "prayer_subscriptions";
