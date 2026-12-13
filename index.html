@@ -683,6 +683,30 @@
             overflow: hidden;
         }
 
+        .home-clock-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 18px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .home-clock-time {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+            direction: ltr;
+            line-height: 1.25;
+        }
+        .home-clock-date {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
         .prayer-hero-card {
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
@@ -1403,6 +1427,11 @@
         </div>
 
         <div id="pageHome" class="page-section active-page">
+            <div class="home-clock-card" id="homeClockCard">
+                <div class="home-clock-time" id="homeLiveClock">--:--:--</div>
+                <div class="home-clock-date" id="homeLiveDate"></div>
+            </div>
+
             <div class="dhikr-card">
                 <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
             </div>
@@ -1977,6 +2006,29 @@
         const PIN_LOCKOUT_MS = 60 * 1000;
         let failedPinAttempts = 0;
         let pinLockoutUntil = 0;
+
+        function updateHomeClock() {
+            const clockEl = document.getElementById('homeLiveClock');
+            const dateEl = document.getElementById('homeLiveDate');
+            if (!clockEl && !dateEl) return;
+
+            const now = new Date();
+            if (clockEl) {
+                clockEl.textContent = now.toLocaleTimeString('ar-EG', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+            }
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString('ar-EG', {
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+        }
 
         function checkPinLockout() {
             const now = Date.now();
@@ -2630,6 +2682,8 @@
         loadPublicComments();
         loadGlobalAppearance(true);
         subscribeRealtimeSettings();
+        updateHomeClock();
+        setInterval(updateHomeClock, 1000);
         rotateDhikr();
         setInterval(rotateDhikr, 4000);
         setInterval(updateMaintenanceCountdownUI, 1000);
@@ -3211,7 +3265,10 @@
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
             
-            if(tabId === 'home') document.getElementById('pageHome').classList.add('active-page');
+            if(tabId === 'home') {
+                document.getElementById('pageHome').classList.add('active-page');
+                updateHomeClock();
+            }
             if(tabId === 'prayer') {
                 document.getElementById('pagePrayer').classList.add('active-page');
                 syncAdhanUI();
@@ -3545,7 +3602,7 @@
             currentVodIndex = (currentVodIndex + 1) % dailyVersesPool.length;
             localStorage.setItem(SAVED_VOD_KEY, String(currentVodIndex));
             renderVerseOfDay();
-            showAppNotice('تم تغيير آية اليوم وحفظها');
+            showAppNotice('تم تغيير الآية وحفظها');
         }
 
         // مواقيت الصلاة مع صلاحية تحديد الموقع وكاش Supabase اليومي لتخفيف الحمل
@@ -3734,7 +3791,7 @@
         }
 
         // إشعارات مواقيت الصلاة وصوت الأذان + الربط مع Supabase
-        const ADHAN_AUDIO_URL = "https://islamdownload.net/wp-content/uploads-by-id/123801/Madina-Adzan-Fajr.mp3";
+        const ADHAN_AUDIO_URL = "https://audio.islamweb.net/audio/athan/athan1.mp3";
         const ADHAN_PREFS_KEY = "nour_adhan_prefs_v2";
         const VAPID_PUBLIC_KEY = "ضع_هنا_VAPID_PUBLIC_KEY";
         const PRAYER_SUBS_TABLE = "prayer_subscriptions";
