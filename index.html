@@ -683,7 +683,6 @@
             overflow: hidden;
         }
 
-        /* بطاقة مواقيت الصلاة المدمجة والمريحة للعين مع بقاء عبارة نور القرآن داخلها */
         .prayer-hero-card {
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
@@ -1422,6 +1421,36 @@
                 </div>
                 <div class="prayer-disclaimer" id="prayerDisclaimerText">
                     للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.
+                </div>
+            </div>
+
+            <audio id="adhanAudioPlayer" preload="auto"></audio>
+
+            <div class="card-list" id="adhanNotificationsCard" style="margin-top: 12px;">
+                <div class="section-heading-row">
+                    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                    <span>إشعارات الصلاة وصوت الأذان</span>
+                </div>
+
+                <div class="qt-row">
+                    <span>إشعارات مواقيت الصلاة</span>
+                    <label class="switch">
+                        <input type="checkbox" id="togglePrayerNotifications" onchange="handlePrayerNotificationToggle(this.checked)">
+                        <span class="slider-round"></span>
+                    </label>
+                </div>
+
+                <div class="qt-row">
+                    <span>تشغيل صوت الأذان</span>
+                    <label class="switch">
+                        <input type="checkbox" id="toggleAdhanSound" onchange="handleAdhanSoundToggle(this.checked)">
+                        <span class="slider-round"></span>
+                    </label>
+                </div>
+
+                <div class="qt-row" style="border-bottom: none;">
+                    <span>اختبار صوت الأذان</span>
+                    <button type="button" class="qt-plain-btn" onclick="testAdhanSound()">تجربة</button>
                 </div>
             </div>
 
@@ -3617,7 +3646,7 @@
                     prayerGeoPref = { lat, lon, placeLabel };
                     localStorage.setItem(PRAYER_PREF_KEY, JSON.stringify(prayerGeoPref));
                     syncPrayerLocationButton();
-                    loadPrayerTimes(true);
+                    await loadPrayerTimes(true);
                     showAppNotice(`تم تحديد الموقع: ${placeLabel}`);
                 },
                 () => {
@@ -3644,6 +3673,9 @@
                 const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
                 if (localCache && localCache.locKey === locKey && localCache.dateKey === dateKey && localCache.timings) {
                     renderPrayerTimings(localCache.timings, localCache.methodName);
+                    if (typeof refreshSubscriptionIfEnabled === "function") {
+                        refreshSubscriptionIfEnabled();
+                    }
                     return;
                 }
 
@@ -3656,6 +3688,9 @@
                         methodName: sbCache.methodName
                     }));
                     renderPrayerTimings(sbCache.timings, sbCache.methodName);
+                    if (typeof refreshSubscriptionIfEnabled === "function") {
+                        refreshSubscriptionIfEnabled();
+                    }
                     return;
                 }
             }
@@ -3677,12 +3712,267 @@
                 }));
                 renderPrayerTimings(timings, methodName);
                 await writeSupabasePrayerCache(locKey, dateKey, timings, methodName);
+                if (typeof refreshSubscriptionIfEnabled === "function") {
+                    await refreshSubscriptionIfEnabled();
+                }
             } catch (_) {
                 if (discEl) {
                     discEl.textContent = 'تعذر جلب أوقات الصلاة حالياً؛ يُرجى الاعتماد على الأذان المحلي أو التقويم الرسمي.';
                 }
             }
         }
+
+        // إشعارات مواقيت الصلاة وصوت الأذان + الربط مع Supabase
+        const ADHAN_AUDIO_URL = "ضع_هنا_رابط_صوت_الأذان_المباشر.mp3";
+        const ADHAN_PREFS_KEY = "nour_adhan_prefs_v2";
+        const VAPID_PUBLIC_KEY = "ضع_هنا_VAPID_PUBLIC_KEY";
+        const PRAYER_SUBS_TABLE = "prayer_subscriptions";
+
+        const adhanAudioPlayer = document.getElementById("adhanAudioPlayer");
+        let adhanPrefs = readLS(ADHAN_PREFS_KEY, {
+            notificationsEnabled: false,
+            soundEnabled: true,
+            lastTriggeredKey: ""
+        });
+
+        function saveAdhanPrefs() {
+            localStorage.setItem(ADHAN_PREFS_KEY, JSON.stringify(adhanPrefs));
+        }
+
+        function syncAdhanUI() {
+            const notifEl = document.getElementById("togglePrayerNotifications");
+            const soundEl = document.getElementById("toggleAdhanSound");
+            if (notifEl) notifEl.checked = Boolean(adhanPrefs.notificationsEnabled);
+            if (soundEl) soundEl.checked = Boolean(adhanPrefs.soundEnabled);
+        }
+
+        function urlBase64ToUint8Array(base64String) {
+            const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+            const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+            const rawData = window.atob(base64);
+            return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
+        }
+
+        async function syncPrayerSubscriptionToSupabase(subscriptionObj) {
+            if (!supabaseClient || !subscriptionObj || !subscriptionObj.endpoint) return;
+            if (prayerGeoPref.lat === null || prayerGeoPref.lon === null) return;
+
+            const dateKey = getTodayDateKey();
+            const locKey = getLocationCacheKey(prayerGeoPref.lat, prayerGeoPref.lon);
+            const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
+            const timings = localCache?.timings || {};
+
+            try {
+                await supabaseClient
+                    .from(PRAYER_SUBS_TABLE)
+                    .upsert([{
+                        endpoint: subscriptionObj.endpoint,
+                        subscription_json: subscriptionObj,
+                        location_key: locKey,
+                        prayer_date: dateKey,
+                        timings,
+                        tz_offset_minutes: -new Date().getTimezoneOffset(),
+                        enabled_prayers: {
+                            Fajr: true,
+                            Dhuhr: true,
+                            Asr: true,
+                            Maghrib: true,
+                            Isha: true
+                        },
+                        updated_at: new Date().toISOString()
+                    }], { onConflict: "endpoint" });
+            } catch (_) {}
+        }
+
+        async function subscribeWebPush() {
+            if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+            if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.startsWith("ضع_هنا")) return;
+
+            try {
+                const reg = await navigator.serviceWorker.ready;
+                let sub = await reg.pushManager.getSubscription();
+                if (!sub) {
+                    sub = await reg.pushManager.subscribe({
+                        userVisibleOnly: true,
+                        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+                    });
+                }
+                if (sub) {
+                    await syncPrayerSubscriptionToSupabase(sub.toJSON());
+                }
+            } catch (_) {}
+        }
+
+        async function refreshSubscriptionIfEnabled() {
+            if (!adhanPrefs.notificationsEnabled) return;
+            if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+            try {
+                const reg = await navigator.serviceWorker.ready;
+                const sub = await reg.pushManager.getSubscription();
+                if (sub) {
+                    await syncPrayerSubscriptionToSupabase(sub.toJSON());
+                }
+            } catch (_) {}
+        }
+
+        async function handlePrayerNotificationToggle(enabled) {
+            if (!enabled) {
+                adhanPrefs.notificationsEnabled = false;
+                saveAdhanPrefs();
+                showAppNotice("تم إيقاف إشعارات الصلاة");
+                return;
+            }
+
+            if (!("Notification" in window)) {
+                adhanPrefs.notificationsEnabled = true;
+                saveAdhanPrefs();
+                showAppNotice("سيتم التنبيه عند دخول وقت الصلاة");
+                return;
+            }
+
+            if (Notification.permission === "granted") {
+                adhanPrefs.notificationsEnabled = true;
+                saveAdhanPrefs();
+                await subscribeWebPush();
+                showAppNotice("تم تفعيل إشعارات مواقيت الصلاة");
+                return;
+            }
+
+            const permission = await Notification.requestPermission();
+            if (permission === "granted") {
+                adhanPrefs.notificationsEnabled = true;
+                saveAdhanPrefs();
+                await subscribeWebPush();
+                showAppNotice("تم تفعيل الإشعارات بنجاح");
+            } else {
+                adhanPrefs.notificationsEnabled = false;
+                saveAdhanPrefs();
+                syncAdhanUI();
+                showAppNotice("يرجى السماح بالإشعارات من إعدادات المتصفح");
+            }
+        }
+
+        function handleAdhanSoundToggle(enabled) {
+            adhanPrefs.soundEnabled = Boolean(enabled);
+            saveAdhanPrefs();
+            if (!enabled && adhanAudioPlayer) {
+                adhanAudioPlayer.pause();
+                adhanAudioPlayer.currentTime = 0;
+            }
+            showAppNotice(enabled ? "تم تفعيل صوت الأذان" : "تم إيقاف صوت الأذان");
+        }
+
+        function playAdhanAudio(forcePlay = false) {
+            if (!adhanAudioPlayer) return;
+            if (!forcePlay && !adhanPrefs.soundEnabled) return;
+            if (!ADHAN_AUDIO_URL || ADHAN_AUDIO_URL.startsWith("ضع_هنا")) {
+                showAppNotice("أضف رابط ملف صوت الأذان أولاً");
+                return;
+            }
+
+            if (audioPlayer && !audioPlayer.paused) audioPlayer.pause();
+            if (typeof stopAyahPlayback === "function") stopAyahPlayback();
+
+            adhanAudioPlayer.src = ADHAN_AUDIO_URL;
+            adhanAudioPlayer.currentTime = 0;
+            adhanAudioPlayer.play().catch(() => {
+                showAppNotice("اضغط على زر التجربة أو على الشاشة لتشغيل صوت الأذان");
+            });
+        }
+
+        function testAdhanSound() {
+            if (!adhanAudioPlayer) return;
+            if (!adhanAudioPlayer.paused) {
+                adhanAudioPlayer.pause();
+                adhanAudioPlayer.currentTime = 0;
+                showAppNotice("تم إيقاف صوت الأذان");
+                return;
+            }
+            playAdhanAudio(true);
+        }
+
+        function showPrayerSystemNotification(title, body) {
+            if (!("Notification" in window) || Notification.permission !== "granted") return;
+            if (navigator.serviceWorker?.controller) {
+                navigator.serviceWorker.controller.postMessage({
+                    type: "SHOW_PRAYER_NOTIFICATION",
+                    title,
+                    body,
+                    playAdhan: Boolean(adhanPrefs.soundEnabled)
+                });
+            } else {
+                try { new Notification(title, { body }); } catch (_) {}
+            }
+        }
+
+        function triggerPrayerTimeAlert(prayerKey, prayerAr, timeStr) {
+            const dateKey = getTodayDateKey();
+            const key = `${dateKey}_${prayerKey}`;
+            if (adhanPrefs.lastTriggeredKey === key) return;
+
+            adhanPrefs.lastTriggeredKey = key;
+            saveAdhanPrefs();
+
+            showAppNotice(`حان الآن موعد أذان ${prayerAr} (${timeStr})`);
+
+            if (adhanPrefs.notificationsEnabled) {
+                showPrayerSystemNotification(
+                    `نور القرآن • أذان ${prayerAr}`,
+                    `حان الآن وقت صلاة ${prayerAr} (${timeStr})`
+                );
+            }
+
+            if (document.visibilityState === "visible") {
+                playAdhanAudio(false);
+            }
+        }
+
+        function checkPrayerTimesTick() {
+            if (prayerGeoPref.lat === null || prayerGeoPref.lon === null) return;
+            const dateKey = getTodayDateKey();
+            const locKey = getLocationCacheKey(prayerGeoPref.lat, prayerGeoPref.lon);
+            const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
+            if (!localCache || localCache.locKey !== locKey || localCache.dateKey !== dateKey || !localCache.timings) return;
+
+            const now = new Date();
+            const nowHM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+            const prayers = [
+                { key: "Fajr", ar: "الفجر" },
+                { key: "Dhuhr", ar: "الظهر" },
+                { key: "Asr", ar: "العصر" },
+                { key: "Maghrib", ar: "المغرب" },
+                { key: "Isha", ar: "العشاء" }
+            ];
+
+            for (const p of prayers) {
+                const pTime = cleanPrayerTime(localCache.timings[p.key]);
+                if (pTime !== "--:--" && pTime === nowHM) {
+                    triggerPrayerTimeAlert(p.key, p.ar, pTime);
+                    break;
+                }
+            }
+        }
+
+        if ("serviceWorker" in navigator) {
+            navigator.serviceWorker.addEventListener("message", (event) => {
+                if (event.data && event.data.type === "PLAY_ADHAN_FROM_NOTIFICATION") {
+                    playAdhanAudio(false);
+                }
+            });
+        }
+
+        try {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get("playAdhan") === "1") {
+                window.addEventListener("load", () => {
+                    setTimeout(() => playAdhanAudio(false), 400);
+                }, { once: true });
+            }
+        } catch (_) {}
+
+        syncAdhanUI();
+        setInterval(checkPrayerTimesTick, 20000);
 
         renderVerseOfDay();
         loadPrayerTimes(false);
