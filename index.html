@@ -18,7 +18,7 @@
     <link rel="canonical" href="https://majjoul.github.io/Nour-el-Quran/">
     <meta property="og:site_name" content="نور القرآن - Nour el Quran">
     <meta property="og:title" content="نور القرآن | قراءة واستماع القرآن الكريم - Nour el Quran">
-    <meta property="og:description" content="تطبيق نور القرآن (Nour el-Quran) لقراءة القرآن الكريم مع الترجمة والاستماع لتلاوات نخبة من القراء مجاناً بتصميم دافئ ومريح للعين.">
+    <meta property="og:description" content="تطبيق نور القرآن (Nour el Quran) لقراءة القرآن الكريم مع الترجمة والاستماع لتلاوات نخبة من القراء مجاناً بتصميم دافئ ومريح للعين.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://majjoul.github.io/Nour-el-Quran/">
     <meta property="og:image" content="https://majjoul.github.io/Nour-el-Quran/icon-512.png">
@@ -683,30 +683,7 @@
             overflow: hidden;
         }
 
-        .home-clock-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--border-color);
-            border-radius: 18px;
-            padding: 14px 16px;
-            margin-bottom: 14px;
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-        .home-clock-time {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: 1px;
-            direction: ltr;
-            line-height: 1.25;
-        }
-        .home-clock-date {
-            font-size: 0.86rem;
-            color: var(--text-muted);
-            font-weight: 700;
-            margin-top: 4px;
-        }
-
+        /* بطاقة مواقيت الصلاة المدمجة والمريحة للعين مع بقاء عبارة نور القرآن داخلها */
         .prayer-hero-card {
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
@@ -1379,7 +1356,7 @@
         }
         .nav-item {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.65rem; gap: 3px; flex: 1;
+            color: var(--text-muted); background: none; border: none; cursor: pointer; font-size: 0.68rem; gap: 3px; flex: 1;
         }
         .nav-item.active { color: var(--primary); font-weight: 700; }
         .nav-item svg { width: 19px; height: 19px; fill: currentColor; }
@@ -1427,45 +1404,9 @@
         </div>
 
         <div id="pageHome" class="page-section active-page">
-            <div class="home-clock-card" id="homeClockCard">
-                <div class="home-clock-time" id="homeLiveClock">--:--:--</div>
-                <div class="home-clock-date" id="homeLiveDate"></div>
-            </div>
-
-            <div class="dhikr-card">
-                <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
-            </div>
-
-            <div class="verse-of-day-card" id="verseOfDayCard" onclick="cycleVerseOfDay()" title="اضغط لتغيير الآية وحفظها">
-                <div class="vod-text" id="vodText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
-                <div class="vod-source" id="vodSource">سورة الرعد • الآية 28</div>
-                <div class="vod-hint">اضغط لتغيير الآية وحفظها تلقائياً</div>
-            </div>
-
-            <div class="quick-nav-grid">
-                <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
-                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-                    المصحف الشريف
-                </button>
-                <button type="button" class="quick-nav-btn" onclick="switchTab('prayer', document.querySelectorAll('.bottom-nav .nav-item')[2])">
-                    <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-                    المواقيت والأذان
-                </button>
-                <button type="button" class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[3])">
-                    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                    الاستماع الصوتي
-                </button>
-                <button type="button" class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[4])">
-                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    تقييم التطبيق
-                </button>
-            </div>
-        </div>
-
-        <div id="pagePrayer" class="page-section">
             <div class="prayer-hero-card" id="prayerTimesCard">
                 <div class="prayer-card-top">
-                    <span class="mini-app-title">مواقيت الصلاة</span>
+                    <span class="mini-app-title">نور القرآن</span>
                     <div class="prayer-loc-inline">
                         <span>الموقع:</span>
                         <button type="button" id="prayerLocationTriggerBtn" class="qt-sheet-trigger" onclick="requestUserPrayerLocation()">السماح بتحديد الموقع</button>
@@ -1484,34 +1425,33 @@
                 </div>
             </div>
 
-            <audio id="adhanAudioPlayer" preload="auto"></audio>
+            <div class="dhikr-card">
+                <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
+            </div>
 
-            <div class="card-list" id="adhanNotificationsCard" style="margin-top: 12px;">
-                <div class="section-heading-row">
-                    <svg viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-                    <span>إعدادات الأذان والإشعارات</span>
-                </div>
+            <div class="verse-of-day-card" id="verseOfDayCard" onclick="cycleVerseOfDay()" title="اضغط لتغيير الآية وحفظها">
+                <div class="vod-text" id="vodText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
+                <div class="vod-source" id="vodSource">سورة الرعد • الآية 28</div>
+                <div class="vod-hint">اضغط لتغيير الآية وحفظها تلقائياً</div>
+            </div>
 
-                <div class="qt-row">
-                    <span>إشعارات مواقيت الصلاة</span>
-                    <label class="switch">
-                        <input type="checkbox" id="togglePrayerNotifications" onchange="handlePrayerNotificationToggle(this.checked)">
-                        <span class="slider-round"></span>
-                    </label>
-                </div>
-
-                <div class="qt-row">
-                    <span>تشغيل صوت الأذان</span>
-                    <label class="switch">
-                        <input type="checkbox" id="toggleAdhanSound" onchange="handleAdhanSoundToggle(this.checked)">
-                        <span class="slider-round"></span>
-                    </label>
-                </div>
-
-                <div class="qt-row" style="border-bottom: none;">
-                    <span>اختبار صوت الأذان</span>
-                    <button type="button" class="qt-plain-btn" onclick="testAdhanSound()">تجربة</button>
-                </div>
+            <div class="quick-nav-grid">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
+                    <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                    المصحف الشريف
+                </button>
+                <button type="button" class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                    الاستماع الصوتي
+                </button>
+                <button type="button" class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3])">
+                    <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    تقييم التطبيق
+                </button>
+                <button type="button" class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[4])">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    إعدادات المظهر
+                </button>
             </div>
         </div>
 
@@ -1789,10 +1729,6 @@
             <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
             <span>المصحف</span>
         </button>
-        <button type="button" class="nav-item" onclick="switchTab('prayer', event)">
-            <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
-            <span>المواقيت</span>
-        </button>
         <button type="button" class="nav-item" onclick="switchTab('listen', event)">
             <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
             <span>استماع</span>
@@ -2006,29 +1942,6 @@
         const PIN_LOCKOUT_MS = 60 * 1000;
         let failedPinAttempts = 0;
         let pinLockoutUntil = 0;
-
-        function updateHomeClock() {
-            const clockEl = document.getElementById('homeLiveClock');
-            const dateEl = document.getElementById('homeLiveDate');
-            if (!clockEl && !dateEl) return;
-
-            const now = new Date();
-            if (clockEl) {
-                clockEl.textContent = now.toLocaleTimeString('ar-EG', {
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit'
-                });
-            }
-            if (dateEl) {
-                dateEl.textContent = now.toLocaleDateString('ar-EG', {
-                    weekday: 'long',
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
-            }
-        }
 
         function checkPinLockout() {
             const now = Date.now();
@@ -2594,7 +2507,7 @@
             if (verifiedAdminPin) {
                 toggleQuickTools(false);
                 if (!isMaintenanceActive) {
-                    switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[4]);
+                    switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3]);
                 } else {
                     document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
                     document.getElementById('pageRating').classList.add('active-page');
@@ -2682,8 +2595,6 @@
         loadPublicComments();
         loadGlobalAppearance(true);
         subscribeRealtimeSettings();
-        updateHomeClock();
-        setInterval(updateHomeClock, 1000);
         rotateDhikr();
         setInterval(rotateDhikr, 4000);
         setInterval(updateMaintenanceCountdownUI, 1000);
@@ -3265,15 +3176,7 @@
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
             
-            if(tabId === 'home') {
-                document.getElementById('pageHome').classList.add('active-page');
-                updateHomeClock();
-            }
-            if(tabId === 'prayer') {
-                document.getElementById('pagePrayer').classList.add('active-page');
-                syncAdhanUI();
-                loadPrayerTimes(false);
-            }
+            if(tabId === 'home') document.getElementById('pageHome').classList.add('active-page');
             if(tabId === 'reader') {
                 document.getElementById('pageReader').classList.add('active-page');
                 if(!document.getElementById('ayahsContainer').innerHTML.trim() || document.getElementById('ayahsContainer').innerHTML.includes('جاري تحميل')) {
@@ -3602,7 +3505,7 @@
             currentVodIndex = (currentVodIndex + 1) % dailyVersesPool.length;
             localStorage.setItem(SAVED_VOD_KEY, String(currentVodIndex));
             renderVerseOfDay();
-            showAppNotice('تم تغيير الآية وحفظها');
+            showAppNotice('تم تغيير آية اليوم وحفظها');
         }
 
         // مواقيت الصلاة مع صلاحية تحديد الموقع وكاش Supabase اليومي لتخفيف الحمل
@@ -3714,7 +3617,7 @@
                     prayerGeoPref = { lat, lon, placeLabel };
                     localStorage.setItem(PRAYER_PREF_KEY, JSON.stringify(prayerGeoPref));
                     syncPrayerLocationButton();
-                    await loadPrayerTimes(true);
+                    loadPrayerTimes(true);
                     showAppNotice(`تم تحديد الموقع: ${placeLabel}`);
                 },
                 () => {
@@ -3741,9 +3644,6 @@
                 const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
                 if (localCache && localCache.locKey === locKey && localCache.dateKey === dateKey && localCache.timings) {
                     renderPrayerTimings(localCache.timings, localCache.methodName);
-                    if (typeof refreshSubscriptionIfEnabled === "function") {
-                        refreshSubscriptionIfEnabled();
-                    }
                     return;
                 }
 
@@ -3756,9 +3656,6 @@
                         methodName: sbCache.methodName
                     }));
                     renderPrayerTimings(sbCache.timings, sbCache.methodName);
-                    if (typeof refreshSubscriptionIfEnabled === "function") {
-                        refreshSubscriptionIfEnabled();
-                    }
                     return;
                 }
             }
@@ -3780,9 +3677,6 @@
                 }));
                 renderPrayerTimings(timings, methodName);
                 await writeSupabasePrayerCache(locKey, dateKey, timings, methodName);
-                if (typeof refreshSubscriptionIfEnabled === "function") {
-                    await refreshSubscriptionIfEnabled();
-                }
             } catch (_) {
                 if (discEl) {
                     discEl.textContent = 'تعذر جلب أوقات الصلاة حالياً؛ يُرجى الاعتماد على الأذان المحلي أو التقويم الرسمي.';
@@ -3790,261 +3684,9 @@
             }
         }
 
-        // إشعارات مواقيت الصلاة وصوت الأذان + الربط مع Supabase
-        const ADHAN_AUDIO_URL = "https://audio.islamweb.net/audio/athan/athan1.mp3";
-        const ADHAN_PREFS_KEY = "nour_adhan_prefs_v2";
-        const VAPID_PUBLIC_KEY = "ضع_هنا_VAPID_PUBLIC_KEY";
-        const PRAYER_SUBS_TABLE = "prayer_subscriptions";
-
-        const adhanAudioPlayer = document.getElementById("adhanAudioPlayer");
-        let adhanPrefs = readLS(ADHAN_PREFS_KEY, {
-            notificationsEnabled: false,
-            soundEnabled: true,
-            lastTriggeredKey: ""
-        });
-
-        function saveAdhanPrefs() {
-            localStorage.setItem(ADHAN_PREFS_KEY, JSON.stringify(adhanPrefs));
-        }
-
-        function syncAdhanUI() {
-            const notifEl = document.getElementById("togglePrayerNotifications");
-            const soundEl = document.getElementById("toggleAdhanSound");
-            if (notifEl) notifEl.checked = Boolean(adhanPrefs.notificationsEnabled);
-            if (soundEl) soundEl.checked = Boolean(adhanPrefs.soundEnabled);
-        }
-
-        function urlBase64ToUint8Array(base64String) {
-            const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
-            const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
-            const rawData = window.atob(base64);
-            return Uint8Array.from([...rawData].map((char) => char.charCodeAt(0)));
-        }
-
-        async function syncPrayerSubscriptionToSupabase(subscriptionObj) {
-            if (!supabaseClient || !subscriptionObj || !subscriptionObj.endpoint) return;
-            if (prayerGeoPref.lat === null || prayerGeoPref.lon === null) return;
-
-            const dateKey = getTodayDateKey();
-            const locKey = getLocationCacheKey(prayerGeoPref.lat, prayerGeoPref.lon);
-            const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
-            const timings = localCache?.timings || {};
-
-            try {
-                await supabaseClient
-                    .from(PRAYER_SUBS_TABLE)
-                    .upsert([{
-                        endpoint: subscriptionObj.endpoint,
-                        subscription_json: subscriptionObj,
-                        location_key: locKey,
-                        prayer_date: dateKey,
-                        timings,
-                        tz_offset_minutes: -new Date().getTimezoneOffset(),
-                        enabled_prayers: {
-                            Fajr: true,
-                            Dhuhr: true,
-                            Asr: true,
-                            Maghrib: true,
-                            Isha: true
-                        },
-                        updated_at: new Date().toISOString()
-                    }], { onConflict: "endpoint" });
-            } catch (_) {}
-        }
-
-        async function subscribeWebPush() {
-            if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
-            if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.startsWith("ضع_هنا")) return;
-
-            try {
-                const reg = await navigator.serviceWorker.ready;
-                let sub = await reg.pushManager.getSubscription();
-                if (!sub) {
-                    sub = await reg.pushManager.subscribe({
-                        userVisibleOnly: true,
-                        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-                    });
-                }
-                if (sub) {
-                    await syncPrayerSubscriptionToSupabase(sub.toJSON());
-                }
-            } catch (_) {}
-        }
-
-        async function refreshSubscriptionIfEnabled() {
-            if (!adhanPrefs.notificationsEnabled) return;
-            if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
-            try {
-                const reg = await navigator.serviceWorker.ready;
-                const sub = await reg.pushManager.getSubscription();
-                if (sub) {
-                    await syncPrayerSubscriptionToSupabase(sub.toJSON());
-                }
-            } catch (_) {}
-        }
-
-        async function handlePrayerNotificationToggle(enabled) {
-            if (!enabled) {
-                adhanPrefs.notificationsEnabled = false;
-                saveAdhanPrefs();
-                showAppNotice("تم إيقاف إشعارات الصلاة");
-                return;
-            }
-
-            if (!("Notification" in window)) {
-                adhanPrefs.notificationsEnabled = true;
-                saveAdhanPrefs();
-                showAppNotice("سيتم التنبيه عند دخول وقت الصلاة");
-                return;
-            }
-
-            if (Notification.permission === "granted") {
-                adhanPrefs.notificationsEnabled = true;
-                saveAdhanPrefs();
-                await subscribeWebPush();
-                showAppNotice("تم تفعيل إشعارات مواقيت الصلاة");
-                return;
-            }
-
-            const permission = await Notification.requestPermission();
-            if (permission === "granted") {
-                adhanPrefs.notificationsEnabled = true;
-                saveAdhanPrefs();
-                await subscribeWebPush();
-                showAppNotice("تم تفعيل الإشعارات بنجاح");
-            } else {
-                adhanPrefs.notificationsEnabled = false;
-                saveAdhanPrefs();
-                syncAdhanUI();
-                showAppNotice("يرجى السماح بالإشعارات من إعدادات المتصفح");
-            }
-        }
-
-        function handleAdhanSoundToggle(enabled) {
-            adhanPrefs.soundEnabled = Boolean(enabled);
-            saveAdhanPrefs();
-            if (!enabled && adhanAudioPlayer) {
-                adhanAudioPlayer.pause();
-                adhanAudioPlayer.currentTime = 0;
-            }
-            showAppNotice(enabled ? "تم تفعيل صوت الأذان" : "تم إيقاف صوت الأذان");
-        }
-
-        function playAdhanAudio(forcePlay = false) {
-            if (!adhanAudioPlayer) return;
-            if (!forcePlay && !adhanPrefs.soundEnabled) return;
-            if (!ADHAN_AUDIO_URL || ADHAN_AUDIO_URL.startsWith("ضع_هنا")) {
-                showAppNotice("أضف رابط ملف صوت الأذان أولاً");
-                return;
-            }
-
-            if (audioPlayer && !audioPlayer.paused) audioPlayer.pause();
-            if (typeof stopAyahPlayback === "function") stopAyahPlayback();
-
-            adhanAudioPlayer.src = ADHAN_AUDIO_URL;
-            adhanAudioPlayer.currentTime = 0;
-            adhanAudioPlayer.play().catch(() => {
-                showAppNotice("اضغط على زر التجربة أو على الشاشة لتشغيل صوت الأذان");
-            });
-        }
-
-        function testAdhanSound() {
-            if (!adhanAudioPlayer) return;
-            if (!adhanAudioPlayer.paused) {
-                adhanAudioPlayer.pause();
-                adhanAudioPlayer.currentTime = 0;
-                showAppNotice("تم إيقاف صوت الأذان");
-                return;
-            }
-            playAdhanAudio(true);
-        }
-
-        function showPrayerSystemNotification(title, body) {
-            if (!("Notification" in window) || Notification.permission !== "granted") return;
-            if (navigator.serviceWorker?.controller) {
-                navigator.serviceWorker.controller.postMessage({
-                    type: "SHOW_PRAYER_NOTIFICATION",
-                    title,
-                    body,
-                    playAdhan: Boolean(adhanPrefs.soundEnabled)
-                });
-            } else {
-                try { new Notification(title, { body }); } catch (_) {}
-            }
-        }
-
-        function triggerPrayerTimeAlert(prayerKey, prayerAr, timeStr) {
-            const dateKey = getTodayDateKey();
-            const key = `${dateKey}_${prayerKey}`;
-            if (adhanPrefs.lastTriggeredKey === key) return;
-
-            adhanPrefs.lastTriggeredKey = key;
-            saveAdhanPrefs();
-
-            showAppNotice(`حان الآن موعد أذان ${prayerAr} (${timeStr})`);
-
-            if (adhanPrefs.notificationsEnabled) {
-                showPrayerSystemNotification(
-                    `نور القرآن • أذان ${prayerAr}`,
-                    `حان الآن وقت صلاة ${prayerAr} (${timeStr})`
-                );
-            }
-
-            if (document.visibilityState === "visible") {
-                playAdhanAudio(false);
-            }
-        }
-
-        function checkPrayerTimesTick() {
-            if (prayerGeoPref.lat === null || prayerGeoPref.lon === null) return;
-            const dateKey = getTodayDateKey();
-            const locKey = getLocationCacheKey(prayerGeoPref.lat, prayerGeoPref.lon);
-            const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
-            if (!localCache || localCache.locKey !== locKey || localCache.dateKey !== dateKey || !localCache.timings) return;
-
-            const now = new Date();
-            const nowHM = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-
-            const prayers = [
-                { key: "Fajr", ar: "الفجر" },
-                { key: "Dhuhr", ar: "الظهر" },
-                { key: "Asr", ar: "العصر" },
-                { key: "Maghrib", ar: "المغرب" },
-                { key: "Isha", ar: "العشاء" }
-            ];
-
-            for (const p of prayers) {
-                const pTime = cleanPrayerTime(localCache.timings[p.key]);
-                if (pTime !== "--:--" && pTime === nowHM) {
-                    triggerPrayerTimeAlert(p.key, p.ar, pTime);
-                    break;
-                }
-            }
-        }
-
-        if ("serviceWorker" in navigator) {
-            navigator.serviceWorker.addEventListener("message", (event) => {
-                if (event.data && event.data.type === "PLAY_ADHAN_FROM_NOTIFICATION") {
-                    playAdhanAudio(false);
-                }
-            });
-        }
-
-        try {
-            const params = new URLSearchParams(window.location.search);
-            if (params.get("playAdhan") === "1") {
-                window.addEventListener("load", () => {
-                    setTimeout(() => playAdhanAudio(false), 400);
-                }, { once: true });
-            }
-        } catch (_) {}
-
-        syncAdhanUI();
-        setInterval(checkPrayerTimesTick, 20000);
-
         renderVerseOfDay();
         loadPrayerTimes(false);
         renderSavedPage();
     </script>
 </body>
-</html>
+                                                                                                                   </html>
