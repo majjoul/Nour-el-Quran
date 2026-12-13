@@ -746,6 +746,10 @@
             text-align: center;
             margin-bottom: 20px;
             box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+        .verse-of-day-card:hover {
+            border-color: var(--primary);
         }
         .vod-text {
             font-family: 'Amiri', serif;
@@ -758,6 +762,60 @@
             font-size: 0.8rem;
             color: var(--text-muted);
             font-weight: 700;
+        }
+        .vod-hint {
+            font-size: 0.74rem;
+            color: var(--primary);
+            margin-top: 8px;
+            opacity: 0.85;
+        }
+
+        .prayer-times-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+        .prayer-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.92rem;
+            gap: 10px;
+        }
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0 10px 0;
+        }
+        .prayer-slot {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 9px 6px;
+            text-align: center;
+        }
+        .prayer-slot-name {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .prayer-slot-time {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--primary);
+            direction: ltr;
+        }
+        .prayer-disclaimer {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            text-align: center;
         }
 
         .quick-nav-grid {
@@ -1221,6 +1279,9 @@
             cursor: pointer;
             padding: 0;
         }
+        .qt-sheet-trigger:hover {
+            color: var(--primary);
+        }
         .qt-color-trigger {
             display: inline-flex;
             align-items: center;
@@ -1367,9 +1428,32 @@
                 <div class="dhikr-text" id="dhikrTicker">سبحان الله وبحمده، سبحان الله العظيم</div>
             </div>
 
-            <div class="verse-of-day-card">
-                <div class="vod-text">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
-                <div class="vod-source">سورة الرعد • الآية 28</div>
+            <div class="verse-of-day-card" id="verseOfDayCard" onclick="cycleVerseOfDay()" title="اضغط لتغيير الآية وحفظها">
+                <div class="vod-text" id="vodText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
+                <div class="vod-source" id="vodSource">سورة الرعد • الآية 28</div>
+                <div class="vod-hint">اضغط لتغيير الآية وحفظها تلقائياً</div>
+            </div>
+
+            <div class="prayer-times-card" id="prayerTimesCard">
+                <div class="prayer-meta-row">
+                    <span>المدينة</span>
+                    <button type="button" id="prayerCityTriggerBtn" class="qt-sheet-trigger" onclick="changePrayerCity()">Nice, France</button>
+                </div>
+                <div class="prayer-meta-row">
+                    <span>طريقة الحساب</span>
+                    <button type="button" id="prayerMethodTriggerBtn" class="qt-sheet-trigger" onclick="openPrayerMethodPicker()">اتحاد المنظمات الإسلامية بفرنسا</button>
+                </div>
+                <div class="prayer-grid" id="prayerTimesGrid">
+                    <div class="prayer-slot"><div class="prayer-slot-name">الفجر</div><div class="prayer-slot-time" id="ptFajr">--:--</div></div>
+                    <div class="prayer-slot"><div class="prayer-slot-name">الشروق</div><div class="prayer-slot-time" id="ptSunrise">--:--</div></div>
+                    <div class="prayer-slot"><div class="prayer-slot-name">الظهر</div><div class="prayer-slot-time" id="ptDhuhr">--:--</div></div>
+                    <div class="prayer-slot"><div class="prayer-slot-name">العصر</div><div class="prayer-slot-time" id="ptAsr">--:--</div></div>
+                    <div class="prayer-slot"><div class="prayer-slot-name">المغرب</div><div class="prayer-slot-time" id="ptMaghrib">--:--</div></div>
+                    <div class="prayer-slot"><div class="prayer-slot-name">العشاء</div><div class="prayer-slot-time" id="ptIsha">--:--</div></div>
+                </div>
+                <div class="prayer-disclaimer" id="prayerDisclaimerText">
+                    المصدر: AlAdhan API — للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.
+                </div>
             </div>
 
             <div class="quick-nav-grid">
@@ -1546,9 +1630,18 @@
         <div id="pageSettings" class="page-section">
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 10px;">مظهر التطبيق</h3>
-                <button type="button" class="pill-btn" onclick="toggleTheme()">تبديل الوضع (ليلي / نهاري)</button>
-                <button type="button" class="pill-btn" style="margin-top: 10px;" onclick="toggleQuickTools(true)">إعدادات المظهر العامة (للجميع)</button>
-                <button type="button" class="pill-btn" style="margin-top: 10px; background: var(--primary-light); color: var(--primary); border: 1px solid var(--border-color);" onclick="openUpdateIntro()">مشاهدة تقديم التحديث</button>
+                <div class="qt-row">
+                    <span>الوضع الحالي</span>
+                    <button type="button" class="qt-plain-btn" onclick="toggleTheme()">تبديل (ليلي / نهاري)</button>
+                </div>
+                <div class="qt-row">
+                    <span>إعدادات المظهر العامة</span>
+                    <button type="button" class="qt-plain-btn" onclick="toggleQuickTools(true)">فتح</button>
+                </div>
+                <div class="qt-row" style="border-bottom:none;">
+                    <span>تقديم التحديث</span>
+                    <button type="button" class="qt-plain-btn" onclick="openUpdateIntro()">عرض</button>
+                </div>
             </div>
         </div>
     </div>
@@ -1633,7 +1726,7 @@
         </div>
         <div class="qt-row">
             <span>الرمز السري</span>
-            <input type="password" id="globalAdminPin" class="qt-plain-input" placeholder="أدخل الرمز">
+            <input type="password" id="globalAdminPin" class="qt-plain-input" placeholder="أدخل الرمز" autocomplete="off">
         </div>
         <div class="qt-row">
             <span>حفظ للجميع</span>
@@ -1864,6 +1957,38 @@
         let currentUpdateLabel = 'التحديث الجديد';
         let lastSeenServerFingerprint = null;
         let verifiedAdminPin = '';
+
+        const MAX_PIN_ATTEMPTS = 5;
+        const PIN_LOCKOUT_MS = 60 * 1000;
+        let failedPinAttempts = 0;
+        let pinLockoutUntil = 0;
+
+        function checkPinLockout() {
+            const now = Date.now();
+            if (pinLockoutUntil > now) {
+                const secLeft = Math.ceil((pinLockoutUntil - now) / 1000);
+                showAppNotice(`تم إيقاف محاولات الرمز مؤقتاً بسبب تكرار الخطأ. أعد المحاولة بعد ${secLeft} ثانية.`);
+                return true;
+            }
+            return false;
+        }
+
+        function recordFailedPinAttempt() {
+            failedPinAttempts += 1;
+            if (failedPinAttempts >= MAX_PIN_ATTEMPTS) {
+                pinLockoutUntil = Date.now() + PIN_LOCKOUT_MS;
+                failedPinAttempts = 0;
+                showAppNotice('تجاوزت الحد المسموح لمحاولات الرمز السري؛ تم الإيقاف المؤقت لمدة 60 ثانية.');
+            } else {
+                const left = MAX_PIN_ATTEMPTS - failedPinAttempts;
+                showAppNotice(`الرمز السري غير صحيح (متبقي ${left} ${left === 1 ? 'محاولة' : 'محاولات'}).`);
+            }
+        }
+
+        function resetPinAttempts() {
+            failedPinAttempts = 0;
+            pinLockoutUntil = 0;
+        }
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -2335,6 +2460,8 @@
         }
 
         async function saveGlobalAppearance() {
+            if (checkPinLockout()) return;
+
             const color = globalPrimaryColorValue;
             const mode = globalAppearanceMode;
             const maintenanceMode = Boolean(document.getElementById('globalMaintenanceToggle')?.checked);
@@ -2367,6 +2494,9 @@
                 if (error) throw error;
 
                 if (success) {
+                    resetPinAttempts();
+                    verifiedAdminPin = pin;
+                    syncAdminUIState();
                     locallyExpiredEndsAt = null;
                     if (!maintenanceMode) {
                         maintenanceDurationHours = 0;
@@ -2377,7 +2507,7 @@
                     await loadGlobalAppearance(true);
                     showAppNotice('تم حفظ الإعدادات وتطبيقها للجميع بنجاح');
                 } else {
-                    showAppNotice('الرمز السري غير صحيح أو تم قفل المحاولات مؤقتاً');
+                    recordFailedPinAttempt();
                 }
             } catch (err) {
                 showAppNotice('حدث خطأ أثناء الحفظ: ' + formatErrorText(err));
@@ -2406,6 +2536,8 @@
                 return;
             }
 
+            if (checkPinLockout()) return;
+
             const pin = document.getElementById('globalAdminPin').value.trim();
             if (!pin) {
                 showAppNotice('أدخل الرمز السري في الخانة أعلاه أولاً');
@@ -2421,6 +2553,7 @@
                 if (error) throw error;
 
                 if (ok) {
+                    resetPinAttempts();
                     verifiedAdminPin = pin;
                     document.getElementById('globalAdminPin').value = '';
                     syncAdminUIState();
@@ -2430,7 +2563,7 @@
                     await loadPublicComments();
                     showAppNotice('تم تفعيل وضع إدارة التعليقات');
                 } else {
-                    showAppNotice('الرمز السري غير صحيح أو تم قفل المحاولات مؤقتاً');
+                    recordFailedPinAttempt();
                 }
             } catch (err) {
                 showAppNotice('تعذر التحقق: ' + formatErrorText(err));
@@ -2906,6 +3039,9 @@
 
         audioPlayer.onerror = function() {
             setMainPlayButtonIcon(false);
+            if (document.getElementById('pageListen')?.classList.contains('active-page')) {
+                showAppNotice('تعذر تحميل السورة حالياً، تحقق من الاتصال بالإنترنت أو جرّب قارئاً آخر.');
+            }
         };
 
         audioPlayer.onended = function() {
@@ -3373,6 +3509,125 @@
             }, 500);
         });
 
+        // آية اليوم المحفوظة عند الضغط عليها
+        const dailyVersesPool = [
+            { text: '" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "', source: 'سورة الرعد • الآية 28' },
+            { text: '" فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا "', source: 'سورة الشرح • الآيتان 5–6' },
+            { text: '" وَقُل رَّبِّ زِدْنِي عِلْمًا "', source: 'سورة طه • الآية 114' },
+            { text: '" وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ "', source: 'سورة الحديد • الآية 4' },
+            { text: '" حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ "', source: 'سورة آل عمران • الآية 173' },
+            { text: '" رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ "', source: 'سورة البقرة • الآية 201' },
+            { text: '" وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا "', source: 'سورة الطلاق • الآية 2' }
+        ];
+
+        const SAVED_VOD_KEY = 'nour_selected_vod_index';
+        let currentVodIndex = Number(localStorage.getItem(SAVED_VOD_KEY) || 0);
+        if (isNaN(currentVodIndex) || currentVodIndex < 0 || currentVodIndex >= dailyVersesPool.length) {
+            currentVodIndex = 0;
+        }
+
+        function renderVerseOfDay() {
+            const item = dailyVersesPool[currentVodIndex] || dailyVersesPool[0];
+            const textEl = document.getElementById('vodText');
+            const srcEl = document.getElementById('vodSource');
+            if (textEl) textEl.textContent = item.text;
+            if (srcEl) srcEl.textContent = item.source;
+        }
+
+        function cycleVerseOfDay() {
+            currentVodIndex = (currentVodIndex + 1) % dailyVersesPool.length;
+            localStorage.setItem(SAVED_VOD_KEY, String(currentVodIndex));
+            renderVerseOfDay();
+            showAppNotice('تم تغيير آية اليوم وحفظها');
+        }
+
+        // أوقات الصلاة من AlAdhan API مع اختيار طريقة الحساب
+        const prayerMethodsList = [
+            { id: 12, label: 'اتحاد المنظمات الإسلامية بفرنسا (UOIF)' },
+            { id: 3, label: 'رابطة العالم الإسلامي' },
+            { id: 4, label: 'أم القرى - مكة المكرمة' },
+            { id: 5, label: 'الهيئة العامة المصرية للمساحة' },
+            { id: 2, label: 'الجمعية الإسلامية لأمريكا الشمالية (ISNA)' }
+        ];
+
+        const PRAYER_LOC_KEY = 'nour_prayer_location';
+        let prayerLocation = readLS(PRAYER_LOC_KEY, { city: 'Nice', country: 'France', method: 12 });
+
+        function cleanPrayerTime(raw) {
+            if (!raw) return '--:--';
+            return String(raw).split(' ')[0].slice(0, 5);
+        }
+
+        function syncPrayerMetaButtons() {
+            const cityBtn = document.getElementById('prayerCityTriggerBtn');
+            const methodBtn = document.getElementById('prayerMethodTriggerBtn');
+            if (cityBtn) cityBtn.textContent = `${prayerLocation.city}, ${prayerLocation.country}`;
+            if (methodBtn) {
+                const found = prayerMethodsList.find(m => m.id === Number(prayerLocation.method));
+                methodBtn.textContent = found ? found.label : `طريقة ${prayerLocation.method}`;
+            }
+        }
+
+        function openPrayerMethodPicker() {
+            const items = prayerMethodsList.map(m => ({ label: m.label, value: m.id }));
+            showAppPicker('اختر طريقة حساب أوقات الصلاة', items, prayerLocation.method, (methodId) => {
+                prayerLocation = { ...prayerLocation, method: Number(methodId) };
+                localStorage.setItem(PRAYER_LOC_KEY, JSON.stringify(prayerLocation));
+                syncPrayerMetaButtons();
+                loadPrayerTimes();
+                showAppNotice('تم تحديث طريقة الحساب');
+            });
+        }
+
+        async function loadPrayerTimes() {
+            syncPrayerMetaButtons();
+            const discEl = document.getElementById('prayerDisclaimerText');
+            try {
+                const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(prayerLocation.city)}&country=${encodeURIComponent(prayerLocation.country)}&method=${Number(prayerLocation.method) || 12}`;
+                const res = await fetch(url, { cache: 'no-store' });
+                const json = await res.json();
+                if (!res.ok || json.code !== 200 || !json.data?.timings) {
+                    throw new Error('Bad response');
+                }
+                const t = json.data.timings;
+                const map = {
+                    ptFajr: cleanPrayerTime(t.Fajr),
+                    ptSunrise: cleanPrayerTime(t.Sunrise),
+                    ptDhuhr: cleanPrayerTime(t.Dhuhr),
+                    ptAsr: cleanPrayerTime(t.Asr),
+                    ptMaghrib: cleanPrayerTime(t.Maghrib),
+                    ptIsha: cleanPrayerTime(t.Isha)
+                };
+                Object.entries(map).forEach(([id, val]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = val;
+                });
+                const methodName = json.data?.meta?.method?.name || 'AlAdhan API';
+                if (discEl) {
+                    discEl.textContent = `المصدر: ${methodName} — للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.`;
+                }
+            } catch (_) {
+                if (discEl) {
+                    discEl.textContent = 'تعذر جلب أوقات الصلاة حالياً من AlAdhan API؛ يُرجى الاعتماد على الأذان المحلي أو التقويم الرسمي.';
+                }
+            }
+        }
+
+        function changePrayerCity() {
+            const input = prompt('أدخل المدينة والبلد بالإنجليزية (مثال: Nice, France):', `${prayerLocation.city}, ${prayerLocation.country}`);
+            if (!input || !input.trim()) return;
+            const parts = input.split(',').map(s => s.trim()).filter(Boolean);
+            const city = parts[0] || 'Nice';
+            const country = parts[1] || 'France';
+            prayerLocation = { city, country, method: prayerLocation.method || 12 };
+            localStorage.setItem(PRAYER_LOC_KEY, JSON.stringify(prayerLocation));
+            syncPrayerMetaButtons();
+            loadPrayerTimes();
+            showAppNotice(`تم تحديث المدينة إلى ${city}, ${country}`);
+        }
+
+        renderVerseOfDay();
+        loadPrayerTimes();
         renderSavedPage();
     </script>
 </body>
