@@ -745,7 +745,6 @@
             display: block;
         }
 
-        /* صفحة القمر والتاريخ */
         .moon-page-header {
             display: flex;
             align-items: center;
@@ -2017,6 +2016,8 @@
         ];
         let currentDhikrIndex = 0;
 
+        const MEDIA_ARTWORK_URL = 'https://majjoul.github.io/Nour-el-Quran/icon-512.png';
+
         const audioPlayer = document.getElementById('audioPlayer');
         const ayahAudioPlayer = document.getElementById('ayahAudioPlayer');
 
@@ -2131,7 +2132,82 @@
             chevronLeft: `<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`
         };
 
-        /* حساب طور القمر الفلكي ورسمه */
+        function syncMediaSessionPlaybackState(isPlaying) {
+            if (!('mediaSession' in navigator)) return;
+            try {
+                navigator.mediaSession.playbackState = isPlaying ? 'playing' : 'paused';
+            } catch (_) {}
+        }
+
+        function updateMediaSession({ title, artist, album = 'نور القرآن - Nour el Quran', isPlaying = true }) {
+            if (!('mediaSession' in navigator)) return;
+
+            try {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: title || 'نور القرآن',
+                    artist: artist || 'تلاوة قرآنية',
+                    album,
+                    artwork: [
+                        {
+                            src: MEDIA_ARTWORK_URL,
+                            sizes: '512x512',
+                            type: 'image/png'
+                        }
+                    ]
+                });
+
+                syncMediaSessionPlaybackState(isPlaying);
+
+                navigator.mediaSession.setActionHandler('play', () => {
+                    if (activeAyahNum !== null && ayahAudioPlayer.src) {
+                        ayahAudioPlayer.play().then(() => {
+                            syncMediaSessionPlaybackState(true);
+                        }).catch(() => {});
+                    } else {
+                        togglePlayPause();
+                        syncMediaSessionPlaybackState(!audioPlayer.paused);
+                    }
+                });
+
+                navigator.mediaSession.setActionHandler('pause', () => {
+                    if (!ayahAudioPlayer.paused) {
+                        ayahAudioPlayer.pause();
+                        syncMediaSessionPlaybackState(false);
+                    } else if (!audioPlayer.paused) {
+                        audioPlayer.pause();
+                        setMainPlayButtonIcon(false);
+                        syncMediaSessionPlaybackState(false);
+                    }
+                });
+
+                navigator.mediaSession.setActionHandler('seekbackward', (details) => {
+                    skipAudio(-(details.seekOffset || 10));
+                });
+
+                navigator.mediaSession.setActionHandler('seekforward', (details) => {
+                    skipAudio(details.seekOffset || 10);
+                });
+
+                navigator.mediaSession.setActionHandler('previoustrack', () => {
+                    if (activeAyahNum !== null && activeAyahNum > 1) {
+                        toggleAyahListen(activeAyahNum - 1, true);
+                        return;
+                    }
+                    const prevSurahId = currentPlayingSurahId > 1 ? currentPlayingSurahId - 1 : surahsData.length;
+                    selectAndPlaySurah(prevSurahId);
+                });
+
+                navigator.mediaSession.setActionHandler('nexttrack', () => {
+                    if (activeAyahNum !== null && activeAyahNum < currentReaderAyahs.length) {
+                        toggleAyahListen(activeAyahNum + 1, true);
+                        return;
+                    }
+                    const nextSurahId = currentPlayingSurahId < surahsData.length ? currentPlayingSurahId + 1 : 1;
+                    selectAndPlaySurah(nextSurahId);
+                });
+            } catch (_) {}
+        }
+
         function getMoonPhaseDetails(date = new Date()) {
             const synodicMonth = 29.53058867;
             const knownNewMoonUtc = Date.UTC(2000, 0, 6, 18, 14, 0);
@@ -2504,6 +2580,7 @@
                 audioPlayer.pause();
                 stopAyahPlayback();
                 setMainPlayButtonIcon(false);
+                syncMediaSessionPlaybackState(false);
                 document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
                 document.getElementById('pageHome').classList.add('active-page');
                 document.querySelectorAll('.bottom-nav .nav-item').forEach((n, i) => {
@@ -3076,6 +3153,7 @@
             ayahAudioPlayer.pause();
             ayahAudioPlayer.currentTime = 0;
             refreshAyahButtonsUI();
+            syncMediaSessionPlaybackState(false);
         }
 
         function startAyahAudioSource(edition, globalNum) {
@@ -3085,7 +3163,9 @@
 
             const playPromise = ayahAudioPlayer.play();
             if (playPromise && typeof playPromise.then === 'function') {
-                playPromise.catch(() => {
+                playPromise.then(() => {
+                    syncMediaSessionPlaybackState(true);
+                }).catch(() => {
                     stopAyahPlayback();
                     showAyahNotice('تعذر تشغيل صوت هذه الآية حالياً، يمكنك الاستماع للسورة كاملة من تبويب الاستماع.');
                 });
@@ -3109,9 +3189,18 @@
             }
 
             audioPlayer.pause();
+            setMainPlayButtonIcon(false);
             activeAyahNum = Number(ayahNum);
             activeAyahGlobalNum = ayahObj.number;
             refreshAyahButtonsUI();
+
+            const surah = surahsData.find(s => s.id === Number(currentReaderSurahId)) || surahsData[0];
+            updateMediaSession({
+                title: `سورة ${surah.name} • الآية ${ayahNum}`,
+                artist: sheikhObj.name,
+                isPlaying: true
+            });
+
             startAyahAudioSource(sheikhObj.ayahEdition, ayahObj.number);
         }
 
@@ -3280,6 +3369,13 @@
             currentPlayingSurahId = Number(surahId);
             refreshPickerTriggersUI();
             document.getElementById('listenSurahName').textContent = surah.name;
+
+            const sheikh = getSheikhObjByUrl(selectedReciterServer);
+            updateMediaSession({
+                title: `سورة ${surah.name}`,
+                artist: sheikh.name,
+                isPlaying: true
+            });
             
             const paddedId = String(surah.id).padStart(3, '0');
             audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
@@ -3287,8 +3383,10 @@
             if (playPromise && typeof playPromise.then === 'function') {
                 playPromise.then(() => {
                     setMainPlayButtonIcon(true);
+                    syncMediaSessionPlaybackState(true);
                 }).catch(() => {
                     setMainPlayButtonIcon(false);
+                    syncMediaSessionPlaybackState(false);
                 });
             }
         }
@@ -3299,31 +3397,45 @@
                 if(!audioPlayer.src) {
                     selectAndPlaySurah(currentPlayingSurahId || 1);
                 } else {
+                    const surah = surahsData.find(s => s.id === Number(currentPlayingSurahId)) || surahsData[0];
+                    const sheikh = getSheikhObjByUrl(selectedReciterServer);
+                    updateMediaSession({
+                        title: `سورة ${surah.name}`,
+                        artist: sheikh.name,
+                        isPlaying: true
+                    });
+
                     const playPromise = audioPlayer.play();
                     if (playPromise && typeof playPromise.then === 'function') {
                         playPromise.then(() => {
                             setMainPlayButtonIcon(true);
+                            syncMediaSessionPlaybackState(true);
                         }).catch(() => {
                             setMainPlayButtonIcon(false);
+                            syncMediaSessionPlaybackState(false);
                         });
                     }
                 }
             } else {
                 audioPlayer.pause();
                 setMainPlayButtonIcon(false);
+                syncMediaSessionPlaybackState(false);
             }
         }
 
         audioPlayer.onplay = function() {
             setMainPlayButtonIcon(true);
+            syncMediaSessionPlaybackState(true);
         };
 
         audioPlayer.onpause = function() {
             setMainPlayButtonIcon(false);
+            syncMediaSessionPlaybackState(false);
         };
 
         audioPlayer.onerror = function() {
             setMainPlayButtonIcon(false);
+            syncMediaSessionPlaybackState(false);
             if (document.getElementById('pageListen')?.classList.contains('active-page')) {
                 showAppNotice('تعذر تحميل السورة حالياً، تحقق من الاتصال بالإنترنت أو جرّب قارئاً آخر.');
             }
@@ -3331,6 +3443,7 @@
 
         audioPlayer.onended = function() {
             setMainPlayButtonIcon(false);
+            syncMediaSessionPlaybackState(false);
             if (currentPlayingSurahId < 114) { 
                 selectAndPlaySurah(currentPlayingSurahId + 1);
             }
@@ -3341,6 +3454,14 @@
             localStorage.setItem('preferred_reciter', serverUrl);
             refreshPickerTriggersUI();
             if (currentPlayingSurahId && !audioPlayer.paused) {
+                const surah = surahsData.find(s => s.id === Number(currentPlayingSurahId)) || surahsData[0];
+                const sheikh = getSheikhObjByUrl(selectedReciterServer);
+                updateMediaSession({
+                    title: `سورة ${surah.name}`,
+                    artist: sheikh.name,
+                    isPlaying: true
+                });
+
                 const t = audioPlayer.currentTime;
                 const paddedId = String(currentPlayingSurahId).padStart(3, '0');
                 audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
@@ -3350,6 +3471,7 @@
                     }
                     audioPlayer.play().catch(() => {
                         setMainPlayButtonIcon(false);
+                        syncMediaSessionPlaybackState(false);
                     });
                 }, { once: true });
             }
