@@ -6,7 +6,7 @@
     <title>نور القرآن | قراءة واستماع القرآن الكريم - Nour el Quran</title>
     <meta name="description" content="تطبيق نور القرآن (Nour el Quran) لقراءة القرآن الكريم مع الترجمة والاستماع لتلاوات نخبة من القراء مجاناً بتصميم دافئ ومريح للعين.">
     <meta name="keywords" content="نور القرآن, Nour el Quran, القرآن الكريم, استماع القرآن, قراءة القرآن, تلاوات, مصحف">
-
+    
     <!-- Google Search Console & PWA Meta Tags -->
     <meta name="google-site-verification" content="NayGzNf83VwJIT7VfpUUPZxUe_Cxga26qpfMW4Tu9jA">
     <link rel="manifest" href="manifest.json">
@@ -70,21 +70,11 @@
             margin: 0;
             padding: 0;
             font-family: 'Tajawal', sans-serif;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            padding-bottom: 95px;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        header, .card-list, .time-hero-card, .dhikr-card, .verse-of-day-card,
-        .sheikh-bar, .reader-search-card, .ayah-box, .listen-now-card,
-        .bottom-nav, .top-tools-btn, .pill-btn, .ayah-listen-btn, .moon-mini-badge {
-            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
-        }
+        body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 95px; }
 
         .app-toast {
             position: fixed;
@@ -272,7 +262,7 @@
             fill: currentColor;
             flex-shrink: 0;
         }
-
+        
         .header-actions { display: flex; gap: 8px; align-items: center; }
 
         .top-tools-btn {
@@ -743,6 +733,7 @@
             cursor: pointer;
             margin: 2px auto 8px auto;
             padding: 4px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
         .moon-mini-badge:hover {
             transform: scale(1.06);
@@ -754,6 +745,7 @@
             display: block;
         }
 
+        /* صفحة القمر والتاريخ */
         .moon-page-header {
             display: flex;
             align-items: center;
@@ -872,7 +864,7 @@
             justify-content: center;
             line-height: 1.7;
             opacity: 1;
-            transition: opacity 0.45s ease-in-out;
+            transition: opacity 0.5s ease-in-out;
         }
 
         .verse-of-day-card {
@@ -1531,19 +1523,19 @@
             </div>
 
             <div class="quick-nav-grid">
-                <button type="button" class="quick-nav-btn" data-nav-target="reader" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1])">
                     <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
                     المصحف الشريف
                 </button>
-                <button type="button" class="quick-nav-btn" data-nav-target="listen" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('listen', document.querySelectorAll('.bottom-nav .nav-item')[2])">
                     <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
                     الاستماع الصوتي
                 </button>
-                <button type="button" class="quick-nav-btn" data-nav-target="rating" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3])">
                     <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                     تقييم التطبيق
                 </button>
-                <button type="button" class="quick-nav-btn" data-nav-target="settings" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[4])">
+                <button type="button" class="quick-nav-btn" onclick="switchTab('settings', document.querySelectorAll('.bottom-nav .nav-item')[4])">
                     <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
                     إعدادات المظهر
                 </button>
@@ -1554,7 +1546,7 @@
             <div class="card-list">
                 <div class="moon-page-header">
                     <span class="qt-sheet-trigger" style="font-size:1rem;">حالة القمر والتاريخ</span>
-                    <button type="button" class="moon-back-btn" onclick="switchTab('home', document.querySelector('.bottom-nav .nav-item[data-nav-target=\"home\"]'))">
+                    <button type="button" class="moon-back-btn" onclick="switchTab('home', document.querySelectorAll('.bottom-nav .nav-item')[0])">
                         <svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
                         <span>رجوع</span>
                     </button>
@@ -1595,7 +1587,7 @@
                 <div class="sh-title" id="readerSurahName" style="font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 2px; font-weight: 700;">سورة الفاتحة</div>
                 <div class="sh-info" id="readerSurahInfo" style="font-size: 0.85rem; color: var(--text-muted);">7 آيات • مكة المكرمة</div>
             </div>
-
+            
             <div class="card-list" style="padding: 12px; margin-bottom: 14px;">
                 <div class="section-heading-row">
                     <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"/></svg>
@@ -1658,7 +1650,7 @@
                 <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px;">Listen Now</div>
                 <div class="listen-surah-title" id="listenSurahName">الفاتحة</div>
                 <div class="listen-reciter-name" id="listenReciterName">سورة الفاتحة • أنس العمادي</div>
-
+                
                 <input type="range" id="audioProgress" class="progress-bar" value="0" min="0" max="100" step="0.1" oninput="seekAudio(this.value)">
                 <div class="player-time-row">
                     <span id="currentTimeIndicator">00:00</span>
@@ -1669,11 +1661,11 @@
                     <button type="button" class="control-btn" onclick="skipAudio(-10)" title="إرجاع 10 ثوانٍ">
                         <svg viewBox="0 0 24 24"><path d="M12.5 3C7.81 3 4 6.81 4 11.5H1l3.89 3.89.07.14L9 11.5H6c0-3.59 2.91-6.5 6.5-6.5s6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5c-1.93 0-3.68-.84-4.88-2.17l-1.42 1.42C7.73 19.95 9.99 21 12.5 21 17.75 21 22 16.75 22 11.5S17.75 3 12.5 3zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H11.5z"/></svg>
                     </button>
-
+                    
                     <button type="button" class="control-btn main" id="playBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">
                         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                     </button>
-
+                    
                     <button type="button" class="control-btn" onclick="skipAudio(10)" title="تقديم 10 ثوانٍ">
                         <svg viewBox="0 0 24 24"><path d="M11.5 3c4.69 0 8.5 3.81 8.5 8.5H23l-3.89 3.89-.07.14L15 11.5h3c0-3.59-2.91-6.5-6.5-6.5S5 7.91 5 11.5 7.91 18 11.5 18c1.93 0 3.68-.84 4.88-2.17l1.42 1.42C16.27 19.95 14.01 21 11.5 21 6.25 21 2 16.75 2 11.5S6.25 3 11.5 3zm1 5v5l-3.5 2.08.72 1.21L13 13.75V8h-.5z"/></svg>
                     </button>
@@ -1709,7 +1701,7 @@
             <div class="card-list">
                 <h3 style="color:var(--primary); margin-bottom: 8px; text-align: center;">تقييم التطبيق</h3>
                 <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 12px;">
-                    اختر تقييمك من 5 نجوم واكتب ملاحظتك أو تعليقك ليظهر للجميع
+                    اختر تقييمك من 6 نجوم واكتب ملاحظتك أو تعليقك ليظهر للجميع
                 </p>
 
                 <div class="rating-summary-box">
@@ -1718,13 +1710,14 @@
                 </div>
 
                 <div class="stars-row" id="starsContainer">
-                    <button type="button" class="star-btn" data-star="1" onclick="setRating(1)" title="1 من 5"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                    <button type="button" class="star-btn" data-star="2" onclick="setRating(2)" title="2 من 5"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                    <button type="button" class="star-btn" data-star="3" onclick="setRating(3)" title="3 من 5"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                    <button type="button" class="star-btn" data-star="4" onclick="setRating(4)" title="4 من 5"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-                    <button type="button" class="star-btn" data-star="5" onclick="setRating(5)" title="5 من 5"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="1" onclick="setRating(1)" title="1 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="2" onclick="setRating(2)" title="2 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="3" onclick="setRating(3)" title="3 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="4" onclick="setRating(4)" title="4 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="5" onclick="setRating(5)" title="5 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+                    <button type="button" class="star-btn" data-star="6" onclick="setRating(6)" title="6 من 6"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
                 </div>
-                <div class="rating-label" id="ratingTextLabel">اضغط على نجمة لتحديد التقييم (من 1 إلى 5)</div>
+                <div class="rating-label" id="ratingTextLabel">اضغط على نجمة لتحديد التقييم (من 1 إلى 6)</div>
 
                 <textarea id="commentInput" class="comment-textarea" placeholder="اكتب تعليقك أو ملاحظتك أو اقتراحك هنا..."></textarea>
                 <button type="button" class="pill-btn" onclick="addComment()">إرسال التقييم والتعليق</button>
@@ -1768,7 +1761,7 @@
         </div>
         <div class="picker-options-list" id="appPickerList"></div>
         <div class="picker-sheet-footer">
-            <button type="button" class="pill-btn" id="appPickerConfirmBtn" onclick="closeAppPicker()">تم</button>
+            <button type="button" class="pill-btn" onclick="closeAppPicker()">تم</button>
         </div>
     </div>
 
@@ -1855,33 +1848,29 @@
     <audio id="ayahAudioPlayer" preload="auto"></audio>
 
     <nav class="bottom-nav">
-        <button type="button" class="nav-item active" data-nav-target="home" onclick="switchTab('home', event)">
+        <button type="button" class="nav-item active" onclick="switchTab('home', event)">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
             <span>الرئيسية</span>
         </button>
-        <button type="button" class="nav-item" data-nav-target="reader" onclick="switchTab('reader', event)">
+        <button type="button" class="nav-item" onclick="switchTab('reader', event)">
             <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
             <span>المصحف</span>
         </button>
-        <button type="button" class="nav-item" data-nav-target="listen" onclick="switchTab('listen', event)">
+        <button type="button" class="nav-item" onclick="switchTab('listen', event)">
             <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
             <span>استماع</span>
         </button>
-        <button type="button" class="nav-item" data-nav-target="rating" onclick="switchTab('rating', event)">
+        <button type="button" class="nav-item" onclick="switchTab('rating', event)">
             <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
             <span>تقييم</span>
         </button>
-        <button type="button" class="nav-item" data-nav-target="settings" onclick="switchTab('settings', event)">
+        <button type="button" class="nav-item" onclick="switchTab('settings', event)">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
             <span>الإعدادات</span>
         </button>
     </nav>
 
-    <!-- حدّد نسخة supabase-js وأضف قيمة integrity الحقيقية من CDN قبل النشر -->
-    <script
-        src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"
-        integrity="sha384-REPLACE_WITH_ACTUAL_SHA384_HASH"
-        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const surahsData = [
             {id: 1, name: "الفاتحة", en: "Al-Fatihah", verses: 7, type: "مكية"},
@@ -2044,28 +2033,11 @@
         let introStepTimer1 = null;
         let introStepTimer2 = null;
         let realtimeChannel = null;
-        let isRealtimeConnected = false;
-
-        /* إزاحة وقت السيرفر لتفادي أخطاء ساعة الجهاز */
-        let serverClockOffsetMs = 0;
-        function getServerNowMs() {
-            return Date.now() + serverClockOffsetMs;
-        }
-        function syncServerClockOffset(serverTimeIso) {
-            if (!serverTimeIso) return;
-            const parsed = new Date(serverTimeIso).getTime();
-            if (!isNaN(parsed)) {
-                serverClockOffsetMs = parsed - Date.now();
-            }
-        }
 
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
         const COMMENTS_TABLE = "nour_quran_comments";
         const SETTINGS_TABLE = "app_settings";
-        const SURAH_CACHE_PREFIX = "nour_surah_cache_v1_";
-        const SURAH_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-
         const supabaseClient = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
@@ -2079,7 +2051,7 @@
             }
         };
 
-        let selectedRating = Math.min(5, Math.max(0, Number(localStorage.getItem('user_rating_5') || localStorage.getItem('user_rating_6') || 0)));
+        let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let globalAppearanceMode = 'light';
         let globalPrimaryColorValue = '#784826';
         let isMaintenanceActive = false;
@@ -2091,6 +2063,38 @@
         let currentUpdateLabel = 'التحديث الجديد';
         let lastSeenServerFingerprint = null;
         let verifiedAdminPin = '';
+
+        const MAX_PIN_ATTEMPTS = 5;
+        const PIN_LOCKOUT_MS = 60 * 1000;
+        let failedPinAttempts = 0;
+        let pinLockoutUntil = 0;
+
+        function checkPinLockout() {
+            const now = Date.now();
+            if (pinLockoutUntil > now) {
+                const secLeft = Math.ceil((pinLockoutUntil - now) / 1000);
+                showAppNotice(`تم إيقاف محاولات الرمز مؤقتاً بسبب تكرار الخطأ. أعد المحاولة بعد ${secLeft} ثانية.`);
+                return true;
+            }
+            return false;
+        }
+
+        function recordFailedPinAttempt() {
+            failedPinAttempts += 1;
+            if (failedPinAttempts >= MAX_PIN_ATTEMPTS) {
+                pinLockoutUntil = Date.now() + PIN_LOCKOUT_MS;
+                failedPinAttempts = 0;
+                showAppNotice('تجاوزت الحد المسموح لمحاولات الرمز السري؛ تم الإيقاف المؤقت لمدة 60 ثانية.');
+            } else {
+                const left = MAX_PIN_ATTEMPTS - failedPinAttempts;
+                showAppNotice(`الرمز السري غير صحيح (متبقي ${left} ${left === 1 ? 'محاولة' : 'محاولات'}).`);
+            }
+        }
+
+        function resetPinAttempts() {
+            failedPinAttempts = 0;
+            pinLockoutUntil = 0;
+        }
 
         const savedTheme = localStorage.getItem('user_theme') || 'light';
         document.body.setAttribute('data-theme', savedTheme);
@@ -2201,10 +2205,10 @@
             `;
         }
 
-        let currentMoonInfo = getMoonPhaseDetails(new Date(getServerNowMs()));
+        let currentMoonInfo = getMoonPhaseDetails(new Date());
 
         function renderMoonDetailsPage() {
-            const now = new Date(getServerNowMs());
+            const now = new Date();
             currentMoonInfo = getMoonPhaseDetails(now);
 
             const orbEl = document.getElementById('moonDetailOrb');
@@ -2265,7 +2269,7 @@
         }
 
         function updateMoonWidget() {
-            currentMoonInfo = getMoonPhaseDetails(new Date(getServerNowMs()));
+            currentMoonInfo = getMoonPhaseDetails(new Date());
             const badge = document.getElementById('moonPhaseBadge');
             if (!badge) return;
             badge.innerHTML = renderMoonPhaseSvg(currentMoonInfo);
@@ -2357,11 +2361,9 @@
             const sheet = document.getElementById('appPickerSheet');
             const titleEl = document.getElementById('appPickerTitle');
             const listEl = document.getElementById('appPickerList');
-            const confirmBtn = document.getElementById('appPickerConfirmBtn');
 
             let draftH = maintenanceDurationHours;
             let draftM = maintenanceDurationMinutes;
-            confirmBtn.onclick = () => closeAppPicker();
 
             const hourOptions = Array.from({ length: 25 }, (_, i) => i);
             const minuteOptions = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
@@ -2423,7 +2425,7 @@
 
         function formatRemainingCountdown(endIso) {
             if (!endIso) return null;
-            const diffMs = new Date(endIso).getTime() - getServerNowMs();
+            const diffMs = new Date(endIso).getTime() - Date.now();
             if (isNaN(diffMs) || diffMs <= 0) return '00:00:00';
             const totalSec = Math.floor(diffMs / 1000);
             const hrs = Math.floor(totalSec / 3600);
@@ -2443,7 +2445,7 @@
                 return;
             }
 
-            const diffMs = new Date(currentMaintenanceEndsAt).getTime() - getServerNowMs();
+            const diffMs = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
             if (diffMs > 0) {
                 etaText.textContent = `الوقت المتبقي للعودة: ${formatRemainingCountdown(currentMaintenanceEndsAt)}`;
                 etaBox.classList.add('show');
@@ -2462,7 +2464,7 @@
             if (endsAt && locallyExpiredEndsAt && new Date(endsAt).getTime() === new Date(locallyExpiredEndsAt).getTime()) {
                 effectiveActive = false;
                 endsAt = null;
-            } else if (endsAt && new Date(endsAt).getTime() <= getServerNowMs()) {
+            } else if (endsAt && new Date(endsAt).getTime() <= Date.now()) {
                 locallyExpiredEndsAt = endsAt;
                 effectiveActive = false;
                 endsAt = null;
@@ -2563,13 +2565,11 @@
             return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
         }
 
-        /* منتقي اللون بمعاينة معزولة لا تعدّل اللون الفعلي إلا عند الضغط على تم */
         function openGlobalColorPicker() {
             const backdrop = document.getElementById('appPickerBackdrop');
             const sheet = document.getElementById('appPickerSheet');
             const titleEl = document.getElementById('appPickerTitle');
             const listEl = document.getElementById('appPickerList');
-            const confirmBtn = document.getElementById('appPickerConfirmBtn');
 
             let draftColor = globalPrimaryColorValue;
 
@@ -2600,15 +2600,11 @@
                 draftColor = newHex.toLowerCase();
                 previewBox.style.background = draftColor;
                 hexInput.value = draftColor;
+                syncGlobalColorUI(draftColor);
                 listEl.querySelectorAll('.color-swatch-btn').forEach(btn => {
                     btn.classList.toggle('active', btn.getAttribute('data-hex').toLowerCase() === draftColor);
                 });
             }
-
-            confirmBtn.onclick = () => {
-                syncGlobalColorUI(draftColor);
-                closeAppPicker();
-            };
 
             listEl.querySelectorAll('.color-swatch-btn').forEach(btn => {
                 btn.onclick = () => updateDraftColor(btn.getAttribute('data-hex'));
@@ -2647,9 +2643,6 @@
 
         function applySettingsPayload(data, isInitialLoad = false) {
             if (!data) return;
-            if (data.server_now) {
-                syncServerClockOffset(data.server_now);
-            }
 
             const newFingerprint = [
                 data.primary_color || '',
@@ -2689,7 +2682,7 @@
             try {
                 const { data, error } = await supabaseClient
                     .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, server_now')
+                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label')
                     .eq('id', 1)
                     .single();
 
@@ -2717,12 +2710,12 @@
                         }
                     }
                 )
-                .subscribe((status) => {
-                    isRealtimeConnected = (status === 'SUBSCRIBED');
-                });
+                .subscribe();
         }
 
         async function saveGlobalAppearance() {
+            if (checkPinLockout()) return;
+
             const color = globalPrimaryColorValue;
             const mode = globalAppearanceMode;
             const maintenanceMode = Boolean(document.getElementById('globalMaintenanceToggle')?.checked);
@@ -2755,6 +2748,7 @@
                 if (error) throw error;
 
                 if (success) {
+                    resetPinAttempts();
                     verifiedAdminPin = pin;
                     syncAdminUIState();
                     locallyExpiredEndsAt = null;
@@ -2767,7 +2761,7 @@
                     await loadGlobalAppearance(true);
                     showAppNotice('تم حفظ الإعدادات وتطبيقها للجميع بنجاح');
                 } else {
-                    showAppNotice('الرمز السري غير صحيح أو تم تجاوز حد المحاولات');
+                    recordFailedPinAttempt();
                 }
             } catch (err) {
                 showAppNotice('حدث خطأ أثناء الحفظ: ' + formatErrorText(err));
@@ -2787,7 +2781,7 @@
             if (verifiedAdminPin) {
                 toggleQuickTools(false);
                 if (!isMaintenanceActive) {
-                    switchTab('rating', document.querySelector('.bottom-nav .nav-item[data-nav-target="rating"]'));
+                    switchTab('rating', document.querySelectorAll('.bottom-nav .nav-item')[3]);
                 } else {
                     document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
                     document.getElementById('pageRating').classList.add('active-page');
@@ -2795,6 +2789,8 @@
                 }
                 return;
             }
+
+            if (checkPinLockout()) return;
 
             const pin = document.getElementById('globalAdminPin').value.trim();
             if (!pin) {
@@ -2811,6 +2807,7 @@
                 if (error) throw error;
 
                 if (ok) {
+                    resetPinAttempts();
                     verifiedAdminPin = pin;
                     document.getElementById('globalAdminPin').value = '';
                     syncAdminUIState();
@@ -2820,7 +2817,7 @@
                     await loadPublicComments();
                     showAppNotice('تم تفعيل وضع إدارة التعليقات');
                 } else {
-                    showAppNotice('الرمز السري غير صحيح أو تم تجاوز حد المحاولات');
+                    recordFailedPinAttempt();
                 }
             } catch (err) {
                 showAppNotice('تعذر التحقق: ' + formatErrorText(err));
@@ -2865,7 +2862,7 @@
         }
 
         function updateLiveClockAndDate() {
-            const now = new Date(getServerNowMs());
+            const now = new Date();
             const clockEl = document.getElementById('liveClockTime');
             const dayEl = document.getElementById('liveDayName');
             const hijriEl = document.getElementById('liveHijriDate');
@@ -2901,6 +2898,8 @@
                     year: 'numeric'
                 });
             }
+
+            updateMoonWidget();
         }
 
         syncDurationButtonLabel();
@@ -2913,18 +2912,10 @@
         subscribeRealtimeSettings();
         rotateDhikr();
         updateLiveClockAndDate();
-        updateMoonWidget();
-
         setInterval(updateLiveClockAndDate, 1000);
-        setInterval(updateMoonWidget, 60000);
         setInterval(rotateDhikr, 4000);
         setInterval(updateMaintenanceCountdownUI, 1000);
-        /* فحص احتياطي كل 30 ثانية فقط عند عدم اتصال قناة Realtime */
-        setInterval(() => {
-            if (!isRealtimeConnected) {
-                loadGlobalAppearance(false);
-            }
-        }, 30000);
+        setInterval(() => loadGlobalAppearance(false), 30000);
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
@@ -2984,9 +2975,7 @@
             const sheet = document.getElementById('appPickerSheet');
             const titleEl = document.getElementById('appPickerTitle');
             const listEl = document.getElementById('appPickerList');
-            const confirmBtn = document.getElementById('appPickerConfirmBtn');
 
-            confirmBtn.onclick = () => closeAppPicker();
             titleEl.textContent = title;
             listEl.innerHTML = '';
 
@@ -3136,8 +3125,8 @@
         };
 
         function setRating(stars) {
-            selectedRating = Math.min(5, Math.max(1, Number(stars)));
-            localStorage.setItem('user_rating_5', String(selectedRating));
+            selectedRating = stars;
+            localStorage.setItem('user_rating_6', String(stars));
             renderRatingUI();
         }
 
@@ -3151,11 +3140,11 @@
             const summaryEl = document.getElementById('currentRatingSummary');
             const labelEl = document.getElementById('ratingTextLabel');
             if (selectedRating > 0) {
-                summaryEl.textContent = `${selectedRating} من 5 نجوم`;
-                labelEl.textContent = `تقييمك المختار: ${selectedRating} / 5`;
+                summaryEl.textContent = `${selectedRating} من 6 نجوم`;
+                labelEl.textContent = `تقييمك المختار: ${selectedRating} / 6`;
             } else {
                 summaryEl.textContent = 'لم يتم التقييم بعد';
-                labelEl.textContent = 'اضغط على نجمة لتحديد التقييم (من 1 إلى 5)';
+                labelEl.textContent = 'اضغط على نجمة لتحديد التقييم (من 1 إلى 6)';
             }
         }
 
@@ -3175,7 +3164,7 @@
             const text = input.value.trim();
 
             if (!text && selectedRating === 0) {
-                showAppNotice('اختر تقييماً من 5 نجوم أو اكتب تعليقاً أولاً');
+                showAppNotice('اختر تقييماً من 6 نجوم أو اكتب تعليقاً أولاً');
                 return;
             }
             if (!text) {
@@ -3238,9 +3227,9 @@
 
                 listEl.innerHTML = allComments.map(c => {
                     const hasRating = c.rating !== null && c.rating !== undefined && Number(c.rating) > 0;
-                    const ratingVal = hasRating ? Math.min(5, Math.max(1, Number(c.rating))) : 0;
+                    const ratingVal = hasRating ? Math.min(6, Math.max(1, Number(c.rating))) : 0;
                     const starsIcons = hasRating
-                        ? Array.from({ length: 5 }, (_, i) => i < ratingVal ? SVG_ICONS.starFilled : SVG_ICONS.starOutline).join('') + `<span>(${escapeHtml(ratingVal)}/5)</span>`
+                        ? Array.from({ length: 6 }, (_, i) => i < ratingVal ? SVG_ICONS.starFilled : SVG_ICONS.starOutline).join('') + `<span>(${escapeHtml(ratingVal)}/6)</span>`
                         : '<span>بدون تقييم</span>';
                     const safeText = escapeHtml(c.comment_text);
                     const safeDateLabel = escapeHtml(c.created_label);
@@ -3275,7 +3264,7 @@
                 currentDhikrIndex = (currentDhikrIndex + 1) % dhikrList.length;
                 el.textContent = dhikrList[currentDhikrIndex];
                 el.style.opacity = 1;
-            }, 450);
+            }, 500);
         }
 
         function shareApp() {
@@ -3291,7 +3280,7 @@
             currentPlayingSurahId = Number(surahId);
             refreshPickerTriggersUI();
             document.getElementById('listenSurahName').textContent = surah.name;
-
+            
             const paddedId = String(surah.id).padStart(3, '0');
             audioPlayer.src = `${selectedReciterServer}${paddedId}.mp3`;
             const playPromise = audioPlayer.play();
@@ -3342,7 +3331,7 @@
 
         audioPlayer.onended = function() {
             setMainPlayButtonIcon(false);
-            if (currentPlayingSurahId < 114) {
+            if (currentPlayingSurahId < 114) { 
                 selectAndPlaySurah(currentPlayingSurahId + 1);
             }
         };
@@ -3412,68 +3401,6 @@
             btn.innerHTML = getSaveButtonContent(saved);
         }
 
-        /* تخزين السور مؤقتاً في localStorage للعمل السريع وأوفلاين */
-        function getCachedSurah(surahId) {
-            try {
-                const raw = localStorage.getItem(`${SURAH_CACHE_PREFIX}${surahId}`);
-                if (!raw) return null;
-                const parsed = JSON.parse(raw);
-                if (!parsed || !Array.isArray(parsed.ayahs) || !Array.isArray(parsed.enAyahs)) return null;
-                if (Date.now() - (parsed.savedAt || 0) > SURAH_CACHE_TTL_MS) return null;
-                return parsed;
-            } catch {
-                return null;
-            }
-        }
-
-        function setCachedSurah(surahId, ayahs, enAyahs) {
-            try {
-                localStorage.setItem(`${SURAH_CACHE_PREFIX}${surahId}`, JSON.stringify({
-                    savedAt: Date.now(),
-                    ayahs,
-                    enAyahs
-                }));
-            } catch {}
-        }
-
-        function renderReaderAyahsList(ayahs, enAyahs) {
-            const container = document.getElementById('ayahsContainer');
-            currentReaderAyahs = ayahs;
-
-            container.innerHTML = ayahs.map((ayah, idx) => {
-                const saveHtml = getSaveButtonContent(isAyahSaved(currentReaderSurahId, ayah.numberInSurah));
-                const enText = enAyahs[idx] ? enAyahs[idx].text : '';
-                return `
-                    <div class="ayah-box" id="ayah-${ayah.numberInSurah}">
-                        <div class="ayah-header-row">
-                            <span class="ayah-number-badge">الآية ${ayah.numberInSurah}</span>
-                            <div style="display:flex;gap:7px;align-items:center;">
-                                <button
-                                    type="button"
-                                    class="ayah-listen-btn"
-                                    id="ayah-btn-${ayah.numberInSurah}"
-                                    onclick="toggleAyahListen(${ayah.numberInSurah}, false)">
-                                    ${SVG_ICONS.play}<span>استماع</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    class="ayah-listen-btn"
-                                    id="save-btn-${ayah.numberInSurah}"
-                                    style="background:var(--primary-light);color:var(--primary);border:1px solid var(--border-color);"
-                                    onclick="toggleSaveAyah(${ayah.numberInSurah})">
-                                    ${saveHtml}
-                                </button>
-                            </div>
-                        </div>
-                        <div class="ayah-text arabic-text">${escapeHtml(ayah.text)}</div>
-                        <div class="ayah-translation trans-text">${escapeHtml(enText)}</div>
-                    </div>
-                `;
-            }).join('');
-
-            updateDisplayOptions();
-        }
-
         async function loadReaderSurah(surahId) {
             const surah = surahsData.find(s => s.id == surahId);
             if(!surah) return false;
@@ -3491,16 +3418,10 @@
 
             document.getElementById('readerSurahName').textContent = `سورة ${surah.name}`;
             document.getElementById('readerSurahInfo').textContent = `${surah.verses} آيات • ${surah.type === 'مكية' ? 'مكة المكرمة' : 'المدينة المنورة'}`;
-
+            
             const bismillahEl = document.getElementById('bismillahHeader');
             bismillahEl.style.display = (currentReaderSurahId === 9 || currentReaderSurahId === 1) ? 'none' : 'block';
-
-            const cached = getCachedSurah(currentReaderSurahId);
-            if (cached) {
-                renderReaderAyahsList(cached.ayahs, cached.enAyahs);
-                return true;
-            }
-
+            
             const container = document.getElementById('ayahsContainer');
             container.innerHTML = '<div style="text-align:center; padding:20px; color:var(--text-muted);">جاري تحميل الآيات...</div>';
 
@@ -3521,9 +3442,40 @@
                     return ayah;
                 });
                 const enAyahs = j.data[1]?.ayahs || [];
+                currentReaderAyahs = ayahs;
+                
+                container.innerHTML = ayahs.map((ayah, idx) => {
+                    const saveHtml = getSaveButtonContent(isAyahSaved(currentReaderSurahId, ayah.numberInSurah));
+                    const enText = enAyahs[idx] ? enAyahs[idx].text : '';
+                    return `
+                        <div class="ayah-box" id="ayah-${ayah.numberInSurah}">
+                            <div class="ayah-header-row">
+                                <span class="ayah-number-badge">الآية ${ayah.numberInSurah}</span>
+                                <div style="display:flex;gap:7px;align-items:center;">
+                                    <button
+                                        type="button"
+                                        class="ayah-listen-btn"
+                                        id="ayah-btn-${ayah.numberInSurah}"
+                                        onclick="toggleAyahListen(${ayah.numberInSurah}, false)">
+                                        ${SVG_ICONS.play}<span>استماع</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="ayah-listen-btn"
+                                        id="save-btn-${ayah.numberInSurah}"
+                                        style="background:var(--primary-light);color:var(--primary);border:1px solid var(--border-color);"
+                                        onclick="toggleSaveAyah(${ayah.numberInSurah})">
+                                        ${saveHtml}
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="ayah-text arabic-text">${escapeHtml(ayah.text)}</div>
+                            <div class="ayah-translation trans-text">${escapeHtml(enText)}</div>
+                        </div>
+                    `;
+                }).join('');
 
-                setCachedSurah(currentReaderSurahId, ayahs, enAyahs);
-                renderReaderAyahsList(ayahs, enAyahs);
+                updateDisplayOptions();
                 return true;
             } catch(e) {
                 if (requestId !== readerLoadRequest) return false;
@@ -3540,12 +3492,12 @@
 
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
             document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
-
+            
             if(tabId === 'home') document.getElementById('pageHome').classList.add('active-page');
             if(tabId === 'reader') {
                 document.getElementById('pageReader').classList.add('active-page');
                 if(!document.getElementById('ayahsContainer').innerHTML.trim() || document.getElementById('ayahsContainer').innerHTML.includes('جاري تحميل')) {
-                    loadReaderSurah(1);
+                    loadReaderSurah(1); 
                 }
             }
             if(tabId === 'saved') {
@@ -3558,16 +3510,9 @@
                 loadPublicComments();
             }
             if(tabId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
-
-            const targetEl = (el && el.currentTarget) ? el.currentTarget : el;
-            if (targetEl && targetEl.classList) {
-                targetEl.classList.add('active');
-            } else {
-                const navMatch = document.querySelector(`.bottom-nav .nav-item[data-nav-target="${tabId}"]`)
-                    || (tabId === 'saved' ? document.querySelector('.bottom-nav .nav-item[data-nav-target="settings"]') : null);
-                if (navMatch) navMatch.classList.add('active');
-            }
-
+            
+            if(el && el.currentTarget) el.currentTarget.classList.add('active');
+            else if(el && el.classList) el.classList.add('active');
             window.scrollTo({top:0, behavior:'smooth'});
         }
 
@@ -3681,7 +3626,7 @@
         }
 
         async function navigateToSurahAyah(surahId, ayahNum) {
-            switchTab('reader', document.querySelector('.bottom-nav .nav-item[data-nav-target="reader"]'));
+            switchTab('reader', document.querySelectorAll('.bottom-nav .nav-item')[1]);
             const loaded = await loadReaderSurah(surahId);
             if (loaded) {
                 scrollToAyahAfterRender(ayahNum);
