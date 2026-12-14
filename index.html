@@ -683,71 +683,84 @@
             overflow: hidden;
         }
 
-        /* بطاقة مواقيت الصلاة المدمجة والمريحة للعين مع بقاء عبارة نور القرآن داخلها */
-        .prayer-hero-card {
+        /* بطاقة الوقت الحالي والتاريخ وطور القمر المدمج */
+        .time-hero-card {
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
             border-radius: 16px;
-            padding: 12px 14px;
+            padding: 14px 16px;
             margin-bottom: 14px;
             box-shadow: var(--shadow);
+            text-align: center;
         }
-        .prayer-card-top {
+        .time-card-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
             padding-bottom: 8px;
             border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
         }
         .mini-app-title {
             font-family: 'Amiri', serif;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             color: var(--primary);
             font-weight: 700;
         }
-        .prayer-loc-inline {
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .time-day-label {
             font-size: 0.82rem;
             color: var(--text-muted);
+            font-weight: 700;
         }
-        .prayer-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 6px;
-            margin: 10px 0 8px 0;
-        }
-        .prayer-slot {
-            background: var(--bg-color);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 6px 4px;
-            text-align: center;
-        }
-        .prayer-slot-name {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-bottom: 2px;
-        }
-        .prayer-slot-time {
-            font-size: 0.82rem;
+        .live-clock-display {
+            font-size: 2.1rem;
             font-weight: 700;
             color: var(--primary);
             direction: ltr;
-        }
-        .prayer-disclaimer {
-            font-size: 0.68rem;
-            color: var(--text-muted);
-            line-height: 1.45;
-            text-align: center;
+            letter-spacing: 1px;
+            line-height: 1.2;
+            margin: 4px 0 6px 0;
         }
 
-        @media (max-width: 520px) {
-            .prayer-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
+        /* ويدجت طور القمر الصغير تحت الوقت */
+        .moon-mini-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            margin: 2px auto 8px auto;
+            padding: 4px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .moon-mini-badge:hover {
+            transform: scale(1.06);
+            border-color: var(--primary);
+        }
+        .moon-mini-badge svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .live-dates-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .date-pill {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 4px 10px;
         }
 
         .dhikr-card {
@@ -1388,7 +1401,7 @@
                 <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
             </button>
             <button type="button" class="top-tools-btn" onclick="toggleQuickTools(true)" title="الأدوات السريعة">
-                <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>
             </button>
         </div>
     </header>
@@ -1404,24 +1417,16 @@
         </div>
 
         <div id="pageHome" class="page-section active-page">
-            <div class="prayer-hero-card" id="prayerTimesCard">
-                <div class="prayer-card-top">
+            <div class="time-hero-card" id="liveTimeCard">
+                <div class="time-card-top">
                     <span class="mini-app-title">نور القرآن</span>
-                    <div class="prayer-loc-inline">
-                        <span>الموقع:</span>
-                        <button type="button" id="prayerLocationTriggerBtn" class="qt-sheet-trigger" onclick="requestUserPrayerLocation()">السماح بتحديد الموقع</button>
-                    </div>
+                    <span class="time-day-label" id="liveDayName">--</span>
                 </div>
-                <div class="prayer-grid" id="prayerTimesGrid">
-                    <div class="prayer-slot"><div class="prayer-slot-name">الفجر</div><div class="prayer-slot-time" id="ptFajr">--:--</div></div>
-                    <div class="prayer-slot"><div class="prayer-slot-name">الشروق</div><div class="prayer-slot-time" id="ptSunrise">--:--</div></div>
-                    <div class="prayer-slot"><div class="prayer-slot-name">الظهر</div><div class="prayer-slot-time" id="ptDhuhr">--:--</div></div>
-                    <div class="prayer-slot"><div class="prayer-slot-name">العصر</div><div class="prayer-slot-time" id="ptAsr">--:--</div></div>
-                    <div class="prayer-slot"><div class="prayer-slot-name">المغرب</div><div class="prayer-slot-time" id="ptMaghrib">--:--</div></div>
-                    <div class="prayer-slot"><div class="prayer-slot-name">العشاء</div><div class="prayer-slot-time" id="ptIsha">--:--</div></div>
-                </div>
-                <div class="prayer-disclaimer" id="prayerDisclaimerText">
-                    للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.
+                <div class="live-clock-display" id="liveClockTime">--:--:--</div>
+                <button type="button" class="moon-mini-badge" id="moonPhaseBadge" onclick="showMoonPhaseInfo()" aria-label="طور القمر"></button>
+                <div class="live-dates-row">
+                    <span class="date-pill" id="liveHijriDate">--</span>
+                    <span class="date-pill" id="liveGregorianDate">--</span>
                 </div>
             </div>
 
@@ -1911,7 +1916,6 @@
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
         const COMMENTS_TABLE = "nour_quran_comments";
         const SETTINGS_TABLE = "app_settings";
-        const PRAYER_CACHE_TABLE = "prayer_times_cache";
         const supabaseClient = window.supabase
             ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
             : null;
@@ -2004,6 +2008,89 @@
             bookmarkOutline: `<svg class="btn-icon-svg" viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></svg>`,
             chevronLeft: `<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>`
         };
+
+        /* حساب طور القمر الفلكي ورسمه */
+        function getMoonPhaseDetails(date = new Date()) {
+            const synodicMonth = 29.53058867;
+            // مرجع قمر جديد معروف: 6 يناير 2000 18:14 UTC
+            const knownNewMoonUtc = Date.UTC(2000, 0, 6, 18, 14, 0);
+            const daysSinceNew = (date.getTime() - knownNewMoonUtc) / 86400000;
+            let phaseCycle = daysSinceNew % synodicMonth;
+            if (phaseCycle < 0) phaseCycle += synodicMonth;
+
+            const normalizedPhase = phaseCycle / synodicMonth; // 0..1
+            const illumination = Math.round(((1 - Math.cos(2 * Math.PI * normalizedPhase)) / 2) * 100);
+
+            let name = 'هلال متزايد';
+            if (phaseCycle < 1.2 || phaseCycle >= synodicMonth - 1.2) {
+                name = 'محاق';
+            } else if (phaseCycle < 6.2) {
+                name = 'هلال متزايد';
+            } else if (phaseCycle < 8.8) {
+                name = 'تربيع أول';
+            } else if (phaseCycle < 13.6) {
+                name = 'أحدب متزايد';
+            } else if (phaseCycle < 16.0) {
+                name = 'بدر مكتمل';
+            } else if (phaseCycle < 21.0) {
+                name = 'أحدب متراجع';
+            } else if (phaseCycle < 23.6) {
+                name = 'تربيع أخير';
+            } else {
+                name = 'هلال متناقص';
+            }
+
+            return {
+                name,
+                illumination,
+                normalizedPhase
+            };
+        }
+
+        function renderMoonPhaseSvg(phaseInfo) {
+            const p = phaseInfo.normalizedPhase;
+            // حساب عرض القطع البيضاوي للإضاءة (قيمة موجبة = مضاء من اليمين، سالبة = مضاء من اليسار)
+            let litShapePath = '';
+            if (p < 0.04 || p > 0.96) {
+                // محاق خافت
+                litShapePath = `<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.45"/>`;
+            } else if (p >= 0.46 && p <= 0.54) {
+                // بدر كامل
+                litShapePath = `<circle cx="12" cy="12" r="8.5" fill="currentColor"/>`;
+            } else if (p < 0.5) {
+                // النصف الأيمن مضاء
+                const rx = Math.abs(Math.cos(2 * Math.PI * p)) * 8.5;
+                const sweepInner = p < 0.25 ? 0 : 1;
+                litShapePath = `<path d="M 12 3.5 A 8.5 8.5 0 0 1 12 20.5 A ${rx.toFixed(2)} 8.5 0 0 ${sweepInner} 12 3.5 Z" fill="currentColor"/>`;
+            } else {
+                // النصف الأيسر مضاء
+                const rx = Math.abs(Math.cos(2 * Math.PI * p)) * 8.5;
+                const sweepInner = p < 0.75 ? 1 : 0;
+                litShapePath = `<path d="M 12 3.5 A 8.5 8.5 0 0 0 12 20.5 A ${rx.toFixed(2)} 8.5 0 0 ${sweepInner} 12 3.5 Z" fill="currentColor"/>`;
+            }
+
+            return `
+                <svg viewBox="0 0 24 24" style="color: var(--primary);" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5" fill="var(--border-color)" opacity="0.45"/>
+                    ${litShapePath}
+                </svg>
+            `;
+        }
+
+        let currentMoonInfo = getMoonPhaseDetails(new Date());
+
+        function updateMoonWidget() {
+            currentMoonInfo = getMoonPhaseDetails(new Date());
+            const badge = document.getElementById('moonPhaseBadge');
+            if (!badge) return;
+            badge.innerHTML = renderMoonPhaseSvg(currentMoonInfo);
+            badge.title = `${currentMoonInfo.name} (${currentMoonInfo.illumination}%)`;
+        }
+
+        function showMoonPhaseInfo() {
+            currentMoonInfo = getMoonPhaseDetails(new Date());
+            showAppNotice(`حالة القمر: ${currentMoonInfo.name} • الإضاءة ${currentMoonInfo.illumination}%`);
+        }
 
         function setMainPlayButtonIcon(isPlaying) {
             const playBtn = document.getElementById('playBtn');
@@ -2587,6 +2674,47 @@
             }
         }
 
+        function updateLiveClockAndDate() {
+            const now = new Date();
+            const clockEl = document.getElementById('liveClockTime');
+            const dayEl = document.getElementById('liveDayName');
+            const hijriEl = document.getElementById('liveHijriDate');
+            const gregEl = document.getElementById('liveGregorianDate');
+
+            if (clockEl) {
+                const hh = String(now.getHours()).padStart(2, '0');
+                const mm = String(now.getMinutes()).padStart(2, '0');
+                const ss = String(now.getSeconds()).padStart(2, '0');
+                clockEl.textContent = `${hh}:${mm}:${ss}`;
+            }
+
+            if (dayEl) {
+                dayEl.textContent = now.toLocaleDateString('ar-SA', { weekday: 'long' });
+            }
+
+            if (hijriEl) {
+                try {
+                    hijriEl.textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric'
+                    }).format(now);
+                } catch (_) {
+                    hijriEl.textContent = '';
+                }
+            }
+
+            if (gregEl) {
+                gregEl.textContent = now.toLocaleDateString('ar-EG', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                });
+            }
+
+            updateMoonWidget();
+        }
+
         syncDurationButtonLabel();
         refreshPickerTriggersUI();
         refreshListenSubtitle();
@@ -2596,6 +2724,8 @@
         loadGlobalAppearance(true);
         subscribeRealtimeSettings();
         rotateDhikr();
+        updateLiveClockAndDate();
+        setInterval(updateLiveClockAndDate, 1000);
         setInterval(rotateDhikr, 4000);
         setInterval(updateMaintenanceCountdownUI, 1000);
         setInterval(() => loadGlobalAppearance(false), 30000);
@@ -3508,185 +3638,8 @@
             showAppNotice('تم تغيير آية اليوم وحفظها');
         }
 
-        // مواقيت الصلاة مع صلاحية تحديد الموقع وكاش Supabase اليومي لتخفيف الحمل
-        const DEFAULT_PRAYER_METHOD = 12;
-        const PRAYER_PREF_KEY = 'nour_prayer_geo_pref';
-        const PRAYER_LOCAL_CACHE_KEY = 'nour_prayer_daily_cache';
-
-        let prayerGeoPref = readLS(PRAYER_PREF_KEY, {
-            lat: null,
-            lon: null,
-            placeLabel: ''
-        });
-
-        function cleanPrayerTime(raw) {
-            if (!raw) return '--:--';
-            return String(raw).split(' ')[0].slice(0, 5);
-        }
-
-        function getTodayDateKey() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        function getLocationCacheKey(lat, lon) {
-            return `${Number(lat).toFixed(2)}_${Number(lon).toFixed(2)}_m${DEFAULT_PRAYER_METHOD}`;
-        }
-
-        function renderPrayerTimings(timings, methodName) {
-            const map = {
-                ptFajr: cleanPrayerTime(timings?.Fajr),
-                ptSunrise: cleanPrayerTime(timings?.Sunrise),
-                ptDhuhr: cleanPrayerTime(timings?.Dhuhr),
-                ptAsr: cleanPrayerTime(timings?.Asr),
-                ptMaghrib: cleanPrayerTime(timings?.Maghrib),
-                ptIsha: cleanPrayerTime(timings?.Isha)
-            };
-            Object.entries(map).forEach(([id, val]) => {
-                const el = document.getElementById(id);
-                if (el) el.textContent = val;
-            });
-            const discEl = document.getElementById('prayerDisclaimerText');
-            if (discEl) {
-                const srcLabel = methodName ? `${methodName} • ` : '';
-                discEl.textContent = `${srcLabel}للتأكيد الشرعي يُرجى مطابقة الوقت مع الأذان المحلي أو الجهة الرسمية في منطقتك.`;
-            }
-        }
-
-        function syncPrayerLocationButton() {
-            const locBtn = document.getElementById('prayerLocationTriggerBtn');
-            if (!locBtn) return;
-            locBtn.textContent = prayerGeoPref.placeLabel
-                ? `${prayerGeoPref.placeLabel} • تحديث`
-                : 'السماح بتحديد الموقع';
-        }
-
-        async function resolvePlaceName(lat, lon) {
-            try {
-                const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&accept-language=ar`;
-                const res = await fetch(url);
-                const data = await res.json();
-                const addr = data?.address || {};
-                return addr.city || addr.town || addr.village || addr.municipality || addr.state || 'موقعك الحالي';
-            } catch (_) {
-                return 'موقعك الحالي';
-            }
-        }
-
-        async function readSupabasePrayerCache(locKey, dateKey) {
-            if (!supabaseClient) return null;
-            try {
-                const { data, error } = await supabaseClient
-                    .from(PRAYER_CACHE_TABLE)
-                    .select('timings, method_name')
-                    .eq('location_key', locKey)
-                    .eq('prayer_date', dateKey)
-                    .maybeSingle();
-                if (!error && data?.timings) {
-                    return { timings: data.timings, methodName: data.method_name || '' };
-                }
-            } catch (_) {}
-            return null;
-        }
-
-        async function writeSupabasePrayerCache(locKey, dateKey, timings, methodName) {
-            if (!supabaseClient) return;
-            try {
-                await supabaseClient
-                    .from(PRAYER_CACHE_TABLE)
-                    .upsert([{
-                        location_key: locKey,
-                        prayer_date: dateKey,
-                        timings,
-                        method_name: methodName || ''
-                    }], { onConflict: 'location_key,prayer_date' });
-            } catch (_) {}
-        }
-
-        function requestUserPrayerLocation() {
-            if (!navigator.geolocation) {
-                showAppNotice('المتصفح لا يدعم تحديد الموقع');
-                return;
-            }
-            showAppNotice('جاري طلب صلاحية تحديد الموقع...');
-            navigator.geolocation.getCurrentPosition(
-                async (pos) => {
-                    const lat = Number(pos.coords.latitude.toFixed(4));
-                    const lon = Number(pos.coords.longitude.toFixed(4));
-                    const placeLabel = await resolvePlaceName(lat, lon);
-                    prayerGeoPref = { lat, lon, placeLabel };
-                    localStorage.setItem(PRAYER_PREF_KEY, JSON.stringify(prayerGeoPref));
-                    syncPrayerLocationButton();
-                    loadPrayerTimes(true);
-                    showAppNotice(`تم تحديد الموقع: ${placeLabel}`);
-                },
-                () => {
-                    showAppNotice('لم يتم السماح بتحديد الموقع؛ يمكنك تفعيل الصلاحية من إعدادات المتصفح');
-                },
-                { enableHighAccuracy: true, timeout: 10000 }
-            );
-        }
-
-        async function loadPrayerTimes(forceRefresh = false) {
-            syncPrayerLocationButton();
-            const discEl = document.getElementById('prayerDisclaimerText');
-            if (prayerGeoPref.lat === null || prayerGeoPref.lon === null) {
-                if (discEl) {
-                    discEl.textContent = 'اضغط على "السماح بتحديد الموقع" لجلب أوقات الصلاة لموقعك، مع مطابقتها دائماً مع الأذان المحلي.';
-                }
-                return;
-            }
-
-            const dateKey = getTodayDateKey();
-            const locKey = getLocationCacheKey(prayerGeoPref.lat, prayerGeoPref.lon);
-
-            if (!forceRefresh) {
-                const localCache = readLS(PRAYER_LOCAL_CACHE_KEY, null);
-                if (localCache && localCache.locKey === locKey && localCache.dateKey === dateKey && localCache.timings) {
-                    renderPrayerTimings(localCache.timings, localCache.methodName);
-                    return;
-                }
-
-                const sbCache = await readSupabasePrayerCache(locKey, dateKey);
-                if (sbCache?.timings) {
-                    localStorage.setItem(PRAYER_LOCAL_CACHE_KEY, JSON.stringify({
-                        locKey,
-                        dateKey,
-                        timings: sbCache.timings,
-                        methodName: sbCache.methodName
-                    }));
-                    renderPrayerTimings(sbCache.timings, sbCache.methodName);
-                    return;
-                }
-            }
-
-            try {
-                const url = `https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(prayerGeoPref.lat)}&longitude=${encodeURIComponent(prayerGeoPref.lon)}&method=${DEFAULT_PRAYER_METHOD}`;
-                const res = await fetch(url);
-                const json = await res.json();
-                if (!res.ok || json.code !== 200 || !json.data?.timings) {
-                    throw new Error('Bad response');
-                }
-                const timings = json.data.timings;
-                const methodName = json.data?.meta?.method?.name || '';
-                localStorage.setItem(PRAYER_LOCAL_CACHE_KEY, JSON.stringify({
-                    locKey,
-                    dateKey,
-                    timings,
-                    methodName
-                }));
-                renderPrayerTimings(timings, methodName);
-                await writeSupabasePrayerCache(locKey, dateKey, timings, methodName);
-            } catch (_) {
-                if (discEl) {
-                    discEl.textContent = 'تعذر جلب أوقات الصلاة حالياً؛ يُرجى الاعتماد على الأذان المحلي أو التقويم الرسمي.';
-                }
-            }
-        }
-
         renderVerseOfDay();
-        loadPrayerTimes(false);
         renderSavedPage();
     </script>
 </body>
-                                                                                                                   </html>
+</html>
