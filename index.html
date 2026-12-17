@@ -2144,7 +2144,8 @@
                     if (!item || typeof item !== 'object') return null;
                     const name = String(item.name || item.reciter_name || '').trim();
                     const baseUrl = sanitizeBaseUrl(item.baseUrl || item.base_url || item.url || '');
-                    if (!name || !baseUrl) return null;
+                    if (!name || !baseUrl || !/^https:\/\/[^\/\s]+\.[^\/\s]+\/\S*$/i.test(baseUrl)) return null;
+                    if (defaultRecitersList.some(r => r.name.trim() === name)) return null;
                     return { name, baseUrl, ayahEdition: null, isCustom: true };
                 })
                 .filter(Boolean);
@@ -2206,9 +2207,13 @@
                 nameEl?.focus();
                 return;
             }
-            if (!baseUrl) {
-                showAppNotice('أدخل الرابط الصوتي للشيخ');
+            if (!/^https:\/\/[^\/\s]+\.[^\/\s]+\/\S*$/i.test(baseUrl)) {
+                showAppNotice('الرابط لازم يكون صحيح ويبدأ بـ https');
                 urlEl?.focus();
+                return;
+            }
+            if (defaultRecitersList.some(r => r.name.trim() === name)) {
+                showAppNotice('هذا الشيخ موجود أصلاً');
                 return;
             }
 
@@ -2482,8 +2487,8 @@
                 String(s.id) === q
             );
             if (goReader && found) {
+                currentSurahId = found.id;
                 switchTab('reader');
-                loadReaderSurah(found.id);
             } else if (goReader) {
                 switchTab('reader');
             }
@@ -2882,7 +2887,7 @@
             }
             listEl.innerHTML = rows.map(c => {
                 const delBtn = verifiedAdminPin
-                    ? `<button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin(${JSON.stringify(String(c.id))})">حذف</button>`
+                    ? `<button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin('${escapeHtml(c.id)}')">حذف</button>`
                     : '';
                 return `
                     <div class="comment-item">
@@ -2929,6 +2934,11 @@
             if (mToggle) mToggle.checked = isMaintenanceActive;
             if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || '';
             if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
+
+            const mMins = document.getElementById('adminMaintenanceMins');
+            if (mMins && document.activeElement !== mMins) {
+                mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
+            }
 
             updateMaintenanceEta();
         }
@@ -2978,7 +2988,9 @@
                         if (data.theme_mode) {
                             adminGlobalMode = data.theme_mode;
                             document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                            setThemeMode(data.theme_mode);
+                            if (!localStorage.getItem('nour_theme_v2')) {
+                                document.body.setAttribute('data-theme', data.theme_mode);
+                            }
                         }
                         updateRecitersEverywhere(data.custom_reciters ?? []);
                         applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
@@ -2994,6 +3006,13 @@
                     .eq('id', 1)
                     .maybeSingle();
                 if (data) {
+                    if (data.theme_mode) {
+                        adminGlobalMode = data.theme_mode;
+                        document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                        if (!localStorage.getItem('nour_theme_v2')) {
+                            document.body.setAttribute('data-theme', data.theme_mode);
+                        }
+                    }
                     updateRecitersEverywhere(data.custom_reciters ?? []);
                     applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
                 }
@@ -3018,9 +3037,7 @@
 
             setThemeMode(adminGlobalMode);
 
-            let savedOk = false;
-
-            const rpcRes = await supabaseClient.rpc('update_app_settings', {
+            const { data: ok, error } = await supabaseClient.rpc('update_app_settings', {
                 p_pin: pin,
                 p_color: adminGlobalColor,
                 p_mode: adminGlobalMode,
@@ -3031,52 +3048,19 @@
                 p_custom_reciters: stagedCustomReciters
             });
 
-            if (!rpcRes.error && rpcRes.data) {
-                savedOk = true;
-            } else {
-                const pinCheck = await supabaseClient.rpc('verify_admin_pin', { p_pin: pin });
-                if (!pinCheck.error && pinCheck.data) {
-                    const endsAt = maint && mins > 0
-                        ? new Date(Date.now() + mins * 60000).toISOString()
-                        : null;
-
-                    const directUpd = await supabaseClient
-                        .from(SETTINGS_TABLE)
-                        .update({
-                            primary_color: adminGlobalColor,
-                            theme_mode: adminGlobalMode,
-                            maintenance_mode: maint,
-                            maintenance_message: msg,
-                            maintenance_ends_at: endsAt,
-                            update_label: upd,
-                            custom_reciters: stagedCustomReciters
-                        })
-                        .eq('id', 1)
-                        .select('id');
-
-                    if (!directUpd.error && directUpd.data && directUpd.data.length > 0) {
-                        savedOk = true;
-                    } else if (directUpd.error) {
-                        showAppNotice('تعذر حفظ الشيوخ في القاعدة: ' + directUpd.error.message);
-                        return;
-                    }
-                } else if (rpcRes.error) {
-                    showAppNotice('خطأ أثناء الحفظ: ' + rpcRes.error.message);
-                    return;
-                } else {
-                    showAppNotice('الرمز السري غير صحيح');
-                    return;
-                }
+            if (error) {
+                showAppNotice('خطأ أثناء الحفظ: ' + error.message);
+                return;
             }
 
-            if (savedOk) {
+            if (ok) {
                 verifiedAdminPin = pin;
                 document.getElementById('adminPinInput').value = '';
                 await loadGlobalSettings();
                 toggleAdminDrawer(false);
                 showAppNotice('تم حفظ الإعدادات والشيوخ للعامة بنجاح');
             } else {
-                showAppNotice('لم يتم اعتماد الحفظ — تحقق من صلاحيات جدول app_settings');
+                showAppNotice('الرمز السري غير صحيح');
             }
         }
 
