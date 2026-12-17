@@ -3006,7 +3006,10 @@
                 showAppNotice('أدخل الرمز السري أولاً');
                 return;
             }
-            if (!supabaseClient) return;
+            if (!supabaseClient) {
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                return;
+            }
 
             const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
             const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
@@ -3015,7 +3018,9 @@
 
             setThemeMode(adminGlobalMode);
 
-            const { data: ok, error } = await supabaseClient.rpc('update_app_settings', {
+            let savedOk = false;
+
+            const rpcRes = await supabaseClient.rpc('update_app_settings', {
                 p_pin: pin,
                 p_color: adminGlobalColor,
                 p_mode: adminGlobalMode,
@@ -3025,18 +3030,53 @@
                 p_maintenance_minutes: maint ? mins : 0,
                 p_custom_reciters: stagedCustomReciters
             });
-            if (error) {
-                showAppNotice('خطأ أثناء الحفظ: ' + error.message);
-                return;
+
+            if (!rpcRes.error && rpcRes.data) {
+                savedOk = true;
+            } else {
+                const pinCheck = await supabaseClient.rpc('verify_admin_pin', { p_pin: pin });
+                if (!pinCheck.error && pinCheck.data) {
+                    const endsAt = maint && mins > 0
+                        ? new Date(Date.now() + mins * 60000).toISOString()
+                        : null;
+
+                    const directUpd = await supabaseClient
+                        .from(SETTINGS_TABLE)
+                        .update({
+                            primary_color: adminGlobalColor,
+                            theme_mode: adminGlobalMode,
+                            maintenance_mode: maint,
+                            maintenance_message: msg,
+                            maintenance_ends_at: endsAt,
+                            update_label: upd,
+                            custom_reciters: stagedCustomReciters
+                        })
+                        .eq('id', 1)
+                        .select('id');
+
+                    if (!directUpd.error && directUpd.data && directUpd.data.length > 0) {
+                        savedOk = true;
+                    } else if (directUpd.error) {
+                        showAppNotice('تعذر حفظ الشيوخ في القاعدة: ' + directUpd.error.message);
+                        return;
+                    }
+                } else if (rpcRes.error) {
+                    showAppNotice('خطأ أثناء الحفظ: ' + rpcRes.error.message);
+                    return;
+                } else {
+                    showAppNotice('الرمز السري غير صحيح');
+                    return;
+                }
             }
-            if (ok) {
+
+            if (savedOk) {
                 verifiedAdminPin = pin;
                 document.getElementById('adminPinInput').value = '';
                 await loadGlobalSettings();
                 toggleAdminDrawer(false);
-                showAppNotice('تم حفظ الإعدادات والشيوخ للجميع');
+                showAppNotice('تم حفظ الإعدادات والشيوخ للعامة بنجاح');
             } else {
-                showAppNotice('الرمز السري غير صحيح');
+                showAppNotice('لم يتم اعتماد الحفظ — تحقق من صلاحيات جدول app_settings');
             }
         }
 
