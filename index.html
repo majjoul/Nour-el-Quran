@@ -3139,6 +3139,25 @@
         loadGlobalSettings();
         setInterval(rotateDhikr, 4500);
         setInterval(updateMaintenanceEta, 1000);
+
+        function refreshSettings() {
+            // لا تغيّر الخانات وأنت داخل لوحة الإدارة
+            const adminDrawer = document.getElementById('adminDrawer');
+            if (adminDrawer && adminDrawer.classList.contains('show')) return;
+            loadGlobalSettings();
+        }
+
+        supabaseClient?.channel('settings-live')
+            .on('postgres_changes',
+                { event: 'UPDATE', schema: 'public', table: 'app_settings' },
+                refreshSettings)
+            .subscribe();
+
+        // احتياط إذا انقطع الاتصال
+        setInterval(refreshSettings, 60000);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refreshSettings();
+        });
     </script>
 </body>
 </html>
