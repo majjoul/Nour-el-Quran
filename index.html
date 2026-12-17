@@ -30,7 +30,7 @@
         :root {
             --primary: var(--primary-custom, #153f34);
             --primary-deep: #0c261f;
-            --sidebar-bg: #13382e;
+            --sidebar-bg: var(--primary-custom, #13382e);
             --sidebar-active: #27584a;
             --gold: #d6b24c;
             --gold-soft: #f5df96;
@@ -3001,8 +3001,9 @@
                         if (data.theme_mode) {
                             adminGlobalMode = data.theme_mode;
                             document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                            if (!localStorage.getItem('nour_theme_v2')) {
-                                document.body.setAttribute('data-theme', data.theme_mode);
+                            if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) {
+                                localStorage.setItem('nour_admin_mode', data.theme_mode);
+                                setThemeMode(data.theme_mode);
                             }
                         }
                         updateRecitersEverywhere(data.custom_reciters ?? []);
@@ -3030,6 +3031,22 @@
                         const rows = await res.json();
                         const data = Array.isArray(rows) ? rows[0] : null;
                         if (data) {
+                            if (data.primary_color) {
+                                adminGlobalColor = data.primary_color;
+                                document.documentElement.style.setProperty('--primary-custom', data.primary_color);
+                                const dot = document.getElementById('adminColorDot');
+                                const lbl = document.getElementById('adminColorHexLabel');
+                                if (dot) dot.style.background = data.primary_color;
+                                if (lbl) lbl.textContent = data.primary_color.toUpperCase();
+                            }
+                            if (data.theme_mode) {
+                                adminGlobalMode = data.theme_mode;
+                                document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                                if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) {
+                                    localStorage.setItem('nour_admin_mode', data.theme_mode);
+                                    setThemeMode(data.theme_mode);
+                                }
+                            }
                             updateRecitersEverywhere(data.custom_reciters ?? []);
                             applyMaintenanceUI(
                                 data.maintenance_mode,
@@ -3059,6 +3076,7 @@
             const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
             const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
 
+            localStorage.setItem('nour_admin_mode', adminGlobalMode);
             setThemeMode(adminGlobalMode);
 
             const { data: ok, error } = await supabaseClient.rpc('update_app_settings', {
