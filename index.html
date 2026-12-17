@@ -104,6 +104,68 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        .update-intro-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top, var(--primary-light) 0%, var(--bg-color) 75%);
+            z-index: 5000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+        .update-intro-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+        .update-intro-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 26px;
+            padding: 36px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+        }
+        .intro-step {
+            display: none;
+            animation: introFadeIn 0.5s ease;
+        }
+        .intro-step.active {
+            display: block;
+        }
+        @keyframes introFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .intro-basmala {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.9;
+        }
+        .intro-app-heading {
+            font-family: 'Amiri', serif;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .intro-version-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--gold);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
         .app-shell {
             display: grid;
             grid-template-columns: minmax(0, 1fr) 235px;
@@ -223,11 +285,6 @@
             justify-content: center;
             cursor: pointer;
         }
-        .sidebar-mini-icon-btn svg {
-            width: 15px;
-            height: 15px;
-            fill: currentColor;
-        }
         .sidebar-quote {
             font-family: 'Amiri', serif;
             font-size: 0.95rem;
@@ -235,13 +292,12 @@
             line-height: 1.5;
         }
 
-        /* الغلاف العلوي بصورة المسجد من مستودع GitHub */
         .hero-banner {
             position: relative;
             min-height: 270px;
             background-image:
                 linear-gradient(180deg, rgba(16, 44, 37, 0.42) 0%, rgba(16, 44, 37, 0.58) 65%, rgba(243, 239, 230, 0.94) 100%),
-                url("https://majjoul.github.io/Nour-el-Quran/File_00000000e42881f4a38bc4c2f27942a2.png");
+                url("file_00000000e42881f4a38bc4c2f27942a2.png");
             background-size: cover;
             background-position: center;
             padding: 16px 24px 28px;
@@ -252,7 +308,7 @@
         [data-theme="dark"] .hero-banner {
             background-image:
                 linear-gradient(180deg, rgba(10, 24, 20, 0.58) 0%, rgba(10, 24, 20, 0.72) 68%, var(--bg-color) 100%),
-                url("https://majjoul.github.io/Nour-el-Quran/File_00000000e42881f4a38bc4c2f27942a2.png");
+                url("file_00000000e42881f4a38bc4c2f27942a2.png");
         }
 
         .hero-top-controls {
@@ -370,18 +426,10 @@
             transform: translateY(-2px);
             box-shadow: 0 10px 22px rgba(15, 42, 35, 0.11);
         }
-        .feature-card-mushaf {
-            background: linear-gradient(135deg, #f3e9f7 0%, #faf6fc 100%);
-        }
-        .feature-card-listen {
-            background: linear-gradient(135deg, #e7f0fb 0%, #f5f9fe 100%);
-        }
-        .feature-card-saved {
-            background: linear-gradient(135deg, #e6f4ec 0%, #f4fbf7 100%);
-        }
-        .feature-card-fav {
-            background: linear-gradient(135deg, #fbf3dc 0%, #fefaf0 100%);
-        }
+        .feature-card-mushaf { background: linear-gradient(135deg, #f3e9f7 0%, #faf6fc 100%); }
+        .feature-card-listen { background: linear-gradient(135deg, #e7f0fb 0%, #f5f9fe 100%); }
+        .feature-card-saved { background: linear-gradient(135deg, #e6f4ec 0%, #f4fbf7 100%); }
+        .feature-card-fav { background: linear-gradient(135deg, #fbf3dc 0%, #fefaf0 100%); }
         [data-theme="dark"] .feature-card {
             background: var(--card-bg);
             border-color: var(--border-color);
@@ -471,9 +519,9 @@
             color: var(--text-main);
             text-align: center;
             margin-bottom: 12px;
+            transition: opacity 0.35s ease;
         }
         .dhikr-copy-btn {
-            align-self: flex-start;
             background: rgba(255, 255, 255, 0.85);
             border: 1px solid rgba(184, 149, 66, 0.35);
             color: #5a4417;
@@ -520,16 +568,67 @@
         }
         .verse-panel-ayah {
             font-family: 'Amiri', serif;
-            font-size: 2.05rem;
+            font-size: 1.9rem;
             font-weight: 700;
             color: var(--text-main);
-            line-height: 1.7;
+            line-height: 1.75;
             margin-bottom: 6px;
         }
         .verse-panel-ref {
             font-size: 0.88rem;
             color: var(--text-muted);
             font-weight: 600;
+        }
+
+        .maintenance-banner {
+            display: none;
+            background: var(--primary-light);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 16px 18px;
+            margin: 14px auto 0;
+            max-width: 1080px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .maintenance-banner.active {
+            display: block;
+        }
+        .maintenance-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .maintenance-text {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-main);
+        }
+        .maintenance-eta-box {
+            display: none;
+            margin: 10px auto 0;
+            padding: 6px 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            direction: ltr;
+        }
+        .maintenance-eta-box.show {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        body.maintenance-locked:not(.admin-active) .quick-cards-row,
+        body.maintenance-locked:not(.admin-active) .mobile-bottom-nav,
+        body.maintenance-locked:not(.admin-active) .desktop-sidebar {
+            opacity: 0.45;
+            pointer-events: none;
         }
 
         .bottom-player-bar {
@@ -695,6 +794,10 @@
             margin-bottom: 12px;
             box-shadow: var(--shadow);
         }
+        .ayah-card.playing-ayah {
+            border-color: var(--gold);
+            background: var(--primary-light);
+        }
         .ayah-ar {
             font-family: 'Amiri', serif;
             font-size: var(--arabic-font-size);
@@ -721,30 +824,126 @@
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
         .action-pill-btn.secondary {
             background: var(--primary-light);
             color: var(--primary);
         }
+        .pill-submit-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+            color: #ffffff;
+            border: 1px solid var(--gold);
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+        }
 
-        .mobile-top-bar {
-            display: none;
+        .stars-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 12px 0 6px;
         }
-        .mobile-bottom-nav {
-            display: none;
+        .star-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
+        .star-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .star-btn.active {
+            background: var(--primary-light);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .comment-textarea {
+            width: 100%;
+            min-height: 88px;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-main);
+            margin-bottom: 10px;
+            outline: none;
+        }
+        .comment-item {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .admin-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 3200;
+            display: none;
+            backdrop-filter: blur(3px);
+        }
+        .admin-drawer-panel {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 760px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-top: 2px solid var(--gold);
+            border-radius: 22px 22px 0 0;
+            padding: 18px 20px 26px;
+            max-height: 84vh;
+            overflow-y: auto;
+            z-index: 3201;
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+            transform: translateY(100%);
+            transition: transform 0.28s ease;
+        }
+        .admin-drawer-panel.show {
+            transform: translateY(0);
+        }
+        .admin-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+        .admin-input {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            padding: 6px 10px;
+            color: var(--text-main);
+            font-size: 0.84rem;
+            outline: none;
+        }
+
+        .mobile-top-bar, .mobile-bottom-nav { display: none; }
 
         @media (max-width: 920px) {
-            body {
-                padding-bottom: 132px;
-            }
-            .app-shell {
-                grid-template-columns: 1fr;
-                min-height: auto;
-            }
-            .desktop-sidebar {
-                display: none;
-            }
+            body { padding-bottom: 132px; }
+            .app-shell { grid-template-columns: 1fr; min-height: auto; }
+            .desktop-sidebar { display: none; }
             .mobile-top-bar {
                 display: flex;
                 align-items: center;
@@ -771,38 +970,15 @@
                 border-radius: 8px;
                 object-fit: cover;
             }
-            .hero-banner {
-                min-height: 220px;
-                padding: 14px 14px 22px;
-            }
-            .hero-main-title {
-                font-size: 1.95rem;
-            }
-            .home-content-container {
-                padding: 12px 14px;
-            }
-            .quick-cards-row {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-            .daily-split-grid {
-                grid-template-columns: 1fr;
-            }
-            .verse-panel-ayah {
-                font-size: 1.55rem;
-            }
-            .bottom-player-bar {
-                bottom: 58px;
-                height: 68px;
-                padding: 0 12px;
-                gap: 10px;
-            }
-            .player-right-tools {
-                display: none;
-            }
-            .player-track-info {
-                min-width: auto;
-            }
+            .hero-banner { min-height: 220px; padding: 14px 14px 22px; }
+            .hero-main-title { font-size: 1.95rem; }
+            .home-content-container { padding: 12px 14px; }
+            .quick-cards-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+            .daily-split-grid { grid-template-columns: 1fr; }
+            .verse-panel-ayah { font-size: 1.55rem; }
+            .bottom-player-bar { bottom: 58px; height: 68px; padding: 0 12px; gap: 10px; }
+            .player-right-tools { display: none; }
+            .player-track-info { min-width: auto; }
             .mobile-bottom-nav {
                 display: flex;
                 position: fixed;
@@ -829,20 +1005,26 @@
                 cursor: pointer;
                 padding: 4px 6px;
             }
-            .mobile-nav-btn.active {
-                color: var(--primary);
-            }
-            .mobile-nav-btn svg {
-                width: 19px;
-                height: 19px;
-                fill: currentColor;
-            }
+            .mobile-nav-btn.active { color: var(--primary); }
+            .mobile-nav-btn svg { width: 19px; height: 19px; fill: currentColor; }
         }
     </style>
 </head>
 <body data-theme="light">
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
+
+    <div id="updateIntroOverlay" class="update-intro-overlay" role="dialog" aria-modal="true" onclick="closeUpdateIntro()">
+        <div class="update-intro-card" onclick="event.stopPropagation()">
+            <div class="intro-step active" id="introStep0">
+                <div class="intro-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            </div>
+            <div class="intro-step" id="introStep1">
+                <div class="intro-app-heading">نور القرآن</div>
+                <div class="intro-version-badge" id="introVersionText">التحديث الجديد</div>
+            </div>
+        </div>
+    </div>
 
     <div class="mobile-top-bar">
         <div class="mobile-top-brand">
@@ -851,7 +1033,15 @@
         </div>
         <div style="display:flex;gap:8px;">
             <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
-            <button type="button" class="action-pill-btn" onclick="shareApp()">مشاركة</button>
+            <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">الإدارة</button>
+        </div>
+    </div>
+
+    <div id="maintenanceBanner" class="maintenance-banner" role="alert">
+        <div class="maintenance-title">التطبيق قيد الصيانة حالياً</div>
+        <div id="maintenanceBannerText" class="maintenance-text">نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.</div>
+        <div id="maintenanceEtaBox" class="maintenance-eta-box">
+            <span id="maintenanceEtaText"></span>
         </div>
     </div>
 
@@ -869,6 +1059,7 @@
                             <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(0)">A</button>
                             <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">◐</button>
+                            <button type="button" class="hero-pill-btn" onclick="toggleAdminDrawer(true)" title="الإدارة والمظهر">⚙</button>
                         </div>
                     </div>
 
@@ -881,7 +1072,7 @@
                             <input
                                 id="homeSearchInput"
                                 type="search"
-                                placeholder="ابحث في القرآن الكريم ..."
+                                placeholder="ابحث عن سورة (اسم أو رقم) أو انتقل للمصحف..."
                                 oninput="handleHomeSearch(this.value, false)"
                                 onkeydown="if(event.key==='Enter') handleHomeSearch(this.value, true)"
                             >
@@ -898,7 +1089,7 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">المصحف</div>
-                                    <div class="feature-card-sub">قراءة مريحة وجميلة</div>
+                                    <div class="feature-card-sub">114 سورة • قراءة وترجمة</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -911,7 +1102,7 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">الاستماع</div>
-                                    <div class="feature-card-sub">بصوت أروع القراء</div>
+                                    <div class="feature-card-sub">9 قراء • تلاوات متصلة</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -930,14 +1121,14 @@
                             <span class="feature-card-arrow">‹</span>
                         </button>
 
-                        <button type="button" class="feature-card feature-card-fav" onclick="switchTab('saved')">
+                        <button type="button" class="feature-card feature-card-fav" onclick="switchTab('rating')">
                             <div class="feature-card-left">
                                 <div class="feature-icon-box">
                                     <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                                 </div>
                                 <div>
-                                    <div class="feature-card-title">المفضلة</div>
-                                    <div class="feature-card-sub" id="homeSavedCountSub">آياتك المفضلة</div>
+                                    <div class="feature-card-title">التقييم</div>
+                                    <div class="feature-card-sub" id="homeSavedCountSub">آراء الزوار والتقييم</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -947,14 +1138,17 @@
                     <div class="daily-split-grid">
                         <div class="dhikr-panel">
                             <div class="dhikr-panel-title">الذِكر اليوم</div>
-                            <div class="dhikr-panel-text" id="dhikrText">أستغفر الله العظيم الذي لا إله إلا هو، الحي القيوم، وأتوب إليه.</div>
-                            <button type="button" class="dhikr-copy-btn" onclick="copyCurrentDhikr()">نسخ الذكر</button>
+                            <div class="dhikr-panel-text" id="dhikrText">سبحان الله وبحمده، سبحان الله العظيم</div>
+                            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                <button type="button" class="dhikr-copy-btn" onclick="copyCurrentDhikr()">نسخ الذكر</button>
+                                <button type="button" class="dhikr-copy-btn" onclick="rotateDhikr()">ذكر آخر</button>
+                            </div>
                         </div>
 
                         <div class="verse-panel" onclick="cycleDailyVerse()" title="اضغط لتغيير الآية">
                             <div class="verse-panel-label">آية اليوم</div>
-                            <div class="verse-panel-ayah" id="dailyVerseText">﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾</div>
-                            <div class="verse-panel-ref" id="dailyVerseRef">{ البقرة : 153 }</div>
+                            <div class="verse-panel-ayah" id="dailyVerseText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
+                            <div class="verse-panel-ref" id="dailyVerseRef">سورة الرعد • الآية 28</div>
                         </div>
                     </div>
                 </div>
@@ -968,10 +1162,22 @@
                             <div id="readerSurahMeta" style="font-size:0.84rem;color:var(--text-muted);">7 آيات • مكية</div>
                         </div>
                         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <select id="readerSurahSelect" onchange="loadSurah(this.value)" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
+                            <select id="readerSurahSelect" onchange="loadReaderSurah(this.value)" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
                             <select id="readerReciterSelect" onchange="changeReciter(this.value)" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
                         </div>
                     </div>
+
+                    <div class="card-box" style="padding:12px 16px;">
+                        <input
+                            id="ayahSearchInput"
+                            type="search"
+                            placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
+                            oninput="searchAyahs(this.value)"
+                            style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);outline:none;"
+                        >
+                        <div id="searchResultCount" style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;"></div>
+                    </div>
+
                     <div id="ayahsList">جاري تحميل الآيات...</div>
                 </div>
             </section>
@@ -980,7 +1186,7 @@
                 <div class="inner-page-container">
                     <div class="card-box" style="text-align:center;">
                         <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.8rem;margin-bottom:8px;">الاستماع الصوتي للتلاوات</h2>
-                        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">اختر السورة والقارئ وسيتم التشغيل مباشرة عبر شريط الاستماع السفلي</p>
+                        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">اختر السورة (من 1 إلى 114) والقارئ وسيتم التشغيل مباشرة عبر شريط الاستماع السفلي</p>
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
                             <select id="listenSurahSelect" onchange="selectAndPlaySurah(this.value)" style="padding:11px 14px;border-radius:12px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
                             <select id="listenReciterSelect" onchange="changeReciter(this.value)" style="padding:11px 14px;border-radius:12px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
@@ -991,9 +1197,46 @@
 
             <section id="pageSaved" class="page-section">
                 <div class="inner-page-container">
+                    <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div>
+                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">المحفوظات</h2>
+                            <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر موضع قراءة: سورة الفاتحة • الآية 1</div>
+                        </div>
+                        <button type="button" class="action-pill-btn" onclick="resumeLastReading()">متابعة القراءة</button>
+                    </div>
                     <div class="card-box">
-                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;margin-bottom:12px;">المحفوظات والمفضلة</h2>
                         <div id="savedListContainer">لا توجد آيات محفوظة بعد.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pageRating" class="page-section">
+                <div class="inner-page-container">
+                    <div class="card-box">
+                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;text-align:center;margin-bottom:6px;">تقييم التطبيق والتعليقات</h2>
+                        <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">
+                            <span>تقييمك الحالي: <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
+                            <span>عدد التعليقات: <strong id="commentsCountBadge">0</strong></span>
+                        </div>
+                        <div class="stars-row" id="starsContainer">
+                            <button type="button" class="star-btn" data-star="1" onclick="setRating(1)">★</button>
+                            <button type="button" class="star-btn" data-star="2" onclick="setRating(2)">★</button>
+                            <button type="button" class="star-btn" data-star="3" onclick="setRating(3)">★</button>
+                            <button type="button" class="star-btn" data-star="4" onclick="setRating(4)">★</button>
+                            <button type="button" class="star-btn" data-star="5" onclick="setRating(5)">★</button>
+                            <button type="button" class="star-btn" data-star="6" onclick="setRating(6)">★</button>
+                        </div>
+                        <div id="ratingTextLabel" style="text-align:center;font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">اختر تقييمك من 1 إلى 6</div>
+                        <textarea id="commentInput" class="comment-textarea" maxlength="500" placeholder="اكتب تعليقك أو اقتراحك هنا..."></textarea>
+                        <button type="button" id="submitCommentBtn" class="pill-submit-btn" onclick="addComment()">إرسال التقييم والتعليق</button>
+                    </div>
+
+                    <div class="card-box">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <h3 style="color:var(--primary);">تعليقات الزوار</h3>
+                            <button type="button" id="exitAdminCommentsBtn" class="action-pill-btn secondary" style="display:none;" onclick="disableAdminMode()">خروج من الإدارة</button>
+                        </div>
+                        <div id="commentsList">جاري تحميل التعليقات...</div>
                     </div>
                 </div>
             </section>
@@ -1001,14 +1244,26 @@
             <section id="pageSettings" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box">
-                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;margin-bottom:12px;">إعدادات التطبيق</h2>
+                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;margin-bottom:12px;">إعدادات التطبيق والإدارة</h2>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
                             <span>الوضع الليلي / النهاري</span>
                             <button type="button" class="action-pill-btn" onclick="toggleTheme()">تبديل الوضع</button>
                         </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
                             <span>حجم خط المصحف (<span id="fontSizeReadout">24px</span>)</span>
                             <input type="range" min="18" max="36" value="24" oninput="setArabicFontSize(this.value)">
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                            <span>عرض الترجمة الإنجليزية</span>
+                            <input type="checkbox" id="toggleTransCheck" checked onchange="updateTranslationVisibility()">
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                            <span>شاشة تقديم التحديث</span>
+                            <button type="button" class="action-pill-btn secondary" onclick="openUpdateIntro()">عرض</button>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
+                            <span>لوحة الإدارة (الصيانة، الألوان، التعليقات)</span>
+                            <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">فتح الإدارة</button>
                         </div>
                     </div>
                 </div>
@@ -1042,9 +1297,9 @@
                         <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
                         <span>المحفوظات</span>
                     </button>
-                    <button type="button" class="sidebar-nav-btn" data-tab="saved" onclick="switchTab('saved')">
-                        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        <span>المفضلة</span>
+                    <button type="button" class="sidebar-nav-btn" data-tab="rating" onclick="switchTab('rating')">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <span>التقييم</span>
                     </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="settings" onclick="switchTab('settings')">
                         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
@@ -1061,6 +1316,51 @@
                 <div class="sidebar-quote">اللهم اجعل القرآن نوراً في قلوبنا</div>
             </div>
         </aside>
+    </div>
+
+    <div id="adminBackdrop" class="admin-drawer-backdrop" onclick="toggleAdminDrawer(false)"></div>
+    <div id="adminDrawer" class="admin-drawer-panel" role="dialog" aria-modal="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border-color);padding-bottom:10px;margin-bottom:12px;">
+            <strong style="color:var(--primary);font-size:1.05rem;">لوحة الإدارة والمظهر العام</strong>
+            <button type="button" class="action-pill-btn secondary" onclick="toggleAdminDrawer(false)">إغلاق</button>
+        </div>
+
+        <div class="admin-row">
+            <span>لون التطبيق الرئيسي</span>
+            <input type="color" id="adminColorPicker" value="#153f34" onchange="previewAdminColor(this.value)">
+        </div>
+        <div class="admin-row">
+            <span>الوضع العام للجميع</span>
+            <select id="adminModeSelect" class="admin-input">
+                <option value="light">نهاري</option>
+                <option value="dark">ليلي</option>
+            </select>
+        </div>
+        <div class="admin-row">
+            <span>وضع الصيانة</span>
+            <input type="checkbox" id="adminMaintenanceToggle">
+        </div>
+        <div class="admin-row">
+            <span>رسالة الصيانة</span>
+            <input type="text" id="adminMaintenanceMsg" class="admin-input" placeholder="رسالة الصيانة">
+        </div>
+        <div class="admin-row">
+            <span>مدة المؤقت (دقائق)</span>
+            <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="1440" value="0" style="width:90px;">
+        </div>
+        <div class="admin-row">
+            <span>اسم / رقم التحديث</span>
+            <input type="text" id="adminUpdateLabel" class="admin-input" placeholder="التحديث الجديد">
+        </div>
+        <div class="admin-row">
+            <span>الرمز السري</span>
+            <input type="password" id="adminPinInput" class="admin-input" placeholder="أدخل الرمز" autocomplete="off">
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+            <button type="button" class="pill-submit-btn" onclick="saveAdminSettings()">حفظ للجميع</button>
+            <button type="button" class="action-pill-btn secondary" style="justify-content:center;padding:11px;" onclick="enableAdminCommentsMode()">إدارة التعليقات</button>
+        </div>
     </div>
 
     <div class="bottom-player-bar" role="region" aria-label="مشغل التلاوة">
@@ -1129,50 +1429,204 @@
     </nav>
 
     <audio id="audioEl" preload="metadata"></audio>
+    <audio id="ayahAudioEl" preload="auto"></audio>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const surahsList = [
-            { id: 1, name: "الفاتحة", verses: 7, type: "مكية" },
-            { id: 2, name: "البقرة", verses: 286, type: "مدنية" },
-            { id: 3, name: "آل عمران", verses: 200, type: "مدنية" },
-            { id: 4, name: "النساء", verses: 176, type: "مدنية" },
-            { id: 5, name: "المائدة", verses: 120, type: "مدنية" },
-            { id: 18, name: "الكهف", verses: 110, type: "مكية" },
-            { id: 36, name: "يس", verses: 83, type: "مكية" },
-            { id: 55, name: "الرحمن", verses: 78, type: "مدنية" },
-            { id: 56, name: "الواقعة", verses: 96, type: "مكية" },
-            { id: 67, name: "الملك", verses: 30, type: "مكية" },
-            { id: 112, name: "الإخلاص", verses: 4, type: "مكية" },
-            { id: 113, name: "الفلق", verses: 5, type: "مكية" },
-            { id: 114, name: "الناس", verses: 6, type: "مكية" }
+            {id: 1, name: "الفاتحة", en: "Al-Fatihah", verses: 7, type: "مكية"},
+            {id: 2, name: "البقرة", en: "Al-Baqarah", verses: 286, type: "مدنية"},
+            {id: 3, name: "آل عمران", en: "Āl-‘Imrān", verses: 200, type: "مدنية"},
+            {id: 4, name: "النساء", en: "An-Nisa", verses: 176, type: "مدنية"},
+            {id: 5, name: "المائدة", en: "Al-Ma'idah", verses: 120, type: "مدنية"},
+            {id: 6, name: "الأنعام", en: "Al-An'am", verses: 165, type: "مكية"},
+            {id: 7, name: "الأعراف", en: "Al-A'raf", verses: 206, type: "مكية"},
+            {id: 8, name: "الأنفال", en: "Al-Anfal", verses: 75, type: "مدنية"},
+            {id: 9, name: "التوبة", en: "At-Tawbah", verses: 129, type: "مدنية"},
+            {id: 10, name: "يونس", en: "Yunus", verses: 109, type: "مكية"},
+            {id: 11, name: "هود", en: "Hud", verses: 123, type: "مكية"},
+            {id: 12, name: "يوسف", en: "Yusuf", verses: 111, type: "مكية"},
+            {id: 13, name: "الرعد", en: "Ar-Ra'd", verses: 43, type: "مدنية"},
+            {id: 14, name: "إبراهيم", en: "Ibrahim", verses: 52, type: "مكية"},
+            {id: 15, name: "الحجر", en: "Al-Hijr", verses: 99, type: "مكية"},
+            {id: 16, name: "النحل", en: "An-Nahl", verses: 128, type: "مكية"},
+            {id: 17, name: "الإسراء", en: "Al-Isra", verses: 111, type: "مكية"},
+            {id: 18, name: "الكهف", en: "Al-Kahf", verses: 110, type: "مكية"},
+            {id: 19, name: "مريم", en: "Maryam", verses: 98, type: "مكية"},
+            {id: 20, name: "طه", en: "Ta-Ha", verses: 135, type: "مكية"},
+            {id: 21, name: "الأنبياء", en: "Al-Anbiya", verses: 112, type: "مكية"},
+            {id: 22, name: "الحج", en: "Al-Hajj", verses: 78, type: "مدنية"},
+            {id: 23, name: "المؤمنون", en: "Al-Mu'minun", verses: 118, type: "مكية"},
+            {id: 24, name: "النور", en: "An-Nur", verses: 64, type: "مدنية"},
+            {id: 25, name: "الفرقان", en: "Al-Furqan", verses: 77, type: "مكية"},
+            {id: 26, name: "الشعراء", en: "Ash-Shu'ara", verses: 227, type: "مكية"},
+            {id: 27, name: "النمل", en: "An-Naml", verses: 93, type: "مكية"},
+            {id: 28, name: "القصص", en: "Al-Qasas", verses: 88, type: "مكية"},
+            {id: 29, name: "العنكبوت", en: "Al-Ankabut", verses: 69, type: "مكية"},
+            {id: 30, name: "الروم", en: "Ar-Rum", verses: 60, type: "مكية"},
+            {id: 31, name: "لقمان", en: "Luqman", verses: 34, type: "مكية"},
+            {id: 32, name: "السجدة", en: "As-Sajdah", verses: 30, type: "مكية"},
+            {id: 33, name: "الأحزاب", en: "Al-Ahzab", verses: 73, type: "مدنية"},
+            {id: 34, name: "سبأ", en: "Saba", verses: 54, type: "مكية"},
+            {id: 35, name: "فاطر", en: "Fatir", verses: 45, type: "مكية"},
+            {id: 36, name: "يس", en: "Ya-Sin", verses: 83, type: "مكية"},
+            {id: 37, name: "الصافات", en: "As-Saffat", verses: 182, type: "مكية"},
+            {id: 38, name: "ص", en: "Sad", verses: 88, type: "مكية"},
+            {id: 39, name: "الزمر", en: "Az-Zumar", verses: 75, type: "مكية"},
+            {id: 40, name: "غافر", en: "Ghafir", verses: 85, type: "مكية"},
+            {id: 41, name: "فصلت", en: "Fussilat", verses: 54, type: "مكية"},
+            {id: 42, name: "الشورى", en: "Ash-Shura", verses: 53, type: "مكية"},
+            {id: 43, name: "الزخرف", en: "Az-Zukhruf", verses: 89, type: "مكية"},
+            {id: 44, name: "الدخان", en: "Ad-Dukhan", verses: 59, type: "مكية"},
+            {id: 45, name: "الجاثية", en: "Al-Jathiyah", verses: 37, type: "مكية"},
+            {id: 46, name: "الأحقاف", en: "Al-Ahqaf", verses: 35, type: "مكية"},
+            {id: 47, name: "محمد", en: "Muhammad", verses: 38, type: "مدنية"},
+            {id: 48, name: "الفتح", en: "Al-Fath", verses: 29, type: "مدنية"},
+            {id: 49, name: "الحجرات", en: "Al-Hujurat", verses: 18, type: "مدنية"},
+            {id: 50, name: "ق", en: "Qaf", verses: 45, type: "مكية"},
+            {id: 51, name: "الذاريات", en: "Adh-Dhariyat", verses: 60, type: "مكية"},
+            {id: 52, name: "الطور", en: "At-Tur", verses: 49, type: "مكية"},
+            {id: 53, name: "النجم", en: "An-Najm", verses: 62, type: "مكية"},
+            {id: 54, name: "القمر", en: "Al-Qamar", verses: 55, type: "مكية"},
+            {id: 55, name: "الرحمن", en: "Ar-Rahman", verses: 78, type: "مدنية"},
+            {id: 56, name: "الواقعة", en: "Al-Waqi'ah", verses: 96, type: "مكية"},
+            {id: 57, name: "الحديد", en: "Al-Hadid", verses: 29, type: "مدنية"},
+            {id: 58, name: "المجادلة", en: "Al-Mujadila", verses: 22, type: "مدنية"},
+            {id: 59, name: "الحشر", en: "Al-Hashr", verses: 24, type: "مدنية"},
+            {id: 60, name: "الممتحنة", en: "Al-Mumtahanah", verses: 13, type: "مدنية"},
+            {id: 61, name: "الصف", en: "As-Saff", verses: 14, type: "مدنية"},
+            {id: 62, name: "الجمعة", en: "Al-Jumu'ah", verses: 11, type: "مدنية"},
+            {id: 63, name: "المنافقون", en: "Al-Munafiqun", verses: 11, type: "مدنية"},
+            {id: 64, name: "التغابن", en: "At-Taghabun", verses: 18, type: "مدنية"},
+            {id: 65, name: "الطلاق", en: "At-Talaq", verses: 12, type: "مدنية"},
+            {id: 66, name: "التحريم", en: "At-Tahrim", verses: 12, type: "مدنية"},
+            {id: 67, name: "الملك", en: "Al-Mulk", verses: 30, type: "مكية"},
+            {id: 68, name: "القلم", en: "Al-Qalam", verses: 52, type: "مكية"},
+            {id: 69, name: "الحاقة", en: "Al-Haqqah", verses: 52, type: "مكية"},
+            {id: 70, name: "المعارج", en: "Al-Ma'arij", verses: 44, type: "مكية"},
+            {id: 71, name: "نوح", en: "Nuh", verses: 28, type: "مكية"},
+            {id: 72, name: "الجن", en: "Al-Jinn", verses: 28, type: "مكية"},
+            {id: 73, name: "المزمل", en: "Al-Muzzammil", verses: 20, type: "مكية"},
+            {id: 74, name: "المدثر", en: "Al-Muddaththir", verses: 56, type: "مكية"},
+            {id: 75, name: "القيامة", en: "Al-Qiyamah", verses: 40, type: "مكية"},
+            {id: 76, name: "الإنسان", en: "Al-Insan", verses: 31, type: "مدنية"},
+            {id: 77, name: "المرسلات", en: "Al-Mursalat", verses: 50, type: "مكية"},
+            {id: 78, name: "النبأ", en: "An-Naba", verses: 40, type: "مكية"},
+            {id: 79, name: "النازعات", en: "An-Nazi'at", verses: 46, type: "مكية"},
+            {id: 80, name: "عبس", en: "Abasa", verses: 42, type: "مكية"},
+            {id: 81, name: "التكوير", en: "At-Takwir", verses: 29, type: "مكية"},
+            {id: 82, name: "الانفطار", en: "Al-Infitar", verses: 19, type: "مكية"},
+            {id: 83, name: "المطففين", en: "Al-Mutaffifin", verses: 36, type: "مكية"},
+            {id: 84, name: "الانشقاق", en: "Al-Inshiqaq", verses: 25, type: "مكية"},
+            {id: 85, name: "البروج", en: "Al-Buruj", verses: 22, type: "مكية"},
+            {id: 86, name: "الطارق", en: "At-Tariq", verses: 17, type: "مكية"},
+            {id: 87, name: "الأعلى", en: "Al-A'la", verses: 19, type: "مكية"},
+            {id: 88, name: "الغاشية", en: "Al-Ghashiyah", verses: 26, type: "مكية"},
+            {id: 89, name: "الفجر", en: "Al-Fajr", verses: 30, type: "مكية"},
+            {id: 90, name: "البلد", en: "Al-Balad", verses: 20, type: "مكية"},
+            {id: 91, name: "الشمس", en: "Ash-Shams", verses: 15, type: "مكية"},
+            {id: 92, name: "الليل", en: "Al-Layl", verses: 21, type: "مكية"},
+            {id: 93, name: "الضحى", en: "Ad-Duha", verses: 11, type: "مكية"},
+            {id: 94, name: "الشرح", en: "Ash-Sharh", verses: 8, type: "مكية"},
+            {id: 95, name: "التين", en: "At-Tin", verses: 8, type: "مكية"},
+            {id: 96, name: "العلق", en: "Al-Alaq", verses: 19, type: "مكية"},
+            {id: 97, name: "القدر", en: "Al-Qadr", verses: 5, type: "مكية"},
+            {id: 98, name: "البينة", en: "Al-Bayyinah", verses: 8, type: "مدنية"},
+            {id: 99, name: "الزلزلة", en: "Az-Zalzalah", verses: 8, type: "مدنية"},
+            {id: 100, name: "العاديات", en: "Al-Adiyat", verses: 11, type: "مكية"},
+            {id: 101, name: "القارعة", en: "Al-Qari'ah", verses: 11, type: "مكية"},
+            {id: 102, name: "التكاثر", en: "At-Takathur", verses: 8, type: "مكية"},
+            {id: 103, name: "العصر", en: "Al-Asr", verses: 3, type: "مكية"},
+            {id: 104, name: "الهمزة", en: "Al-Humazah", verses: 9, type: "مكية"},
+            {id: 105, name: "الفيل", en: "Al-Fil", verses: 5, type: "مكية"},
+            {id: 106, name: "قريش", en: "Quraysh", verses: 4, type: "مكية"},
+            {id: 107, name: "الماعون", en: "Al-Ma'un", verses: 7, type: "مكية"},
+            {id: 108, name: "الكوثر", en: "Al-Kawthar", verses: 3, type: "مكية"},
+            {id: 109, name: "الكافرون", en: "Al-Kafirun", verses: 6, type: "مكية"},
+            {id: 110, name: "النصر", en: "An-Nasr", verses: 3, type: "مدنية"},
+            {id: 111, name: "المسد", en: "Al-Masad", verses: 5, type: "مكية"},
+            {id: 112, name: "الإخلاص", en: "Al-Ikhlas", verses: 4, type: "مكية"},
+            {id: 113, name: "الفلق", en: "Al-Falaq", verses: 5, type: "مكية"},
+            {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية"}
         ];
 
         const recitersList = [
-            { name: "أنس العمادي", baseUrl: "https://media.way2quran.com/anas-al-emadi/hafs-an-asim/" },
-            { name: "مشاري العفاسي", baseUrl: "https://server8.mp3quran.net/afs/" },
-            { name: "ماهر المعيقلي", baseUrl: "https://server12.mp3quran.net/maher/" },
-            { name: "ياسر الدوسري", baseUrl: "https://server11.mp3quran.net/yasser/" }
+            { name: "أنس العمادي", baseUrl: "https://media.way2quran.com/anas-al-emadi/hafs-an-asim/", ayahEdition: null },
+            { name: "مشاري العفاسي", baseUrl: "https://server8.mp3quran.net/afs/", ayahEdition: "ar.alafasy" },
+            { name: "ماهر المعيقلي", baseUrl: "https://server12.mp3quran.net/maher/", ayahEdition: "ar.mahermuaiqly" },
+            { name: "ياسر الدوسري", baseUrl: "https://server11.mp3quran.net/yasser/", ayahEdition: "ar.yasseraldossari" },
+            { name: "سعود الشريم", baseUrl: "https://server7.mp3quran.net/shur/", ayahEdition: "ar.saoodshuraym" },
+            { name: "محمد أيوب", baseUrl: "https://server8.mp3quran.net/ayyub/", ayahEdition: "ar.muhammadayyoub" },
+            { name: "محمد اللحيدان", baseUrl: "https://server8.mp3quran.net/lhdan/", ayahEdition: null },
+            { name: "ناصر القطامي", baseUrl: "https://server6.mp3quran.net/qtm/", ayahEdition: null },
+            { name: "هزاع البلوشي", baseUrl: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
         ];
 
         const versesPool = [
-            { ayah: "﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾", ref: "{ البقرة : 153 }" },
-            { ayah: "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾", ref: "{ الرعد : 28 }" },
-            { ayah: "﴿ فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴾", ref: "{ الشرح : 5 }" }
+            { ayah: '" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "', ref: "سورة الرعد • الآية 28" },
+            { ayah: '" فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا "', ref: "سورة الشرح • الآيتان 5–6" },
+            { ayah: '" وَقُل رَّبِّ زِدْنِي عِلْمًا "', ref: "سورة طه • الآية 114" },
+            { ayah: '" وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ "', ref: "سورة الحديد • الآية 4" },
+            { ayah: '" حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ "', ref: "سورة آل عمران • الآية 173" },
+            { ayah: '" رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ "', ref: "سورة البقرة • الآية 201" },
+            { ayah: '" وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا "', ref: "سورة الطلاق • الآية 2" }
         ];
 
+        const adhkarPool = [
+            "سبحان الله وبحمده، سبحان الله العظيم",
+            "لا إله إلا الله وحده لا شريك له",
+            "أستغفر الله العظيم الذي لا إله إلا هو، الحي القيوم، وأتوب إليه",
+            "اللهم صل وسلم على نبينا محمد",
+            "لا حول ولا قوة إلا بالله العلي العظيم",
+            "سبحان الله والحمد لله ولا إله إلا الله والله أكبر"
+        ];
+
+        const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
+        const COMMENTS_TABLE = "nour_quran_comments";
+        const SETTINGS_TABLE = "app_settings";
+        const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
         const audioEl = document.getElementById('audioEl');
+        const ayahAudioEl = document.getElementById('ayahAudioEl');
+
         let currentSurahId = 1;
-        let currentReciterIndex = 0;
+        let currentReciterIndex = Number(localStorage.getItem('nour_reciter_idx') || 0);
+        if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) currentReciterIndex = 0;
+
         let verseIdx = 0;
+        let dhikrIdx = 0;
         let currentArabicSize = 24;
+        let currentReaderAyahs = [];
+        let activeAyahNum = null;
+        let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
+        let verifiedAdminPin = '';
+        let isMaintenanceActive = false;
+        let maintenanceMessageText = 'نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.';
+        let currentMaintenanceEndsAt = null;
+        let currentUpdateLabel = 'التحديث الجديد';
         let savedVerses = JSON.parse(localStorage.getItem('nour_saved_v2') || '[]');
+
+        const escapeHtml = (str) => String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        const norm = (s) => String(s ?? '')
+            .normalize('NFD')
+            .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+            .replace(/[ٱأإآ]/g, 'ا')
+            .toLowerCase();
 
         function showAppNotice(msg) {
             const el = document.getElementById('appToast');
+            if (!el) return;
             el.textContent = msg;
             el.classList.add('show');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
         }
 
         function setThemeMode(mode) {
@@ -1197,13 +1651,50 @@
             else setArabicFontSize(currentArabicSize + delta);
         }
 
+        function updateTranslationVisibility() {
+            const checked = document.getElementById('toggleTransCheck')?.checked ?? true;
+            document.querySelectorAll('.ayah-en').forEach(el => {
+                el.style.display = checked ? 'block' : 'none';
+            });
+        }
+
+        function openUpdateIntro() {
+            const overlay = document.getElementById('updateIntroOverlay');
+            const step0 = document.getElementById('introStep0');
+            const step1 = document.getElementById('introStep1');
+            const badge = document.getElementById('introVersionText');
+            if (!overlay || !step0 || !step1) return;
+            if (badge) badge.textContent = currentUpdateLabel || 'التحديث الجديد';
+            step0.classList.add('active');
+            step1.classList.remove('active');
+            overlay.style.display = 'flex';
+            requestAnimationFrame(() => overlay.classList.add('show'));
+            setTimeout(() => {
+                step0.classList.remove('active');
+                step1.classList.add('active');
+            }, 1400);
+            setTimeout(() => closeUpdateIntro(), 3100);
+        }
+
+        function closeUpdateIntro() {
+            const overlay = document.getElementById('updateIntroOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('show');
+            setTimeout(() => overlay.style.display = 'none', 300);
+        }
+
         function switchTab(tabName) {
+            if (isMaintenanceActive && tabName !== 'home' && !verifiedAdminPin) {
+                showAppNotice('التطبيق قيد الصيانة حالياً');
+                return;
+            }
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
             const map = {
                 home: 'pageHome',
                 reader: 'pageReader',
                 listen: 'pageListen',
                 saved: 'pageSaved',
+                rating: 'pageRating',
                 settings: 'pageSettings'
             };
             const targetId = map[tabName] || 'pageHome';
@@ -1213,24 +1704,43 @@
                 btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
             });
 
-            if (tabName === 'reader') loadSurah(currentSurahId);
+            if (tabName === 'reader') loadReaderSurah(currentSurahId);
             if (tabName === 'saved') renderSavedList();
+            if (tabName === 'rating') {
+                renderRatingUI();
+                loadPublicComments();
+            }
         }
 
         function handleHomeSearch(val, goReader) {
             const q = String(val || '').trim();
             if (!q) return;
-            const found = surahsList.find(s => s.name.includes(q));
+            const found = surahsList.find(s =>
+                norm(s.name).includes(norm(q)) ||
+                norm(s.en).includes(norm(q)) ||
+                String(s.id) === q
+            );
             if (goReader && found) {
                 switchTab('reader');
-                loadSurah(found.id);
+                loadReaderSurah(found.id);
             } else if (goReader) {
                 switchTab('reader');
             }
         }
 
+        function rotateDhikr() {
+            const el = document.getElementById('dhikrText');
+            if (!el) return;
+            el.style.opacity = 0;
+            setTimeout(() => {
+                dhikrIdx = (dhikrIdx + 1) % adhkarPool.length;
+                el.textContent = adhkarPool[dhikrIdx];
+                el.style.opacity = 1;
+            }, 250);
+        }
+
         function copyCurrentDhikr() {
-            const txt = document.getElementById('dhikrText').textContent;
+            const txt = document.getElementById('dhikrText')?.textContent || '';
             navigator.clipboard?.writeText(txt).then(() => showAppNotice('تم نسخ الذكر')).catch(() => {});
         }
 
@@ -1240,12 +1750,6 @@
             document.getElementById('dailyVerseRef').textContent = versesPool[verseIdx].ref;
         }
 
-        function shareApp() {
-            const url = 'https://majjoul.github.io/Nour-el-Quran/';
-            if (navigator.share) navigator.share({ title: 'نور القرآن', url }).catch(() => {});
-            else navigator.clipboard?.writeText(url).then(() => showAppNotice('تم نسخ رابط التطبيق'));
-        }
-
         function populateSelects() {
             const rSurahSel = document.getElementById('readerSurahSelect');
             const lSurahSel = document.getElementById('listenSurahSelect');
@@ -1253,7 +1757,7 @@
             const lRecSel = document.getElementById('listenReciterSelect');
 
             surahsList.forEach(s => {
-                const opt = `<option value="${s.id}">${s.id}. سورة ${s.name}</option>`;
+                const opt = `<option value="${s.id}">${s.id}. سورة ${s.name} (${s.verses} آية)</option>`;
                 rSurahSel.insertAdjacentHTML('beforeend', opt);
                 lSurahSel.insertAdjacentHTML('beforeend', opt);
             });
@@ -1263,6 +1767,9 @@
                 rRecSel.insertAdjacentHTML('beforeend', opt);
                 lRecSel.insertAdjacentHTML('beforeend', opt);
             });
+
+            rRecSel.value = currentReciterIndex;
+            lRecSel.value = currentReciterIndex;
         }
 
         function syncPlayerLabels() {
@@ -1270,9 +1777,20 @@
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
             document.getElementById('playerReciterTitle').textContent = `الشيخ: ${reciter.name}`;
+            document.getElementById('readerSurahSelect').value = surah.id;
+            document.getElementById('listenSurahSelect').value = surah.id;
+        }
+
+        function stopAyahAudio() {
+            activeAyahNum = null;
+            ayahAudioEl.pause();
+            ayahAudioEl.currentTime = 0;
+            document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah'));
+            document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع');
         }
 
         function selectAndPlaySurah(surahId) {
+            stopAyahAudio();
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
@@ -1285,9 +1803,14 @@
 
         function changeReciter(idx) {
             currentReciterIndex = Number(idx) || 0;
+            localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
             document.getElementById('readerReciterSelect').value = currentReciterIndex;
             document.getElementById('listenReciterSelect').value = currentReciterIndex;
-            selectAndPlaySurah(currentSurahId);
+            if (!audioEl.paused || audioEl.src) {
+                selectAndPlaySurah(currentSurahId);
+            } else {
+                syncPlayerLabels();
+            }
         }
 
         function togglePlayPause() {
@@ -1296,6 +1819,7 @@
                 return;
             }
             if (audioEl.paused) {
+                stopAyahAudio();
                 audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
             } else {
                 audioEl.pause();
@@ -1342,12 +1866,20 @@
             }
         });
 
-        async function loadSurah(surahId) {
+        audioEl.addEventListener('ended', () => {
+            setPlayIcon(false);
+            playAdjacentSurah(1);
+        });
+
+        async function loadReaderSurah(surahId) {
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
-            document.getElementById('readerSurahSelect').value = surah.id;
+            stopAyahAudio();
+            syncPlayerLabels();
+
             document.getElementById('readerSurahHeading').textContent = `سورة ${surah.name}`;
             document.getElementById('readerSurahMeta').textContent = `${surah.verses} آيات • ${surah.type}`;
+            localStorage.setItem('nour_last_read_v2', JSON.stringify({ surahId: surah.id, surahName: surah.name }));
 
             const listEl = document.getElementById('ayahsList');
             listEl.innerHTML = '<div class="card-box">جاري تحميل الآيات...</div>';
@@ -1357,20 +1889,72 @@
                 const json = await res.json();
                 const arAyahs = json.data[0].ayahs;
                 const enAyahs = json.data[1].ayahs;
+                currentReaderAyahs = arAyahs;
 
                 listEl.innerHTML = arAyahs.map((a, i) => `
-                    <div class="ayah-card">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <div class="ayah-card" id="ayah-card-${a.numberInSurah}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
                             <span style="font-weight:700;color:var(--primary);">الآية ${a.numberInSurah}</span>
-                            <button type="button" class="action-pill-btn secondary" onclick="saveSingleVerse(${surah.id}, '${surah.name}', ${a.numberInSurah}, '${encodeURIComponent(a.text)}')">حفظ</button>
+                            <div style="display:flex;gap:6px;">
+                                <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
+                                <button type="button" class="action-pill-btn secondary" onclick="saveSingleVerse(${surah.id}, '${surah.name}', ${a.numberInSurah}, '${encodeURIComponent(a.text)}')">حفظ</button>
+                            </div>
                         </div>
-                        <div class="ayah-ar">${a.text}</div>
-                        <div class="ayah-en">${enAyahs[i]?.text || ''}</div>
+                        <div class="ayah-ar">${escapeHtml(a.text)}</div>
+                        <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || '')}</div>
                     </div>
                 `).join('');
+                updateTranslationVisibility();
             } catch (_) {
                 listEl.innerHTML = '<div class="card-box">تعذر تحميل الآيات حالياً.</div>';
             }
+        }
+
+        function toggleAyahAudio(ayahNumInSurah) {
+            if (activeAyahNum === ayahNumInSurah && !ayahAudioEl.paused) {
+                stopAyahAudio();
+                return;
+            }
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            if (!reciter.ayahEdition) {
+                showAppNotice(`القارئ (${reciter.name}) يدعم تشغيل السورة كاملة عبر الشريط السفلي`);
+                return;
+            }
+            const ayahObj = currentReaderAyahs.find(x => Number(x.numberInSurah) === Number(ayahNumInSurah));
+            if (!ayahObj) return;
+
+            audioEl.pause();
+            setPlayIcon(false);
+            stopAyahAudio();
+
+            activeAyahNum = Number(ayahNumInSurah);
+            const card = document.getElementById(`ayah-card-${activeAyahNum}`);
+            const btn = document.getElementById(`ayah-play-btn-${activeAyahNum}`);
+            if (card) card.classList.add('playing-ayah');
+            if (btn) btn.textContent = 'إيقاف';
+
+            ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${reciter.ayahEdition}/${ayahObj.number}.mp3`;
+            ayahAudioEl.play().catch(() => {
+                stopAyahAudio();
+                showAppNotice('تعذر تشغيل صوت الآية حالياً');
+            });
+        }
+
+        ayahAudioEl.addEventListener('ended', stopAyahAudio);
+        ayahAudioEl.addEventListener('error', stopAyahAudio);
+
+        function searchAyahs(query) {
+            const q = norm(String(query || '').trim());
+            let count = 0;
+            document.querySelectorAll('#ayahsList .ayah-card').forEach(card => {
+                const ar = norm(card.querySelector('.ayah-ar')?.textContent || '');
+                const en = norm(card.querySelector('.ayah-en')?.textContent || '');
+                const match = !q || ar.includes(q) || en.includes(q);
+                card.style.display = match ? '' : 'none';
+                if (match && q) count++;
+            });
+            const counter = document.getElementById('searchResultCount');
+            if (counter) counter.textContent = q ? `عدد الآيات المطابقة: ${count}` : '';
         }
 
         function saveSingleVerse(surahId, surahName, ayahNum, encodedText) {
@@ -1381,24 +1965,297 @@
             showAppNotice('تم حفظ الآية');
         }
 
+        function resumeLastReading() {
+            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"surahId":1}');
+            switchTab('reader');
+            loadReaderSurah(last.surahId || 1);
+        }
+
         function renderSavedList() {
+            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"surahId":1,"surahName":"الفاتحة"}');
+            const lastEl = document.getElementById('lastReadInfo');
+            if (lastEl) lastEl.textContent = `آخر سورة مفتوحة: سورة ${last.surahName}`;
+
             const box = document.getElementById('savedListContainer');
             if (!savedVerses.length) {
                 box.textContent = 'لا توجد آيات محفوظة بعد.';
                 return;
             }
-            box.innerHTML = savedVerses.map(item => `
-                <div class="ayah-card" style="cursor:pointer;" onclick="switchTab('reader');loadSurah(${item.surahId});">
-                    <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:4px;">سورة ${item.surahName} • الآية ${item.ayahNum}</div>
-                    <div class="ayah-ar" style="font-size:1.3rem;">${item.text}</div>
+            box.innerHTML = savedVerses.map((item, idx) => `
+                <div class="ayah-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <span style="font-size:0.82rem;color:var(--text-muted);cursor:pointer;" onclick="switchTab('reader');loadReaderSurah(${item.surahId});">سورة ${escapeHtml(item.surahName)} • الآية ${item.ayahNum}</span>
+                        <button type="button" class="action-pill-btn secondary" onclick="removeSavedVerse(${idx})">حذف</button>
+                    </div>
+                    <div class="ayah-ar" style="font-size:1.3rem;">${escapeHtml(item.text)}</div>
                 </div>
             `).join('');
+        }
+
+        function removeSavedVerse(idx) {
+            savedVerses.splice(idx, 1);
+            localStorage.setItem('nour_saved_v2', JSON.stringify(savedVerses));
+            updateHomeSavedLabels();
+            renderSavedList();
+            showAppNotice('تم حذف الآية');
         }
 
         function updateHomeSavedLabels() {
             document.getElementById('homeSavedCountSub').textContent = savedVerses.length
                 ? `${savedVerses.length} آيات محفوظة`
-                : 'آياتك المفضلة';
+                : 'آراء الزوار والتقييم';
+        }
+
+        function setRating(stars) {
+            selectedRating = stars;
+            localStorage.setItem('user_rating_6', String(stars));
+            renderRatingUI();
+        }
+
+        function renderRatingUI() {
+            document.querySelectorAll('#starsContainer .star-btn').forEach(btn => {
+                btn.classList.toggle('active', Number(btn.getAttribute('data-star')) <= selectedRating);
+            });
+            const sumEl = document.getElementById('currentRatingSummary');
+            const lblEl = document.getElementById('ratingTextLabel');
+            if (sumEl) sumEl.textContent = selectedRating ? `${selectedRating} من 6 نجوم` : 'لم يتم التقييم بعد';
+            if (lblEl) lblEl.textContent = selectedRating ? `تقييمك المختار: ${selectedRating} / 6` : 'اختر تقييمك من 1 إلى 6';
+        }
+
+        async function addComment() {
+            const input = document.getElementById('commentInput');
+            const text = (input?.value || '').trim();
+            if (!text && !selectedRating) {
+                showAppNotice('اختر تقييماً أو اكتب تعليقاً أولاً');
+                return;
+            }
+            if (!text) {
+                showAppNotice('اكتب تعليقك قبل الإرسال');
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                return;
+            }
+            const dateLabel = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{
+                rating: selectedRating || null,
+                comment_text: text,
+                created_label: dateLabel
+            }]);
+            if (error) {
+                showAppNotice('تعذر الإرسال: ' + (error.message || 'خطأ'));
+                return;
+            }
+            input.value = '';
+            await loadPublicComments();
+            showAppNotice('تم إرسال التعليق بنجاح');
+        }
+
+        async function loadPublicComments() {
+            const listEl = document.getElementById('commentsList');
+            const countEl = document.getElementById('commentsCountBadge');
+            if (!supabaseClient || !listEl) return;
+
+            const { data, error } = await supabaseClient
+                .from(COMMENTS_TABLE)
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                listEl.textContent = 'تعذر تحميل التعليقات';
+                return;
+            }
+            const rows = data || [];
+            if (countEl) countEl.textContent = String(rows.length);
+            if (!rows.length) {
+                listEl.textContent = 'لا توجد تعليقات بعد.';
+                return;
+            }
+            listEl.innerHTML = rows.map(c => {
+                const delBtn = verifiedAdminPin
+                    ? `<button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin(${JSON.stringify(c.id)})">حذف</button>`
+                    : '';
+                return `
+                    <div class="comment-item">
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">
+                            <span>${c.rating ? `★ ${escapeHtml(c.rating)}/6` : 'بدون تقييم'} • ${escapeHtml(c.created_label || '')}</span>
+                            ${delBtn}
+                        </div>
+                        <div style="font-size:0.92rem;line-height:1.65;">${escapeHtml(c.comment_text)}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleAdminDrawer(show) {
+            const panel = document.getElementById('adminDrawer');
+            const backdrop = document.getElementById('adminBackdrop');
+            if (show) {
+                backdrop.style.display = 'block';
+                setTimeout(() => { backdrop.style.opacity = '1'; panel.classList.add('show'); }, 10);
+            } else {
+                panel.classList.remove('show');
+                backdrop.style.opacity = '0';
+                setTimeout(() => backdrop.style.display = 'none', 260);
+            }
+        }
+
+        function previewAdminColor(hex) {
+            document.documentElement.style.setProperty('--primary-custom', hex);
+        }
+
+        function applyMaintenanceUI(active, msg, endsAt, updLabel) {
+            isMaintenanceActive = Boolean(active);
+            if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
+            currentMaintenanceEndsAt = endsAt || null;
+            if (updLabel && String(updLabel).trim()) currentUpdateLabel = String(updLabel).trim();
+
+            const banner = document.getElementById('maintenanceBanner');
+            const bannerText = document.getElementById('maintenanceBannerText');
+            if (bannerText) bannerText.textContent = maintenanceMessageText;
+            if (banner) banner.classList.toggle('active', isMaintenanceActive);
+            document.body.classList.toggle('maintenance-locked', isMaintenanceActive);
+
+            const mToggle = document.getElementById('adminMaintenanceToggle');
+            const mMsg = document.getElementById('adminMaintenanceMsg');
+            const mUpd = document.getElementById('adminUpdateLabel');
+            if (mToggle) mToggle.checked = isMaintenanceActive;
+            if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || '';
+            if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
+
+            updateMaintenanceEta();
+            if (isMaintenanceActive && !verifiedAdminPin) {
+                audioEl.pause();
+                stopAyahAudio();
+                setPlayIcon(false);
+                switchTab('home');
+            }
+        }
+
+        function updateMaintenanceEta() {
+            const box = document.getElementById('maintenanceEtaBox');
+            const txt = document.getElementById('maintenanceEtaText');
+            if (!box || !txt) return;
+            if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
+                box.classList.remove('show');
+                return;
+            }
+            const diff = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
+            if (diff > 0) {
+                const totalSec = Math.floor(diff / 1000);
+                const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+                const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                const s = String(totalSec % 60).padStart(2, '0');
+                txt.textContent = `الوقت المتبقي: ${h}:${m}:${s}`;
+                box.classList.add('show');
+            } else {
+                box.classList.remove('show');
+                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel);
+            }
+        }
+
+        async function loadGlobalSettings() {
+            if (!supabaseClient) return;
+            const { data, error } = await supabaseClient
+                .from(SETTINGS_TABLE)
+                .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label')
+                .eq('id', 1)
+                .single();
+            if (error || !data) return;
+
+            if (data.primary_color) {
+                document.documentElement.style.setProperty('--primary-custom', data.primary_color);
+                const cp = document.getElementById('adminColorPicker');
+                if (cp) cp.value = data.primary_color;
+            }
+            if (data.theme_mode && !localStorage.getItem('nour_theme_v2')) {
+                setThemeMode(data.theme_mode);
+            }
+            applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
+        }
+
+        async function saveAdminSettings() {
+            const pin = (document.getElementById('adminPinInput')?.value || '').trim();
+            if (!pin) {
+                showAppNotice('أدخل الرمز السري أولاً');
+                return;
+            }
+            if (!supabaseClient) return;
+
+            const color = document.getElementById('adminColorPicker')?.value || '#153f34';
+            const mode = document.getElementById('adminModeSelect')?.value || 'light';
+            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
+            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
+            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
+            const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
+
+            const { data: ok, error } = await supabaseClient.rpc('update_app_settings', {
+                p_pin: pin,
+                p_color: color,
+                p_mode: mode,
+                p_maintenance_mode: maint,
+                p_maintenance_message: msg,
+                p_update_label: upd,
+                p_maintenance_minutes: maint ? mins : 0
+            });
+            if (error) {
+                showAppNotice('خطأ أثناء الحفظ: ' + error.message);
+                return;
+            }
+            if (ok) {
+                verifiedAdminPin = pin;
+                document.getElementById('adminPinInput').value = '';
+                await loadGlobalSettings();
+                toggleAdminDrawer(false);
+                showAppNotice('تم حفظ الإعدادات للجميع');
+            } else {
+                showAppNotice('الرمز السري غير صحيح');
+            }
+        }
+
+        async function enableAdminCommentsMode() {
+            if (verifiedAdminPin) {
+                toggleAdminDrawer(false);
+                document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
+                switchTab('rating');
+                return;
+            }
+            const pin = (document.getElementById('adminPinInput')?.value || '').trim();
+            if (!pin || !supabaseClient) {
+                showAppNotice('أدخل الرمز السري أولاً');
+                return;
+            }
+            const { data: ok, error } = await supabaseClient.rpc('verify_admin_pin', { p_pin: pin });
+            if (error || !ok) {
+                showAppNotice('الرمز السري غير صحيح');
+                return;
+            }
+            verifiedAdminPin = pin;
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
+            toggleAdminDrawer(false);
+            switchTab('rating');
+            showAppNotice('تم تفعيل وضع إدارة التعليقات');
+        }
+
+        function disableAdminMode() {
+            verifiedAdminPin = '';
+            document.getElementById('exitAdminCommentsBtn').style.display = 'none';
+            loadPublicComments();
+            showAppNotice('تم الخروج من وضع الإدارة');
+        }
+
+        async function deleteCommentAdmin(commentId) {
+            if (!verifiedAdminPin || !supabaseClient) return;
+            const { data: deleted, error } = await supabaseClient.rpc('delete_comment_admin', {
+                p_pin: verifiedAdminPin,
+                p_comment_id: commentId
+            });
+            if (!error && deleted) {
+                await loadPublicComments();
+                showAppNotice('تم حذف التعليق');
+            }
         }
 
         const savedThemePref = localStorage.getItem('nour_theme_v2');
@@ -1406,6 +2263,9 @@
         populateSelects();
         syncPlayerLabels();
         updateHomeSavedLabels();
+        loadGlobalSettings();
+        setInterval(rotateDhikr, 4500);
+        setInterval(updateMaintenanceEta, 1000);
     </script>
 </body>
 </html>
