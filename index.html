@@ -1134,177 +1134,6 @@
             box-shadow: var(--shadow);
             margin-bottom: 14px;
         }
-
-        .mushaf-cover-card {
-            background: linear-gradient(155deg, var(--primary) 0%, var(--primary-deep) 100%);
-            border: 2px solid var(--gold);
-            border-radius: 24px;
-            padding: 36px 24px;
-            text-align: center;
-            color: #ffffff;
-            box-shadow: 0 18px 42px rgba(12, 38, 31, 0.22);
-            margin-bottom: 16px;
-            position: relative;
-            overflow: hidden;
-        }
-        .mushaf-cover-badge {
-            display: inline-block;
-            background: rgba(245, 223, 150, 0.16);
-            border: 1px solid var(--gold-soft);
-            color: var(--gold-soft);
-            border-radius: 999px;
-            padding: 5px 16px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .mushaf-cover-title {
-            font-family: 'Amiri', serif;
-            font-size: 2.35rem;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.3;
-            margin-bottom: 8px;
-        }
-        .mushaf-cover-sub {
-            color: rgba(255, 255, 255, 0.88);
-            font-size: 0.95rem;
-            max-width: 520px;
-            margin: 0 auto 22px;
-            line-height: 1.7;
-        }
-        .mushaf-open-btn {
-            background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-            color: #132620;
-            border: none;
-            border-radius: 14px;
-            padding: 12px 28px;
-            font-size: 0.98rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-        }
-        .mushaf-open-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .mushaf-flip-stage {
-            perspective: 1600px;
-            transform-style: preserve-3d;
-        }
-        .mushaf-sheet-frame {
-            background: var(--surface);
-            border: 1.5px solid rgba(214, 178, 76, 0.45);
-            border-radius: 20px;
-            padding: 18px 20px;
-            box-shadow: var(--shadow);
-            transform-origin: right center;
-            backface-visibility: hidden;
-            will-change: transform, opacity;
-        }
-        .mushaf-sheet-frame.flip-next-out {
-            animation: pageFlipNextOut 0.34s cubic-bezier(0.32, 0.72, 0, 1) forwards;
-        }
-        .mushaf-sheet-frame.flip-next-in {
-            animation: pageFlipNextIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-        .mushaf-sheet-frame.flip-prev-out {
-            animation: pageFlipPrevOut 0.34s cubic-bezier(0.32, 0.72, 0, 1) forwards;
-        }
-        .mushaf-sheet-frame.flip-prev-in {
-            animation: pageFlipPrevIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes pageFlipNextOut {
-            0% { transform: perspective(1600px) rotateY(0deg); opacity: 1; }
-            100% { transform: perspective(1600px) rotateY(38deg) translateX(-16px); opacity: 0.15; }
-        }
-        @keyframes pageFlipNextIn {
-            0% { transform: perspective(1600px) rotateY(-38deg) translateX(16px); opacity: 0.15; }
-            100% { transform: perspective(1600px) rotateY(0deg) translateX(0); opacity: 1; }
-        }
-        @keyframes pageFlipPrevOut {
-            0% { transform: perspective(1600px) rotateY(0deg); opacity: 1; }
-            100% { transform: perspective(1600px) rotateY(-38deg) translateX(16px); opacity: 0.15; }
-        }
-        @keyframes pageFlipPrevIn {
-            0% { transform: perspective(1600px) rotateY(38deg) translateX(-16px); opacity: 0.15; }
-            100% { transform: perspective(1600px) rotateY(0deg) translateX(0); opacity: 1; }
-        }
-
-        .mushaf-page-topbar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            border-bottom: 1px dashed var(--border-color);
-        }
-        .mushaf-page-badge {
-            background: var(--primary-light);
-            color: var(--primary);
-            border: 1px solid var(--gold);
-            border-radius: 999px;
-            padding: 4px 12px;
-            font-size: 0.82rem;
-            font-weight: 800;
-        }
-        .mushaf-image-stage {
-            background: #f8f5ec;
-            border: 1px solid rgba(184, 149, 66, 0.32);
-            border-radius: 16px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 440px;
-            position: relative;
-        }
-        [data-theme="dark"] .mushaf-image-stage {
-            background: #1b2d27;
-        }
-        .mushaf-page-img {
-            max-width: 100%;
-            width: auto;
-            max-height: 78vh;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
-            display: block;
-            user-select: none;
-        }
-        [data-theme="dark"] .mushaf-page-img {
-            filter: invert(0.9) hue-rotate(180deg) contrast(1.04);
-        }
-        .mushaf-flip-controls {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 10px;
-            align-items: center;
-            margin-top: 16px;
-        }
-        .mushaf-flip-btn {
-            background: var(--primary);
-            color: #ffffff;
-            border: 1px solid var(--gold);
-            border-radius: 12px;
-            padding: 11px 16px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .mushaf-flip-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
-
         .ayah-card {
             background: var(--card-bg);
             border: 1px solid var(--border-color);
@@ -1313,6 +1142,10 @@
             margin-bottom: 12px;
             box-shadow: var(--shadow);
         }
+        .ayah-card.playing-ayah {
+            border-color: var(--gold);
+            background: var(--primary-light);
+        }
         .ayah-ar {
             font-family: 'Amiri', serif;
             font-size: var(--arabic-font-size);
@@ -1320,6 +1153,14 @@
             color: var(--text-main);
             margin-bottom: 10px;
             text-align: right;
+        }
+        .ayah-en {
+            font-size: var(--trans-font-size);
+            color: var(--text-muted);
+            direction: ltr;
+            text-align: left;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 8px;
         }
 
         .action-pill-btn {
@@ -1494,9 +1335,6 @@
             .recorder-meta-col { justify-content: center; }
             .recorder-controls-panel { justify-content: center; }
             .verse-panel-ayah { font-size: 1.55rem; }
-            .mushaf-flip-controls { grid-template-columns: 1fr 1fr; gap: 8px; }
-            .mushaf-flip-btn { padding: 10px 10px; font-size: 0.84rem; }
-            .mushaf-page-counter-box { grid-column: 1 / -1; text-align: center; }
             .bottom-player-bar { bottom: 58px; height: 68px; padding: 0 12px; gap: 10px; }
             .player-right-tools { display: none; }
             .player-track-info { min-width: auto; }
@@ -1605,12 +1443,12 @@
                     <div class="hero-top-controls">
                         <div class="hero-pill-group">
                             <span>لغة</span>
-                            <button type="button" class="hero-pill-btn" onclick="showAppNotice('الواجهة العربية مفعّلة وصور صفحات المصحف متاحة مباشرة')">العربية</button>
+                            <button type="button" class="hero-pill-btn" onclick="showAppNotice('الواجهة العربية مفعّلة والترجمة الإنجليزية متاحة في المصحف')">العربية / EN</button>
                         </div>
                         <div class="hero-pill-group">
-                            <button type="button" class="hero-pill-btn" onclick="adjustMushafZoom(-0.1)">-</button>
-                            <button type="button" class="hero-pill-btn" onclick="adjustMushafZoom(0)">100%</button>
-                            <button type="button" class="hero-pill-btn" onclick="adjustMushafZoom(0.1)">+</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(-2)">A</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(0)">A</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">◐</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleAdminDrawer(true)" title="الإدارة والمظهر">⚙</button>
                         </div>
@@ -1653,7 +1491,7 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">المصحف</div>
-                                    <div class="feature-card-sub">604 صفحة • صور المصحف</div>
+                                    <div class="feature-card-sub">114 سورة • قراءة وترجمة</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -1720,88 +1558,35 @@
 
             <section id="pageReader" class="page-section">
                 <div class="inner-page-container">
-                    <div id="mushafCoverView" class="mushaf-cover-card">
-                        <div class="mushaf-cover-badge">مصحف نور القرآن • 604 صفحة</div>
-                        <h2 class="mushaf-cover-title">المصحف الشريف</h2>
-                        <p class="mushaf-cover-sub">
-                            تصفّح صور صفحات المصحف مباشرة بحركة تقليب واقعية مع إمكانية تكبير الصفحة وحفظ الصفحات المفضلة والاستماع للسور.
-                        </p>
-                        <button type="button" class="mushaf-open-btn" onclick="openMushafFromCover()">
-                            فتح المصحف وبدء القراءة
-                        </button>
-                    </div>
-
-                    <div id="mushafReadingView" style="display:none;">
-                        <div class="card-box" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-                            <div>
-                                <h2 id="readerSurahHeading" style="font-family:'Amiri',serif;color:var(--primary);font-size:1.65rem;">الصفحة 1 • سورة الفاتحة</h2>
-                                <div id="readerSurahMeta" style="font-size:0.84rem;color:var(--text-muted);">صفحة 1 من 604</div>
-                            </div>
-
-                            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                                <button type="button" class="action-pill-btn secondary" onclick="showMushafCover()">غلاف المصحف</button>
-                                <button type="button" class="action-pill-btn secondary" onclick="saveCurrentMushafPage()">حفظ الصفحة</button>
-                                <button type="button" class="app-select-trigger" style="width:auto;min-width:125px;" onclick="openPageNumberPicker()">
-                                    <span id="readerPageLabel">صفحة 1</span>
-                                    <span class="app-select-arrow">▾</span>
-                                </button>
-                                <button type="button" class="app-select-trigger" style="width:auto;min-width:165px;" onclick="openSurahPicker('reader')">
-                                    <span id="readerSurahLabel">1. سورة الفاتحة</span>
-                                    <span class="app-select-arrow">▾</span>
-                                </button>
-                                <button type="button" class="app-select-trigger" style="width:auto;min-width:155px;" onclick="openReciterPicker('reader')">
-                                    <span id="readerReciterLabel">أنس العمادي</span>
-                                    <span class="app-select-arrow">▾</span>
-                                </button>
-                            </div>
+                    <div class="card-box" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+                        <div>
+                            <h2 id="readerSurahHeading" style="font-family:'Amiri',serif;color:var(--primary);font-size:1.7rem;">سورة الفاتحة</h2>
+                            <div id="readerSurahMeta" style="font-size:0.84rem;color:var(--text-muted);">7 آيات • مكية</div>
                         </div>
-
-                        <div class="mushaf-flip-stage">
-                            <div id="mushafSheetFrame" class="mushaf-sheet-frame">
-                                <div class="mushaf-page-topbar">
-                                    <span id="mushafTopSurahBadge" class="mushaf-page-badge">سورة الفاتحة</span>
-                                    <div style="display:flex;gap:6px;align-items:center;">
-                                        <button type="button" class="action-pill-btn secondary" onclick="adjustMushafZoom(-0.12)" title="تصغير">-</button>
-                                        <button type="button" class="action-pill-btn secondary" onclick="adjustMushafZoom(0)" title="الحجم الطبيعي">100%</button>
-                                        <button type="button" class="action-pill-btn secondary" onclick="adjustMushafZoom(0.12)" title="تكبير">+</button>
-                                        <span id="mushafTopPageBadge" class="mushaf-page-badge">صفحة 1 / 604</span>
-                                    </div>
-                                </div>
-
-                                <div id="mushafImageStage" class="mushaf-image-stage">
-                                    <div id="mushafImageLoading" style="font-weight:700;color:var(--text-muted);margin-bottom:10px;">جاري تحميل صورة الصفحة...</div>
-                                    <img
-                                        id="mushafPageImage"
-                                        class="mushaf-page-img"
-                                        alt="صورة صفحة المصحف"
-                                        style="display:none;"
-                                    >
-                                    <div id="mushafImageErrorBox" style="display:none;text-align:center;padding:18px;">
-                                        <div style="margin-bottom:12px;font-weight:700;color:var(--text-main);">
-                                            تعذر عرض صورة الصفحة حالياً، يرجى التحقق من الاتصال والمحاولة مرة أخرى.
-                                        </div>
-                                        <button type="button" class="action-pill-btn" onclick="loadMushafPage(currentMushafPage, null, true)">
-                                            إعادة المحاولة
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mushaf-flip-controls">
-                            <button type="button" id="prevPageFlipBtn" class="mushaf-flip-btn" onclick="flipMushafPage(-1)">
-                                <span>› الصفحة السابقة</span>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;width:100%;max-width:440px;">
+                            <button type="button" id="readerSurahTrigger" class="app-select-trigger" onclick="openSurahPicker('reader')">
+                                <span id="readerSurahLabel">1. سورة الفاتحة (7 آية)</span>
+                                <span class="app-select-arrow">▾</span>
                             </button>
-
-                            <div id="mushafBottomPageInfo" class="mushaf-page-counter-box" style="font-weight:800;color:var(--primary);font-size:0.9rem;padding:0 8px;">
-                                صفحة 1 من 604
-                            </div>
-
-                            <button type="button" id="nextPageFlipBtn" class="mushaf-flip-btn" onclick="flipMushafPage(1)">
-                                <span>الصفحة التالية ‹</span>
+                            <button type="button" id="readerReciterTrigger" class="app-select-trigger" onclick="openReciterPicker('reader')">
+                                <span id="readerReciterLabel">أنس العمادي</span>
+                                <span class="app-select-arrow">▾</span>
                             </button>
                         </div>
                     </div>
+
+                    <div class="card-box" style="padding:12px 16px;">
+                        <input
+                            id="ayahSearchInput"
+                            type="search"
+                            placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
+                            oninput="searchAyahs(this.value)"
+                            style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);outline:none;"
+                        >
+                        <div id="searchResultCount" style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;"></div>
+                    </div>
+
+                    <div id="ayahsList">جاري تحميل الآيات...</div>
                 </div>
             </section>
 
@@ -1879,12 +1664,12 @@
                     <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                         <div>
                             <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">المحفوظات</h2>
-                            <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر موضع قراءة: الصفحة 1 • سورة الفاتحة</div>
+                            <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر موضع قراءة: سورة الفاتحة • الآية 1</div>
                         </div>
                         <button type="button" class="action-pill-btn" onclick="resumeLastReading()">متابعة القراءة</button>
                     </div>
                     <div class="card-box">
-                        <div id="savedListContainer">لا توجد صفحات محفوظة بعد.</div>
+                        <div id="savedListContainer">لا توجد آيات محفوظة بعد.</div>
                     </div>
                 </div>
             </section>
@@ -1929,11 +1714,12 @@
                             <button type="button" class="action-pill-btn" onclick="toggleTheme()">تبديل الوضع</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
-                            <span>حجم عرض صفحة المصحف (<span id="zoomReadout">100%</span>)</span>
-                            <div style="display:flex;gap:8px;">
-                                <button type="button" class="action-pill-btn secondary" onclick="adjustMushafZoom(-0.12)">-</button>
-                                <button type="button" class="action-pill-btn secondary" onclick="adjustMushafZoom(0.12)">+</button>
-                            </div>
+                            <span>حجم خط المصحف (<span id="fontSizeReadout">24px</span>)</span>
+                            <input type="range" min="18" max="36" value="24" oninput="setArabicFontSize(this.value)">
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                            <span>عرض الترجمة الإنجليزية</span>
+                            <input type="checkbox" id="toggleTransCheck" checked onchange="updateTranslationVisibility()">
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
                             <span>شاشة تقديم التحديث</span>
@@ -2130,138 +1916,137 @@
     </nav>
 
     <audio id="audioEl" preload="metadata"></audio>
+    <audio id="ayahAudioEl" preload="auto"></audio>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const TOTAL_MUSHAF_PAGES = 604;
-
         const surahsList = [
-            {id: 1, name: "الفاتحة", en: "Al-Fatihah", verses: 7, type: "مكية", startPage: 1},
-            {id: 2, name: "البقرة", en: "Al-Baqarah", verses: 286, type: "مدنية", startPage: 2},
-            {id: 3, name: "آل عمران", en: "Āl-‘Imrān", verses: 200, type: "مدنية", startPage: 50},
-            {id: 4, name: "النساء", en: "An-Nisa", verses: 176, type: "مدنية", startPage: 77},
-            {id: 5, name: "المائدة", en: "Al-Ma'idah", verses: 120, type: "مدنية", startPage: 106},
-            {id: 6, name: "الأنعام", en: "Al-An'am", verses: 165, type: "مكية", startPage: 128},
-            {id: 7, name: "الأعراف", en: "Al-A'raf", verses: 206, type: "مكية", startPage: 151},
-            {id: 8, name: "الأنفال", en: "Al-Anfal", verses: 75, type: "مدنية", startPage: 177},
-            {id: 9, name: "التوبة", en: "At-Tawbah", verses: 129, type: "مدنية", startPage: 187},
-            {id: 10, name: "يونس", en: "Yunus", verses: 109, type: "مكية", startPage: 208},
-            {id: 11, name: "هود", en: "Hud", verses: 123, type: "مكية", startPage: 221},
-            {id: 12, name: "يوسف", en: "Yusuf", verses: 111, type: "مكية", startPage: 235},
-            {id: 13, name: "الرعد", en: "Ar-Ra'd", verses: 43, type: "مدنية", startPage: 249},
-            {id: 14, name: "إبراهيم", en: "Ibrahim", verses: 52, type: "مكية", startPage: 255},
-            {id: 15, name: "الحجر", en: "Al-Hijr", verses: 99, type: "مكية", startPage: 262},
-            {id: 16, name: "النحل", en: "An-Nahl", verses: 128, type: "مكية", startPage: 267},
-            {id: 17, name: "الإسراء", en: "Al-Isra", verses: 111, type: "مكية", startPage: 282},
-            {id: 18, name: "الكهف", en: "Al-Kahf", verses: 110, type: "مكية", startPage: 293},
-            {id: 19, name: "مريم", en: "Maryam", verses: 98, type: "مكية", startPage: 305},
-            {id: 20, name: "طه", en: "Ta-Ha", verses: 135, type: "مكية", startPage: 312},
-            {id: 21, name: "الأنبياء", en: "Al-Anbiya", verses: 112, type: "مكية", startPage: 322},
-            {id: 22, name: "الحج", en: "Al-Hajj", verses: 78, type: "مدنية", startPage: 332},
-            {id: 23, name: "المؤمنون", en: "Al-Mu'minun", verses: 118, type: "مكية", startPage: 342},
-            {id: 24, name: "النور", en: "An-Nur", verses: 64, type: "مدنية", startPage: 350},
-            {id: 25, name: "الفرقان", en: "Al-Furqan", verses: 77, type: "مكية", startPage: 359},
-            {id: 26, name: "الشعراء", en: "Ash-Shu'ara", verses: 227, type: "مكية", startPage: 367},
-            {id: 27, name: "النمل", en: "An-Naml", verses: 93, type: "مكية", startPage: 377},
-            {id: 28, name: "القصص", en: "Al-Qasas", verses: 88, type: "مكية", startPage: 385},
-            {id: 29, name: "العنكبوت", en: "Al-Ankabut", verses: 69, type: "مكية", startPage: 396},
-            {id: 30, name: "الروم", en: "Ar-Rum", verses: 60, type: "مكية", startPage: 404},
-            {id: 31, name: "لقمان", en: "Luqman", verses: 34, type: "مكية", startPage: 411},
-            {id: 32, name: "السجدة", en: "As-Sajdah", verses: 30, type: "مكية", startPage: 415},
-            {id: 33, name: "الأحزاب", en: "Al-Ahzab", verses: 73, type: "مدنية", startPage: 418},
-            {id: 34, name: "سبأ", en: "Saba", verses: 54, type: "مكية", startPage: 428},
-            {id: 35, name: "فاطر", en: "Fatir", verses: 45, type: "مكية", startPage: 434},
-            {id: 36, name: "يس", en: "Ya-Sin", verses: 83, type: "مكية", startPage: 440},
-            {id: 37, name: "الصافات", en: "As-Saffat", verses: 182, type: "مكية", startPage: 446},
-            {id: 38, name: "ص", en: "Sad", verses: 88, type: "مكية", startPage: 453},
-            {id: 39, name: "الزمر", en: "Az-Zumar", verses: 75, type: "مكية", startPage: 458},
-            {id: 40, name: "غافر", en: "Ghafir", verses: 85, type: "مكية", startPage: 467},
-            {id: 41, name: "فصلت", en: "Fussilat", verses: 54, type: "مكية", startPage: 477},
-            {id: 42, name: "الشورى", en: "Ash-Shura", verses: 53, type: "مكية", startPage: 483},
-            {id: 43, name: "الزخرف", en: "Az-Zukhruf", verses: 89, type: "مكية", startPage: 489},
-            {id: 44, name: "الدخان", en: "Ad-Dukhan", verses: 59, type: "مكية", startPage: 496},
-            {id: 45, name: "الجاثية", en: "Al-Jathiyah", verses: 37, type: "مكية", startPage: 499},
-            {id: 46, name: "الأحقاف", en: "Al-Ahqaf", verses: 35, type: "مكية", startPage: 502},
-            {id: 47, name: "محمد", en: "Muhammad", verses: 38, type: "مدنية", startPage: 507},
-            {id: 48, name: "الفتح", en: "Al-Fath", verses: 29, type: "مدنية", startPage: 511},
-            {id: 49, name: "الحجرات", en: "Al-Hujurat", verses: 18, type: "مدنية", startPage: 515},
-            {id: 50, name: "ق", en: "Qaf", verses: 45, type: "مكية", startPage: 518},
-            {id: 51, name: "الذاريات", en: "Adh-Dhariyat", verses: 60, type: "مكية", startPage: 520},
-            {id: 52, name: "الطور", en: "At-Tur", verses: 49, type: "مكية", startPage: 523},
-            {id: 53, name: "النجم", en: "An-Najm", verses: 62, type: "مكية", startPage: 526},
-            {id: 54, name: "القمر", en: "Al-Qamar", verses: 55, type: "مكية", startPage: 528},
-            {id: 55, name: "الرحمن", en: "Ar-Rahman", verses: 78, type: "مدنية", startPage: 531},
-            {id: 56, name: "الواقعة", en: "Al-Waqi'ah", verses: 96, type: "مكية", startPage: 534},
-            {id: 57, name: "الحديد", en: "Al-Hadid", verses: 29, type: "مدنية", startPage: 537},
-            {id: 58, name: "المجادلة", en: "Al-Mujadila", verses: 22, type: "مدنية", startPage: 542},
-            {id: 59, name: "الحشر", en: "Al-Hashr", verses: 24, type: "مدنية", startPage: 545},
-            {id: 60, name: "الممتحنة", en: "Al-Mumtahanah", verses: 13, type: "مدنية", startPage: 549},
-            {id: 61, name: "الصف", en: "As-Saff", verses: 14, type: "مدنية", startPage: 551},
-            {id: 62, name: "الجمعة", en: "Al-Jumu'ah", verses: 11, type: "مدنية", startPage: 553},
-            {id: 63, name: "المنافقون", en: "Al-Munafiqun", verses: 11, type: "مدنية", startPage: 554},
-            {id: 64, name: "التغابن", en: "At-Taghabun", verses: 18, type: "مدنية", startPage: 556},
-            {id: 65, name: "الطلاق", en: "At-Talaq", verses: 12, type: "مدنية", startPage: 558},
-            {id: 66, name: "التحريم", en: "At-Tahrim", verses: 12, type: "مدنية", startPage: 560},
-            {id: 67, name: "الملك", en: "Al-Mulk", verses: 30, type: "مكية", startPage: 562},
-            {id: 68, name: "القلم", en: "Al-Qalam", verses: 52, type: "مكية", startPage: 564},
-            {id: 69, name: "الحاقة", en: "Al-Haqqah", verses: 52, type: "مكية", startPage: 566},
-            {id: 70, name: "المعارج", en: "Al-Ma'arij", verses: 44, type: "مكية", startPage: 568},
-            {id: 71, name: "نوح", en: "Nuh", verses: 28, type: "مكية", startPage: 570},
-            {id: 72, name: "الجن", en: "Al-Jinn", verses: 28, type: "مكية", startPage: 572},
-            {id: 73, name: "المزمل", en: "Al-Muzzammil", verses: 20, type: "مكية", startPage: 574},
-            {id: 74, name: "المدثر", en: "Al-Muddaththir", verses: 56, type: "مكية", startPage: 575},
-            {id: 75, name: "القيامة", en: "Al-Qiyamah", verses: 40, type: "مكية", startPage: 577},
-            {id: 76, name: "الإنسان", en: "Al-Insan", verses: 31, type: "مدنية", startPage: 578},
-            {id: 77, name: "المرسلات", en: "Al-Mursalat", verses: 50, type: "مكية", startPage: 580},
-            {id: 78, name: "النبأ", en: "An-Naba", verses: 40, type: "مكية", startPage: 582},
-            {id: 79, name: "النازعات", en: "An-Nazi'at", verses: 46, type: "مكية", startPage: 583},
-            {id: 80, name: "عبس", en: "Abasa", verses: 42, type: "مكية", startPage: 585},
-            {id: 81, name: "التكوير", en: "At-Takwir", verses: 29, type: "مكية", startPage: 586},
-            {id: 82, name: "الانفطار", en: "Al-Infitar", verses: 19, type: "مكية", startPage: 587},
-            {id: 83, name: "المطففين", en: "Al-Mutaffifin", verses: 36, type: "مكية", startPage: 587},
-            {id: 84, name: "الانشقاق", en: "Al-Inshiqaq", verses: 25, type: "مكية", startPage: 589},
-            {id: 85, name: "البروج", en: "Al-Buruj", verses: 22, type: "مكية", startPage: 590},
-            {id: 86, name: "الطارق", en: "At-Tariq", verses: 17, type: "مكية", startPage: 591},
-            {id: 87, name: "الأعلى", en: "Al-A'la", verses: 19, type: "مكية", startPage: 591},
-            {id: 88, name: "الغاشية", en: "Al-Ghashiyah", verses: 26, type: "مكية", startPage: 592},
-            {id: 89, name: "الفجر", en: "Al-Fajr", verses: 30, type: "مكية", startPage: 593},
-            {id: 90, name: "البلد", en: "Al-Balad", verses: 20, type: "مكية", startPage: 594},
-            {id: 91, name: "الشمس", en: "Ash-Shams", verses: 15, type: "مكية", startPage: 595},
-            {id: 92, name: "الليل", en: "Al-Layl", verses: 21, type: "مكية", startPage: 595},
-            {id: 93, name: "الضحى", en: "Ad-Duha", verses: 11, type: "مكية", startPage: 596},
-            {id: 94, name: "الشرح", en: "Ash-Sharh", verses: 8, type: "مكية", startPage: 596},
-            {id: 95, name: "التين", en: "At-Tin", verses: 8, type: "مكية", startPage: 597},
-            {id: 96, name: "العلق", en: "Al-Alaq", verses: 19, type: "مكية", startPage: 597},
-            {id: 97, name: "القدر", en: "Al-Qadr", verses: 5, type: "مكية", startPage: 598},
-            {id: 98, name: "البينة", en: "Al-Bayyinah", verses: 8, type: "مدنية", startPage: 598},
-            {id: 99, name: "الزلزلة", en: "Az-Zalzalah", verses: 8, type: "مدنية", startPage: 599},
-            {id: 100, name: "العاديات", en: "Al-Adiyat", verses: 11, type: "مكية", startPage: 599},
-            {id: 101, name: "القارعة", en: "Al-Qari'ah", verses: 11, type: "مكية", startPage: 600},
-            {id: 102, name: "التكاثر", en: "At-Takathur", verses: 8, type: "مكية", startPage: 600},
-            {id: 103, name: "العصر", en: "Al-Asr", verses: 3, type: "مكية", startPage: 601},
-            {id: 104, name: "الهمزة", en: "Al-Humazah", verses: 9, type: "مكية", startPage: 601},
-            {id: 105, name: "الفيل", en: "Al-Fil", verses: 5, type: "مكية", startPage: 601},
-            {id: 106, name: "قريش", en: "Quraysh", verses: 4, type: "مكية", startPage: 602},
-            {id: 107, name: "الماعون", en: "Al-Ma'un", verses: 7, type: "مكية", startPage: 602},
-            {id: 108, name: "الكوثر", en: "Al-Kawthar", verses: 3, type: "مكية", startPage: 602},
-            {id: 109, name: "الكافرون", en: "Al-Kafirun", verses: 6, type: "مكية", startPage: 603},
-            {id: 110, name: "النصر", en: "An-Nasr", verses: 3, type: "مدنية", startPage: 603},
-            {id: 111, name: "المسد", en: "Al-Masad", verses: 5, type: "مكية", startPage: 603},
-            {id: 112, name: "الإخلاص", en: "Al-Ikhlas", verses: 4, type: "مكية", startPage: 604},
-            {id: 113, name: "الفلق", en: "Al-Falaq", verses: 5, type: "مكية", startPage: 604},
-            {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية", startPage: 604}
+            {id: 1, name: "الفاتحة", en: "Al-Fatihah", verses: 7, type: "مكية"},
+            {id: 2, name: "البقرة", en: "Al-Baqarah", verses: 286, type: "مدنية"},
+            {id: 3, name: "آل عمران", en: "Āl-‘Imrān", verses: 200, type: "مدنية"},
+            {id: 4, name: "النساء", en: "An-Nisa", verses: 176, type: "مدنية"},
+            {id: 5, name: "المائدة", en: "Al-Ma'idah", verses: 120, type: "مدنية"},
+            {id: 6, name: "الأنعام", en: "Al-An'am", verses: 165, type: "مكية"},
+            {id: 7, name: "الأعراف", en: "Al-A'raf", verses: 206, type: "مكية"},
+            {id: 8, name: "الأنفال", en: "Al-Anfal", verses: 75, type: "مدنية"},
+            {id: 9, name: "التوبة", en: "At-Tawbah", verses: 129, type: "مدنية"},
+            {id: 10, name: "يونس", en: "Yunus", verses: 109, type: "مكية"},
+            {id: 11, name: "هود", en: "Hud", verses: 123, type: "مكية"},
+            {id: 12, name: "يوسف", en: "Yusuf", verses: 111, type: "مكية"},
+            {id: 13, name: "الرعد", en: "Ar-Ra'd", verses: 43, type: "مدنية"},
+            {id: 14, name: "إبراهيم", en: "Ibrahim", verses: 52, type: "مكية"},
+            {id: 15, name: "الحجر", en: "Al-Hijr", verses: 99, type: "مكية"},
+            {id: 16, name: "النحل", en: "An-Nahl", verses: 128, type: "مكية"},
+            {id: 17, name: "الإسراء", en: "Al-Isra", verses: 111, type: "مكية"},
+            {id: 18, name: "الكهف", en: "Al-Kahf", verses: 110, type: "مكية"},
+            {id: 19, name: "مريم", en: "Maryam", verses: 98, type: "مكية"},
+            {id: 20, name: "طه", en: "Ta-Ha", verses: 135, type: "مكية"},
+            {id: 21, name: "الأنبياء", en: "Al-Anbiya", verses: 112, type: "مكية"},
+            {id: 22, name: "الحج", en: "Al-Hajj", verses: 78, type: "مدنية"},
+            {id: 23, name: "المؤمنون", en: "Al-Mu'minun", verses: 118, type: "مكية"},
+            {id: 24, name: "النور", en: "An-Nur", verses: 64, type: "مدنية"},
+            {id: 25, name: "الفرقان", en: "Al-Furqan", verses: 77, type: "مكية"},
+            {id: 26, name: "الشعراء", en: "Ash-Shu'ara", verses: 227, type: "مكية"},
+            {id: 27, name: "النمل", en: "An-Naml", verses: 93, type: "مكية"},
+            {id: 28, name: "القصص", en: "Al-Qasas", verses: 88, type: "مكية"},
+            {id: 29, name: "العنكبوت", en: "Al-Ankabut", verses: 69, type: "مكية"},
+            {id: 30, name: "الروم", en: "Ar-Rum", verses: 60, type: "مكية"},
+            {id: 31, name: "لقمان", en: "Luqman", verses: 34, type: "مكية"},
+            {id: 32, name: "السجدة", en: "As-Sajdah", verses: 30, type: "مكية"},
+            {id: 33, name: "الأحزاب", en: "Al-Ahzab", verses: 73, type: "مدنية"},
+            {id: 34, name: "سبأ", en: "Saba", verses: 54, type: "مكية"},
+            {id: 35, name: "فاطر", en: "Fatir", verses: 45, type: "مكية"},
+            {id: 36, name: "يس", en: "Ya-Sin", verses: 83, type: "مكية"},
+            {id: 37, name: "الصافات", en: "As-Saffat", verses: 182, type: "مكية"},
+            {id: 38, name: "ص", en: "Sad", verses: 88, type: "مكية"},
+            {id: 39, name: "الزمر", en: "Az-Zumar", verses: 75, type: "مكية"},
+            {id: 40, name: "غافر", en: "Ghafir", verses: 85, type: "مكية"},
+            {id: 41, name: "فصلت", en: "Fussilat", verses: 54, type: "مكية"},
+            {id: 42, name: "الشورى", en: "Ash-Shura", verses: 53, type: "مكية"},
+            {id: 43, name: "الزخرف", en: "Az-Zukhruf", verses: 89, type: "مكية"},
+            {id: 44, name: "الدخان", en: "Ad-Dukhan", verses: 59, type: "مكية"},
+            {id: 45, name: "الجاثية", en: "Al-Jathiyah", verses: 37, type: "مكية"},
+            {id: 46, name: "الأحقاف", en: "Al-Ahqaf", verses: 35, type: "مكية"},
+            {id: 47, name: "محمد", en: "Muhammad", verses: 38, type: "مدنية"},
+            {id: 48, name: "الفتح", en: "Al-Fath", verses: 29, type: "مدنية"},
+            {id: 49, name: "الحجرات", en: "Al-Hujurat", verses: 18, type: "مدنية"},
+            {id: 50, name: "ق", en: "Qaf", verses: 45, type: "مكية"},
+            {id: 51, name: "الذاريات", en: "Adh-Dhariyat", verses: 60, type: "مكية"},
+            {id: 52, name: "الطور", en: "At-Tur", verses: 49, type: "مكية"},
+            {id: 53, name: "النجم", en: "An-Najm", verses: 62, type: "مكية"},
+            {id: 54, name: "القمر", en: "Al-Qamar", verses: 55, type: "مكية"},
+            {id: 55, name: "الرحمن", en: "Ar-Rahman", verses: 78, type: "مدنية"},
+            {id: 56, name: "الواقعة", en: "Al-Waqi'ah", verses: 96, type: "مكية"},
+            {id: 57, name: "الحديد", en: "Al-Hadid", verses: 29, type: "مدنية"},
+            {id: 58, name: "المجادلة", en: "Al-Mujadila", verses: 22, type: "مدنية"},
+            {id: 59, name: "الحشر", en: "Al-Hashr", verses: 24, type: "مدنية"},
+            {id: 60, name: "الممتحنة", en: "Al-Mumtahanah", verses: 13, type: "مدنية"},
+            {id: 61, name: "الصف", en: "As-Saff", verses: 14, type: "مدنية"},
+            {id: 62, name: "الجمعة", en: "Al-Jumu'ah", verses: 11, type: "مدنية"},
+            {id: 63, name: "المنافقون", en: "Al-Munafiqun", verses: 11, type: "مدنية"},
+            {id: 64, name: "التغابن", en: "At-Taghabun", verses: 18, type: "مدنية"},
+            {id: 65, name: "الطلاق", en: "At-Talaq", verses: 12, type: "مدنية"},
+            {id: 66, name: "التحريم", en: "At-Tahrim", verses: 12, type: "مدنية"},
+            {id: 67, name: "الملك", en: "Al-Mulk", verses: 30, type: "مكية"},
+            {id: 68, name: "القلم", en: "Al-Qalam", verses: 52, type: "مكية"},
+            {id: 69, name: "الحاقة", en: "Al-Haqqah", verses: 52, type: "مكية"},
+            {id: 70, name: "المعارج", en: "Al-Ma'arij", verses: 44, type: "مكية"},
+            {id: 71, name: "نوح", en: "Nuh", verses: 28, type: "مكية"},
+            {id: 72, name: "الجن", en: "Al-Jinn", verses: 28, type: "مكية"},
+            {id: 73, name: "المزمل", en: "Al-Muzzammil", verses: 20, type: "مكية"},
+            {id: 74, name: "المدثر", en: "Al-Muddaththir", verses: 56, type: "مكية"},
+            {id: 75, name: "القيامة", en: "Al-Qiyamah", verses: 40, type: "مكية"},
+            {id: 76, name: "الإنسان", en: "Al-Insan", verses: 31, type: "مدنية"},
+            {id: 77, name: "المرسلات", en: "Al-Mursalat", verses: 50, type: "مكية"},
+            {id: 78, name: "النبأ", en: "An-Naba", verses: 40, type: "مكية"},
+            {id: 79, name: "النازعات", en: "An-Nazi'at", verses: 46, type: "مكية"},
+            {id: 80, name: "عبس", en: "Abasa", verses: 42, type: "مكية"},
+            {id: 81, name: "التكوير", en: "At-Takwir", verses: 29, type: "مكية"},
+            {id: 82, name: "الانفطار", en: "Al-Infitar", verses: 19, type: "مكية"},
+            {id: 83, name: "المطففين", en: "Al-Mutaffifin", verses: 36, type: "مكية"},
+            {id: 84, name: "الانشقاق", en: "Al-Inshiqaq", verses: 25, type: "مكية"},
+            {id: 85, name: "البروج", en: "Al-Buruj", verses: 22, type: "مكية"},
+            {id: 86, name: "الطارق", en: "At-Tariq", verses: 17, type: "مكية"},
+            {id: 87, name: "الأعلى", en: "Al-A'la", verses: 19, type: "مكية"},
+            {id: 88, name: "الغاشية", en: "Al-Ghashiyah", verses: 26, type: "مكية"},
+            {id: 89, name: "الفجر", en: "Al-Fajr", verses: 30, type: "مكية"},
+            {id: 90, name: "البلد", en: "Al-Balad", verses: 20, type: "مكية"},
+            {id: 91, name: "الشمس", en: "Ash-Shams", verses: 15, type: "مكية"},
+            {id: 92, name: "الليل", en: "Al-Layl", verses: 21, type: "مكية"},
+            {id: 93, name: "الضحى", en: "Ad-Duha", verses: 11, type: "مكية"},
+            {id: 94, name: "الشرح", en: "Ash-Sharh", verses: 8, type: "مكية"},
+            {id: 95, name: "التين", en: "At-Tin", verses: 8, type: "مكية"},
+            {id: 96, name: "العلق", en: "Al-Alaq", verses: 19, type: "مكية"},
+            {id: 97, name: "القدر", en: "Al-Qadr", verses: 5, type: "مكية"},
+            {id: 98, name: "البينة", en: "Al-Bayyinah", verses: 8, type: "مدنية"},
+            {id: 99, name: "الزلزلة", en: "Az-Zalzalah", verses: 8, type: "مدنية"},
+            {id: 100, name: "العاديات", en: "Al-Adiyat", verses: 11, type: "مكية"},
+            {id: 101, name: "القارعة", en: "Al-Qari'ah", verses: 11, type: "مكية"},
+            {id: 102, name: "التكاثر", en: "At-Takathur", verses: 8, type: "مكية"},
+            {id: 103, name: "العصر", en: "Al-Asr", verses: 3, type: "مكية"},
+            {id: 104, name: "الهمزة", en: "Al-Humazah", verses: 9, type: "مكية"},
+            {id: 105, name: "الفيل", en: "Al-Fil", verses: 5, type: "مكية"},
+            {id: 106, name: "قريش", en: "Quraysh", verses: 4, type: "مكية"},
+            {id: 107, name: "الماعون", en: "Al-Ma'un", verses: 7, type: "مكية"},
+            {id: 108, name: "الكوثر", en: "Al-Kawthar", verses: 3, type: "مكية"},
+            {id: 109, name: "الكافرون", en: "Al-Kafirun", verses: 6, type: "مكية"},
+            {id: 110, name: "النصر", en: "An-Nasr", verses: 3, type: "مدنية"},
+            {id: 111, name: "المسد", en: "Al-Masad", verses: 5, type: "مكية"},
+            {id: 112, name: "الإخلاص", en: "Al-Ikhlas", verses: 4, type: "مكية"},
+            {id: 113, name: "الفلق", en: "Al-Falaq", verses: 5, type: "مكية"},
+            {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية"}
         ];
 
         const defaultRecitersList = [
-            { name: "أنس العمادي", baseUrl: "https://media.way2quran.com/anas-al-emadi/hafs-an-asim/" },
-            { name: "مشاري العفاسي", baseUrl: "https://server8.mp3quran.net/afs/" },
-            { name: "ماهر المعيقلي", baseUrl: "https://server12.mp3quran.net/maher/" },
-            { name: "ياسر الدوسري", baseUrl: "https://server11.mp3quran.net/yasser/" },
-            { name: "سعود الشريم", baseUrl: "https://server7.mp3quran.net/shur/" },
-            { name: "محمد أيوب", baseUrl: "https://server8.mp3quran.net/ayyub/" },
-            { name: "محمد اللحيدان", baseUrl: "https://server8.mp3quran.net/lhdan/" },
-            { name: "ناصر القطامي", baseUrl: "https://server6.mp3quran.net/qtm/" },
-            { name: "هزاع البلوشي", baseUrl: "https://server11.mp3quran.net/hazza/" }
+            { name: "أنس العمادي", baseUrl: "https://media.way2quran.com/anas-al-emadi/hafs-an-asim/", ayahEdition: null },
+            { name: "مشاري العفاسي", baseUrl: "https://server8.mp3quran.net/afs/", ayahEdition: "ar.alafasy" },
+            { name: "ماهر المعيقلي", baseUrl: "https://server12.mp3quran.net/maher/", ayahEdition: "ar.mahermuaiqly" },
+            { name: "ياسر الدوسري", baseUrl: "https://server11.mp3quran.net/yasser/", ayahEdition: "ar.yasseraldossari" },
+            { name: "سعود الشريم", baseUrl: "https://server7.mp3quran.net/shur/", ayahEdition: "ar.saoodshuraym" },
+            { name: "محمد أيوب", baseUrl: "https://server8.mp3quran.net/ayyub/", ayahEdition: "ar.muhammadayyoub" },
+            { name: "محمد اللحيدان", baseUrl: "https://server8.mp3quran.net/lhdan/", ayahEdition: null },
+            { name: "ناصر القطامي", baseUrl: "https://server6.mp3quran.net/qtm/", ayahEdition: null },
+            { name: "هزاع البلوشي", baseUrl: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
         ];
 
         let stagedCustomReciters = [];
@@ -2293,11 +2078,8 @@
         const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
         const audioEl = document.getElementById('audioEl');
+        const ayahAudioEl = document.getElementById('ayahAudioEl');
 
-        let currentMushafPage = Number(JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"page":1}').page || 1);
-        let isMushafOpened = false;
-        let isFlippingPage = false;
-        let mushafZoom = 1;
         let currentSurahId = 1;
         let currentReciterIndex = Number(localStorage.getItem('nour_reciter_idx') || 0);
         let savedReciterName = localStorage.getItem('nour_reciter_name') || '';
@@ -2306,13 +2088,16 @@
         let adminGlobalColor = '#153f34';
         let verseIdx = 0;
         let dhikrIdx = 0;
+        let currentArabicSize = 24;
+        let currentReaderAyahs = [];
+        let activeAyahNum = null;
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let verifiedAdminPin = '';
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
         let currentMaintenanceEndsAt = null;
         let currentUpdateLabel = 'التحديث الجديد';
-        let savedPages = JSON.parse(localStorage.getItem('nour_saved_pages_v1') || '[]');
+        let savedVerses = JSON.parse(localStorage.getItem('nour_saved_v2') || '[]');
         let currentPickerItems = [];
         let currentPickerOnSelect = null;
         let isClosingSelect = false;
@@ -2329,17 +2114,6 @@
             .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
             .replace(/[ٱأإآ]/g, 'ا')
             .toLowerCase();
-
-        function getMushafPageImageCandidates(pageNum) {
-            const p = Math.min(TOTAL_MUSHAF_PAGES, Math.max(1, Number(pageNum) || 1));
-            const pad3 = String(p).padStart(3, '0');
-            return [
-                `https://everyayah.com/data/QuranPages/page${pad3}.png`,
-                `https://everyayah.com/data/QuranPages/${pad3}.png`,
-                `https://quran.com/images/pages/page_${p}.png`,
-                `https://www.islamhouse.com/quran/pages/page${pad3}.jpg`
-            ];
-        }
 
         function showAppNotice(msg) {
             const el = document.getElementById('appToast');
@@ -2384,6 +2158,7 @@
                     return {
                         name,
                         baseUrl,
+                        ayahEdition: item.ayahEdition || null,
                         isCustom: true
                     };
                 })
@@ -2457,7 +2232,7 @@
             }
 
             const nextList = stagedCustomReciters.filter(x => x.name.trim() !== name);
-            nextList.push({ name, baseUrl, isCustom: true });
+            nextList.push({ name, baseUrl, ayahEdition: null, isCustom: true });
             updateRecitersEverywhere(nextList);
 
             if (nameEl) nameEl.value = '';
@@ -2550,37 +2325,6 @@
             }, 210);
         }
 
-        function getSurahForPage(pageNum) {
-            let match = surahsList[0];
-            for (const s of surahsList) {
-                if (s.startPage <= pageNum) match = s;
-                else break;
-            }
-            return match;
-        }
-
-        function openPageNumberPicker() {
-            const pageItems = [];
-            for (let p = 1; p <= TOTAL_MUSHAF_PAGES; p++) {
-                const s = getSurahForPage(p);
-                pageItems.push({
-                    value: p,
-                    label: `صفحة ${p} • سورة ${s.name}`,
-                    searchMeta: `${p} ${s.name} ${s.en}`
-                });
-            }
-            openAppSelectModal({
-                title: 'الانتقال إلى صفحة',
-                searchable: true,
-                selectedValue: currentMushafPage,
-                items: pageItems,
-                onSelect: (val) => {
-                    const targetPage = Math.min(TOTAL_MUSHAF_PAGES, Math.max(1, Number(val) || 1));
-                    loadMushafPage(targetPage, targetPage >= currentMushafPage ? 'next' : 'prev');
-                }
-            });
-        }
-
         function openSurahPicker(context) {
             openAppSelectModal({
                 title: 'اختر السورة',
@@ -2593,15 +2337,14 @@
                 })),
                 onSelect: (val) => {
                     const id = Number(val);
-                    const surah = surahsList.find(s => s.id === id) || surahsList[0];
-                    currentSurahId = surah.id;
+                    const surah = surahsList.find(s => s.id === id);
                     if (context === 'reader') {
-                        openMushafFromCover(surah.startPage || 1, 'next');
-                        selectAndPlaySurah(surah.id, false);
+                        loadReaderSurah(id);
+                        selectAndPlaySurah(id, false);
                     } else {
-                        selectAndPlaySurah(surah.id, true);
+                        selectAndPlaySurah(id, true);
                     }
-                    showAppNotice(`تم اختيار سورة ${surah.name}`);
+                    if (surah) showAppNotice(`تم اختيار سورة ${surah.name}`);
                 }
             });
         }
@@ -2679,17 +2422,23 @@
             setThemeMode(cur === 'dark' ? 'light' : 'dark');
         }
 
-        function adjustMushafZoom(delta) {
-            if (delta === 0) mushafZoom = 1;
-            else mushafZoom = Math.min(1.5, Math.max(0.75, Number((mushafZoom + delta).toFixed(2))));
+        function setArabicFontSize(px) {
+            currentArabicSize = Math.min(36, Math.max(18, Number(px) || 24));
+            document.documentElement.style.setProperty('--arabic-font-size', currentArabicSize + 'px');
+            const readout = document.getElementById('fontSizeReadout');
+            if (readout) readout.textContent = currentArabicSize + 'px';
+        }
 
-            const img = document.getElementById('mushafPageImage');
-            if (img) {
-                img.style.maxWidth = `${Math.round(mushafZoom * 100)}%`;
-                img.style.maxHeight = `${Math.round(mushafZoom * 78)}vh`;
-            }
-            const readout = document.getElementById('zoomReadout');
-            if (readout) readout.textContent = `${Math.round(mushafZoom * 100)}%`;
+        function adjustArabicFontStep(delta) {
+            if (delta === 0) setArabicFontSize(24);
+            else setArabicFontSize(currentArabicSize + delta);
+        }
+
+        function updateTranslationVisibility() {
+            const checked = document.getElementById('toggleTransCheck')?.checked ?? true;
+            document.querySelectorAll('.ayah-en').forEach(el => {
+                el.style.display = checked ? 'block' : 'none';
+            });
         }
 
         function openUpdateIntro() {
@@ -2734,10 +2483,7 @@
                 btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
             });
 
-            if (tabName === 'reader') {
-                if (isMushafOpened) loadMushafPage(currentMushafPage, null);
-                else showMushafCover();
-            }
+            if (tabName === 'reader') loadReaderSurah(currentSurahId);
             if (tabName === 'listen') initListenStudio();
             if (tabName === 'saved') renderSavedList();
             if (tabName === 'rating') {
@@ -2756,7 +2502,6 @@
             );
             if (goReader && found) {
                 currentSurahId = found.id;
-                openMushafFromCover(found.startPage || 1, 'next');
                 switchTab('reader');
             } else if (goReader) {
                 switchTab('reader');
@@ -2792,9 +2537,8 @@
 
             document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
             document.getElementById('playerReciterTitle').textContent = `الشيخ: ${reciter.name}`;
-            document.getElementById('readerSurahLabel').textContent = `${surah.id}. سورة ${surah.name}`;
+            document.getElementById('readerSurahLabel').textContent = surahLabelText;
             document.getElementById('readerReciterLabel').textContent = reciter.name;
-            document.getElementById('readerPageLabel').textContent = `صفحة ${currentMushafPage}`;
 
             const lSurah = document.getElementById('listenSurahLabel');
             const lReciter = document.getElementById('listenReciterLabel');
@@ -2856,7 +2600,16 @@
             syncPlayerLabels();
         }
 
+        function stopAyahAudio() {
+            activeAyahNum = null;
+            ayahAudioEl.pause();
+            ayahAudioEl.currentTime = 0;
+            document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah'));
+            document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع');
+        }
+
         function selectAndPlaySurah(surahId, autoPlay = true) {
+            stopAyahAudio();
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
@@ -2888,6 +2641,7 @@
                 return;
             }
             if (audioEl.paused) {
+                stopAyahAudio();
                 audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
             } else {
                 audioEl.pause();
@@ -2944,168 +2698,138 @@
             playAdjacentSurah(1);
         });
 
-        function showMushafCover() {
-            isMushafOpened = false;
-            document.getElementById('mushafCoverView').style.display = 'block';
-            document.getElementById('mushafReadingView').style.display = 'none';
-        }
-
-        function openMushafFromCover(pageNum = currentMushafPage, dir = 'next') {
-            isMushafOpened = true;
-            document.getElementById('mushafCoverView').style.display = 'none';
-            document.getElementById('mushafReadingView').style.display = 'block';
-            loadMushafPage(pageNum || 1, dir);
-        }
-
-        async function flipMushafPage(delta) {
-            if (isFlippingPage) return;
-            const targetPage = currentMushafPage + Number(delta);
-            if (targetPage < 1 || targetPage > TOTAL_MUSHAF_PAGES) return;
-
-            isFlippingPage = true;
-            const frame = document.getElementById('mushafSheetFrame');
-            const outClass = delta > 0 ? 'flip-next-out' : 'flip-prev-out';
-            const inClass = delta > 0 ? 'flip-next-in' : 'flip-prev-in';
-
-            frame.classList.remove('flip-next-out', 'flip-next-in', 'flip-prev-out', 'flip-prev-in');
-            frame.classList.add(outClass);
-
-            await new Promise(resolve => setTimeout(resolve, 260));
-            loadMushafPage(targetPage, null);
-
-            frame.classList.remove(outClass);
-            frame.classList.add(inClass);
-            setTimeout(() => {
-                frame.classList.remove(inClass);
-                isFlippingPage = false;
-            }, 360);
-        }
-
-        function tryLoadImageFromCandidates(imgEl, loadingEl, errorEl, candidates, idx = 0) {
-            if (idx >= candidates.length) {
-                if (loadingEl) loadingEl.style.display = 'none';
-                if (imgEl) imgEl.style.display = 'none';
-                if (errorEl) errorEl.style.display = 'block';
-                return;
-            }
-
-            const url = candidates[idx] + (idx > 0 ? '' : '');
-            imgEl.onload = () => {
-                if (loadingEl) loadingEl.style.display = 'none';
-                if (errorEl) errorEl.style.display = 'none';
-                imgEl.style.display = 'block';
-            };
-            imgEl.onerror = () => {
-                tryLoadImageFromCandidates(imgEl, loadingEl, errorEl, candidates, idx + 1);
-            };
-            imgEl.src = url;
-        }
-
-        function loadMushafPage(pageNum, animDir = null, forceBustCache = false) {
-            currentMushafPage = Math.min(TOTAL_MUSHAF_PAGES, Math.max(1, Number(pageNum) || 1));
-
-            const prevBtn = document.getElementById('prevPageFlipBtn');
-            const nextBtn = document.getElementById('nextPageFlipBtn');
-            if (prevBtn) prevBtn.disabled = currentMushafPage <= 1;
-            if (nextBtn) nextBtn.disabled = currentMushafPage >= TOTAL_MUSHAF_PAGES;
-
-            const surah = getSurahForPage(currentMushafPage);
-            currentSurahId = surah.id;
-
-            document.getElementById('readerSurahHeading').textContent = `الصفحة ${currentMushafPage} • سورة ${surah.name}`;
-            document.getElementById('readerSurahMeta').textContent = `صفحة ${currentMushafPage} من ${TOTAL_MUSHAF_PAGES} • ${surah.type}`;
-            document.getElementById('mushafTopSurahBadge').textContent = `سورة ${surah.name}`;
-            document.getElementById('mushafTopPageBadge').textContent = `صفحة ${currentMushafPage} / ${TOTAL_MUSHAF_PAGES}`;
-            document.getElementById('mushafBottomPageInfo').textContent = `صفحة ${currentMushafPage} من ${TOTAL_MUSHAF_PAGES}`;
+        async function loadReaderSurah(surahId) {
+            currentSurahId = Number(surahId);
+            const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
+            stopAyahAudio();
             syncPlayerLabels();
 
-            localStorage.setItem('nour_last_read_v2', JSON.stringify({
-                page: currentMushafPage,
-                surahId: surah.id,
-                surahName: surah.name
-            }));
+            document.getElementById('readerSurahHeading').textContent = `سورة ${surah.name}`;
+            document.getElementById('readerSurahMeta').textContent = `${surah.verses} آيات • ${surah.type}`;
+            localStorage.setItem('nour_last_read_v2', JSON.stringify({ surahId: surah.id, surahName: surah.name }));
 
-            const imgEl = document.getElementById('mushafPageImage');
-            const loadingEl = document.getElementById('mushafImageLoading');
-            const errorEl = document.getElementById('mushafImageErrorBox');
+            const listEl = document.getElementById('ayahsList');
+            listEl.innerHTML = '<div class="card-box">جاري تحميل الآيات...</div>';
 
-            if (loadingEl) loadingEl.style.display = 'block';
-            if (errorEl) errorEl.style.display = 'none';
-            if (imgEl) {
-                imgEl.style.display = 'none';
-                imgEl.alt = `صفحة ${currentMushafPage} من المصحف - سورة ${surah.name}`;
-            }
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah.id}/editions/quran-simple,en.sahih`);
+                const json = await res.json();
+                const arAyahs = json.data[0].ayahs;
+                const enAyahs = json.data[1].ayahs;
+                currentReaderAyahs = arAyahs;
 
-            const candidates = getMushafPageImageCandidates(currentMushafPage).map(u =>
-                forceBustCache ? `${u}?t=${Date.now()}` : u
-            );
-            tryLoadImageFromCandidates(imgEl, loadingEl, errorEl, candidates, 0);
-
-            if (animDir === 'next' || animDir === 'prev') {
-                const frame = document.getElementById('mushafSheetFrame');
-                const cls = animDir === 'next' ? 'flip-next-in' : 'flip-prev-in';
-                frame.classList.remove('flip-next-in', 'flip-prev-in');
-                frame.classList.add(cls);
-                setTimeout(() => frame.classList.remove(cls), 360);
+                listEl.innerHTML = arAyahs.map((a, i) => `
+                    <div class="ayah-card" id="ayah-card-${a.numberInSurah}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                            <span style="font-weight:700;color:var(--primary);">الآية ${a.numberInSurah}</span>
+                            <div style="display:flex;gap:6px;">
+                                <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
+                                <button type="button" class="action-pill-btn secondary" onclick="saveSingleVerse(${surah.id}, '${surah.name}', ${a.numberInSurah}, '${encodeURIComponent(a.text)}')">حفظ</button>
+                            </div>
+                        </div>
+                        <div class="ayah-ar">${escapeHtml(a.text)}</div>
+                        <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || '')}</div>
+                    </div>
+                `).join('');
+                updateTranslationVisibility();
+            } catch (_) {
+                listEl.innerHTML = '<div class="card-box">تعذر تحميل الآيات حالياً.</div>';
             }
         }
 
-        function saveCurrentMushafPage() {
-            const surah = getSurahForPage(currentMushafPage);
-            const exists = savedPages.some(p => Number(p.page) === Number(currentMushafPage));
-            if (!exists) {
-                savedPages.unshift({
-                    page: currentMushafPage,
-                    surahId: surah.id,
-                    surahName: surah.name
-                });
-                localStorage.setItem('nour_saved_pages_v1', JSON.stringify(savedPages));
-                updateHomeSavedLabels();
+        function toggleAyahAudio(ayahNumInSurah) {
+            if (activeAyahNum === ayahNumInSurah && !ayahAudioEl.paused) {
+                stopAyahAudio();
+                return;
             }
-            showAppNotice(`تم حفظ الصفحة ${currentMushafPage}`);
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            if (!reciter.ayahEdition) {
+                showAppNotice(`القارئ (${reciter.name}) يدعم تشغيل السورة كاملة عبر الشريط السفلي`);
+                return;
+            }
+            const ayahObj = currentReaderAyahs.find(x => Number(x.numberInSurah) === Number(ayahNumInSurah));
+            if (!ayahObj) return;
+
+            audioEl.pause();
+            setPlayIcon(false);
+            stopAyahAudio();
+
+            activeAyahNum = Number(ayahNumInSurah);
+            const card = document.getElementById(`ayah-card-${activeAyahNum}`);
+            const btn = document.getElementById(`ayah-play-btn-${activeAyahNum}`);
+            if (card) card.classList.add('playing-ayah');
+            if (btn) btn.textContent = 'إيقاف';
+
+            ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${reciter.ayahEdition}/${ayahObj.number}.mp3`;
+            ayahAudioEl.play().catch(() => {
+                stopAyahAudio();
+                showAppNotice('تعذر تشغيل صوت الآية حالياً');
+            });
+        }
+
+        ayahAudioEl.addEventListener('ended', stopAyahAudio);
+        ayahAudioEl.addEventListener('error', stopAyahAudio);
+
+        function searchAyahs(query) {
+            const q = norm(String(query || '').trim());
+            let count = 0;
+            document.querySelectorAll('#ayahsList .ayah-card').forEach(card => {
+                const ar = norm(card.querySelector('.ayah-ar')?.textContent || '');
+                const en = norm(card.querySelector('.ayah-en')?.textContent || '');
+                const match = !q || ar.includes(q) || en.includes(q);
+                card.style.display = match ? '' : 'none';
+                if (match && q) count++;
+            });
+            const counter = document.getElementById('searchResultCount');
+            if (counter) counter.textContent = q ? `عدد الآيات المطابقة: ${count}` : '';
+        }
+
+        function saveSingleVerse(surahId, surahName, ayahNum, encodedText) {
+            const text = decodeURIComponent(encodedText);
+            savedVerses.unshift({ surahId, surahName, ayahNum, text });
+            localStorage.setItem('nour_saved_v2', JSON.stringify(savedVerses));
+            updateHomeSavedLabels();
+            showAppNotice('تم حفظ الآية');
         }
 
         function resumeLastReading() {
-            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"page":1,"surahId":1}');
+            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"surahId":1}');
             switchTab('reader');
-            openMushafFromCover(last.page || 1, 'next');
+            loadReaderSurah(last.surahId || 1);
         }
 
         function renderSavedList() {
-            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"page":1,"surahId":1,"surahName":"الفاتحة"}');
+            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"surahId":1,"surahName":"الفاتحة"}');
             const lastEl = document.getElementById('lastReadInfo');
-            if (lastEl) lastEl.textContent = `آخر موضع قراءة: الصفحة ${last.page || 1} • سورة ${last.surahName || 'الفاتحة'}`;
+            if (lastEl) lastEl.textContent = `آخر سورة مفتوحة: سورة ${last.surahName}`;
 
             const box = document.getElementById('savedListContainer');
-            if (!savedPages.length) {
-                box.textContent = 'لا توجد صفحات محفوظة بعد.';
+            if (!savedVerses.length) {
+                box.textContent = 'لا توجد آيات محفوظة بعد.';
                 return;
             }
-            box.innerHTML = savedPages.map((item, idx) => `
-                <div class="ayah-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                    <div style="cursor:pointer;" onclick="switchTab('reader');openMushafFromCover(${item.page || 1}, 'next');">
-                        <strong style="color:var(--primary);">صفحة ${item.page || 1}</strong>
-                        <span style="font-size:0.86rem;color:var(--text-muted);"> • سورة ${escapeHtml(item.surahName || '')}</span>
+            box.innerHTML = savedVerses.map((item, idx) => `
+                <div class="ayah-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <span style="font-size:0.82rem;color:var(--text-muted);cursor:pointer;" onclick="switchTab('reader');loadReaderSurah(${item.surahId});">سورة ${escapeHtml(item.surahName)} • الآية ${item.ayahNum}</span>
+                        <button type="button" class="action-pill-btn secondary" onclick="removeSavedVerse(${idx})">حذف</button>
                     </div>
-                    <div style="display:flex;gap:8px;">
-                        <button type="button" class="action-pill-btn" onclick="switchTab('reader');openMushafFromCover(${item.page || 1}, 'next');">فتح الصفحة</button>
-                        <button type="button" class="action-pill-btn secondary" onclick="removeSavedPage(${idx})">حذف</button>
-                    </div>
+                    <div class="ayah-ar" style="font-size:1.3rem;">${escapeHtml(item.text)}</div>
                 </div>
             `).join('');
         }
 
-        function removeSavedPage(idx) {
-            savedPages.splice(idx, 1);
-            localStorage.setItem('nour_saved_pages_v1', JSON.stringify(savedPages));
+        function removeSavedVerse(idx) {
+            savedVerses.splice(idx, 1);
+            localStorage.setItem('nour_saved_v2', JSON.stringify(savedVerses));
             updateHomeSavedLabels();
             renderSavedList();
-            showAppNotice('تم حذف الصفحة من المحفوظات');
+            showAppNotice('تم حذف الآية');
         }
 
         function updateHomeSavedLabels() {
-            document.getElementById('homeSavedCountSub').textContent = savedPages.length
-                ? `${savedPages.length} صفحات محفوظة`
+            document.getElementById('homeSavedCountSub').textContent = savedVerses.length
+                ? `${savedVerses.length} آيات محفوظة`
                 : 'آراء الزوار والتقييم';
         }
 
@@ -3435,6 +3159,7 @@
         setInterval(updateMaintenanceEta, 1000);
 
         function refreshSettings() {
+            // لا تغيّر الخانات وأنت داخل لوحة الإدارة
             const adminDrawer = document.getElementById('adminDrawer');
             if (adminDrawer && adminDrawer.classList.contains('show')) return;
             loadGlobalSettings();
@@ -3446,10 +3171,11 @@
                 refreshSettings)
             .subscribe();
 
+        // احتياط إذا انقطع الاتصال
         setInterval(refreshSettings, 60000);
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) refreshSettings();
         });
     </script>
 </body>
-</html>
+                    </html>
