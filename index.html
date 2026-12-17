@@ -2049,8 +2049,11 @@
             { name: "هزاع البلوشي", baseUrl: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
         ];
 
+        window.defaultRecitersList = defaultRecitersList;
         let recitersList = [...defaultRecitersList];
         let customRecitersList = [];
+        window.recitersList = recitersList;
+        window.customRecitersList = customRecitersList;
 
         const versesPool = [
             { ayah: '" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "', ref: "سورة الرعد • الآية 28" },
@@ -2076,6 +2079,7 @@
         const COMMENTS_TABLE = "nour_quran_comments";
         const SETTINGS_TABLE = "app_settings";
         const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+        window.supabaseClient = supabaseClient;
 
         const audioEl = document.getElementById('audioEl');
         const ayahAudioEl = document.getElementById('ayahAudioEl');
@@ -2150,10 +2154,10 @@
             return parsed
                 .map(r => {
                     if (!r || typeof r !== 'object') return null;
-                    const name = String(r.name || '').trim();
-                    const baseUrl = normalizeAudioBaseUrl(r.baseUrl ?? r.base_url ?? '');
+                    const name = String(r.name || r.reciter_name || '').trim();
+                    const baseUrl = normalizeAudioBaseUrl(r.baseUrl ?? r.base_url ?? r.url ?? '');
                     if (!name || !baseUrl) return null;
-                    return { name, baseUrl, ayahEdition: null };
+                    return { name, baseUrl, ayahEdition: null, isCustom: true };
                 })
                 .filter(Boolean);
         }
@@ -2161,6 +2165,7 @@
         function rebuildRecitersList(extraList = []) {
             const cleanExtra = parseCustomRecitersPayload(extraList);
             customRecitersList = cleanExtra;
+            window.customRecitersList = customRecitersList;
 
             const merged = [...defaultRecitersList];
             customRecitersList.forEach(custom => {
@@ -2169,6 +2174,7 @@
                 else merged.push(custom);
             });
             recitersList = merged;
+            window.recitersList = recitersList;
 
             if (savedReciterName) {
                 const matchedIdx = recitersList.findIndex(r => r.name.trim() === savedReciterName.trim());
@@ -2183,9 +2189,17 @@
 
             const badge = document.getElementById('listenRecitersCountBadge');
             if (badge) badge.textContent = String(recitersList.length);
+
+            document.querySelectorAll('h1, h2, h3, h4, span, div, p').forEach(el => {
+                if (el.children.length === 0 && /الشيوخ والقراء\s*\(\d+\)/.test(el.textContent || '')) {
+                    el.textContent = el.textContent.replace(/الشيوخ والقراء\s*\(\d+\)/, `الشيوخ والقراء (${recitersList.length})`);
+                }
+            });
+
             renderCustomRecitersPreview();
             syncPlayerLabels();
         }
+        window.rebuildRecitersList = rebuildRecitersList;
 
         function toggleAddReciterForm() {
             const box = document.getElementById('addReciterBox');
@@ -2955,9 +2969,40 @@
             }
         }
 
+        async function fetchFreshCustomRecitersFromDb() {
+            if (supabaseClient) {
+                const { data, error } = await supabaseClient
+                    .from(SETTINGS_TABLE)
+                    .select('custom_reciters')
+                    .eq('id', 1)
+                    .maybeSingle();
+                if (!error && data && data.custom_reciters !== undefined) {
+                    return data.custom_reciters;
+                }
+            }
+            try {
+                const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=custom_reciters&_t=${Date.now()}`;
+                const res = await fetch(endpoint, {
+                    cache: 'no-store',
+                    headers: {
+                        apikey: SUPABASE_ANON_KEY,
+                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+                    }
+                });
+                if (res.ok) {
+                    const rows = await res.json();
+                    if (Array.isArray(rows) && rows[0]) {
+                        return rows[0].custom_reciters ?? [];
+                    }
+                }
+            } catch (_) {}
+            return [];
+        }
+
         async function loadGlobalSettings() {
             if (!supabaseClient) {
-                rebuildRecitersList([]);
+                const fresh = await fetchFreshCustomRecitersFromDb();
+                rebuildRecitersList(fresh);
                 return;
             }
             try {
@@ -2968,7 +3013,8 @@
                     .maybeSingle();
 
                 if (error || !data) {
-                    rebuildRecitersList([]);
+                    const fresh = await fetchFreshCustomRecitersFromDb();
+                    rebuildRecitersList(fresh);
                     return;
                 }
 
@@ -2986,12 +3032,15 @@
                     setThemeMode(data.theme_mode);
                 }
 
-                rebuildRecitersList(data.custom_reciters ?? []);
+                const rawCustom = data.custom_reciters !== undefined ? data.custom_reciters : await fetchFreshCustomRecitersFromDb();
+                rebuildRecitersList(rawCustom ?? []);
                 applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
             } catch (_) {
-                rebuildRecitersList([]);
+                const fresh = await fetchFreshCustomRecitersFromDb();
+                rebuildRecitersList(fresh);
             }
         }
+        window.loadGlobalSettings = loadGlobalSettings;
 
         async function saveAdminSettings() {
             const pin = (document.getElementById('adminPinInput')?.value || '').trim();
