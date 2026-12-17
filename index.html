@@ -2197,6 +2197,20 @@
             return false;
         }
 
+        async function fetchServerBlockStatus() {
+            if (!supabaseClient) return null;
+            try {
+                const { data, error } = await supabaseClient.rpc('get_admin_block_status', {
+                    p_client_key: adminClientKey
+                });
+                if (!error && data && data.blocked && data.blocked_until) {
+                    localStorage.setItem('nour_admin_blocked_until', String(data.blocked_until));
+                    return String(data.blocked_until);
+                }
+            } catch (_) {}
+            return null;
+        }
+
         function sanitizeBaseUrl(rawUrl) {
             let u = String(rawUrl || '').trim();
             if (!u) return '';
@@ -2988,13 +3002,16 @@
             }).join('');
         }
 
-        function toggleAdminDrawer(show, opts = {}) {
+        async function toggleAdminDrawer(show, opts = {}) {
             const panel = document.getElementById('adminDrawer');
             const backdrop = document.getElementById('adminBackdrop');
             if (!panel || !backdrop) return;
 
             if (show && !opts.force) {
-                const activeBlockUntil = getCachedBlockedUntil();
+                let activeBlockUntil = getCachedBlockedUntil();
+                if (!activeBlockUntil) {
+                    activeBlockUntil = await fetchServerBlockStatus();
+                }
                 if (activeBlockUntil) {
                     showAppNotice(formatBlockUntilMessage(activeBlockUntil));
                     return;
@@ -3165,23 +3182,10 @@
             const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
             const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
 
-            const { data: checkRes, error: checkErr } = await supabaseClient.rpc('check_admin_pin_with_limit', {
-                p_client_key: adminClientKey,
-                p_pin: pin
-            });
-
-            if (checkErr) {
-                showAppNotice('تعذر التحقق من الرمز: ' + checkErr.message);
-                return;
-            }
-            if (!handleAttemptResponse(checkRes)) {
-                return;
-            }
-
             localStorage.setItem('nour_admin_mode', adminGlobalMode);
             setThemeMode(adminGlobalMode);
 
-            const { error } = await supabaseClient.rpc('update_app_settings', {
+            const { data, error } = await supabaseClient.rpc('update_app_settings', {
                 p_pin: pin,
                 p_color: adminGlobalColor,
                 p_mode: adminGlobalMode,
@@ -3189,11 +3193,15 @@
                 p_maintenance_message: msg,
                 p_update_label: upd,
                 p_maintenance_minutes: maint ? mins : 0,
-                p_custom_reciters: stagedCustomReciters
+                p_custom_reciters: stagedCustomReciters,
+                p_client_key: adminClientKey
             });
 
             if (error) {
                 showAppNotice('خطأ أثناء الحفظ: ' + error.message);
+                return;
+            }
+            if (!handleAttemptResponse(data)) {
                 return;
             }
 
@@ -3253,15 +3261,33 @@
 
         async function deleteCommentAdmin(commentId) {
             if (!verifiedAdminPin || !supabaseClient) return;
-            const { data: deleted, error } = await supabaseClient.rpc('delete_comment_admin', {
+
+            const cachedBlock = getCachedBlockedUntil();
+            if (cachedBlock) {
+                applyBlockedState(cachedBlock);
+                return;
+            }
+
+            const { data, error } = await supabaseClient.rpc('delete_comment_admin', {
                 p_pin: verifiedAdminPin,
-                p_comment_id: commentId
+                p_comment_id: commentId,
+                p_client_key: adminClientKey
             });
-            if (!error && deleted) {
+
+            if (error) {
+                showAppNotice('تعذر حذف التعليق: ' + error.message);
+                return;
+            }
+            if (!handleAttemptResponse(data)) {
+                verifiedAdminPin = '';
+                return;
+            }
+
+            if (data && data.deleted) {
                 await loadPublicComments();
                 showAppNotice('تم حذف التعليق');
             } else {
-                showAppNotice('تعذر حذف التعليق');
+                showAppNotice('التعليق غير موجود أو تم حذفه مسبقاً');
             }
         }
 
