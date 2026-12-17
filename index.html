@@ -84,8 +84,8 @@
             top: 20px;
             left: 50%;
             transform: translateX(-50%) translateY(-16px);
-            max-width: 90%;
-            width: 360px;
+            max-width: 92%;
+            width: 400px;
             background: var(--card-bg);
             color: var(--text-main);
             border: 1.5px solid var(--gold);
@@ -93,9 +93,10 @@
             padding: 11px 16px;
             box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
             z-index: 4500;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 700;
             text-align: center;
+            line-height: 1.55;
             opacity: 0;
             pointer-events: none;
         }
@@ -2077,6 +2078,16 @@
         const SETTINGS_TABLE = "app_settings";
         const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
+        function getOrCreateClientKey() {
+            let key = localStorage.getItem('nour_admin_client_key');
+            if (!key) {
+                key = (crypto?.randomUUID ? crypto.randomUUID() : `ck_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`);
+                localStorage.setItem('nour_admin_client_key', key);
+            }
+            return key;
+        }
+        const adminClientKey = getOrCreateClientKey();
+
         const audioEl = document.getElementById('audioEl');
         const ayahAudioEl = document.getElementById('ayahAudioEl');
 
@@ -2121,7 +2132,37 @@
             el.textContent = msg;
             el.classList.add('show');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+        }
+
+        function formatBlockUntilMessage(blockedUntilIso) {
+            if (!blockedUntilIso) {
+                return 'تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظر الدخول للوحة الإدارة لمدة يومين.';
+            }
+            const dt = new Date(blockedUntilIso);
+            const formatted = isNaN(dt.getTime())
+                ? ''
+                : ` حتى ${dt.toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}`;
+            return `تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظرك لمدة يومين${formatted}.`;
+        }
+
+        function handleAttemptResponse(resData, fallbackWrongMsg = 'الرمز السري غير صحيح') {
+            if (!resData) {
+                showAppNotice(fallbackWrongMsg);
+                return false;
+            }
+            if (resData.blocked) {
+                showAppNotice(formatBlockUntilMessage(resData.blocked_until));
+                return false;
+            }
+            if (resData.ok === true) {
+                return true;
+            }
+            const rem = typeof resData.remaining_attempts === 'number'
+                ? ` (المحاولات المتبقية اليوم: ${resData.remaining_attempts})`
+                : '';
+            showAppNotice(`${fallbackWrongMsg}${rem}`);
+            return false;
         }
 
         function sanitizeBaseUrl(rawUrl) {
@@ -3076,10 +3117,23 @@
             const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
             const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
 
+            const { data: checkRes, error: checkErr } = await supabaseClient.rpc('check_admin_pin_with_limit', {
+                p_client_key: adminClientKey,
+                p_pin: pin
+            });
+
+            if (checkErr) {
+                showAppNotice('تعذر التحقق من الرمز: ' + checkErr.message);
+                return;
+            }
+            if (!handleAttemptResponse(checkRes)) {
+                return;
+            }
+
             localStorage.setItem('nour_admin_mode', adminGlobalMode);
             setThemeMode(adminGlobalMode);
 
-            const { data: ok, error } = await supabaseClient.rpc('update_app_settings', {
+            const { error } = await supabaseClient.rpc('update_app_settings', {
                 p_pin: pin,
                 p_color: adminGlobalColor,
                 p_mode: adminGlobalMode,
@@ -3095,15 +3149,11 @@
                 return;
             }
 
-            if (ok) {
-                verifiedAdminPin = pin;
-                document.getElementById('adminPinInput').value = '';
-                await loadGlobalSettings();
-                toggleAdminDrawer(false);
-                showAppNotice('تم حفظ الإعدادات والشيوخ للعامة بنجاح');
-            } else {
-                showAppNotice('الرمز السري غير صحيح');
-            }
+            verifiedAdminPin = pin;
+            document.getElementById('adminPinInput').value = '';
+            await loadGlobalSettings();
+            toggleAdminDrawer(false);
+            showAppNotice('تم حفظ الإعدادات والشيوخ للعامة بنجاح');
         }
 
         async function enableAdminCommentsMode() {
@@ -3118,11 +3168,20 @@
                 showAppNotice('أدخل الرمز السري أولاً');
                 return;
             }
-            const { data: ok, error } = await supabaseClient.rpc('verify_admin_pin', { p_pin: pin });
-            if (error || !ok) {
-                showAppNotice('الرمز السري غير صحيح');
+
+            const { data: checkRes, error: checkErr } = await supabaseClient.rpc('check_admin_pin_with_limit', {
+                p_client_key: adminClientKey,
+                p_pin: pin
+            });
+
+            if (checkErr) {
+                showAppNotice('تعذر التحقق من الرمز: ' + checkErr.message);
                 return;
             }
+            if (!handleAttemptResponse(checkRes)) {
+                return;
+            }
+
             verifiedAdminPin = pin;
             document.getElementById('adminPinInput').value = '';
             document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
@@ -3147,6 +3206,8 @@
             if (!error && deleted) {
                 await loadPublicComments();
                 showAppNotice('تم حذف التعليق');
+            } else {
+                showAppNotice('تعذر حذف التعليق');
             }
         }
 
@@ -3159,7 +3220,6 @@
         setInterval(updateMaintenanceEta, 1000);
 
         function refreshSettings() {
-            // لا تغيّر الخانات وأنت داخل لوحة الإدارة
             const adminDrawer = document.getElementById('adminDrawer');
             if (adminDrawer && adminDrawer.classList.contains('show')) return;
             loadGlobalSettings();
@@ -3171,11 +3231,10 @@
                 refreshSettings)
             .subscribe();
 
-        // احتياط إذا انقطع الاتصال
         setInterval(refreshSettings, 60000);
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) refreshSettings();
         });
     </script>
 </body>
-                    </html>
+</html>
