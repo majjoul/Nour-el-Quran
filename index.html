@@ -131,6 +131,7 @@
             flex-shrink: 0;
         }
 
+        /* Animation وتسلسل سلس للقوائم المنسدلة */
         .app-modal-backdrop {
             position: fixed;
             inset: 0;
@@ -806,7 +807,7 @@
             font-weight: 600;
         }
 
-        /* صفحة الاستماع: للحاسوب تخطيط متكامل، وللجوال المسجل فوق وأزرار القوائم المنسدلة تحته */
+        /* صفحة الاستماع: تصميم مقتبس للحاسوب والجوال مع المسجل الرقمي وعرض الآية */
         .listen-studio-grid {
             display: grid;
             grid-template-columns: 290px minmax(0, 1fr);
@@ -834,6 +835,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
             gap: 8px;
+            margin-bottom: 14px;
         }
         .reciter-chip-btn {
             background: var(--surface);
@@ -852,7 +854,7 @@
             border-color: var(--gold);
         }
         .listen-surah-mini-list {
-            max-height: 380px;
+            max-height: 360px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
@@ -957,6 +959,8 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 700;
         }
         .recorder-btn.primary-play {
             width: 48px;
@@ -965,19 +969,38 @@
             color: #142620;
             box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
         }
-        .recorder-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-        .recorder-btn.primary-play svg {
-            width: 22px;
-            height: 22px;
-            fill: currentColor;
-        }
 
-        .mobile-listen-pickers {
-            display: none;
+        .live-ayah-showcase {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 20px 22px;
+            box-shadow: var(--shadow);
+        }
+        .live-ayah-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .live-ayah-ar {
+            font-family: 'Amiri', serif;
+            font-size: 1.85rem;
+            line-height: 2.15;
+            color: var(--text-main);
+            text-align: center;
+            padding: 10px 6px;
+        }
+        .live-ayah-en {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            direction: ltr;
+            text-align: center;
+            margin-top: 6px;
         }
 
         .bottom-player-bar {
@@ -1320,21 +1343,10 @@
             .quick-cards-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .daily-split-grid { grid-template-columns: 1fr; }
             .listen-studio-grid { grid-template-columns: 1fr; }
-            .listen-desktop-only { display: none; }
-            .mobile-listen-pickers {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-                margin-top: 12px;
-            }
-            .digital-recorder-hero {
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-                margin-bottom: 0;
-            }
+            .digital-recorder-hero { flex-direction: column; align-items: stretch; text-align: center; }
             .recorder-meta-col { justify-content: center; }
             .recorder-controls-panel { justify-content: center; }
+            .live-ayah-ar { font-size: 1.55rem; }
             .verse-panel-ayah { font-size: 1.55rem; }
             .bottom-player-bar { bottom: 58px; height: 68px; padding: 0 12px; gap: 10px; }
             .player-right-tools { display: none; }
@@ -1367,10 +1379,6 @@
             }
             .mobile-nav-btn.active { color: var(--primary); }
             .mobile-nav-btn svg { width: 19px; height: 19px; fill: currentColor; }
-        }
-
-        @media (max-width: 560px) {
-            .mobile-listen-pickers { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1591,10 +1599,11 @@
                 </div>
             </section>
 
+            <!-- صفحة الاستماع بتصميم مقتبس للحاسوب والجوال مع المسجل الرقمي وعرض الآية -->
             <section id="pageListen" class="page-section">
                 <div class="inner-page-container">
                     <div class="listen-studio-grid">
-                        <aside class="listen-side-card listen-desktop-only">
+                        <aside class="listen-side-card">
                             <div class="listen-side-title">
                                 <span>السور (114)</span>
                                 <button type="button" class="action-pill-btn secondary" onclick="openSurahPicker('listen')">بحث</button>
@@ -1611,7 +1620,7 @@
                         </aside>
 
                         <div>
-                            <div class="listen-side-card listen-desktop-only" style="margin-bottom:14px;">
+                            <div class="listen-side-card" style="margin-bottom:14px;">
                                 <div class="listen-side-title">
                                     <span>الشيوخ والقراء (9)</span>
                                     <button type="button" class="action-pill-btn secondary" onclick="openReciterPicker('listen')">قائمة</button>
@@ -1631,29 +1640,22 @@
                                 </div>
 
                                 <div class="recorder-controls-panel">
-                                    <button type="button" class="recorder-btn" onclick="playAdjacentSurah(-1)" title="السورة السابقة" aria-label="السورة السابقة">
-                                        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
-                                    </button>
-
-                                    <button type="button" class="recorder-btn primary-play" id="recorderPlayBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف" aria-label="تشغيل أو إيقاف">
-                                        <svg id="recorderPlayIconSvg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                                    </button>
-
-                                    <button type="button" class="recorder-btn" onclick="playAdjacentSurah(1)" title="السورة التالية" aria-label="السورة التالية">
-                                        <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                                    </button>
+                                    <button type="button" class="recorder-btn" onclick="playAdjacentSurah(-1)" title="السورة السابقة">⏮</button>
+                                    <button type="button" class="recorder-btn primary-play" id="recorderPlayBtn" onclick="togglePlayPause()" title="تشغيل / إيقاف">▶</button>
+                                    <button type="button" class="recorder-btn" onclick="playAdjacentSurah(1)" title="السورة التالية">⏭</button>
                                 </div>
                             </div>
 
-                            <div class="mobile-listen-pickers">
-                                <button type="button" class="app-select-trigger" onclick="openSurahPicker('listen')">
-                                    <span id="listenSurahLabel">1. سورة الفاتحة (7 آية)</span>
-                                    <span class="app-select-arrow">▾</span>
-                                </button>
-                                <button type="button" class="app-select-trigger" onclick="openReciterPicker('listen')">
-                                    <span id="listenReciterLabel">أنس العمادي</span>
-                                    <span class="app-select-arrow">▾</span>
-                                </button>
+                            <div class="live-ayah-showcase">
+                                <div class="live-ayah-top">
+                                    <strong style="color:var(--primary);" id="liveAyahBadge">الآية 1</strong>
+                                    <div style="display:flex;gap:8px;">
+                                        <button type="button" class="action-pill-btn secondary" onclick="stepShowcaseAyah(-1)">الآية السابقة</button>
+                                        <button type="button" class="action-pill-btn" onclick="stepShowcaseAyah(1)">الآية التالية</button>
+                                    </div>
+                                </div>
+                                <div class="live-ayah-ar" id="liveAyahArText">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                                <div class="live-ayah-en" id="liveAyahEnText">In the name of Allah, the Entirely Merciful, the Especially Merciful.</div>
                             </div>
                         </div>
                     </div>
@@ -2071,6 +2073,8 @@
         let dhikrIdx = 0;
         let currentArabicSize = 24;
         let currentReaderAyahs = [];
+        let showcaseAyahsCache = {};
+        let showcaseAyahIndex = 0;
         let activeAyahNum = null;
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let verifiedAdminPin = '';
@@ -2391,11 +2395,6 @@
             document.getElementById('readerSurahLabel').textContent = surahLabelText;
             document.getElementById('readerReciterLabel').textContent = reciter.name;
 
-            const lSurah = document.getElementById('listenSurahLabel');
-            const lReciter = document.getElementById('listenReciterLabel');
-            if (lSurah) lSurah.textContent = surahLabelText;
-            if (lReciter) lReciter.textContent = reciter.name;
-
             const rSheikh = document.getElementById('recorderSheikhName');
             const rSurah = document.getElementById('recorderSurahName');
             if (rSheikh) rSheikh.textContent = `الشيخ: ${reciter.name}`;
@@ -2444,8 +2443,58 @@
             });
         }
 
+        async function loadShowcaseAyahs(surahId) {
+            const id = Number(surahId) || 1;
+            if (!showcaseAyahsCache[id]) {
+                try {
+                    const res = await fetch(`https://api.alquran.cloud/v1/surah/${id}/editions/quran-simple,en.sahih`);
+                    const json = await res.json();
+                    const ar = json.data[0].ayahs || [];
+                    const en = json.data[1].ayahs || [];
+                    showcaseAyahsCache[id] = ar.map((a, idx) => ({
+                        num: a.numberInSurah,
+                        ar: a.text,
+                        en: en[idx]?.text || ''
+                    }));
+                } catch (_) {
+                    showcaseAyahsCache[id] = [];
+                }
+            }
+            showcaseAyahIndex = 0;
+            renderCurrentShowcaseAyah();
+        }
+
+        function renderCurrentShowcaseAyah() {
+            const arr = showcaseAyahsCache[Number(currentSurahId)] || [];
+            const badge = document.getElementById('liveAyahBadge');
+            const arEl = document.getElementById('liveAyahArText');
+            const enEl = document.getElementById('liveAyahEnText');
+            if (!badge || !arEl || !enEl) return;
+
+            if (!arr.length) {
+                badge.textContent = 'الآية 1';
+                arEl.textContent = 'جاري عرض آيات السورة...';
+                enEl.textContent = '';
+                return;
+            }
+            const safeIdx = Math.max(0, Math.min(showcaseAyahIndex, arr.length - 1));
+            showcaseAyahIndex = safeIdx;
+            const item = arr[safeIdx];
+            badge.textContent = `الآية ${item.num} من ${arr.length}`;
+            arEl.textContent = item.ar;
+            enEl.textContent = item.en;
+        }
+
+        function stepShowcaseAyah(delta) {
+            const arr = showcaseAyahsCache[Number(currentSurahId)] || [];
+            if (!arr.length) return;
+            showcaseAyahIndex = (showcaseAyahIndex + delta + arr.length) % arr.length;
+            renderCurrentShowcaseAyah();
+        }
+
         function initListenStudio() {
             syncPlayerLabels();
+            loadShowcaseAyahs(currentSurahId);
         }
 
         function stopAyahAudio() {
@@ -2462,6 +2511,7 @@
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             syncPlayerLabels();
+            loadShowcaseAyahs(currentSurahId);
 
             const padded = String(surah.id).padStart(3, '0');
             audioEl.src = `${reciter.baseUrl}${padded}.mp3`;
@@ -2495,15 +2545,12 @@
         }
 
         function setPlayIcon(playing) {
-            const path = playing
+            const svg = document.getElementById('playIconSvg');
+            svg.innerHTML = playing
                 ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
                 : '<path d="M8 5v14l11-7z"/>';
-
-            const svg = document.getElementById('playIconSvg');
-            if (svg) svg.innerHTML = path;
-
-            const recSvg = document.getElementById('recorderPlayIconSvg');
-            if (recSvg) recSvg.innerHTML = path;
+            const recBtn = document.getElementById('recorderPlayBtn');
+            if (recBtn) recBtn.textContent = playing ? '⏸' : '▶';
         }
 
         function playAdjacentSurah(step) {
@@ -2532,9 +2579,18 @@
 
         audioEl.addEventListener('timeupdate', () => {
             if (audioEl.duration) {
-                document.getElementById('playerSeekBar').value = (audioEl.currentTime / audioEl.duration) * 100;
+                const pct = (audioEl.currentTime / audioEl.duration) * 100;
+                document.getElementById('playerSeekBar').value = pct;
                 document.getElementById('playerCurrentTime').textContent = formatSec(audioEl.currentTime);
                 document.getElementById('playerTotalTime').textContent = formatSec(audioEl.duration);
+                const arr = showcaseAyahsCache[Number(currentSurahId)] || [];
+                if (arr.length > 1) {
+                    const nextIdx = Math.min(arr.length - 1, Math.floor((pct / 100) * arr.length));
+                    if (nextIdx !== showcaseAyahIndex) {
+                        showcaseAyahIndex = nextIdx;
+                        renderCurrentShowcaseAyah();
+                    }
+                }
             }
         });
 
