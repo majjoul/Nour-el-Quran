@@ -104,7 +104,6 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        /* التخطيط الرئيسي: منطقة المحتوى على اليمين والشريط الجانبي على اليسار في RTL */
         .app-shell {
             display: grid;
             grid-template-columns: minmax(0, 1fr) 235px;
@@ -116,7 +115,6 @@
             padding: 0 0 24px 0;
         }
 
-        /* الشريط الجانبي الأخضر الداكن */
         .desktop-sidebar {
             background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--primary-deep) 100%);
             color: #ffffff;
@@ -237,13 +235,13 @@
             line-height: 1.5;
         }
 
-        /* الغلاف العلوي بصورة المسجد والبحيرة */
+        /* الغلاف العلوي يستخدم icon-512.png مباشرة */
         .hero-banner {
             position: relative;
             min-height: 270px;
             background-image:
-                linear-gradient(180deg, rgba(16, 44, 37, 0.42) 0%, rgba(16, 44, 37, 0.58) 65%, rgba(243, 239, 230, 0.94) 100%),
-                url("assets/hero-mosque.jpg");
+                linear-gradient(180deg, rgba(16, 44, 37, 0.48) 0%, rgba(16, 44, 37, 0.62) 65%, rgba(243, 239, 230, 0.95) 100%),
+                url("https://majjoul.github.io/Nour-el-Quran/icon-512.png");
             background-size: cover;
             background-position: center;
             padding: 16px 24px 28px;
@@ -253,8 +251,8 @@
         }
         [data-theme="dark"] .hero-banner {
             background-image:
-                linear-gradient(180deg, rgba(10, 24, 20, 0.58) 0%, rgba(10, 24, 20, 0.72) 68%, var(--bg-color) 100%),
-                url("assets/hero-mosque.jpg");
+                linear-gradient(180deg, rgba(10, 24, 20, 0.62) 0%, rgba(10, 24, 20, 0.76) 68%, var(--bg-color) 100%),
+                url("https://majjoul.github.io/Nour-el-Quran/icon-512.png");
         }
 
         .hero-top-controls {
@@ -301,7 +299,7 @@
             font-size: 2.5rem;
             font-weight: 700;
             color: #ffffff;
-            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 3px 14px rgba(0, 0, 0, 0.55);
             line-height: 1.25;
         }
         .hero-main-title span {
@@ -350,7 +348,6 @@
             padding: 14px 22px 10px;
         }
 
-        /* البطاقات الأربع السريعة */
         .quick-cards-row {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -433,7 +430,6 @@
             font-weight: 700;
         }
 
-        /* صف الذكر وآية اليوم */
         .daily-split-grid {
             display: grid;
             grid-template-columns: 310px minmax(0, 1fr);
@@ -536,7 +532,6 @@
             font-weight: 600;
         }
 
-        /* شريط القراءة والاستماع الثابت في الأسفل كما في الصورة */
         .bottom-player-bar {
             position: fixed;
             bottom: 0;
@@ -667,7 +662,6 @@
             accent-color: var(--primary);
         }
 
-        /* الصفحات الداخلية */
         .page-section {
             display: none;
         }
@@ -700,10 +694,6 @@
             padding: 18px;
             margin-bottom: 12px;
             box-shadow: var(--shadow);
-        }
-        .ayah-card.playing {
-            border-color: var(--gold);
-            background: var(--primary-light);
         }
         .ayah-ar {
             font-family: 'Amiri', serif;
@@ -854,7 +844,6 @@
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
 
-    <!-- شريط علوي للجوال -->
     <div class="mobile-top-bar">
         <div class="mobile-top-brand">
             <img src="https://majjoul.github.io/Nour-el-Quran/icon-512.png" alt="نور القرآن">
@@ -867,9 +856,7 @@
     </div>
 
     <div class="app-shell">
-        <!-- منطقة المحتوى الرئيسية -->
         <main class="main-workspace">
-            <!-- الصفحة الرئيسية -->
             <section id="pageHome" class="page-section active-page">
                 <header class="hero-banner">
                     <div class="hero-top-controls">
@@ -903,7 +890,6 @@
                 </header>
 
                 <div class="home-content-container">
-                    <!-- البطاقات الأربع السريعة -->
                     <div class="quick-cards-row">
                         <button type="button" class="feature-card feature-card-mushaf" onclick="switchTab('reader')">
                             <div class="feature-card-left">
@@ -958,7 +944,6 @@
                         </button>
                     </div>
 
-                    <!-- الذكر اليوم وآية اليوم -->
                     <div class="daily-split-grid">
                         <div class="dhikr-panel">
                             <div class="dhikr-panel-title">الذِكر اليوم</div>
@@ -975,7 +960,6 @@
                 </div>
             </section>
 
-            <!-- صفحة المصحف -->
             <section id="pageReader" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
@@ -992,7 +976,6 @@
                 </div>
             </section>
 
-            <!-- صفحة الاستماع -->
             <section id="pageListen" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box" style="text-align:center;">
@@ -1006,7 +989,6 @@
                 </div>
             </section>
 
-            <!-- صفحة المحفوظات والمفضلة -->
             <section id="pageSaved" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box">
@@ -1016,7 +998,6 @@
                 </div>
             </section>
 
-            <!-- صفحة الإعدادات -->
             <section id="pageSettings" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box">
@@ -1034,7 +1015,6 @@
             </section>
         </main>
 
-        <!-- الشريط الجانبي الأيمن في الحاسوب -->
         <aside class="desktop-sidebar" aria-label="القائمة الرئيسية">
             <div>
                 <div class="sidebar-top-brand">
@@ -1083,7 +1063,6 @@
         </aside>
     </div>
 
-    <!-- شريط القراءة والاستماع الثابت في الأسفل -->
     <div class="bottom-player-bar" role="region" aria-label="مشغل التلاوة">
         <div class="player-track-info">
             <img class="player-reciter-avatar" src="https://majjoul.github.io/Nour-el-Quran/icon-512.png" alt="القارئ">
@@ -1126,7 +1105,6 @@
         </div>
     </div>
 
-    <!-- شريط تنقل سفلي للجوال -->
     <nav class="mobile-bottom-nav" aria-label="التنقل">
         <button type="button" class="mobile-nav-btn active" data-tab="home" onclick="switchTab('home')">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
@@ -1176,13 +1154,6 @@
             { name: "ياسر الدوسري", baseUrl: "https://server11.mp3quran.net/yasser/" }
         ];
 
-        const adhkarPool = [
-            "أستغفر الله العظيم الذي لا إله إلا هو، الحي القيوم، وأتوب إليه.",
-            "سبحان الله وبحمده، سبحان الله العظيم.",
-            "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
-            "اللهم صل وسلم على نبينا محمد وعلى آله وصحبه أجمعين."
-        ];
-
         const versesPool = [
             { ayah: "﴿ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ ﴾", ref: "{ البقرة : 153 }" },
             { ayah: "﴿ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ ﴾", ref: "{ الرعد : 28 }" },
@@ -1192,7 +1163,6 @@
         const audioEl = document.getElementById('audioEl');
         let currentSurahId = 1;
         let currentReciterIndex = 0;
-        let dhikrIdx = 0;
         let verseIdx = 0;
         let currentArabicSize = 24;
         let savedVerses = JSON.parse(localStorage.getItem('nour_saved_v2') || '[]');
