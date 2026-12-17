@@ -2082,6 +2082,7 @@
 
         let currentSurahId = 1;
         let currentReciterIndex = Number(localStorage.getItem('nour_reciter_idx') || 0);
+        let savedReciterName = localStorage.getItem('nour_reciter_name') || '';
         if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) currentReciterIndex = 0;
 
         let adminGlobalMode = 'light';
@@ -2136,20 +2137,50 @@
             return url;
         }
 
+        function parseCustomRecitersPayload(raw) {
+            let parsed = raw;
+            if (typeof parsed === 'string') {
+                try {
+                    parsed = JSON.parse(parsed);
+                } catch (_) {
+                    parsed = [];
+                }
+            }
+            if (!Array.isArray(parsed)) return [];
+            return parsed
+                .map(r => {
+                    if (!r || typeof r !== 'object') return null;
+                    const name = String(r.name || '').trim();
+                    const baseUrl = normalizeAudioBaseUrl(r.baseUrl ?? r.base_url ?? '');
+                    if (!name || !baseUrl) return null;
+                    return { name, baseUrl, ayahEdition: null };
+                })
+                .filter(Boolean);
+        }
+
         function rebuildRecitersList(extraList = []) {
-            const cleanExtra = Array.isArray(extraList)
-                ? extraList.filter(r => r && r.name && r.baseUrl).map(r => ({
-                    name: String(r.name).trim(),
-                    baseUrl: normalizeAudioBaseUrl(r.baseUrl),
-                    ayahEdition: null
-                }))
-                : [];
+            const cleanExtra = parseCustomRecitersPayload(extraList);
             customRecitersList = cleanExtra;
-            recitersList = [...defaultRecitersList, ...customRecitersList];
+
+            const merged = [...defaultRecitersList];
+            customRecitersList.forEach(custom => {
+                const idx = merged.findIndex(item => item.name.trim() === custom.name.trim());
+                if (idx >= 0) merged[idx] = { ...merged[idx], ...custom };
+                else merged.push(custom);
+            });
+            recitersList = merged;
+
+            if (savedReciterName) {
+                const matchedIdx = recitersList.findIndex(r => r.name.trim() === savedReciterName.trim());
+                if (matchedIdx >= 0) {
+                    currentReciterIndex = matchedIdx;
+                }
+            }
 
             if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) {
                 currentReciterIndex = 0;
             }
+
             const badge = document.getElementById('listenRecitersCountBadge');
             if (badge) badge.textContent = String(recitersList.length);
             renderCustomRecitersPreview();
@@ -2503,6 +2534,9 @@
             if (rSheikh) rSheikh.textContent = `الشيخ: ${reciter.name}`;
             if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
 
+            const badge = document.getElementById('listenRecitersCountBadge');
+            if (badge) badge.textContent = String(recitersList.length);
+
             renderListenRecitersStrip();
             renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
         }
@@ -2566,7 +2600,7 @@
             syncPlayerLabels();
 
             const padded = String(surah.id).padStart(3, '0');
-            audioEl.src = `${reciter.baseUrl}${padded}.mp3`;
+            audioEl.src = `${normalizeAudioBaseUrl(reciter.baseUrl)}${padded}.mp3`;
             if (autoPlay) {
                 audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
             }
@@ -2574,7 +2608,10 @@
 
         function changeReciter(idx, autoPlay = true) {
             currentReciterIndex = Number(idx) || 0;
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            savedReciterName = reciter ? reciter.name : '';
             localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
+            if (savedReciterName) localStorage.setItem('nour_reciter_name', savedReciterName);
             if (autoPlay || !audioEl.paused || audioEl.src) {
                 selectAndPlaySurah(currentSurahId, true);
             } else {
@@ -2919,31 +2956,41 @@
         }
 
         async function loadGlobalSettings() {
-            if (!supabaseClient) return;
-            const { data, error } = await supabaseClient
-                .from(SETTINGS_TABLE)
-                .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters')
-                .eq('id', 1)
-                .single();
-            if (error || !data) return;
+            if (!supabaseClient) {
+                rebuildRecitersList([]);
+                return;
+            }
+            try {
+                const { data, error } = await supabaseClient
+                    .from(SETTINGS_TABLE)
+                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters')
+                    .eq('id', 1)
+                    .maybeSingle();
 
-            if (data.primary_color) {
-                adminGlobalColor = data.primary_color;
-                document.documentElement.style.setProperty('--primary-custom', data.primary_color);
-                const dot = document.getElementById('adminColorDot');
-                const lbl = document.getElementById('adminColorHexLabel');
-                if (dot) dot.style.background = data.primary_color;
-                if (lbl) lbl.textContent = data.primary_color.toUpperCase();
+                if (error || !data) {
+                    rebuildRecitersList([]);
+                    return;
+                }
+
+                if (data.primary_color) {
+                    adminGlobalColor = data.primary_color;
+                    document.documentElement.style.setProperty('--primary-custom', data.primary_color);
+                    const dot = document.getElementById('adminColorDot');
+                    const lbl = document.getElementById('adminColorHexLabel');
+                    if (dot) dot.style.background = data.primary_color;
+                    if (lbl) lbl.textContent = data.primary_color.toUpperCase();
+                }
+                if (data.theme_mode) {
+                    adminGlobalMode = data.theme_mode;
+                    document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                    setThemeMode(data.theme_mode);
+                }
+
+                rebuildRecitersList(data.custom_reciters ?? []);
+                applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
+            } catch (_) {
+                rebuildRecitersList([]);
             }
-            if (data.theme_mode) {
-                adminGlobalMode = data.theme_mode;
-                document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                setThemeMode(data.theme_mode);
-            }
-            if (Array.isArray(data.custom_reciters)) {
-                rebuildRecitersList(data.custom_reciters);
-            }
-            applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
         }
 
         async function saveAdminSettings() {
