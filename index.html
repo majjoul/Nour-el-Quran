@@ -806,7 +806,6 @@
             font-weight: 600;
         }
 
-        /* صفحة الاستماع: للحاسوب تخطيط متكامل، وللجوال المسجل فوق وأزرار القوائم المنسدلة تحته */
         .listen-studio-grid {
             display: grid;
             grid-template-columns: 290px minmax(0, 1fr);
@@ -1505,7 +1504,7 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">الاستماع</div>
-                                    <div class="feature-card-sub">9 قراء • تلاوات متصلة</div>
+                                    <div class="feature-card-sub">تلاوات متصلة</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -1613,7 +1612,7 @@
                         <div>
                             <div class="listen-side-card listen-desktop-only" style="margin-bottom:14px;">
                                 <div class="listen-side-title">
-                                    <span>الشيوخ والقراء (9)</span>
+                                    <span>الشيوخ والقراء (<span id="listenRecitersCountBadge">9</span>)</span>
                                     <button type="button" class="action-pill-btn secondary" onclick="openReciterPicker('listen')">قائمة</button>
                                 </div>
                                 <div id="listenRecitersStrip" class="listen-reciters-strip"></div>
@@ -1727,7 +1726,7 @@
                             <button type="button" class="action-pill-btn secondary" onclick="openUpdateIntro()">عرض</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
-                            <span>لوحة الإدارة (الصيانة، الألوان، التعليقات)</span>
+                            <span>لوحة الإدارة (الصيانة، الألوان، الشيوخ، التعليقات)</span>
                             <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">فتح الإدارة</button>
                         </div>
                     </div>
@@ -1823,6 +1822,23 @@
             <span>اسم / رقم التحديث</span>
             <input type="text" id="adminUpdateLabel" class="admin-input" placeholder="التحديث الجديد">
         </div>
+
+        <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:700;color:var(--primary);">إضافة شيخ عبر الرابط الصوتي</span>
+                <button type="button" class="action-pill-btn secondary" onclick="toggleAddReciterForm()">+ إضافة شيخ</button>
+            </div>
+            <div id="addReciterBox" style="display:none;background:var(--surface);border:1px solid var(--border-color);border-radius:12px;padding:10px;flex-direction:column;gap:8px;">
+                <input type="text" id="newReciterNameInput" class="admin-input" placeholder="اسم الشيخ (مثال: عبد الباسط عبد الصمد)">
+                <input type="url" id="newReciterUrlInput" class="admin-input" style="direction:ltr;text-align:left;" placeholder="رابط مجلد الصوت (مثال: https://server7.mp3quran.net/basit/)">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="action-pill-btn" onclick="stageCustomReciter()">إضافة للقائمة</button>
+                    <button type="button" class="action-pill-btn secondary" onclick="resetCustomReciters()">استعادة الافتراضي</button>
+                </div>
+                <div id="customRecitersPreview" style="font-size:0.78rem;color:var(--text-muted);"></div>
+            </div>
+        </div>
+
         <div class="admin-row">
             <span>الرمز السري</span>
             <input type="password" id="adminPinInput" class="admin-input" placeholder="أدخل الرمز" autocomplete="off">
@@ -2021,7 +2037,7 @@
             {id: 114, name: "الناس", en: "An-Nas", verses: 6, type: "مكية"}
         ];
 
-        const recitersList = [
+        const defaultRecitersList = [
             { name: "أنس العمادي", baseUrl: "https://media.way2quran.com/anas-al-emadi/hafs-an-asim/", ayahEdition: null },
             { name: "مشاري العفاسي", baseUrl: "https://server8.mp3quran.net/afs/", ayahEdition: "ar.alafasy" },
             { name: "ماهر المعيقلي", baseUrl: "https://server12.mp3quran.net/maher/", ayahEdition: "ar.mahermuaiqly" },
@@ -2032,6 +2048,9 @@
             { name: "ناصر القطامي", baseUrl: "https://server6.mp3quran.net/qtm/", ayahEdition: null },
             { name: "هزاع البلوشي", baseUrl: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
         ];
+
+        let recitersList = [...defaultRecitersList];
+        let customRecitersList = [];
 
         const versesPool = [
             { ayah: '" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "', ref: "سورة الرعد • الآية 28" },
@@ -2103,6 +2122,89 @@
             el.classList.add('show');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+        }
+
+        function normalizeAudioBaseUrl(rawUrl) {
+            let url = String(rawUrl || '').trim();
+            if (!url) return '';
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+            if (/\/\d{3}\.mp3$/i.test(url)) {
+                url = url.replace(/\/\d{3}\.mp3$/i, '/');
+            } else if (!url.endsWith('/')) {
+                url += '/';
+            }
+            return url;
+        }
+
+        function rebuildRecitersList(extraList = []) {
+            const cleanExtra = Array.isArray(extraList)
+                ? extraList.filter(r => r && r.name && r.baseUrl).map(r => ({
+                    name: String(r.name).trim(),
+                    baseUrl: normalizeAudioBaseUrl(r.baseUrl),
+                    ayahEdition: null
+                }))
+                : [];
+            customRecitersList = cleanExtra;
+            recitersList = [...defaultRecitersList, ...customRecitersList];
+
+            if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) {
+                currentReciterIndex = 0;
+            }
+            const badge = document.getElementById('listenRecitersCountBadge');
+            if (badge) badge.textContent = String(recitersList.length);
+            renderCustomRecitersPreview();
+            syncPlayerLabels();
+        }
+
+        function toggleAddReciterForm() {
+            const box = document.getElementById('addReciterBox');
+            if (!box) return;
+            const isOpen = box.style.display === 'flex';
+            box.style.display = isOpen ? 'none' : 'flex';
+            renderCustomRecitersPreview();
+        }
+
+        function renderCustomRecitersPreview() {
+            const el = document.getElementById('customRecitersPreview');
+            if (!el) return;
+            if (!customRecitersList.length) {
+                el.textContent = 'لا يوجد شيوخ مضافون إضافيون حالياً.';
+                return;
+            }
+            el.innerHTML = 'الشيوخ المضافون (سيتم حفظهم للجميع عند الضغط على حفظ للجميع): ' + customRecitersList
+                .map((r, i) => `<span style="display:inline-flex;align-items:center;gap:4px;background:var(--card-bg);border:1px solid var(--border-color);padding:2px 8px;border-radius:8px;margin:2px;">${escapeHtml(r.name)} <button type="button" style="border:none;background:none;color:#c0392b;cursor:pointer;font-weight:700;" onclick="removeCustomReciter(${i})">×</button></span>`)
+                .join('');
+        }
+
+        function stageCustomReciter() {
+            const nameInput = document.getElementById('newReciterNameInput');
+            const urlInput = document.getElementById('newReciterUrlInput');
+            const name = (nameInput?.value || '').trim();
+            const baseUrl = normalizeAudioBaseUrl(urlInput?.value || '');
+
+            if (!name) {
+                showAppNotice('اكتب اسم الشيخ أولاً');
+                return;
+            }
+            if (!baseUrl) {
+                showAppNotice('أدخل الرابط الصوتي للشيخ');
+                return;
+            }
+
+            rebuildRecitersList([...customRecitersList, { name, baseUrl }]);
+            nameInput.value = '';
+            urlInput.value = '';
+            showAppNotice(`تمت إضافة ${name} — اضغط "حفظ للجميع" لاعتماده في Supabase`);
+        }
+
+        function removeCustomReciter(index) {
+            rebuildRecitersList(customRecitersList.filter((_, i) => i !== index));
+            showAppNotice('تمت إزالة الشيخ — اضغط "حفظ للجميع" لتحديث قاعدة البيانات');
+        }
+
+        function resetCustomReciters() {
+            rebuildRecitersList([]);
+            showAppNotice('تمت استعادة الافتراضي — اضغط "حفظ للجميع" لتحديث قاعدة البيانات');
         }
 
         function openAppSelectModal({ title, items, selectedValue, searchable, onSelect }) {
@@ -2820,7 +2922,7 @@
             if (!supabaseClient) return;
             const { data, error } = await supabaseClient
                 .from(SETTINGS_TABLE)
-                .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label')
+                .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters')
                 .eq('id', 1)
                 .single();
             if (error || !data) return;
@@ -2837,6 +2939,9 @@
                 adminGlobalMode = data.theme_mode;
                 document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
                 setThemeMode(data.theme_mode);
+            }
+            if (Array.isArray(data.custom_reciters)) {
+                rebuildRecitersList(data.custom_reciters);
             }
             applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
         }
@@ -2863,7 +2968,8 @@
                 p_maintenance_mode: maint,
                 p_maintenance_message: msg,
                 p_update_label: upd,
-                p_maintenance_minutes: maint ? mins : 0
+                p_maintenance_minutes: maint ? mins : 0,
+                p_custom_reciters: customRecitersList
             });
             if (error) {
                 showAppNotice('خطأ أثناء الحفظ: ' + error.message);
@@ -2874,7 +2980,7 @@
                 document.getElementById('adminPinInput').value = '';
                 await loadGlobalSettings();
                 toggleAdminDrawer(false);
-                showAppNotice('تم حفظ الإعدادات للجميع');
+                showAppNotice('تم حفظ الإعدادات والشيوخ للجميع');
             } else {
                 showAppNotice('الرمز السري غير صحيح');
             }
