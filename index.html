@@ -68,7 +68,7 @@
             margin: 0;
             padding: 0;
             font-family: 'Tajawal', sans-serif;
-            transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.22s ease;
+            transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease, opacity 0.2s ease;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -102,6 +102,210 @@
         .app-toast.show {
             opacity: 1;
             transform: translateX(-50%) translateY(0);
+        }
+
+        /* قوائم منسدلة مخصصة بنفس ستايل التطبيق */
+        .app-select-trigger {
+            width: 100%;
+            min-height: 42px;
+            padding: 8px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            cursor: pointer;
+            text-align: right;
+        }
+        .app-select-trigger:hover {
+            border-color: var(--gold);
+            background: var(--primary-light);
+        }
+        .app-select-arrow {
+            color: var(--primary);
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        .app-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 21, 17, 0.52);
+            backdrop-filter: blur(3px);
+            z-index: 3800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+        }
+        .app-modal-backdrop.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .app-dropdown-sheet {
+            width: 100%;
+            max-width: 440px;
+            max-height: 78vh;
+            background: var(--card-bg);
+            border: 1.5px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.28);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .app-dropdown-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--surface);
+        }
+        .app-dropdown-title {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .app-dropdown-search-wrap {
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+        .app-dropdown-search {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-main);
+            font-size: 0.86rem;
+            outline: none;
+        }
+        .app-dropdown-list {
+            overflow-y: auto;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .app-dropdown-option {
+            width: 100%;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-main);
+            border-radius: 12px;
+            padding: 10px 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: right;
+        }
+        .app-dropdown-option:hover {
+            background: var(--primary-light);
+        }
+        .app-dropdown-option.active {
+            background: var(--primary-light);
+            border-color: var(--gold);
+            color: var(--primary);
+            font-weight: 800;
+        }
+        .app-option-check {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.72rem;
+        }
+        .app-dropdown-option.active .app-option-check {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* منتقي ألوان مخصص بستيل التطبيق */
+        .app-color-swatches {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 16px;
+        }
+        .app-swatch-btn {
+            height: 44px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        .app-swatch-btn.selected {
+            outline: 2.5px solid var(--gold);
+            outline-offset: 2px;
+        }
+        .app-custom-hex-row {
+            padding: 0 16px 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* شارة صيانة هادئة وغير مزعجة */
+        .maintenance-pill-bar {
+            display: none;
+            max-width: 1080px;
+            margin: 10px auto 0;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+        }
+        .maintenance-pill-bar.active {
+            display: flex;
+        }
+        .maintenance-pill-main {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        .maintenance-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+        .maintenance-pill-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            direction: ltr;
         }
 
         .update-intro-overlay {
@@ -580,57 +784,6 @@
             font-weight: 600;
         }
 
-        .maintenance-banner {
-            display: none;
-            background: var(--primary-light);
-            border: 2px solid var(--gold);
-            border-radius: 16px;
-            padding: 16px 18px;
-            margin: 14px auto 0;
-            max-width: 1080px;
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-        .maintenance-banner.active {
-            display: block;
-        }
-        .maintenance-title {
-            font-family: 'Amiri', serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
-        }
-        .maintenance-text {
-            font-size: 0.9rem;
-            line-height: 1.7;
-            color: var(--text-main);
-        }
-        .maintenance-eta-box {
-            display: none;
-            margin: 10px auto 0;
-            padding: 6px 14px;
-            background: var(--card-bg);
-            border: 1px solid var(--gold);
-            border-radius: 12px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary);
-            direction: ltr;
-        }
-        .maintenance-eta-box.show {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        body.maintenance-locked:not(.admin-active) .quick-cards-row,
-        body.maintenance-locked:not(.admin-active) .mobile-bottom-nav,
-        body.maintenance-locked:not(.admin-active) .desktop-sidebar {
-            opacity: 0.45;
-            pointer-events: none;
-        }
-
         .bottom-player-bar {
             position: fixed;
             bottom: 0;
@@ -861,11 +1014,6 @@
             align-items: center;
             justify-content: center;
         }
-        .star-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
         .star-btn.active {
             background: var(--primary-light);
             border-color: var(--gold);
@@ -1014,6 +1162,44 @@
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
 
+    <!-- نافذة قائمة منسدلة مخصصة بستيل التطبيق -->
+    <div id="appSelectModal" class="app-modal-backdrop" onclick="closeAppSelectModal()">
+        <div class="app-dropdown-sheet" onclick="event.stopPropagation()">
+            <div class="app-dropdown-header">
+                <span id="appSelectTitle" class="app-dropdown-title">اختر</span>
+                <button type="button" class="action-pill-btn secondary" onclick="closeAppSelectModal()">إغلاق</button>
+            </div>
+            <div id="appSelectSearchWrap" class="app-dropdown-search-wrap" style="display:none;">
+                <input id="appSelectSearchInput" type="search" class="app-dropdown-search" placeholder="ابحث داخل القائمة..." oninput="filterAppSelectOptions(this.value)">
+            </div>
+            <div id="appSelectList" class="app-dropdown-list"></div>
+        </div>
+    </div>
+
+    <!-- نافذة منتقي ألوان مخصصة بستيل التطبيق -->
+    <div id="appColorModal" class="app-modal-backdrop" onclick="closeAppColorModal()">
+        <div class="app-dropdown-sheet" style="max-width:360px;" onclick="event.stopPropagation()">
+            <div class="app-dropdown-header">
+                <span class="app-dropdown-title">اختيار لون التطبيق</span>
+                <button type="button" class="action-pill-btn secondary" onclick="closeAppColorModal()">إغلاق</button>
+            </div>
+            <div class="app-color-swatches" id="appColorSwatches">
+                <button type="button" class="app-swatch-btn" data-hex="#153f34" style="background:#153f34;" onclick="pickSwatchColor('#153f34')"></button>
+                <button type="button" class="app-swatch-btn" data-hex="#1f4e78" style="background:#1f4e78;" onclick="pickSwatchColor('#1f4e78')"></button>
+                <button type="button" class="app-swatch-btn" data-hex="#5c3a21" style="background:#5c3a21;" onclick="pickSwatchColor('#5c3a21')"></button>
+                <button type="button" class="app-swatch-btn" data-hex="#4b2c5e" style="background:#4b2c5e;" onclick="pickSwatchColor('#4b2c5e')"></button>
+                <button type="button" class="app-swatch-btn" data-hex="#1d5c46" style="background:#1d5c46;" onclick="pickSwatchColor('#1d5c46')"></button>
+                <button type="button" class="app-swatch-btn" data-hex="#7c2d12" style="background:#7c2d12;" onclick="pickSwatchColor('#7c2d12')"></button>
+                <button type="button" class="app-swatch-btn" data-hex="#274060" style="background:#274060;" onclick="pickSwatchColor('#274060')"></button>
+                <button type="button" class="app-swatch-btn" data-hex="#3b4252" style="background:#3b4252;" onclick="pickSwatchColor('#3b4252')"></button>
+            </div>
+            <div class="app-custom-hex-row">
+                <input id="appHexInput" type="text" class="admin-input" style="flex:1;direction:ltr;text-align:left;" maxlength="7" placeholder="#153f34" oninput="pickSwatchColor(this.value)">
+                <button type="button" class="action-pill-btn" onclick="closeAppColorModal()">تطبيق</button>
+            </div>
+        </div>
+    </div>
+
     <div id="updateIntroOverlay" class="update-intro-overlay" role="dialog" aria-modal="true" onclick="closeUpdateIntro()">
         <div class="update-intro-card" onclick="event.stopPropagation()">
             <div class="intro-step active" id="introStep0">
@@ -1034,14 +1220,6 @@
         <div style="display:flex;gap:8px;">
             <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
             <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">الإدارة</button>
-        </div>
-    </div>
-
-    <div id="maintenanceBanner" class="maintenance-banner" role="alert">
-        <div class="maintenance-title">التطبيق قيد الصيانة حالياً</div>
-        <div id="maintenanceBannerText" class="maintenance-text">نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.</div>
-        <div id="maintenanceEtaBox" class="maintenance-eta-box">
-            <span id="maintenanceEtaText"></span>
         </div>
     </div>
 
@@ -1081,7 +1259,19 @@
                 </header>
 
                 <div class="home-content-container">
-                    <div class="quick-cards-row">
+                    <!-- شريط صيانة هادئ ومختصر بدون زحمة -->
+                    <div id="maintenancePillBar" class="maintenance-pill-bar" role="status">
+                        <div class="maintenance-pill-main">
+                            <span class="maintenance-dot"></span>
+                            <span id="maintenancePillText">تنويه: التطبيق قيد الصيانة والتحسين حالياً</span>
+                        </div>
+                        <div class="maintenance-pill-meta">
+                            <span id="maintenanceUpdateBadge"></span>
+                            <span id="maintenanceTimerBadge"></span>
+                        </div>
+                    </div>
+
+                    <div class="quick-cards-row" style="margin-top:12px;">
                         <button type="button" class="feature-card feature-card-mushaf" onclick="switchTab('reader')">
                             <div class="feature-card-left">
                                 <div class="feature-icon-box">
@@ -1161,9 +1351,15 @@
                             <h2 id="readerSurahHeading" style="font-family:'Amiri',serif;color:var(--primary);font-size:1.7rem;">سورة الفاتحة</h2>
                             <div id="readerSurahMeta" style="font-size:0.84rem;color:var(--text-muted);">7 آيات • مكية</div>
                         </div>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <select id="readerSurahSelect" onchange="loadReaderSurah(this.value)" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
-                            <select id="readerReciterSelect" onchange="changeReciter(this.value)" style="padding:8px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
+                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;width:100%;max-width:440px;">
+                            <button type="button" id="readerSurahTrigger" class="app-select-trigger" onclick="openSurahPicker('reader')">
+                                <span id="readerSurahLabel">1. سورة الفاتحة (7 آية)</span>
+                                <span class="app-select-arrow">▾</span>
+                            </button>
+                            <button type="button" id="readerReciterTrigger" class="app-select-trigger" onclick="openReciterPicker('reader')">
+                                <span id="readerReciterLabel">أنس العمادي</span>
+                                <span class="app-select-arrow">▾</span>
+                            </button>
                         </div>
                     </div>
 
@@ -1188,8 +1384,14 @@
                         <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.8rem;margin-bottom:8px;">الاستماع الصوتي للتلاوات</h2>
                         <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;">اختر السورة (من 1 إلى 114) والقارئ وسيتم التشغيل مباشرة عبر شريط الاستماع السفلي</p>
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
-                            <select id="listenSurahSelect" onchange="selectAndPlaySurah(this.value)" style="padding:11px 14px;border-radius:12px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
-                            <select id="listenReciterSelect" onchange="changeReciter(this.value)" style="padding:11px 14px;border-radius:12px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);font-weight:700;"></select>
+                            <button type="button" class="app-select-trigger" onclick="openSurahPicker('listen')">
+                                <span id="listenSurahLabel">1. سورة الفاتحة (7 آية)</span>
+                                <span class="app-select-arrow">▾</span>
+                            </button>
+                            <button type="button" class="app-select-trigger" onclick="openReciterPicker('listen')">
+                                <span id="listenReciterLabel">أنس العمادي</span>
+                                <span class="app-select-arrow">▾</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -1327,17 +1529,23 @@
 
         <div class="admin-row">
             <span>لون التطبيق الرئيسي</span>
-            <input type="color" id="adminColorPicker" value="#153f34" onchange="previewAdminColor(this.value)">
+            <button type="button" class="app-select-trigger" style="width:auto;min-width:130px;" onclick="openAppColorModal()">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                    <span id="adminColorDot" style="width:14px;height:14px;border-radius:50%;background:#153f34;border:1px solid rgba(0,0,0,0.2);"></span>
+                    <span id="adminColorHexLabel">#153f34</span>
+                </span>
+                <span class="app-select-arrow">▾</span>
+            </button>
         </div>
         <div class="admin-row">
             <span>الوضع العام للجميع</span>
-            <select id="adminModeSelect" class="admin-input">
-                <option value="light">نهاري</option>
-                <option value="dark">ليلي</option>
-            </select>
+            <button type="button" class="app-select-trigger" style="width:auto;min-width:130px;" onclick="openModePicker()">
+                <span id="adminModeLabel">نهاري</span>
+                <span class="app-select-arrow">▾</span>
+            </button>
         </div>
         <div class="admin-row">
-            <span>وضع الصيانة</span>
+            <span>تنويه الصيانة</span>
             <input type="checkbox" id="adminMaintenanceToggle">
         </div>
         <div class="admin-row">
@@ -1594,6 +1802,8 @@
         let currentReciterIndex = Number(localStorage.getItem('nour_reciter_idx') || 0);
         if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) currentReciterIndex = 0;
 
+        let adminGlobalMode = 'light';
+        let adminGlobalColor = '#153f34';
         let verseIdx = 0;
         let dhikrIdx = 0;
         let currentArabicSize = 24;
@@ -1602,10 +1812,12 @@
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let verifiedAdminPin = '';
         let isMaintenanceActive = false;
-        let maintenanceMessageText = 'نقوم حالياً بإجراء تحديثات وصيانة لتحسين تجربة القراءة والاستماع، سنعود قريباً بإذن الله.';
+        let maintenanceMessageText = 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
         let currentMaintenanceEndsAt = null;
         let currentUpdateLabel = 'التحديث الجديد';
         let savedVerses = JSON.parse(localStorage.getItem('nour_saved_v2') || '[]');
+        let currentPickerItems = [];
+        let currentPickerOnSelect = null;
 
         const escapeHtml = (str) => String(str ?? '')
             .replace(/&/g, '&amp;')
@@ -1627,6 +1839,136 @@
             el.classList.add('show');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        /* قوائم منسدلة مخصصة بستيل التطبيق */
+        function openAppSelectModal({ title, items, selectedValue, searchable, onSelect }) {
+            currentPickerItems = items;
+            currentPickerOnSelect = onSelect;
+            document.getElementById('appSelectTitle').textContent = title;
+            const searchWrap = document.getElementById('appSelectSearchWrap');
+            const searchInput = document.getElementById('appSelectSearchInput');
+            searchWrap.style.display = searchable ? 'block' : 'none';
+            if (searchable && searchInput) {
+                searchInput.value = '';
+                setTimeout(() => searchInput.focus(), 50);
+            }
+            renderAppSelectOptions(items, selectedValue);
+            const modal = document.getElementById('appSelectModal');
+            modal.classList.add('open');
+        }
+
+        function renderAppSelectOptions(items, selectedValue) {
+            const list = document.getElementById('appSelectList');
+            if (!items.length) {
+                list.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">لا توجد نتائج مطابقة</div>';
+                return;
+            }
+            list.innerHTML = items.map(item => {
+                const isSelected = String(item.value) === String(selectedValue);
+                return `
+                    <button type="button" class="app-dropdown-option ${isSelected ? 'active' : ''}" onclick="chooseAppSelectOption(${JSON.stringify(String(item.value))})">
+                        <span>${escapeHtml(item.label)}</span>
+                        <span class="app-option-check">${isSelected ? '✓' : ''}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterAppSelectOptions(query) {
+            const q = norm(String(query || '').trim());
+            const filtered = !q
+                ? currentPickerItems
+                : currentPickerItems.filter(i => norm(i.label).includes(q) || norm(i.searchMeta || '').includes(q));
+            const currentVal = window._currentPickerSelectedVal ?? '';
+            renderAppSelectOptions(filtered, currentVal);
+        }
+
+        function chooseAppSelectOption(val) {
+            closeAppSelectModal();
+            if (typeof currentPickerOnSelect === 'function') currentPickerOnSelect(val);
+        }
+
+        function closeAppSelectModal() {
+            document.getElementById('appSelectModal').classList.remove('open');
+        }
+
+        function openSurahPicker(context) {
+            window._currentPickerSelectedVal = String(currentSurahId);
+            openAppSelectModal({
+                title: 'اختر السورة',
+                searchable: true,
+                selectedValue: currentSurahId,
+                items: surahsList.map(s => ({
+                    value: s.id,
+                    label: `${s.id}. سورة ${s.name} (${s.verses} آية)`,
+                    searchMeta: `${s.en} ${s.type}`
+                })),
+                onSelect: (val) => {
+                    const id = Number(val);
+                    if (context === 'listen') selectAndPlaySurah(id);
+                    else loadReaderSurah(id);
+                }
+            });
+        }
+
+        function openReciterPicker(context) {
+            window._currentPickerSelectedVal = String(currentReciterIndex);
+            openAppSelectModal({
+                title: 'اختر القارئ',
+                searchable: false,
+                selectedValue: currentReciterIndex,
+                items: recitersList.map((r, idx) => ({
+                    value: idx,
+                    label: r.name
+                })),
+                onSelect: (val) => changeReciter(Number(val))
+            });
+        }
+
+        function openModePicker() {
+            window._currentPickerSelectedVal = adminGlobalMode;
+            openAppSelectModal({
+                title: 'الوضع العام للجميع',
+                searchable: false,
+                selectedValue: adminGlobalMode,
+                items: [
+                    { value: 'light', label: 'نهاري' },
+                    { value: 'dark', label: 'ليلي' }
+                ],
+                onSelect: (val) => {
+                    adminGlobalMode = val;
+                    document.getElementById('adminModeLabel').textContent = val === 'dark' ? 'ليلي' : 'نهاري';
+                }
+            });
+        }
+
+        /* منتقي الألوان المخصص بستيل التطبيق */
+        function openAppColorModal() {
+            const hexInput = document.getElementById('appHexInput');
+            if (hexInput) hexInput.value = adminGlobalColor;
+            highlightSwatch(adminGlobalColor);
+            document.getElementById('appColorModal').classList.add('open');
+        }
+
+        function closeAppColorModal() {
+            document.getElementById('appColorModal').classList.remove('open');
+        }
+
+        function highlightSwatch(hex) {
+            document.querySelectorAll('#appColorSwatches .app-swatch-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.getAttribute('data-hex')?.toLowerCase() === String(hex).toLowerCase());
+            });
+        }
+
+        function pickSwatchColor(val) {
+            const cleaned = String(val || '').trim();
+            if (!/^#[0-9A-Fa-f]{6}$/.test(cleaned)) return;
+            adminGlobalColor = cleaned;
+            document.documentElement.style.setProperty('--primary-custom', cleaned);
+            document.getElementById('adminColorDot').style.background = cleaned;
+            document.getElementById('adminColorHexLabel').textContent = cleaned.toUpperCase();
+            highlightSwatch(cleaned);
         }
 
         function setThemeMode(mode) {
@@ -1684,10 +2026,6 @@
         }
 
         function switchTab(tabName) {
-            if (isMaintenanceActive && tabName !== 'home' && !verifiedAdminPin) {
-                showAppNotice('التطبيق قيد الصيانة حالياً');
-                return;
-            }
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
             const map = {
                 home: 'pageHome',
@@ -1750,35 +2088,17 @@
             document.getElementById('dailyVerseRef').textContent = versesPool[verseIdx].ref;
         }
 
-        function populateSelects() {
-            const rSurahSel = document.getElementById('readerSurahSelect');
-            const lSurahSel = document.getElementById('listenSurahSelect');
-            const rRecSel = document.getElementById('readerReciterSelect');
-            const lRecSel = document.getElementById('listenReciterSelect');
-
-            surahsList.forEach(s => {
-                const opt = `<option value="${s.id}">${s.id}. سورة ${s.name} (${s.verses} آية)</option>`;
-                rSurahSel.insertAdjacentHTML('beforeend', opt);
-                lSurahSel.insertAdjacentHTML('beforeend', opt);
-            });
-
-            recitersList.forEach((r, i) => {
-                const opt = `<option value="${i}">${r.name}</option>`;
-                rRecSel.insertAdjacentHTML('beforeend', opt);
-                lRecSel.insertAdjacentHTML('beforeend', opt);
-            });
-
-            rRecSel.value = currentReciterIndex;
-            lRecSel.value = currentReciterIndex;
-        }
-
         function syncPlayerLabels() {
             const surah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const surahLabelText = `${surah.id}. سورة ${surah.name} (${surah.verses} آية)`;
+
             document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
             document.getElementById('playerReciterTitle').textContent = `الشيخ: ${reciter.name}`;
-            document.getElementById('readerSurahSelect').value = surah.id;
-            document.getElementById('listenSurahSelect').value = surah.id;
+            document.getElementById('readerSurahLabel').textContent = surahLabelText;
+            document.getElementById('listenSurahLabel').textContent = surahLabelText;
+            document.getElementById('readerReciterLabel').textContent = reciter.name;
+            document.getElementById('listenReciterLabel').textContent = reciter.name;
         }
 
         function stopAyahAudio() {
@@ -1804,8 +2124,6 @@
         function changeReciter(idx) {
             currentReciterIndex = Number(idx) || 0;
             localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
-            document.getElementById('readerReciterSelect').value = currentReciterIndex;
-            document.getElementById('listenReciterSelect').value = currentReciterIndex;
             if (!audioEl.paused || audioEl.src) {
                 selectAndPlaySurah(currentSurahId);
             } else {
@@ -2101,21 +2419,18 @@
             }
         }
 
-        function previewAdminColor(hex) {
-            document.documentElement.style.setProperty('--primary-custom', hex);
-        }
-
         function applyMaintenanceUI(active, msg, endsAt, updLabel) {
             isMaintenanceActive = Boolean(active);
             if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
             currentMaintenanceEndsAt = endsAt || null;
             if (updLabel && String(updLabel).trim()) currentUpdateLabel = String(updLabel).trim();
 
-            const banner = document.getElementById('maintenanceBanner');
-            const bannerText = document.getElementById('maintenanceBannerText');
-            if (bannerText) bannerText.textContent = maintenanceMessageText;
-            if (banner) banner.classList.toggle('active', isMaintenanceActive);
-            document.body.classList.toggle('maintenance-locked', isMaintenanceActive);
+            const bar = document.getElementById('maintenancePillBar');
+            const pillText = document.getElementById('maintenancePillText');
+            const updBadge = document.getElementById('maintenanceUpdateBadge');
+            if (pillText) pillText.textContent = maintenanceMessageText;
+            if (updBadge) updBadge.textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : '';
+            if (bar) bar.classList.toggle('active', isMaintenanceActive);
 
             const mToggle = document.getElementById('adminMaintenanceToggle');
             const mMsg = document.getElementById('adminMaintenanceMsg');
@@ -2125,20 +2440,13 @@
             if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
 
             updateMaintenanceEta();
-            if (isMaintenanceActive && !verifiedAdminPin) {
-                audioEl.pause();
-                stopAyahAudio();
-                setPlayIcon(false);
-                switchTab('home');
-            }
         }
 
         function updateMaintenanceEta() {
-            const box = document.getElementById('maintenanceEtaBox');
-            const txt = document.getElementById('maintenanceEtaText');
-            if (!box || !txt) return;
+            const timerEl = document.getElementById('maintenanceTimerBadge');
+            if (!timerEl) return;
             if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
-                box.classList.remove('show');
+                timerEl.textContent = '';
                 return;
             }
             const diff = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
@@ -2147,10 +2455,9 @@
                 const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
                 const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
                 const s = String(totalSec % 60).padStart(2, '0');
-                txt.textContent = `الوقت المتبقي: ${h}:${m}:${s}`;
-                box.classList.add('show');
+                timerEl.textContent = `${h}:${m}:${s}`;
             } else {
-                box.classList.remove('show');
+                timerEl.textContent = '';
                 applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel);
             }
         }
@@ -2165,12 +2472,17 @@
             if (error || !data) return;
 
             if (data.primary_color) {
+                adminGlobalColor = data.primary_color;
                 document.documentElement.style.setProperty('--primary-custom', data.primary_color);
-                const cp = document.getElementById('adminColorPicker');
-                if (cp) cp.value = data.primary_color;
+                const dot = document.getElementById('adminColorDot');
+                const lbl = document.getElementById('adminColorHexLabel');
+                if (dot) dot.style.background = data.primary_color;
+                if (lbl) lbl.textContent = data.primary_color.toUpperCase();
             }
-            if (data.theme_mode && !localStorage.getItem('nour_theme_v2')) {
-                setThemeMode(data.theme_mode);
+            if (data.theme_mode) {
+                adminGlobalMode = data.theme_mode;
+                document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                if (!localStorage.getItem('nour_theme_v2')) setThemeMode(data.theme_mode);
             }
             applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
         }
@@ -2183,8 +2495,6 @@
             }
             if (!supabaseClient) return;
 
-            const color = document.getElementById('adminColorPicker')?.value || '#153f34';
-            const mode = document.getElementById('adminModeSelect')?.value || 'light';
             const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
             const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
             const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
@@ -2192,8 +2502,8 @@
 
             const { data: ok, error } = await supabaseClient.rpc('update_app_settings', {
                 p_pin: pin,
-                p_color: color,
-                p_mode: mode,
+                p_color: adminGlobalColor,
+                p_mode: adminGlobalMode,
                 p_maintenance_mode: maint,
                 p_maintenance_message: msg,
                 p_update_label: upd,
@@ -2260,7 +2570,6 @@
 
         const savedThemePref = localStorage.getItem('nour_theme_v2');
         if (savedThemePref) setThemeMode(savedThemePref);
-        populateSelects();
         syncPlayerLabels();
         updateHomeSavedLabels();
         loadGlobalSettings();
