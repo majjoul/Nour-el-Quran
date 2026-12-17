@@ -3270,7 +3270,7 @@
 
             const { data, error } = await supabaseClient.rpc('delete_comment_admin', {
                 p_pin: verifiedAdminPin,
-                p_comment_id: commentId,
+                p_comment_id: String(commentId),
                 p_client_key: adminClientKey
             });
 
@@ -3285,9 +3285,9 @@
 
             if (data && data.deleted) {
                 await loadPublicComments();
-                showAppNotice('تم حذف التعليق');
+                showAppNotice('تم حذف التعليق بنجاح');
             } else {
-                showAppNotice('التعليق غير موجود أو تم حذفه مسبقاً');
+                showAppNotice('لم يتم العثور على التعليق لحذفه');
             }
         }
 
