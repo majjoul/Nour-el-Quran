@@ -1478,7 +1478,8 @@
             .recorder-meta-col { justify-content: center; }
             .recorder-controls-panel { justify-content: center; }
             .verse-panel-ayah { font-size: 1.55rem; }
-            .mushaf-flip-controls { grid-template-columns: 1fr 1fr; }
+            .mushaf-flip-controls { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .mushaf-flip-btn { padding: 10px 10px; font-size: 0.84rem; }
             .mushaf-page-counter-box { grid-column: 1 / -1; text-align: center; }
             .bottom-player-bar { bottom: 58px; height: 68px; padding: 0 12px; gap: 10px; }
             .player-right-tools { display: none; }
@@ -2964,6 +2965,59 @@
             }, 360);
         }
 
+        async function fetchPageWithFallback(pageNum) {
+            const primaryRes = await fetch(`https://api.alquran.cloud/v1/page/${pageNum}/editions/quran-simple,en.sahih`, {
+                cache: 'no-store'
+            });
+            if (primaryRes.ok) {
+                const json = await primaryRes.json();
+                if (json?.code === 200 && Array.isArray(json?.data) && json.data.length >= 2) {
+                    const arAyahs = json.data[0]?.ayahs || [];
+                    const enAyahs = json.data[1]?.ayahs || [];
+                    if (arAyahs.length) {
+                        return {
+                            juz: arAyahs[0]?.juz || 1,
+                            arAyahs: arAyahs.map((a, idx) => ({
+                                number: a.number,
+                                numberInSurah: a.numberInSurah,
+                                text: a.text,
+                                surahNumber: a.surah?.number,
+                                surahName: (a.surah?.name || '').replace(/^سُورَةُ\s*/u, ''),
+                                enText: enAyahs[idx]?.text || ''
+                            }))
+                        };
+                    }
+                }
+            }
+
+            const backupRes = await fetch(`https://quranapi.pages.dev/api/page/${pageNum}.json`, {
+                cache: 'no-store'
+            });
+            if (backupRes.ok) {
+                const bJson = await backupRes.json();
+                const verses = Array.isArray(bJson?.verses) ? bJson.verses : (Array.isArray(bJson?.ayahs) ? bJson.ayahs : []);
+                if (verses.length) {
+                    return {
+                        juz: verses[0]?.juz || 1,
+                        arAyahs: verses.map((v, i) => {
+                            const sId = Number(v.surahNumber || v.surah_id || getSurahForPage(pageNum).id);
+                            const sObj = surahsList.find(s => s.id === sId) || getSurahForPage(pageNum);
+                            return {
+                                number: Number(v.number || v.ayah_number || (pageNum * 100 + i + 1)),
+                                numberInSurah: Number(v.numberInSurah || v.verse_number || (i + 1)),
+                                text: v.text || v.arabic || '',
+                                surahNumber: sId,
+                                surahName: v.surahName || sObj.name,
+                                enText: v.translation || v.english || ''
+                            };
+                        })
+                    };
+                }
+            }
+
+            throw new Error('تعذر جلب بيانات الصفحة من المصادر المتاحة');
+        }
+
         async function loadMushafPage(pageNum, animDir = null) {
             currentMushafPage = Math.min(TOTAL_MUSHAF_PAGES, Math.max(1, Number(pageNum) || 1));
             stopAyahAudio();
@@ -2998,13 +3052,11 @@
             listEl.innerHTML = '<div class="card-box">جاري تحميل الصفحة...</div>';
 
             try {
-                const res = await fetch(`https://api.alquran.cloud/v1/page/${currentMushafPage}/editions/quran-simple,en.sahih`);
-                const json = await res.json();
-                const arAyahs = json.data[0].ayahs;
-                const enAyahs = json.data[1].ayahs;
-                const juzNum = arAyahs[0]?.juz || 1;
-                const leadSurahName = arAyahs[0]?.surah?.name?.replace(/^سُورَةُ\s*/u, '') || fallbackSurah.name;
-                const leadSurahId = arAyahs[0]?.surah?.number || fallbackSurah.id;
+                const pageData = await fetchPageWithFallback(currentMushafPage);
+                const arAyahs = pageData.arAyahs;
+                const juzNum = pageData.juz || 1;
+                const leadSurahName = arAyahs[0]?.surahName || fallbackSurah.name;
+                const leadSurahId = arAyahs[0]?.surahNumber || fallbackSurah.id;
 
                 currentSurahId = leadSurahId;
                 document.getElementById('readerSurahHeading').textContent = `الصفحة ${currentMushafPage} • ${leadSurahName}`;
@@ -3017,9 +3069,9 @@
                     numberInSurah: a.numberInSurah
                 }));
 
-                listEl.innerHTML = arAyahs.map((a, i) => {
-                    const sName = (a.surah?.name || leadSurahName).replace(/^سُورَةُ\s*/u, '');
-                    const sId = a.surah?.number || leadSurahId;
+                listEl.innerHTML = arAyahs.map((a) => {
+                    const sName = a.surahName || leadSurahName;
+                    const sId = a.surahNumber || leadSurahId;
                     return `
                         <div class="ayah-card" id="ayah-card-${a.number}">
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
@@ -3030,7 +3082,7 @@
                                 </div>
                             </div>
                             <div class="ayah-ar">${escapeHtml(a.text)}</div>
-                            <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || '')}</div>
+                            <div class="ayah-en">${escapeHtml(a.enText || '')}</div>
                         </div>
                     `;
                 }).join('');
@@ -3044,8 +3096,14 @@
                 }
 
                 updateTranslationVisibility();
-            } catch (_) {
-                listEl.innerHTML = '<div class="card-box">تعذر تحميل الصفحة حالياً.</div>';
+            } catch (err) {
+                console.error('Mushaf page load error:', err);
+                listEl.innerHTML = `
+                    <div class="card-box" style="text-align:center;">
+                        <div style="margin-bottom:10px;font-weight:700;">تعذر تحميل الصفحة حالياً، يرجى التحقق من الاتصال والمحاولة مرة أخرى.</div>
+                        <button type="button" class="action-pill-btn" onclick="loadMushafPage(${currentMushafPage}, null)">إعادة المحاولة</button>
+                    </div>
+                `;
             }
         }
 
@@ -3471,7 +3529,6 @@
         setInterval(updateMaintenanceEta, 1000);
 
         function refreshSettings() {
-            // لا تغيّر الخانات وأنت داخل لوحة الإدارة
             const adminDrawer = document.getElementById('adminDrawer');
             if (adminDrawer && adminDrawer.classList.contains('show')) return;
             loadGlobalSettings();
@@ -3483,7 +3540,6 @@
                 refreshSettings)
             .subscribe();
 
-        // احتياط إذا انقطع الاتصال
         setInterval(refreshSettings, 60000);
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) refreshSettings();
