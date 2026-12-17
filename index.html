@@ -317,12 +317,15 @@
             flex-direction: column;
             gap: 6px;
         }
+
+        /* أنميشن انتقال أزرار القائمة الجانبية في الحاسوب */
         .sidebar-nav-btn {
+            position: relative;
             width: 100%;
             background: transparent;
             border: 1px solid transparent;
             border-radius: 13px;
-            padding: 11px 12px;
+            padding: 11px 14px 11px 12px;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -331,24 +334,77 @@
             font-weight: 600;
             cursor: pointer;
             text-align: right;
+            overflow: hidden;
+            transition:
+                transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                background 0.28s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                padding 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sidebar-nav-btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 4px;
+            width: 4px;
+            height: 0;
+            border-radius: 999px;
+            background: var(--gold-soft);
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
         }
         .sidebar-nav-btn svg {
             width: 19px;
             height: 19px;
             fill: var(--text-muted);
             flex-shrink: 0;
+            transition:
+                transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                fill 0.25s ease;
         }
         .sidebar-nav-btn:hover {
             background: var(--primary-light);
             color: var(--primary);
+            transform: translateX(-4px);
+            box-shadow: 0 4px 12px rgba(15, 46, 38, 0.08);
+        }
+        .sidebar-nav-btn:hover svg {
+            fill: var(--primary);
+            transform: translateX(-2px) scale(1.08);
+        }
+        .sidebar-nav-btn:active {
+            transform: translateX(-2px) scale(0.97);
         }
         .sidebar-nav-btn.active {
             background: linear-gradient(135deg, var(--primary), var(--primary-deep));
             color: var(--gold-soft);
             border-color: var(--gold);
+            padding-right: 18px;
+            transform: translateX(-3px);
+            box-shadow: 0 6px 18px rgba(15, 46, 38, 0.18);
+            animation: sidebarTabPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sidebar-nav-btn.active::before {
+            height: 62%;
+            opacity: 1;
         }
         .sidebar-nav-btn.active svg {
             fill: var(--gold-soft);
+            transform: scale(1.12);
+        }
+        @keyframes sidebarTabPop {
+            0% {
+                transform: translateX(0) scale(0.97);
+            }
+            60% {
+                transform: translateX(-5px) scale(1.015);
+            }
+            100% {
+                transform: translateX(-3px) scale(1);
+            }
         }
 
         .main-workspace {
@@ -359,6 +415,17 @@
         }
         .page-section.active-page {
             display: block;
+            animation: pageFadeSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes pageFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* بطاقات الأقسام السريعة في الرئيسية */
@@ -452,16 +519,25 @@
             fill: currentColor;
             flex-shrink: 0;
         }
-        body.maintenance-locked .quick-grid-4,
-        body.maintenance-locked .bottom-nav,
-        body.maintenance-locked .desktop-sidebar {
+
+        /* قفل أزرار التنقل والقائمة الجانبية أثناء الصيانة */
+        body.maintenance-locked:not(.admin-active) .quick-grid-4,
+        body.maintenance-locked:not(.admin-active) .quick-grid-4 .quick-tile,
+        body.maintenance-locked:not(.admin-active) .bottom-nav,
+        body.maintenance-locked:not(.admin-active) .bottom-nav .nav-item,
+        body.maintenance-locked:not(.admin-active) .desktop-sidebar,
+        body.maintenance-locked:not(.admin-active) .desktop-sidebar .sidebar-nav-btn {
             opacity: 0.45;
             pointer-events: none;
+            cursor: not-allowed;
         }
         body.admin-active .bottom-nav,
-        body.admin-active .desktop-sidebar {
+        body.admin-active .bottom-nav .nav-item,
+        body.admin-active .desktop-sidebar,
+        body.admin-active .desktop-sidebar .sidebar-nav-btn {
             pointer-events: auto;
             opacity: 1;
+            cursor: pointer;
         }
 
         .section-heading-row {
@@ -1230,6 +1306,10 @@
             justify-content: center;
             gap: 8px;
         }
+        .pill-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
 
         .rating-summary-box {
             display: flex;
@@ -1993,8 +2073,8 @@
                     </div>
                     <div class="rating-label" id="ratingTextLabel">اضغط على نجمة لتحديد التقييم (من 1 إلى 6)</div>
 
-                    <textarea id="commentInput" class="comment-textarea" placeholder="اكتب تعليقك أو ملاحظتك أو اقتراحك هنا..."></textarea>
-                    <button type="button" class="pill-btn" onclick="addComment()">إرسال التقييم والتعليق</button>
+                    <textarea id="commentInput" class="comment-textarea" maxlength="500" placeholder="اكتب تعليقك أو ملاحظتك أو اقتراحك هنا..."></textarea>
+                    <button type="button" class="pill-btn" id="submitCommentBtn" onclick="addComment()">إرسال التقييم والتعليق</button>
                 </div>
 
                 <div class="card-list">
@@ -2342,6 +2422,49 @@
         let lastSeenServerFingerprint = null;
         let verifiedAdminPin = '';
 
+        /* حماية التعليقات والتقييم من السبام */
+        const COMMENT_COOLDOWN_MS = 30 * 1000;
+        const COMMENT_SPAM_WINDOW_MS = 5 * 60 * 1000;
+        const MAX_COMMENTS_PER_WINDOW = 3;
+        const LAST_COMMENT_TIME_KEY = 'nour_last_comment_ts';
+        const COMMENT_HISTORY_KEY = 'nour_comment_history_ts';
+        let isSubmittingComment = false;
+
+        function getRemainingCooldownSeconds() {
+            const lastTs = Number(localStorage.getItem(LAST_COMMENT_TIME_KEY) || 0);
+            if (!lastTs) return 0;
+            const remainingMs = COMMENT_COOLDOWN_MS - (Date.now() - lastTs);
+            return remainingMs > 0 ? Math.ceil(remainingMs / 1000) : 0;
+        }
+
+        function isBurstSpamming() {
+            const now = Date.now();
+            let history = [];
+            try {
+                history = JSON.parse(localStorage.getItem(COMMENT_HISTORY_KEY) || '[]');
+                if (!Array.isArray(history)) history = [];
+            } catch (_) {
+                history = [];
+            }
+            const recent = history.filter(ts => now - Number(ts) < COMMENT_SPAM_WINDOW_MS);
+            localStorage.setItem(COMMENT_HISTORY_KEY, JSON.stringify(recent));
+            return recent.length >= MAX_COMMENTS_PER_WINDOW;
+        }
+
+        function recordCommentSentTime() {
+            const now = Date.now();
+            localStorage.setItem(LAST_COMMENT_TIME_KEY, String(now));
+            let history = [];
+            try {
+                history = JSON.parse(localStorage.getItem(COMMENT_HISTORY_KEY) || '[]');
+                if (!Array.isArray(history)) history = [];
+            } catch (_) {
+                history = [];
+            }
+            history.push(now);
+            localStorage.setItem(COMMENT_HISTORY_KEY, JSON.stringify(history.slice(-15)));
+        }
+
         const MAX_PIN_ATTEMPTS = 5;
         const PIN_LOCKOUT_MS = 60 * 1000;
         let failedPinAttempts = 0;
@@ -2414,11 +2537,23 @@
                 btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
             });
             document.querySelectorAll('.desktop-sidebar .sidebar-nav-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+                const isMatch = btn.getAttribute('data-tab') === tabId;
+                btn.classList.remove('active');
+                if (isMatch) {
+                    void btn.offsetWidth;
+                    btn.classList.add('active');
+                }
             });
         }
 
         function handleGlobalSearch(query, forceJumpToReader = false) {
+            if (isMaintenanceActive && !verifiedAdminPin) {
+                if (forceJumpToReader) {
+                    showAppNotice('التطبيق قيد الصيانة حالياً، لا يمكن الانتقال للصفحات الأخرى.');
+                }
+                return;
+            }
+
             const trimmed = String(query || '').trim();
             if (!trimmed) return;
 
@@ -2644,7 +2779,7 @@
 
         function openMoonDetailsPage() {
             if (isMaintenanceActive && !verifiedAdminPin) {
-                showAppNotice('التطبيق قيد الصيانة حالياً');
+                showAppNotice('التطبيق قيد الصيانة حالياً، لا يمكن الانتقال للصفحات الأخرى.');
                 return;
             }
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
@@ -3538,8 +3673,22 @@
         }
 
         async function addComment() {
+            if (isSubmittingComment) return;
+
+            const cooldownSec = getRemainingCooldownSeconds();
+            if (cooldownSec > 0) {
+                showAppNotice(`يرجى الانتظار ${cooldownSec} ${cooldownSec === 1 ? 'ثانية' : 'ثوانٍ'} قبل إرسال تعليق جديد.`);
+                return;
+            }
+
+            if (isBurstSpamming()) {
+                showAppNotice('تم تجاوز الحد المسموح لإرسال التعليقات خلال فترة قصيرة، يرجى المحاولة لاحقاً.');
+                return;
+            }
+
             const input = document.getElementById('commentInput');
-            const text = input.value.trim();
+            const submitBtn = document.getElementById('submitCommentBtn');
+            const text = (input?.value || '').trim();
 
             if (!text && selectedRating === 0) {
                 showAppNotice('اختر تقييماً من 6 نجوم أو اكتب تعليقاً أولاً');
@@ -3549,10 +3698,17 @@
                 showAppNotice('اكتب تعليقك أو ملاحظتك قبل الإرسال');
                 return;
             }
+            if (text.length > 500) {
+                showAppNotice('الحد الأقصى للتعليق هو 500 حرف.');
+                return;
+            }
             if (!supabaseClient) {
                 showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
+
+            isSubmittingComment = true;
+            if (submitBtn) submitBtn.disabled = true;
 
             const dateLabel = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
 
@@ -3567,11 +3723,19 @@
 
                 if (error) throw error;
 
-                input.value = '';
+                recordCommentSentTime();
+                if (input) input.value = '';
                 await loadPublicComments();
-                showAppNotice('تم إرسال تعليقك بنجاح');
+                showAppNotice('تم إرسال تقييمك وتعليقك بنجاح');
             } catch (err) {
-                showAppNotice('تعذر الإرسال: ' + formatErrorText(err));
+                const msg = formatErrorText(err);
+                if (String(msg).includes('30 ثانية') || String(msg).toLowerCase().includes('30 seconds')) {
+                    localStorage.setItem(LAST_COMMENT_TIME_KEY, String(Date.now()));
+                }
+                showAppNotice('تعذر الإرسال: ' + msg);
+            } finally {
+                isSubmittingComment = false;
+                if (submitBtn) submitBtn.disabled = false;
             }
         }
 
@@ -3897,8 +4061,9 @@
 
         async function switchTab(tabId, el) {
             if (isMaintenanceActive && tabId !== 'home' && !verifiedAdminPin) {
-                showAppNotice('التطبيق قيد الصيانة حالياً');
-                return;
+                showAppNotice('التطبيق قيد الصيانة حالياً، لا يمكن الانتقال للصفحات الأخرى.');
+                syncNavigationActiveState('home');
+                return false;
             }
 
             document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
@@ -3923,11 +4088,12 @@
             if (tabId === 'settings') document.getElementById('pageSettings').classList.add('active-page');
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            return true;
         }
 
         function openSavedPageFromTools() {
             if (isMaintenanceActive && !verifiedAdminPin) {
-                showAppNotice('التطبيق قيد الصيانة حالياً');
+                showAppNotice('التطبيق قيد الصيانة حالياً، لا يمكن الانتقال للصفحات الأخرى.');
                 return;
             }
             toggleQuickTools(false);
@@ -4032,7 +4198,8 @@
         }
 
         async function navigateToSurahAyah(surahId, ayahNum) {
-            await switchTab('reader', null);
+            const switched = await switchTab('reader', null);
+            if (!switched) return;
             const loaded = await loadReaderSurah(surahId);
             if (loaded) scrollToAyahAfterRender(ayahNum);
         }
