@@ -85,7 +85,7 @@
             left: 50%;
             transform: translateX(-50%) translateY(-16px);
             max-width: 92%;
-            width: 400px;
+            width: 410px;
             background: var(--card-bg);
             color: var(--text-main);
             border: 1.5px solid var(--gold);
@@ -2132,18 +2132,49 @@
             el.textContent = msg;
             el.classList.add('show');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+        }
+
+        function formatGregorianArabicDateTime(isoStr) {
+            if (!isoStr) return '';
+            const dt = new Date(isoStr);
+            if (isNaN(dt.getTime())) return '';
+            return new Intl.DateTimeFormat('ar-EG-u-ca-gregory', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }).format(dt);
         }
 
         function formatBlockUntilMessage(blockedUntilIso) {
             if (!blockedUntilIso) {
                 return 'تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظر الدخول للوحة الإدارة لمدة يومين.';
             }
-            const dt = new Date(blockedUntilIso);
-            const formatted = isNaN(dt.getTime())
-                ? ''
-                : ` حتى ${dt.toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' })}`;
-            return `تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظرك لمدة يومين${formatted}.`;
+            const formatted = formatGregorianArabicDateTime(blockedUntilIso);
+            const suffix = formatted ? ` حتى ${formatted}` : '';
+            return `تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظرك لمدة يومين${suffix}.`;
+        }
+
+        function getCachedBlockedUntil() {
+            const raw = localStorage.getItem('nour_admin_blocked_until');
+            if (!raw) return null;
+            const ms = new Date(raw).getTime();
+            if (isNaN(ms) || ms <= Date.now()) {
+                localStorage.removeItem('nour_admin_blocked_until');
+                return null;
+            }
+            return raw;
+        }
+
+        function applyBlockedState(blockedUntilIso) {
+            if (blockedUntilIso) {
+                localStorage.setItem('nour_admin_blocked_until', String(blockedUntilIso));
+            }
+            toggleAdminDrawer(false, { force: true });
+            showAppNotice(formatBlockUntilMessage(blockedUntilIso));
         }
 
         function handleAttemptResponse(resData, fallbackWrongMsg = 'الرمز السري غير صحيح') {
@@ -2152,10 +2183,11 @@
                 return false;
             }
             if (resData.blocked) {
-                showAppNotice(formatBlockUntilMessage(resData.blocked_until));
+                applyBlockedState(resData.blocked_until);
                 return false;
             }
             if (resData.ok === true) {
+                localStorage.removeItem('nour_admin_blocked_until');
                 return true;
             }
             const rem = typeof resData.remaining_attempts === 'number'
@@ -2905,7 +2937,7 @@
                 showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
-            const dateLabel = new Date().toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+            const dateLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' });
             const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{
                 rating: selectedRating || null,
                 comment_text: text,
@@ -2956,9 +2988,19 @@
             }).join('');
         }
 
-        function toggleAdminDrawer(show) {
+        function toggleAdminDrawer(show, opts = {}) {
             const panel = document.getElementById('adminDrawer');
             const backdrop = document.getElementById('adminBackdrop');
+            if (!panel || !backdrop) return;
+
+            if (show && !opts.force) {
+                const activeBlockUntil = getCachedBlockedUntil();
+                if (activeBlockUntil) {
+                    showAppNotice(formatBlockUntilMessage(activeBlockUntil));
+                    return;
+                }
+            }
+
             if (show) {
                 renderStagedRecitersPreview();
                 backdrop.style.display = 'block';
@@ -3102,6 +3144,12 @@
         }
 
         async function saveAdminSettings() {
+            const cachedBlock = getCachedBlockedUntil();
+            if (cachedBlock) {
+                applyBlockedState(cachedBlock);
+                return;
+            }
+
             const pin = (document.getElementById('adminPinInput')?.value || '').trim();
             if (!pin) {
                 showAppNotice('أدخل الرمز السري أولاً');
@@ -3152,13 +3200,19 @@
             verifiedAdminPin = pin;
             document.getElementById('adminPinInput').value = '';
             await loadGlobalSettings();
-            toggleAdminDrawer(false);
+            toggleAdminDrawer(false, { force: true });
             showAppNotice('تم حفظ الإعدادات والشيوخ للعامة بنجاح');
         }
 
         async function enableAdminCommentsMode() {
+            const cachedBlock = getCachedBlockedUntil();
+            if (cachedBlock) {
+                applyBlockedState(cachedBlock);
+                return;
+            }
+
             if (verifiedAdminPin) {
-                toggleAdminDrawer(false);
+                toggleAdminDrawer(false, { force: true });
                 document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
                 switchTab('rating');
                 return;
@@ -3185,7 +3239,7 @@
             verifiedAdminPin = pin;
             document.getElementById('adminPinInput').value = '';
             document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
-            toggleAdminDrawer(false);
+            toggleAdminDrawer(false, { force: true });
             switchTab('rating');
             showAppNotice('تم تفعيل وضع إدارة التعليقات');
         }
