@@ -2136,17 +2136,31 @@
         function normalizeRecitersArray(raw) {
             let arr = raw;
             if (typeof arr === 'string') {
-                try { arr = JSON.parse(arr); } catch (_) { arr = []; }
+                try {
+                    arr = JSON.parse(arr);
+                } catch (_) {
+                    arr = [];
+                }
             }
             if (!Array.isArray(arr)) return [];
+
             return arr
                 .map(item => {
                     if (!item || typeof item !== 'object') return null;
-                    const name = String(item.name || item.reciter_name || '').trim();
-                    const baseUrl = sanitizeBaseUrl(item.baseUrl || item.base_url || item.url || '');
-                    if (!name || !baseUrl || !/^https:\/\/[^\/\s]+\.[^\/\s]+\/\S*$/i.test(baseUrl)) return null;
+                    const name = String(item.name || item.reciter_name || item.title || '').trim();
+                    const rawUrl = String(item.baseUrl || item.base_url || item.url || '').trim();
+                    const baseUrl = sanitizeBaseUrl(rawUrl);
+
+                    if (!name || !baseUrl) return null;
+                    if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) return null;
                     if (defaultRecitersList.some(r => r.name.trim() === name)) return null;
-                    return { name, baseUrl, ayahEdition: null, isCustom: true };
+
+                    return {
+                        name,
+                        baseUrl,
+                        ayahEdition: item.ayahEdition || null,
+                        isCustom: true
+                    };
                 })
                 .filter(Boolean);
         }
@@ -2207,7 +2221,7 @@
                 nameEl?.focus();
                 return;
             }
-            if (!/^https:\/\/[^\/\s]+\.[^\/\s]+\/\S*$/i.test(baseUrl)) {
+            if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) {
                 showAppNotice('الرابط لازم يكون صحيح ويبدأ بـ https');
                 urlEl?.focus();
                 return;
@@ -2964,19 +2978,18 @@
         }
 
         async function loadGlobalSettings() {
-            try {
-                const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=primary_color,theme_mode,maintenance_mode,maintenance_message,maintenance_ends_at,update_label,custom_reciters&_t=${Date.now()}`;
-                const res = await fetch(endpoint, {
-                    cache: 'no-store',
-                    headers: {
-                        apikey: SUPABASE_ANON_KEY,
-                        Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-                    }
-                });
-                if (res.ok) {
-                    const rows = await res.json();
-                    const data = Array.isArray(rows) ? rows[0] : null;
-                    if (data) {
+            let loaded = false;
+
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from(SETTINGS_TABLE)
+                        .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters')
+                        .eq('id', 1)
+                        .maybeSingle();
+
+                    if (!error && data) {
+                        loaded = true;
                         if (data.primary_color) {
                             adminGlobalColor = data.primary_color;
                             document.documentElement.style.setProperty('--primary-custom', data.primary_color);
@@ -2993,29 +3006,40 @@
                             }
                         }
                         updateRecitersEverywhere(data.custom_reciters ?? []);
-                        applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
-                        return;
+                        applyMaintenanceUI(
+                            data.maintenance_mode,
+                            data.maintenance_message,
+                            data.maintenance_ends_at,
+                            data.update_label
+                        );
                     }
-                }
-            } catch (_) {}
+                } catch (_) {}
+            }
 
-            if (supabaseClient) {
-                const { data } = await supabaseClient
-                    .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters')
-                    .eq('id', 1)
-                    .maybeSingle();
-                if (data) {
-                    if (data.theme_mode) {
-                        adminGlobalMode = data.theme_mode;
-                        document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                        if (!localStorage.getItem('nour_theme_v2')) {
-                            document.body.setAttribute('data-theme', data.theme_mode);
+            if (!loaded) {
+                try {
+                    const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=primary_color,theme_mode,maintenance_mode,maintenance_message,maintenance_ends_at,update_label,custom_reciters`;
+                    const res = await fetch(endpoint, {
+                        cache: 'no-store',
+                        headers: {
+                            apikey: SUPABASE_ANON_KEY,
+                            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    });
+                    if (res.ok) {
+                        const rows = await res.json();
+                        const data = Array.isArray(rows) ? rows[0] : null;
+                        if (data) {
+                            updateRecitersEverywhere(data.custom_reciters ?? []);
+                            applyMaintenanceUI(
+                                data.maintenance_mode,
+                                data.maintenance_message,
+                                data.maintenance_ends_at,
+                                data.update_label
+                            );
                         }
                     }
-                    updateRecitersEverywhere(data.custom_reciters ?? []);
-                    applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label);
-                }
+                } catch (_) {}
             }
         }
 
