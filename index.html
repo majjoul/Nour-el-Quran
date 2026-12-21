@@ -68,15 +68,8 @@
             margin: 0;
             padding: 0;
             font-family: 'Tajawal', sans-serif;
+            transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
             -webkit-tap-highlight-color: transparent;
-        }
-
-        button, input, select, textarea, .app-select-trigger, .feature-card, .reciter-chip-btn {
-            cursor: pointer;
-        }
-
-        input, textarea, select {
-            cursor: text;
         }
 
         body {
@@ -106,7 +99,6 @@
             line-height: 1.55;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.24s ease, transform 0.24s ease;
         }
         .app-toast.show {
             opacity: 1;
@@ -127,6 +119,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            cursor: pointer;
             text-align: right;
         }
         .app-select-trigger:hover {
@@ -149,15 +142,20 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
+            opacity: 0;
         }
         .app-modal-backdrop.open {
             display: flex;
+            opacity: 1;
+        }
+        .app-modal-backdrop.closing {
+            opacity: 0;
         }
 
         .app-dropdown-sheet {
             width: 100%;
             max-width: 440px;
-            max-height: 82vh;
+            max-height: 78vh;
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
             border-radius: 20px;
@@ -165,6 +163,16 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            transform: translateY(18px) scale(0.97);
+            opacity: 0;
+        }
+        .app-modal-backdrop.open .app-dropdown-sheet {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+        .app-modal-backdrop.closing .app-dropdown-sheet {
+            transform: translateY(14px) scale(0.96);
+            opacity: 0;
         }
 
         .app-dropdown-header {
@@ -217,7 +225,13 @@
             gap: 10px;
             font-size: 0.92rem;
             font-weight: 600;
+            cursor: pointer;
             text-align: right;
+            animation: optionSlideIn 0.24s ease backwards;
+        }
+        @keyframes optionSlideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .app-dropdown-option:hover {
             background: var(--primary-light);
@@ -231,6 +245,7 @@
         .app-dropdown-option.picked-flash {
             background: var(--primary);
             color: #ffffff;
+            transform: scale(0.985);
         }
         .app-option-check {
             width: 20px;
@@ -260,6 +275,7 @@
             height: 44px;
             border-radius: 12px;
             border: 2px solid rgba(0, 0, 0, 0.12);
+            cursor: pointer;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
         }
         .app-swatch-btn.selected {
@@ -324,9 +340,12 @@
             align-items: center;
             justify-content: center;
             padding: 24px;
+            opacity: 0;
+            transition: opacity 0.45s ease;
         }
         .update-intro-overlay.show {
             display: flex;
+            opacity: 1;
         }
         .update-intro-card {
             width: 100%;
@@ -340,9 +359,14 @@
         }
         .intro-step {
             display: none;
+            animation: introFadeIn 0.5s ease;
         }
         .intro-step.active {
             display: block;
+        }
+        @keyframes introFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .intro-basmala {
             font-family: 'Amiri', serif;
@@ -445,6 +469,7 @@
             color: rgba(255, 255, 255, 0.85);
             font-size: 0.9rem;
             font-weight: 600;
+            cursor: pointer;
             text-align: right;
         }
         .sidebar-nav-btn svg {
@@ -474,7 +499,6 @@
             justify-content: center;
             gap: 8px;
             margin-bottom: 10px;
-            flex-wrap: wrap;
         }
         .sidebar-mini-icon-btn {
             width: 30px;
@@ -486,41 +510,13 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            position: relative;
-        }
-        .sidebar-replies-pill {
-            height: 30px;
-            padding: 0 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(245, 223, 150, 0.45);
-            background: rgba(214, 178, 76, 0.18);
-            color: var(--gold-soft);
-            font-size: 0.74rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
+            cursor: pointer;
         }
         .sidebar-quote {
             font-family: 'Amiri', serif;
             font-size: 0.95rem;
             color: rgba(255, 255, 255, 0.82);
             line-height: 1.5;
-        }
-
-        .replies-badge-dot {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 17px;
-            height: 17px;
-            padding: 0 4px;
-            border-radius: 999px;
-            background: var(--gold);
-            color: #142620;
-            font-size: 0.68rem;
-            font-weight: 800;
-            line-height: 1;
         }
 
         .hero-banner {
@@ -567,6 +563,7 @@
             color: #ffffff;
             font-size: 0.78rem;
             font-weight: 700;
+            cursor: pointer;
             padding: 2px 5px;
             border-radius: 999px;
         }
@@ -636,7 +633,7 @@
 
         .quick-cards-row {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 12px;
             margin-bottom: 16px;
         }
@@ -647,15 +644,18 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            cursor: pointer;
             border: 1px solid rgba(20, 58, 49, 0.12);
             box-shadow: 0 6px 16px rgba(15, 42, 35, 0.06);
             text-align: right;
         }
         .feature-card:hover {
+            transform: translateY(-2px);
             box-shadow: 0 10px 22px rgba(15, 42, 35, 0.11);
         }
         .feature-card-mushaf { background: linear-gradient(135deg, #f3e9f7 0%, #faf6fc 100%); }
         .feature-card-listen { background: linear-gradient(135deg, #e7f0fb 0%, #f5f9fe 100%); }
+        .feature-card-saved { background: linear-gradient(135deg, #e6f4ec 0%, #f4fbf7 100%); }
         .feature-card-fav { background: linear-gradient(135deg, #fbf3dc 0%, #fefaf0 100%); }
         [data-theme="dark"] .feature-card {
             background: var(--card-bg);
@@ -746,6 +746,7 @@
             color: var(--text-main);
             text-align: center;
             margin-bottom: 12px;
+            transition: opacity 0.35s ease;
         }
         .dhikr-copy-btn {
             background: rgba(255, 255, 255, 0.85);
@@ -755,6 +756,7 @@
             padding: 5px 10px;
             font-size: 0.74rem;
             font-weight: 700;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -775,6 +777,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
+            cursor: pointer;
         }
         [data-theme="dark"] .verse-panel {
             background: var(--card-bg);
@@ -804,18 +807,9 @@
             font-weight: 600;
         }
 
-        .listen-top-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-            flex-wrap: wrap;
-        }
-
         .listen-studio-grid {
             display: grid;
-            grid-template-columns: 310px minmax(0, 1fr);
+            grid-template-columns: 290px minmax(0, 1fr);
             gap: 16px;
             align-items: start;
         }
@@ -849,6 +843,7 @@
             color: var(--text-main);
             font-size: 0.82rem;
             font-weight: 700;
+            cursor: pointer;
             text-align: center;
         }
         .reciter-chip-btn.active {
@@ -857,97 +852,35 @@
             border-color: var(--gold);
         }
         .listen-surah-mini-list {
-            max-height: 410px;
+            max-height: 380px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 5px;
-        }
-        .listen-surah-row {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            border-radius: 10px;
-            padding: 4px 6px;
-            border: 1px solid transparent;
-        }
-        .listen-surah-row.active {
-            background: var(--primary-light);
-            border-color: var(--gold);
+            gap: 4px;
         }
         .listen-surah-mini-item {
-            flex: 1;
-            min-width: 0;
-            border: none;
+            width: 100%;
+            border: 1px solid transparent;
             background: transparent;
             color: var(--text-main);
-            border-radius: 8px;
-            padding: 6px 4px;
+            border-radius: 10px;
+            padding: 8px 10px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 6px;
-            font-size: 0.84rem;
+            font-size: 0.85rem;
             font-weight: 600;
+            cursor: pointer;
             text-align: right;
         }
-        .listen-surah-row.active .listen-surah-mini-item {
+        .listen-surah-mini-item:hover {
+            background: var(--primary-light);
+        }
+        .listen-surah-mini-item.active {
+            background: var(--primary-light);
+            border-color: var(--gold);
             color: var(--primary);
             font-weight: 800;
-        }
-
-        .surah-download-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            border: 1px solid var(--border-color);
-            background: var(--surface);
-            color: var(--primary);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .surah-download-btn:hover {
-            border-color: var(--gold);
-            background: var(--primary-light);
-        }
-        .surah-download-btn.downloaded {
-            background: var(--primary-light);
-            border-color: var(--gold);
-            color: #1d6b4b;
-        }
-        .surah-download-btn.loading svg {
-            animation: spinDownload 0.9s linear infinite;
-        }
-        @keyframes spinDownload {
-            to { transform: rotate(360deg); }
-        }
-
-        .download-status-hint {
-            display: none;
-            margin-top: 8px;
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            font-weight: 700;
-            text-align: center;
-            line-height: 1.6;
-        }
-        .download-status-hint.active {
-            display: block;
-        }
-
-        .offline-surah-card {
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-            border-radius: 13px;
-            padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 8px;
         }
 
         .digital-recorder-hero {
@@ -1023,6 +956,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
         }
         .recorder-btn.primary-play {
             width: 48px;
@@ -1109,6 +1043,7 @@
             background: transparent;
             border: none;
             color: var(--text-main);
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1129,6 +1064,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
             box-shadow: 0 4px 12px rgba(21, 63, 52, 0.28);
         }
         .player-main-play-btn svg {
@@ -1152,6 +1088,7 @@
             background: rgba(21, 63, 52, 0.2);
             border-radius: 999px;
             outline: none;
+            cursor: pointer;
             accent-color: var(--primary);
         }
 
@@ -1169,6 +1106,7 @@
             background: rgba(21, 63, 52, 0.22);
             border-radius: 999px;
             outline: none;
+            cursor: pointer;
             accent-color: var(--primary);
         }
 
@@ -1177,6 +1115,11 @@
         }
         .page-section.active-page {
             display: block;
+            animation: fadeInPage 0.25s ease;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .inner-page-container {
@@ -1229,6 +1172,7 @@
             padding: 6px 12px;
             font-size: 0.78rem;
             font-weight: 700;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -1244,11 +1188,8 @@
             padding: 11px 16px;
             border-radius: 12px;
             font-weight: 700;
+            cursor: pointer;
             width: 100%;
-        }
-        .pill-submit-btn:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
         }
 
         .stars-row {
@@ -1264,6 +1205,7 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1291,36 +1233,6 @@
             padding: 12px;
             margin-bottom: 8px;
         }
-        .comment-item.admin-clickable:hover {
-            border-color: var(--gold);
-            background: var(--primary-light);
-        }
-
-        .chat-thread-bubble {
-            padding: 10px 12px;
-            border-radius: 12px;
-            margin-bottom: 8px;
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-        }
-        .chat-reply-box {
-            margin-top: 7px;
-            padding: 9px 11px;
-            border-radius: 10px;
-            background: var(--primary-light);
-            border-right: 3px solid var(--gold);
-            font-size: 0.85rem;
-        }
-        .chat-warning-box {
-            margin-top: 7px;
-            padding: 9px 11px;
-            border-radius: 10px;
-            background: rgba(192, 57, 43, 0.12);
-            border: 1px solid rgba(192, 57, 43, 0.45);
-            color: #c0392b;
-            font-size: 0.84rem;
-            font-weight: 700;
-        }
 
         .admin-drawer-backdrop {
             position: fixed;
@@ -1345,10 +1257,11 @@
             overflow-y: auto;
             z-index: 3201;
             box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
-            display: none;
+            transform: translateY(100%);
+            transition: transform 0.28s ease;
         }
         .admin-drawer-panel.show {
-            display: block;
+            transform: translateY(0);
         }
         .admin-row {
             display: flex;
@@ -1379,57 +1292,40 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: 10px 12px;
+                padding: 10px 14px;
                 background: var(--sidebar-bg);
                 color: #ffffff;
                 position: sticky;
                 top: 0;
                 z-index: 2200;
-                gap: 8px;
             }
             .mobile-top-brand {
                 display: flex;
                 align-items: center;
-                gap: 7px;
+                gap: 8px;
                 font-family: 'Amiri', serif;
-                font-size: 1.18rem;
+                font-size: 1.25rem;
                 font-weight: 700;
                 color: var(--gold-soft);
-                min-width: 0;
             }
             .mobile-top-brand img {
-                width: 28px;
-                height: 28px;
+                width: 30px;
+                height: 30px;
                 border-radius: 8px;
                 object-fit: cover;
-                flex-shrink: 0;
-            }
-            .mobile-top-actions {
-                display: flex;
-                align-items: center;
-                gap: 6px;
-                flex-shrink: 0;
-            }
-            .mobile-top-actions .action-pill-btn {
-                padding: 6px 9px;
-                font-size: 0.73rem;
             }
             .hero-banner { min-height: 220px; padding: 14px 14px 22px; }
             .hero-main-title { font-size: 1.95rem; }
             .home-content-container { padding: 12px 14px; }
-            .quick-cards-row { grid-template-columns: 1fr; gap: 10px; }
+            .quick-cards-row { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .daily-split-grid { grid-template-columns: 1fr; }
             .listen-studio-grid { grid-template-columns: 1fr; }
             .listen-desktop-only { display: none; }
             .mobile-listen-pickers {
                 display: grid;
-                grid-template-columns: 1fr auto;
-                gap: 8px;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
                 margin-top: 12px;
-                align-items: center;
-            }
-            .mobile-listen-reciter-wrap {
-                grid-column: 1 / -1;
             }
             .digital-recorder-hero {
                 flex-direction: column;
@@ -1461,17 +1357,22 @@
                 background: none;
                 border: none;
                 color: var(--text-muted);
-                font-size: 0.62rem;
+                font-size: 0.64rem;
                 font-weight: 700;
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 gap: 2px;
-                padding: 4px 2px;
+                cursor: pointer;
+                padding: 4px 3px;
                 white-space: nowrap;
             }
             .mobile-nav-btn.active { color: var(--primary); }
-            .mobile-nav-btn svg { width: 17px; height: 17px; fill: currentColor; }
+            .mobile-nav-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        }
+
+        @media (max-width: 560px) {
+            .mobile-listen-pickers { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -1515,39 +1416,6 @@
         </div>
     </div>
 
-    <div id="userRepliesModal" class="app-modal-backdrop" onclick="closeUserRepliesModal()">
-        <div class="app-dropdown-sheet" style="max-width:480px;" onclick="event.stopPropagation()">
-            <div class="app-dropdown-header">
-                <span class="app-dropdown-title">ردود الإدارة عليك</span>
-                <button type="button" class="action-pill-btn secondary" onclick="closeUserRepliesModal()">إغلاق</button>
-            </div>
-            <div id="userRepliesModalBody" class="app-dropdown-list" style="padding:14px;gap:10px;">
-                جاري تحميل ردود الإدارة...
-            </div>
-        </div>
-    </div>
-
-    <div id="adminThreadModal" class="app-modal-backdrop" onclick="closeAdminThreadModal()">
-        <div class="app-dropdown-sheet" style="max-width:520px;" onclick="event.stopPropagation()">
-            <div class="app-dropdown-header">
-                <div>
-                    <div id="adminThreadTitle" class="app-dropdown-title">محادثة مع المستخدم</div>
-                    <div id="adminThreadSubtitle" style="font-size:0.75rem;color:var(--text-muted);"></div>
-                </div>
-                <button type="button" class="action-pill-btn secondary" onclick="closeAdminThreadModal()">إغلاق</button>
-            </div>
-            <div id="adminThreadMessagesBox" class="app-dropdown-list" style="padding:14px;gap:8px;max-height:42vh;"></div>
-            <div style="padding:12px 14px;border-top:1px solid var(--border-color);background:var(--surface);display:flex;flex-direction:column;gap:8px;">
-                <input type="text" id="adminThreadReplyInput" class="admin-input" style="padding:9px 12px;" placeholder="اكتب رد الإدارة هنا...">
-                <input type="text" id="adminThreadWarnInput" class="admin-input" style="padding:8px 12px;" placeholder="نص تحذير عند الحذف (اختياري)...">
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="action-pill-btn" style="flex:1;justify-content:center;padding:9px;" onclick="sendThreadReplyFromModal()">إرسال الرد</button>
-                    <button type="button" class="action-pill-btn secondary" style="color:#c0392b;padding:9px 12px;" onclick="deleteThreadMessageFromModal()">حذف الرسالة + تحذير</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div id="updateIntroOverlay" class="update-intro-overlay" role="dialog" aria-modal="true" onclick="closeUpdateIntro()">
         <div class="update-intro-card" onclick="event.stopPropagation()">
             <div class="intro-step active" id="introStep0">
@@ -1565,15 +1433,9 @@
             <img src="https://majjoul.github.io/Nour-el-Quran/icon-512.png" alt="نور القرآن">
             <span>نور القرآن</span>
         </div>
-        <div class="mobile-top-actions">
-            <div style="display:inline-flex;align-items:center;gap:5px;">
-                <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
-                <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">
-                    <span>الرسائل</span>
-                    <span class="replies-badge-dot" id="mobileRepliesCountBadge" style="display:none;">0</span>
-                </button>
-            </div>
-            <button type="button" class="action-pill-btn" onclick="switchTab('account')">حسابي</button>
+        <div style="display:flex;gap:8px;">
+            <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
+            <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">الإدارة</button>
         </div>
     </div>
 
@@ -1587,18 +1449,17 @@
                             <button type="button" class="hero-pill-btn" onclick="showAppNotice('الواجهة العربية مفعّلة والترجمة الإنجليزية متاحة في المصحف')">العربية / EN</button>
                         </div>
                         <div class="hero-pill-group">
-                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(-2)">A-</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(-2)">A</button>
                             <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(0)">A</button>
-                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A+</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">◐</button>
-                            <button type="button" class="hero-pill-btn" onclick="openUserRepliesModal()" title="ردود الإدارة">✉</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleAdminDrawer(true)" title="الإدارة والمظهر">⚙</button>
                         </div>
                     </div>
 
                     <div class="hero-center-block">
                         <h1 class="hero-main-title">نُور <span>القُرْآن</span></h1>
-                        <p class="hero-subtitle">اقرأ .. استمع .. وارتقِ بروحك</p>
+                        <p class="hero-subtitle">اقرأ .. استمع .. احفظ .. وارتقِ بروحك</p>
 
                         <div class="hero-search-wrap">
                             <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
@@ -1614,8 +1475,6 @@
                 </header>
 
                 <div class="home-content-container">
-                    <div id="globalRoleAlertBanner" style="display:none;margin-bottom:10px;"></div>
-
                     <div id="maintenancePillBar" class="maintenance-pill-bar" role="status">
                         <div class="maintenance-pill-main">
                             <span class="maintenance-dot"></span>
@@ -1648,7 +1507,20 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">الاستماع</div>
-                                    <div class="feature-card-sub">تلاوات متصلة وبدون نت</div>
+                                    <div class="feature-card-sub">تلاوات متصلة</div>
+                                </div>
+                            </div>
+                            <span class="feature-card-arrow">‹</span>
+                        </button>
+
+                        <button type="button" class="feature-card feature-card-saved" onclick="switchTab('saved')">
+                            <div class="feature-card-left">
+                                <div class="feature-icon-box">
+                                    <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="feature-card-title">المحفوظات</div>
+                                    <div class="feature-card-sub" id="homeLastReadSub">عد إلى موضعك</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -1723,28 +1595,7 @@
 
             <section id="pageListen" class="page-section">
                 <div class="inner-page-container">
-                    <div class="listen-top-toolbar">
-                        <div style="font-family:'Amiri',serif;font-size:1.45rem;font-weight:700;color:var(--primary);" id="listenSectionHeading">الاستماع للقرآن الكريم</div>
-                        <button type="button" id="listenOfflineModeBtn" class="action-pill-btn" onclick="toggleListenOfflineMode()">بدون نت</button>
-                    </div>
-
-                    <div id="listenOfflinePanel" style="display:none;">
-                        <div class="card-box">
-                            <div class="verse-panel-label">الآية</div>
-                            <div class="verse-panel-ayah" id="offlineListenVerseText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
-                            <div class="verse-panel-ref" id="offlineListenVerseRef">سورة الرعد • الآية 28</div>
-                        </div>
-                        <div class="card-box">
-                            <h3 style="font-family:'Amiri',serif;color:var(--primary);margin-bottom:10px;">القراء</h3>
-                            <div id="offlineListenRecitersList" class="listen-reciters-strip"></div>
-                        </div>
-                        <div class="card-box">
-                            <h3 style="font-family:'Amiri',serif;color:var(--primary);margin-bottom:10px;">السور المحمّلة بدون نت (<span id="offlineDownloadsCount">0</span>)</h3>
-                            <div id="offlineDownloadsContainer">لا توجد سور محمّلة بدون إنترنت بعد.</div>
-                        </div>
-                    </div>
-
-                    <div class="listen-studio-grid" id="listenNormalGrid">
+                    <div class="listen-studio-grid">
                         <aside class="listen-side-card listen-desktop-only">
                             <div class="listen-side-title">
                                 <span>السور (114)</span>
@@ -1801,17 +1652,27 @@
                                     <span id="listenSurahLabel">1. سورة الفاتحة (7 آية)</span>
                                     <span class="app-select-arrow">▾</span>
                                 </button>
-                                <button type="button" id="mobileCurrentSurahDownloadBtn" class="surah-download-btn" style="width:44px;height:44px;" onclick="toggleSurahOfflineDownload(currentSurahId, this)" title="تحميل السورة بصوت الشيخ المحدد"></button>
-                                <div class="mobile-listen-reciter-wrap">
-                                    <button type="button" class="app-select-trigger" onclick="openReciterPicker('listen')">
-                                        <span id="listenReciterLabel">أنس العمادي</span>
-                                        <span class="app-select-arrow">▾</span>
-                                    </button>
-                                </div>
+                                <button type="button" class="app-select-trigger" onclick="openReciterPicker('listen')">
+                                    <span id="listenReciterLabel">أنس العمادي</span>
+                                    <span class="app-select-arrow">▾</span>
+                                </button>
                             </div>
-
-                            <div id="downloadStatusHint" class="download-status-hint"></div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pageSaved" class="page-section">
+                <div class="inner-page-container">
+                    <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div>
+                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">المحفوظات</h2>
+                            <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر موضع قراءة: سورة الفاتحة • الآية 1</div>
+                        </div>
+                        <button type="button" class="action-pill-btn" onclick="resumeLastReading()">متابعة القراءة</button>
+                    </div>
+                    <div class="card-box">
+                        <div id="savedListContainer">لا توجد آيات محفوظة بعد.</div>
                     </div>
                 </div>
             </section>
@@ -1850,133 +1711,29 @@
             <section id="pageContact" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
-                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.65rem;">التواصل مع المشرف المختص</h2>
-                            <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">
-                                <span>ردود الإدارة</span>
-                                <span class="replies-badge-dot" id="contactRepliesCountBadge" style="display:none;">0</span>
-                            </button>
-                        </div>
-                        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">اختر الدور/التخصص لتوجيه رسالتك وفتح المحادثة مع المشرف المختص بهذا الدور.</div>
+                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.65rem;margin-bottom:6px;">التواصل المباشر مع الإدارة</h2>
+                        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">محادثة خاصة بينك وبين الإدارة؛ ستصلك الردود أو التنبيهات الإدارية هنا مباشرة.</div>
 
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
                             <input id="contactNameInput" type="text" class="admin-input" style="padding:10px 12px;" maxlength="60" placeholder="الاسم (اختياري)">
-                            <select id="contactRoleTargetSelect" class="admin-input" style="padding:10px 12px;" onchange="loadDirectMessages()">
-                                <option value="warnings|الرسائل التحذيرية">الرسائل التحذيرية</option>
-                                <option value="colors|ألوان التطبيق">ألوان التطبيق</option>
-                                <option value="replies|الرد على الرسائل" selected>الرد على الرسائل</option>
+                            <select id="contactTopicInput" class="admin-input" style="padding:10px 12px;">
+                                <option value="اقتراح تطوير">اقتراح تطوير</option>
+                                <option value="إبلاغ عن خلل">إبلاغ عن خلل</option>
+                                <option value="طلب قارئ أو سورة">طلب قارئ أو سورة</option>
+                                <option value="رسالة عامة">رسالة عامة</option>
                             </select>
-                            <button type="button" id="contactTopicTrigger" class="app-select-trigger" onclick="openContactTopicPicker()">
-                                <span id="contactTopicLabel">اقتراح تطوير</span>
-                                <span class="app-select-arrow">▾</span>
-                            </button>
                         </div>
 
                         <textarea id="contactMessageInput" class="comment-textarea" maxlength="700" placeholder="اكتب رسالتك هنا بوضوح..."></textarea>
-                        <button type="button" id="sendAdminMessageBtn" class="pill-submit-btn" onclick="sendDirectAdminMessage()">إرسال الرسالة للمشرف المختص</button>
-                        <div id="sendCooldownHint" style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;text-align:center;">مسموح بإرسال رسالة واحدة كل 60 ثانية لمنع التكرار.</div>
+                        <button type="button" class="pill-submit-btn" onclick="sendDirectAdminMessage()">إرسال الرسالة للإدارة</button>
                     </div>
 
                     <div class="card-box">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
-                            <div>
-                                <h3 style="color:var(--primary);">سجل المحادثة</h3>
-                                <div id="adminThreadHint" style="display:none;font-size:0.76rem;color:var(--text-muted);">وضع الإدارة مفعّل: اضغط على أي رسالة لفتح المحادثة الكاملة مع المرسل.</div>
-                            </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                            <h3 style="color:var(--primary);">سجل المحادثة</h3>
                             <button type="button" class="action-pill-btn secondary" onclick="loadDirectMessages()">تحديث</button>
                         </div>
                         <div id="directMessagesList">جاري تحميل الرسائل...</div>
-                    </div>
-                </div>
-            </section>
-
-            <section id="pageModerator" class="page-section">
-                <div class="inner-page-container">
-                    <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                        <div>
-                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.7rem;">صفحة مشرف الرد على الرسائل</h2>
-                            <div style="font-size:0.84rem;color:var(--text-muted);">استعراض رسائل الأشخاص والرد عليها أو إرسال تنبيه للمرسل.</div>
-                        </div>
-                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                            <button type="button" class="action-pill-btn" onclick="loadModInbox()">تحديث الرسائل</button>
-                            <button type="button" class="action-pill-btn secondary" onclick="switchTab('account')">حسابي</button>
-                        </div>
-                    </div>
-                    <div id="modInboxContainer">جاري تحميل الرسائل...</div>
-                </div>
-            </section>
-
-            <section id="pageAccount" class="page-section">
-                <div class="inner-page-container">
-                    <div id="accountTopAlertBanner"></div>
-
-                    <div id="authLoginCard" class="card-box">
-                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;margin-bottom:6px;">تسجيل الدخول / إنشاء حساب</h2>
-                        <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;">الدخول متاح بالبريد الإلكتروني وكلمة المرور فقط.</div>
-                        <div style="display:flex;flex-direction:column;gap:10px;">
-                            <input id="authEmailInput" type="email" class="admin-input" style="padding:11px 12px;" placeholder="البريد الإلكتروني">
-                            <input id="authPasswordInput" type="password" class="admin-input" style="padding:11px 12px;" placeholder="كلمة المرور">
-                            <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                                <button type="button" class="pill-submit-btn" style="flex:1;" onclick="authSignIn()">تسجيل الدخول</button>
-                                <button type="button" class="action-pill-btn secondary" style="padding:11px 16px;" onclick="authSignUp()">إنشاء حساب</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="accountProfileCard" class="card-box" style="display:none;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-                            <div>
-                                <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">حسابي</h2>
-                                <div id="profileEmailLabel" style="font-size:0.86rem;color:var(--text-muted);"></div>
-                            </div>
-                            <button type="button" class="action-pill-btn secondary" style="color:#c0392b;" onclick="authSignOut()">تسجيل الخروج</button>
-                        </div>
-
-                        <div style="margin-top:12px;font-size:0.92rem;">
-                            <strong>رتبة الحساب:</strong> <span id="profileRoleBadgeText">مستخدم عادي</span>
-                        </div>
-
-                        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-                            <input id="moderatorClaimCodeInput" type="text" class="admin-input" style="flex:1;min-width:190px;padding:10px 12px;" placeholder="أدخل الرمز السري للمشرف (MOD-XXXXXX / MoD-Dz46D)">
-                            <button type="button" class="action-pill-btn" onclick="claimModeratorRoleCode()">تفعيل الرمز</button>
-                        </div>
-
-                        <div id="moderatorRoleWorkspace" style="display:none;margin-top:16px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--border-color);">
-                            <h3 style="font-family:'Amiri',serif;color:var(--primary);margin-bottom:8px;">صلاحيات ودور المشرف</h3>
-                            <div id="moderatorRoleToolsBody"></div>
-                        </div>
-
-                        <div id="ownerAdminSection" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--border-color);">
-                            <h3 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.3rem;margin-bottom:8px;">لوحة إدارة المشرفين وإرسال الرموز (grhhf11223344@gmail.com)</h3>
-                            <div style="display:flex;flex-direction:column;gap:8px;">
-                                <input id="inviteModEmailInput" type="email" class="admin-input" style="padding:10px 12px;" placeholder="بريد المشرف الإلكتروني" oninput="refreshInvitePreview()">
-                                <select id="inviteModRoleSelect" class="admin-input" style="padding:10px 12px;" onchange="refreshInvitePreview()">
-                                    <option value="warnings|الرسائل التحذيرية">الرسائل التحذيرية</option>
-                                    <option value="colors|ألوان التطبيق">ألوان التطبيق</option>
-                                    <option value="replies|الرد على الرسائل">الرد على الرسائل</option>
-                                </select>
-                                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border-color);">
-                                    <span style="font-size:0.84rem;font-weight:700;">الرمز السري الجاهز قبل الإرسال:</span>
-                                    <strong id="previewSecretCodeBadge" style="color:var(--primary);letter-spacing:0.5px;">MoD-Dz46D</strong>
-                                    <button type="button" class="action-pill-btn secondary" onclick="regeneratePreviewSecretCode()">توليد رمز جديد</button>
-                                </div>
-                                <textarea id="inviteModNoteInput" class="comment-textarea" style="min-height:84px;" placeholder="نص الرسالة / البريد للمشرف..."></textarea>
-                                <button type="button" class="pill-submit-btn" onclick="createAndSendModeratorInviteEmail()">اعتماد الرمز وإرسال البريد للمشرف</button>
-                            </div>
-
-                            <div style="margin-top:16px;">
-                                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                                    <strong>سجل المشرفين وحالة الرموز</strong>
-                                    <button type="button" class="action-pill-btn secondary" onclick="loadModeratorsAdminTable()">تحديث</button>
-                                </div>
-                                <div id="moderatorsAdminTableBody">جاري التحميل...</div>
-                            </div>
-                        </div>
-
-                        <div style="margin-top:18px;">
-                            <h3 style="color:var(--primary);margin-bottom:8px;">التنبيهات والتحذيرات</h3>
-                            <div id="accountAlertsList" style="font-size:0.86rem;color:var(--text-muted);">لا توجد تحذيرات.</div>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -1988,10 +1745,6 @@
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
                             <span>الوضع الليلي / النهاري</span>
                             <button type="button" class="action-pill-btn" onclick="toggleTheme()">تبديل الوضع</button>
-                        </div>
-                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
-                            <span>ردود الإدارة على رسائلك</span>
-                            <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">عرض الردود</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
                             <span>حجم خط المصحف (<span id="fontSizeReadout">24px</span>)</span>
@@ -2037,6 +1790,10 @@
                         <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
                         <span>الاستماع</span>
                     </button>
+                    <button type="button" class="sidebar-nav-btn" data-tab="saved" onclick="switchTab('saved')">
+                        <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+                        <span>المحفوظات</span>
+                    </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="rating" onclick="switchTab('rating')">
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <span>التقييم</span>
@@ -2044,14 +1801,6 @@
                     <button type="button" class="sidebar-nav-btn" data-tab="contact" onclick="switchTab('contact')">
                         <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
                         <span>التواصل</span>
-                    </button>
-                    <button type="button" id="navModBtn" class="sidebar-nav-btn" data-tab="moderator" style="display:none;" onclick="switchTab('moderator')">
-                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                        <span>الرد على الرسائل</span>
-                    </button>
-                    <button type="button" class="sidebar-nav-btn" data-tab="account" onclick="switchTab('account')">
-                        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
-                        <span>حسابي</span>
                     </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="settings" onclick="switchTab('settings')">
                         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
@@ -2064,10 +1813,6 @@
                 <div class="sidebar-theme-row">
                     <button type="button" class="sidebar-mini-icon-btn" onclick="setThemeMode('light')" title="الوضع النهاري">☀</button>
                     <button type="button" class="sidebar-mini-icon-btn" onclick="setThemeMode('dark')" title="الوضع الليلي">☾</button>
-                    <button type="button" class="sidebar-replies-pill" onclick="openUserRepliesModal()" title="ردود الإدارة">
-                        <span>ردود الإدارة</span>
-                        <span class="replies-badge-dot" id="sidebarRepliesCountBadge" style="display:none;">0</span>
-                    </button>
                 </div>
                 <div class="sidebar-quote">اللهم اجعل القرآن نوراً في قلوبنا</div>
             </div>
@@ -2197,17 +1942,13 @@
             <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
             <span>الاستماع</span>
         </button>
+        <button type="button" class="mobile-nav-btn" data-tab="saved" onclick="switchTab('saved')">
+            <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
+            <span>المحفوظات</span>
+        </button>
         <button type="button" class="mobile-nav-btn" data-tab="contact" onclick="switchTab('contact')">
             <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
             <span>التواصل</span>
-        </button>
-        <button type="button" id="navModBtnM" class="mobile-nav-btn" data-tab="moderator" style="display:none;" onclick="switchTab('moderator')">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
-            <span>الردود</span>
-        </button>
-        <button type="button" class="mobile-nav-btn" data-tab="account" onclick="switchTab('account')">
-            <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
-            <span>حسابي</span>
         </button>
         <button type="button" class="mobile-nav-btn" data-tab="settings" onclick="switchTab('settings')">
             <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
@@ -2349,18 +2090,6 @@
             { name: "هزاع البلوشي", baseUrl: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
         ];
 
-        const contactTopicsList = [
-            "اقتراح تطوير",
-            "إبلاغ عن خلل",
-            "طلب قارئ أو سورة",
-            "رسالة عامة"
-        ];
-
-        const OWNER_ADMIN_EMAIL = "grhhf11223344@gmail.com";
-        const MOD_INVITE_FUNCTION = "smoothsend-moderator-invite--endpoint";
-        const MESSAGE_COOLDOWN_SECONDS = 60;
-        const LAST_MSG_TS_KEY = "nour_last_contact_msg_ts_v1";
-
         let stagedCustomReciters = [];
         let recitersList = [...defaultRecitersList];
 
@@ -2391,854 +2120,101 @@
         const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
         function getOrCreateClientKey() {
-            let key = localStorage.getItem("nour_admin_client_key");
+            let key = localStorage.getItem('nour_admin_client_key');
             if (!key) {
                 key = (crypto?.randomUUID ? crypto.randomUUID() : `ck_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`);
-                localStorage.setItem("nour_admin_client_key", key);
+                localStorage.setItem('nour_admin_client_key', key);
             }
             return key;
         }
         const adminClientKey = getOrCreateClientKey();
 
         function getUserThreadId() {
-            let tid = localStorage.getItem("nour_private_thread_id");
+            let tid = localStorage.getItem('nour_private_thread_id');
             if (!tid) {
                 tid = (crypto?.randomUUID ? crypto.randomUUID() : `th_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
-                localStorage.setItem("nour_private_thread_id", tid);
+                localStorage.setItem('nour_private_thread_id', tid);
             }
             return tid;
         }
         const currentUserThreadId = getUserThreadId();
 
-        const OFFLINE_AUDIO_CACHE = "nour-el-quran-offline-surahs-v1";
-        const OFFLINE_META_KEY = "nour_offline_surahs_meta_v1";
-        let offlineSurahItems = JSON.parse(localStorage.getItem(OFFLINE_META_KEY) || "[]");
-        const activeObjectUrls = new Map();
-        const activeDownloadControllers = new Map();
-
-        const svgDownloadIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>`;
-        const svgCheckIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
-        const svgSpinnerIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>`;
-
-        const audioEl = document.getElementById("audioEl");
-        const ayahAudioEl = document.getElementById("ayahAudioEl");
+        const audioEl = document.getElementById('audioEl');
+        const ayahAudioEl = document.getElementById('ayahAudioEl');
 
         let currentSurahId = 1;
-        let currentReciterIndex = Number(localStorage.getItem("nour_reciter_idx") || 0);
-        let savedReciterName = localStorage.getItem("nour_reciter_name") || "";
-        let selectedContactTopic = contactTopicsList[0];
-        let adminAllMessagesCache = [];
-        let repliesModMessagesCache = [];
-        let activeRepliesModMessageId = null;
-        let activeAdminThreadId = null;
-        let activeAdminMessageId = null;
-        let isSendingAdminMessage = false;
+        let currentReciterIndex = Number(localStorage.getItem('nour_reciter_idx') || 0);
+        let savedReciterName = localStorage.getItem('nour_reciter_name') || '';
 
-        let isListenOfflineMode = false;
-        let currentAuthUser = null;
-        let currentModeratorRoleRecord = null;
-        let previewSecretCode = "MoD-Dz46D";
-
-        let adminGlobalMode = "light";
-        let adminGlobalColor = "#153f34";
+        let adminGlobalMode = 'light';
+        let adminGlobalColor = '#153f34';
         let verseIdx = 0;
         let dhikrIdx = 0;
         let currentArabicSize = 24;
         let currentReaderAyahs = [];
         let activeAyahNum = null;
-        let selectedRating = Number(localStorage.getItem("user_rating_6") || 0);
-        let verifiedAdminPin = "";
+        let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
+        let verifiedAdminPin = '';
         let isMaintenanceActive = false;
-        let maintenanceMessageText = "تنويه: التطبيق قيد الصيانة والتحسين حالياً";
+        let maintenanceMessageText = 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
         let currentMaintenanceEndsAt = null;
-        let currentUpdateLabel = "التحديث الجديد";
+        let currentUpdateLabel = 'التحديث الجديد';
+        let savedVerses = JSON.parse(localStorage.getItem('nour_saved_v2') || '[]');
         let currentPickerItems = [];
         let currentPickerOnSelect = null;
-        let closeSelectTimer = null;
+        let isClosingSelect = false;
 
-        const escapeHtml = (str) => String(str ?? "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;");
+        const escapeHtml = (str) => String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
 
-        const norm = (s) => String(s ?? "")
-            .normalize("NFD")
-            .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
-            .replace(/[ٱأإآ]/g, "ا")
+        const norm = (s) => String(s ?? '')
+            .normalize('NFD')
+            .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
+            .replace(/[ٱأإآ]/g, 'ا')
             .toLowerCase();
 
         function showAppNotice(msg) {
-            const el = document.getElementById("appToast");
+            const el = document.getElementById('appToast');
             if (!el) return;
             el.textContent = msg;
-            el.classList.add("show");
+            el.classList.add('show');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
-        }
-
-        function generateRandomModCode() {
-            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-            let part = "";
-            for (let i = 0; i < 6; i++) {
-                part += chars[Math.floor(Math.random() * chars.length)];
-            }
-            return `MoD-${part}`;
-        }
-
-        function regeneratePreviewSecretCode() {
-            previewSecretCode = generateRandomModCode();
-            refreshInvitePreview();
-        }
-
-        function refreshInvitePreview() {
-            const badge = document.getElementById("previewSecretCodeBadge");
-            const emailVal = (document.getElementById("inviteModEmailInput")?.value || "").trim() || "majhoulxks12@gmail.com";
-            const [, roleLabel] = (document.getElementById("inviteModRoleSelect")?.value || "replies|الرد على الرسائل").split("|");
-            const noteEl = document.getElementById("inviteModNoteInput");
-
-            if (badge) badge.textContent = previewSecretCode;
-            if (noteEl && !noteEl.value.trim()) {
-                noteEl.value = `مرحباً ${emailVal}\nتم منحك مهمة مشرف: ${roleLabel}\nالرمز السري الخاص بك: ${previewSecretCode}`;
-            }
-        }
-
-        function setDownloadHint(text = "") {
-            const el = document.getElementById("downloadStatusHint");
-            if (!el) return;
-            if (!text) {
-                el.textContent = "";
-                el.classList.remove("active");
-                return;
-            }
-            el.textContent = text;
-            el.classList.add("active");
-        }
-
-        function toggleListenOfflineMode() {
-            isListenOfflineMode = !isListenOfflineMode;
-            const normalGrid = document.getElementById("listenNormalGrid");
-            const offlinePanel = document.getElementById("listenOfflinePanel");
-            const btn = document.getElementById("listenOfflineModeBtn");
-            const heading = document.getElementById("listenSectionHeading");
-
-            if (normalGrid) normalGrid.style.display = isListenOfflineMode ? "none" : "";
-            if (offlinePanel) offlinePanel.style.display = isListenOfflineMode ? "block" : "none";
-            if (btn) btn.textContent = isListenOfflineMode ? "العودة للسور والقراء" : "بدون نت";
-            if (heading) heading.textContent = isListenOfflineMode ? "الاستماع — بدون نت" : "الاستماع للقرآن الكريم";
-
-            if (isListenOfflineMode) {
-                const v = versesPool[verseIdx] || versesPool[0];
-                const vText = document.getElementById("offlineListenVerseText");
-                const vRef = document.getElementById("offlineListenVerseRef");
-                if (vText) vText.textContent = v.ayah;
-                if (vRef) vRef.textContent = v.ref;
-
-                const rBox = document.getElementById("offlineListenRecitersList");
-                if (rBox) {
-                    rBox.innerHTML = recitersList.map((r, i) => `
-                        <button type="button" class="reciter-chip-btn ${i === currentReciterIndex ? "active" : ""}" onclick="changeReciter(${i}, true);toggleListenOfflineMode();">${escapeHtml(r.name)}</button>
-                    `).join("");
-                }
-                renderOfflineDownloadsList();
-            }
-        }
-
-        function getRemainingCooldownSeconds() {
-            const lastTs = Number(localStorage.getItem(LAST_MSG_TS_KEY) || 0);
-            if (!lastTs) return 0;
-            const elapsedSec = Math.floor((Date.now() - lastTs) / 1000);
-            return Math.max(0, MESSAGE_COOLDOWN_SECONDS - elapsedSec);
-        }
-
-        function syncSendMessageCooldownUI() {
-            const btn = document.getElementById("sendAdminMessageBtn");
-            const hint = document.getElementById("sendCooldownHint");
-            const rem = getRemainingCooldownSeconds();
-
-            if (isSendingAdminMessage) {
-                if (btn) {
-                    btn.disabled = true;
-                    btn.textContent = "جاري الإرسال...";
-                }
-                return;
-            }
-
-            if (rem > 0) {
-                if (btn) {
-                    btn.disabled = true;
-                    btn.textContent = `انتظر ${rem} ثانية قبل الإرسال التالي`;
-                }
-                if (hint) {
-                    hint.textContent = `الحد الزمني للإرسال: يمكنك إرسال الرسالة التالية بعد ${rem} ثانية.`;
-                }
-            } else {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.textContent = "إرسال الرسالة للمشرف المختص";
-                }
-                if (hint) {
-                    hint.textContent = `مسموح بإرسال رسالة واحدة كل ${MESSAGE_COOLDOWN_SECONDS} ثانية لمنع التكرار.`;
-                }
-            }
-        }
-
-        function updateRepliesBadges(count) {
-            const safeCount = Math.max(0, Number(count) || 0);
-            ["mobileRepliesCountBadge", "sidebarRepliesCountBadge", "contactRepliesCountBadge"].forEach(id => {
-                const badge = document.getElementById(id);
-                if (!badge) return;
-                badge.textContent = String(safeCount);
-                badge.style.display = safeCount > 0 ? "inline-flex" : "none";
-            });
-        }
-
-        async function refreshUserRepliesCount() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from(MESSAGES_TABLE)
-                    .select("id, admin_reply, admin_warning")
-                    .eq("thread_id", currentUserThreadId);
-                if (!error && Array.isArray(data)) {
-                    const repliesCount = data.filter(r => (r.admin_reply && String(r.admin_reply).trim()) || (r.admin_warning && String(r.admin_warning).trim())).length;
-                    updateRepliesBadges(repliesCount);
-                }
-            } catch (_) {}
-        }
-
-        async function openUserRepliesModal() {
-            const modal = document.getElementById("userRepliesModal");
-            const body = document.getElementById("userRepliesModalBody");
-            if (!modal || !body) return;
-            modal.classList.add("open");
-            body.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text-muted);">جاري تحميل ردود الإدارة...</div>';
-
-            if (!supabaseClient) {
-                body.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text-muted);">تعذر الاتصال بقاعدة البيانات.</div>';
-                return;
-            }
-
-            const { data, error } = await supabaseClient
-                .from(MESSAGES_TABLE)
-                .select("*")
-                .eq("thread_id", currentUserThreadId)
-                .order("created_at", { ascending: false });
-
-            if (error) {
-                body.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text-muted);">تعذر جلب الردود حالياً.</div>';
-                return;
-            }
-
-            const rows = data || [];
-            const withResponses = rows.filter(r => (r.admin_reply && String(r.admin_reply).trim()) || (r.admin_warning && String(r.admin_warning).trim()));
-            updateRepliesBadges(withResponses.length);
-
-            if (!withResponses.length) {
-                body.innerHTML = `
-                    <div style="padding:16px;text-align:center;color:var(--text-muted);font-size:0.88rem;line-height:1.7;">
-                        لا توجد ردود أو تنبيهات من الإدارة على رسائلك حتى الآن.
-                    </div>
-                `;
-                return;
-            }
-
-            body.innerHTML = withResponses.map(item => `
-                <div class="chat-thread-bubble">
-                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:var(--text-muted);margin-bottom:4px;">
-                        <strong>${escapeHtml(item.topic || "رسالة")}</strong>
-                        <span>${escapeHtml(item.created_label || "")}</span>
-                    </div>
-                    <div style="font-size:0.86rem;color:var(--text-main);line-height:1.6;">رسالتك: ${escapeHtml(item.message_text)}</div>
-                    ${item.admin_reply ? `<div class="chat-reply-box"><strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(item.admin_reply)}</div>` : ""}
-                    ${item.admin_warning ? `<div class="chat-warning-box">${escapeHtml(item.admin_warning)}</div>` : ""}
-                </div>
-            `).join("");
-        }
-
-        function closeUserRepliesModal() {
-            const modal = document.getElementById("userRepliesModal");
-            if (modal) modal.classList.remove("open");
-        }
-
-        function openAdminThreadModal(messageId) {
-            if (!verifiedAdminPin) {
-                showAppNotice("فعّل وضع الإدارة أولاً لفتح المحادثة مع المستخدم");
-                return;
-            }
-            const targetMsg = adminAllMessagesCache.find(m => String(m.id) === String(messageId));
-            if (!targetMsg) return;
-
-            activeAdminMessageId = targetMsg.id;
-            activeAdminThreadId = targetMsg.thread_id;
-
-            const threadRows = adminAllMessagesCache
-                .filter(m => m.thread_id === activeAdminThreadId)
-                .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
-
-            document.getElementById("adminThreadTitle").textContent = `محادثة: ${targetMsg.sender_name || "زائر"}`;
-            document.getElementById("adminThreadSubtitle").textContent = `الموضوع: ${targetMsg.topic || "رسالة"} • معرف المحادثة: ${(activeAdminThreadId || "").slice(0, 8)}`;
-
-            const box = document.getElementById("adminThreadMessagesBox");
-            box.innerHTML = threadRows.map(m => {
-                const isSelected = String(m.id) === String(activeAdminMessageId);
-                return `
-                    <div class="chat-thread-bubble" onclick="selectAdminMessageInThread('${escapeHtml(m.id)}')" style="cursor:pointer;${isSelected ? "border-color:var(--gold);background:var(--primary-light);" : ""}">
-                        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">
-                            <span><strong>${escapeHtml(m.sender_name || "زائر")}</strong> ${isSelected ? "• (محددة للرد/الحذف)" : ""}</span>
-                            <span>${escapeHtml(m.created_label || "")}</span>
-                        </div>
-                        <div style="font-size:0.88rem;line-height:1.65;">${escapeHtml(m.message_text)}</div>
-                        ${m.admin_reply ? `<div class="chat-reply-box"><strong>رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}</div>` : ""}
-                        ${m.admin_warning ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>` : ""}
-                    </div>
-                `;
-            }).join("");
-
-            document.getElementById("adminThreadReplyInput").value = targetMsg.admin_reply || "";
-            document.getElementById("adminThreadWarnInput").value = targetMsg.admin_warning || "";
-
-            document.getElementById("adminThreadModal").classList.add("open");
-        }
-
-        function selectAdminMessageInThread(messageId) {
-            const msg = adminAllMessagesCache.find(m => String(m.id) === String(messageId));
-            if (!msg) return;
-            activeAdminMessageId = msg.id;
-            document.getElementById("adminThreadReplyInput").value = msg.admin_reply || "";
-            document.getElementById("adminThreadWarnInput").value = msg.admin_warning || "";
-            openAdminThreadModal(messageId);
-        }
-
-        function closeAdminThreadModal() {
-            const modal = document.getElementById("adminThreadModal");
-            if (modal) modal.classList.remove("open");
-        }
-
-        async function sendThreadReplyFromModal() {
-            if (!activeAdminMessageId) return;
-            const replyText = (document.getElementById("adminThreadReplyInput")?.value || "").trim();
-            const warnText = (document.getElementById("adminThreadWarnInput")?.value || "").trim();
-            if (!verifiedAdminPin || !supabaseClient) return;
-
-            const { data, error } = await supabaseClient.rpc("manage_message_admin", {
-                p_pin: verifiedAdminPin,
-                p_message_id: activeAdminMessageId,
-                p_reply: replyText,
-                p_warning: warnText || null,
-                p_delete: false
-            });
-
-            if (error || !data?.ok) {
-                showAppNotice("تعذر حفظ الرد");
-                return;
-            }
-            await loadDirectMessages();
-            openAdminThreadModal(activeAdminMessageId);
-            showAppNotice("تم إرسال الرد للمحادثة");
-        }
-
-        async function deleteThreadMessageFromModal() {
-            if (!activeAdminMessageId) return;
-            const warnText = (document.getElementById("adminThreadWarnInput")?.value || "").trim();
-            if (!verifiedAdminPin || !supabaseClient) return;
-
-            const { data, error } = await supabaseClient.rpc("manage_message_admin", {
-                p_pin: verifiedAdminPin,
-                p_message_id: activeAdminMessageId,
-                p_reply: null,
-                p_warning: warnText || null,
-                p_delete: true
-            });
-
-            if (error || !data?.ok) {
-                showAppNotice("تعذر حذف الرسالة");
-                return;
-            }
-            closeAdminThreadModal();
-            await loadDirectMessages();
-            showAppNotice("تم حذف الرسالة وإرسال التحذير");
-        }
-
-        async function authSignIn() {
-            const email = (document.getElementById("authEmailInput")?.value || "").trim();
-            const password = document.getElementById("authPasswordInput")?.value || "";
-            if (!email || !password) return showAppNotice("أدخل البريد الإلكتروني وكلمة المرور");
-            if (!supabaseClient) return showAppNotice("تعذر الاتصال بقاعدة البيانات");
-
-            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
-            if (error) return showAppNotice("تعذر تسجيل الدخول: " + error.message);
-            showAppNotice("تم تسجيل الدخول بنجاح");
-            await syncAccountState();
-        }
-
-        async function authSignUp() {
-            const email = (document.getElementById("authEmailInput")?.value || "").trim();
-            const password = document.getElementById("authPasswordInput")?.value || "";
-            if (!email || !password) return showAppNotice("أدخل البريد الإلكتروني وكلمة المرور");
-            if (!supabaseClient) return showAppNotice("تعذر الاتصال بقاعدة البيانات");
-
-            const { error } = await supabaseClient.auth.signUp({ email, password });
-            if (error) return showAppNotice("تعذر إنشاء الحساب: " + error.message);
-            showAppNotice("تم إنشاء الحساب بنجاح");
-            await syncAccountState();
-        }
-
-        async function authSignOut() {
-            if (!supabaseClient) return;
-            await supabaseClient.auth.signOut();
-            await syncAccountState();
-        }
-
-        async function syncAccountState() {
-            if (!supabaseClient) return;
-            const { data } = await supabaseClient.auth.getUser();
-            currentAuthUser = data?.user || null;
-
-            const loginCard = document.getElementById("authLoginCard");
-            const profileCard = document.getElementById("accountProfileCard");
-            const homeBanner = document.getElementById("globalRoleAlertBanner");
-            const topAccountBanner = document.getElementById("accountTopAlertBanner");
-
-            if (!currentAuthUser) {
-                currentModeratorRoleRecord = null;
-                ["navModBtn", "navModBtnM"].forEach(id => {
-                    const el = document.getElementById(id);
-                    if (el) el.style.display = "none";
-                });
-                if (loginCard) loginCard.style.display = "block";
-                if (profileCard) profileCard.style.display = "none";
-                if (homeBanner) homeBanner.style.display = "none";
-                if (topAccountBanner) topAccountBanner.innerHTML = "";
-                return;
-            }
-
-            if (loginCard) loginCard.style.display = "none";
-            if (profileCard) profileCard.style.display = "block";
-
-            const emailLower = (currentAuthUser.email || "").toLowerCase();
-            const emailLabel = document.getElementById("profileEmailLabel");
-            if (emailLabel) emailLabel.textContent = emailLower;
-
-            const isOwner = emailLower === OWNER_ADMIN_EMAIL.toLowerCase();
-            const ownerSec = document.getElementById("ownerAdminSection");
-            if (ownerSec) {
-                ownerSec.style.display = isOwner ? "block" : "none";
-                if (isOwner) refreshInvitePreview();
-            }
-            if (isOwner) loadModeratorsAdminTable();
-
-            const { data: alerts } = await supabaseClient
-                .from("user_alerts")
-                .select("*")
-                .eq("user_email", emailLower)
-                .order("created_at", { ascending: false });
-
-            const alertsListEl = document.getElementById("accountAlertsList");
-            if (alerts && alerts.length) {
-                if (alertsListEl) {
-                    alertsListEl.innerHTML = alerts.map(a => `<div class="chat-warning-box"><strong>${escapeHtml(a.title)}:</strong> ${escapeHtml(a.message)}</div>`).join("");
-                }
-                const revokedAlert = alerts.find(a => a.alert_type === "role_revoked");
-                if (revokedAlert) {
-                    const htmlAlert = `<div class="chat-warning-box"><strong>${escapeHtml(revokedAlert.title)}:</strong> ${escapeHtml(revokedAlert.message)}</div>`;
-                    if (homeBanner) {
-                        homeBanner.innerHTML = htmlAlert;
-                        homeBanner.style.display = "block";
-                    }
-                    if (topAccountBanner) topAccountBanner.innerHTML = htmlAlert;
-                }
-            } else {
-                if (alertsListEl) alertsListEl.textContent = "لا توجد تحذيرات.";
-                if (homeBanner) homeBanner.style.display = "none";
-                if (topAccountBanner) topAccountBanner.innerHTML = "";
-            }
-
-            const { data: modRole } = await supabaseClient.rpc("my_mod_role");
-
-            currentModeratorRoleRecord = modRole || null;
-            ["navModBtn", "navModBtnM"].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) el.style.display = currentModeratorRoleRecord?.role_key === "replies" ? "" : "none";
-            });
-
-            const badgeText = document.getElementById("profileRoleBadgeText");
-            const workspace = document.getElementById("moderatorRoleWorkspace");
-
-            if (currentModeratorRoleRecord) {
-                if (badgeText) badgeText.textContent = `مشرف — ${currentModeratorRoleRecord.role_label}`;
-                if (workspace) workspace.style.display = "block";
-                renderModeratorTools(currentModeratorRoleRecord.role_key);
-            } else {
-                if (badgeText) badgeText.textContent = isOwner ? "الإدارة العامة" : "مستخدم عادي";
-                if (workspace) workspace.style.display = "none";
-            }
-        }
-
-        function renderModeratorTools(roleKey) {
-            const body = document.getElementById("moderatorRoleToolsBody");
-            if (!body) return;
-            if (roleKey === "colors") {
-                body.innerHTML = `
-                    <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">دورك: ألوان التطبيق</div>
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button type="button" class="action-pill-btn secondary" onclick="pickSwatchColor('#153f34')">أخضر نور القرآن</button>
-                        <button type="button" class="action-pill-btn secondary" onclick="pickSwatchColor('#1f4e78')">أزرق هادئ</button>
-                        <button type="button" class="action-pill-btn secondary" onclick="pickSwatchColor('#5c3a21')">بني دافئ</button>
-                    </div>
-                `;
-            } else if (roleKey === "warnings") {
-                body.innerHTML = `
-                    <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">دورك: الرسائل التحذيرية</div>
-                    <input id="modWarnTargetEmail" type="email" class="admin-input" style="width:100%;margin-bottom:8px;" placeholder="بريد المستخدم">
-                    <input id="modWarnMessageInput" type="text" class="admin-input" style="width:100%;margin-bottom:8px;" placeholder="نص الرسالة التحذيرية">
-                    <button type="button" class="action-pill-btn" onclick="sendModeratorWarningAlert()">إرسال التحذير</button>
-                `;
-            } else {
-                body.innerHTML = `
-                    <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
-                        دورك: <strong>الرد على الرسائل</strong> — يمكنك فتح الصفحة الكاملة لإدارة الردود أو الرد من هنا مباشرة.
-                    </div>
-                    <div style="margin-bottom:12px;">
-                        <button type="button" class="pill-submit-btn" onclick="switchTab('moderator')">فتح صفحة الرد على الرسائل الكاملة</button>
-                    </div>
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-                        <strong>رسائل وبلاغات المبلّغين</strong>
-                        <button type="button" class="action-pill-btn secondary" onclick="loadRepliesModeratorInbox()">تحديث القائمة</button>
-                    </div>
-                    <div id="repliesModInboxList" style="margin-bottom:14px;">جاري تحميل الرسائل...</div>
-                    <div id="repliesModActionBox" style="display:none;padding:12px;border-radius:12px;background:var(--card-bg);border:1px solid var(--border-color);">
-                        <div style="font-size:0.86rem;font-weight:700;color:var(--primary);margin-bottom:8px;">
-                            المحددة: <span id="repliesModSelectedLabel">-</span>
-                        </div>
-                        <label style="display:block;font-size:0.82rem;margin-bottom:4px;">نوع الإجراء</label>
-                        <select id="repliesModActionType" class="admin-input" style="width:100%;padding:9px 10px;margin-bottom:8px;">
-                            <option value="reply">رد على المبلّغ</option>
-                            <option value="warning">إرسال تحذير للمبلّغ</option>
-                            <option value="reply_and_warning">رد مع تحذير للمبلّغ</option>
-                        </select>
-                        <textarea id="repliesModMessageText" class="comment-textarea" style="min-height:80px;" placeholder="اكتب الرد أو نص التحذير للمبلّغ..."></textarea>
-                        <button type="button" class="pill-submit-btn" onclick="submitRepliesModeratorAction()">إرسال للمبلّغ</button>
-                        <div id="repliesModStatusMsg" style="font-size:0.8rem;margin-top:8px;color:var(--text-muted);"></div>
-                    </div>
-                `;
-                loadRepliesModeratorInbox();
-            }
-        }
-
-        async function loadModInbox() {
-            const container = document.getElementById("modInboxContainer");
-            if (!container || !supabaseClient) return;
-            container.innerHTML = '<div class="card-box">جاري تحميل الرسائل...</div>';
-
-            const { data, error } = await supabaseClient.rpc("mod_get_messages");
-            if (error) {
-                container.innerHTML = `<div class="card-box"><div class="chat-warning-box">تعذر تحميل الرسائل: ${escapeHtml(error.message)}</div></div>`;
-                return;
-            }
-
-            const rows = Array.isArray(data) ? data : [];
-            if (!rows.length) {
-                container.innerHTML = '<div class="card-box" style="text-align:center;color:var(--text-muted);">لا توجد رسائل واردة حالياً.</div>';
-                return;
-            }
-
-            container.innerHTML = rows.map(m => `
-                <div class="card-box">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">
-                        <span><strong>المرسل:</strong> ${escapeHtml(m.sender_name || "زائر")}${m.sender_email ? ` (${escapeHtml(m.sender_email)})` : ""} • ${escapeHtml(m.topic || "رسالة")}</span>
-                        <span>${escapeHtml(m.created_label || "")}</span>
-                    </div>
-                    <div style="font-size:0.95rem;line-height:1.7;margin-bottom:10px;">${escapeHtml(m.message_text || m.message || m.body || "")}</div>
-                    ${m.admin_reply ? `<div class="chat-reply-box"><strong>الرد الحالي:</strong> ${escapeHtml(m.admin_reply)}</div>` : ""}
-                    ${m.admin_warning ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>` : ""}
-                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
-                        <textarea id="modPageReply_${escapeHtml(m.id)}" class="comment-textarea" style="min-height:72px;margin-bottom:0;" placeholder="اكتب ردك هنا...">${escapeHtml(m.admin_reply || "")}</textarea>
-                        <input id="modPageWarn_${escapeHtml(m.id)}" type="text" class="admin-input" style="padding:9px 12px;" placeholder="تحذير للمرسل (اختياري)" value="${escapeHtml(m.admin_warning || "")}">
-                        <button type="button" class="action-pill-btn" style="align-self:flex-start;padding:8px 16px;" onclick="sendModReply('${escapeHtml(m.id)}')">إرسال الرد</button>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        async function sendModReply(msgId) {
-            const replyEl = document.getElementById(`modPageReply_${msgId}`);
-            const warnEl = document.getElementById(`modPageWarn_${msgId}`);
-            const p_reply = replyEl ? replyEl.value.trim() : "";
-            const p_warning = warnEl ? warnEl.value.trim() : "";
-
-            if (!p_reply && !p_warning) {
-                showAppNotice("اكتب رداً أو تحذيراً قبل الإرسال");
-                return;
-            }
-            if (!supabaseClient) {
-                showAppNotice("تعذر الاتصال بقاعدة البيانات");
-                return;
-            }
-
-            const { data, error } = await supabaseClient.rpc("mod_reply", {
-                p_id: msgId,
-                p_reply,
-                p_warning
-            });
-
-            if (error || !data?.ok) {
-                showAppNotice(`فشل إرسال الرد: ${error?.message || "خطأ غير معروف"}`);
-                return;
-            }
-
-            showAppNotice("تم حفظ الرد بنجاح");
-            await loadModInbox();
-            await loadRepliesModeratorInbox();
-        }
-
-        async function loadRepliesModeratorInbox() {
-            const listEl = document.getElementById("repliesModInboxList");
-            if (!listEl || !supabaseClient) return;
-            listEl.textContent = "جاري تحميل الرسائل...";
-
-            const { data, error } = await supabaseClient
-                .from(MESSAGES_TABLE)
-                .select("*")
-                .order("created_at", { ascending: false });
-
-            if (error) {
-                listEl.textContent = "تعذر تحميل الرسائل: " + error.message;
-                return;
-            }
-
-            const rows = (data || []).filter(r => !r.target_role || r.target_role === "replies");
-            repliesModMessagesCache = rows;
-
-            if (!rows.length) {
-                listEl.textContent = "لا توجد رسائل أو بلاغات حالياً.";
-                return;
-            }
-
-            listEl.innerHTML = rows.map(m => `
-                <div class="comment-item">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">
-                        <span><strong>${escapeHtml(m.sender_name || "مبلّغ")}</strong>${m.sender_email ? ` (${escapeHtml(m.sender_email)})` : ""} • ${escapeHtml(m.topic || "رسالة")}</span>
-                        <span>${escapeHtml(m.created_label || "")}</span>
-                    </div>
-                    <div style="font-size:0.9rem;line-height:1.65;margin-bottom:8px;">${escapeHtml(m.message_text)}</div>
-                    ${m.admin_reply ? `<div class="chat-reply-box"><strong>الرد السابق:</strong> ${escapeHtml(m.admin_reply)}</div>` : ""}
-                    ${m.admin_warning ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>` : ""}
-                    <div style="margin-top:8px;">
-                        <button type="button" class="action-pill-btn" onclick="selectMessageForRepliesMod('${escapeHtml(m.id)}')">رد / تحذير للمبلّغ</button>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        function selectMessageForRepliesMod(messageId) {
-            const target = repliesModMessagesCache.find(m => String(m.id) === String(messageId));
-            if (!target) return;
-            activeRepliesModMessageId = target.id;
-            const box = document.getElementById("repliesModActionBox");
-            const lbl = document.getElementById("repliesModSelectedLabel");
-            const status = document.getElementById("repliesModStatusMsg");
-            if (box) box.style.display = "block";
-            if (lbl) lbl.textContent = `${target.sender_name || "مبلّغ"} — ${target.topic || "رسالة"}`;
-            if (status) status.textContent = "";
-        }
-
-        async function submitRepliesModeratorAction() {
-            if (!activeRepliesModMessageId) return showAppNotice("اختر رسالة أو مبلّغاً أولاً");
-            const target = repliesModMessagesCache.find(m => String(m.id) === String(activeRepliesModMessageId));
-            if (!target || !supabaseClient) return;
-
-            const actionType = document.getElementById("repliesModActionType")?.value || "reply";
-            const text = (document.getElementById("repliesModMessageText")?.value || "").trim();
-            const statusEl = document.getElementById("repliesModStatusMsg");
-
-            if (!text) return showAppNotice("اكتب نص الرد أو التحذير أولاً");
-
-            const nextReply = (actionType === "reply" || actionType === "reply_and_warning")
-                ? text
-                : (target.admin_reply || null);
-
-            const nextWarning = (actionType === "warning" || actionType === "reply_and_warning")
-                ? `تحذير من مشرف الرد على الرسائل: ${text}`
-                : (target.admin_warning || null);
-
-            const { error } = await supabaseClient
-                .from(MESSAGES_TABLE)
-                .update({
-                    admin_reply: nextReply,
-                    admin_warning: nextWarning
-                })
-                .eq("id", target.id);
-
-            if (error) {
-                if (statusEl) statusEl.textContent = "تعذر الحفظ: " + error.message;
-                return showAppNotice("تعذر إرسال الرد أو التحذير");
-            }
-
-            if ((actionType === "warning" || actionType === "reply_and_warning") && target.sender_email) {
-                await supabaseClient.from("user_alerts").insert({
-                    user_email: String(target.sender_email).trim().toLowerCase(),
-                    alert_type: "warning",
-                    title: "تحذير بخصوص بلاغك / رسالتك",
-                    message: text
-                });
-            }
-
-            document.getElementById("repliesModMessageText").value = "";
-            if (statusEl) statusEl.textContent = "تم الإرسال للمبلّغ بنجاح.";
-            showAppNotice("تم إرسال الرد/التحذير بنجاح");
-            await loadRepliesModeratorInbox();
-        }
-
-        async function sendModeratorWarningAlert() {
-            const targetEmail = (document.getElementById("modWarnTargetEmail")?.value || "").trim().toLowerCase();
-            const message = (document.getElementById("modWarnMessageInput")?.value || "").trim();
-            if (!targetEmail || !message) return showAppNotice("أدخل البريد ونص التحذير");
-
-            const { error } = await supabaseClient.from("user_alerts").insert({
-                user_email: targetEmail,
-                alert_type: "warning",
-                title: "رسالة تحذيرية من المشرف",
-                message
-            });
-            if (error) return showAppNotice(error.message);
-            showAppNotice("تم إرسال التحذير");
-        }
-
-        async function claimModeratorRoleCode() {
-            const code = (document.getElementById("moderatorClaimCodeInput")?.value || "").trim();
-            if (!code) return showAppNotice("أدخل الرمز السري أولاً");
-            if (!currentAuthUser) return showAppNotice("سجّل الدخول أولاً لتفعيل الرمز");
-
-            const { data, error } = await supabaseClient.rpc("claim_moderator_code", { p_code: code });
-            if (error) return showAppNotice(error.message);
-
-            if (!data?.ok) {
-                showAppNotice(data?.error || "تعذر تفعيل الرمز");
-                return syncAccountState();
-            }
-
-            showAppNotice(`تم تفعيل رتبة المشرف: ${data.role_label}`);
-            await syncAccountState();
-        }
-
-        async function createAndSendModeratorInviteEmail() {
-            const email = (document.getElementById("inviteModEmailInput")?.value || "").trim().toLowerCase();
-            const [roleKey, roleLabel] = (document.getElementById("inviteModRoleSelect")?.value || "").split("|");
-            const chosenCode = (previewSecretCode || generateRandomModCode()).trim();
-            const noteMessage = (document.getElementById("inviteModNoteInput")?.value || "").trim();
-
-            if (!email) return showAppNotice("أدخل بريد المشرف الإلكتروني");
-            if (!currentAuthUser || (currentAuthUser.email || "").toLowerCase() !== OWNER_ADMIN_EMAIL.toLowerCase()) {
-                return showAppNotice("هذه اللوحة مخصصة للإدارة فقط");
-            }
-
-            const { data: roleRes, error: roleErr } = await supabaseClient.rpc("assign_moderator_role", {
-                p_email: email,
-                p_role_key: roleKey,
-                p_role_label: roleLabel
-            });
-
-            if (roleErr || !roleRes?.ok) {
-                return showAppNotice(roleErr?.message || roleRes?.error || "تعذر توليد الرمز");
-            }
-
-            const finalCode = chosenCode || roleRes.secret_code;
-            if (chosenCode && roleRes.id) {
-                await supabaseClient
-                    .from("moderator_roles")
-                    .update({ secret_code: chosenCode })
-                    .eq("id", roleRes.id);
-            }
-
-            const { data: fnData, error: fnErr } = await supabaseClient.functions.invoke(MOD_INVITE_FUNCTION, {
-                body: {
-                    toEmail: email,
-                    roleLabel,
-                    secretCode: finalCode,
-                    noteMessage,
-                    appName: "نور القرآن"
-                }
-            });
-
-            if (fnErr || fnData?.error) {
-                console.error(fnErr || fnData);
-                try { await navigator.clipboard.writeText(`${roleLabel}\n${finalCode}`); } catch (_) {}
-                showAppNotice(`فشل الإرسال (${fnData?.error || fnErr?.message}). تم نسخ الرمز ${finalCode}`);
-            } else {
-                showAppNotice(`تم منح رتبة (${roleLabel}) وإرسال الرمز (${finalCode}) إلى ${email}`);
-
-                previewSecretCode = generateRandomModCode();
-                document.getElementById("inviteModEmailInput").value = "";
-                document.getElementById("inviteModNoteInput").value = "";
-                refreshInvitePreview();
-                await loadModeratorsAdminTable();
-            }
-        }
-
-        async function loadModeratorsAdminTable() {
-            const box = document.getElementById("moderatorsAdminTableBody");
-            if (!box || !supabaseClient) return;
-
-            const { data, error } = await supabaseClient
-                .from("moderator_roles")
-                .select("*")
-                .order("created_at", { ascending: false });
-
-            if (error) {
-                box.textContent = "تعذر تحميل قائمة المشرفين";
-                return;
-            }
-            if (!data || !data.length) {
-                box.textContent = "لا يوجد مشرفون حالياً.";
-                return;
-            }
-
-            box.innerHTML = data.map(m => `
-                <div class="comment-item">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <strong>${escapeHtml(m.email)}</strong>
-                        <span style="font-size:0.78rem;color:var(--primary);font-weight:700;">${escapeHtml(m.role_label)}</span>
-                    </div>
-                    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">
-                        الرمز: <strong>${escapeHtml(m.secret_code)}</strong> • الحالة: ${m.is_active ? "نشط" : "مسحوب / ملغى"}
-                    </div>
-                    ${m.bound_email ? `<div style="font-size:0.78rem;color:var(--text-muted);">مرتبط بحساب: ${escapeHtml(m.bound_email)}</div>` : ""}
-                    ${m.revoked_reason ? `<div class="chat-warning-box">${escapeHtml(m.revoked_reason)}</div>` : ""}
-                </div>
-            `).join("");
+            window._toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
         }
 
         function formatGregorianArabicDateTime(isoStr) {
-            if (!isoStr) return "";
+            if (!isoStr) return '';
             const dt = new Date(isoStr);
-            if (isNaN(dt.getTime())) return "";
-            return new Intl.DateTimeFormat("ar-EG-u-ca-gregory", {
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit",
-                hour: "2-digit",
-                minute: "2-digit",
+            if (isNaN(dt.getTime())) return '';
+            return new Intl.DateTimeFormat('ar-EG-u-ca-gregory', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
                 hour12: true
             }).format(dt);
         }
 
         function formatBlockUntilMessage(blockedUntilIso) {
             if (!blockedUntilIso) {
-                return "تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظر الدخول للوحة الإدارة لمدة يومين.";
+                return 'تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظر الدخول للوحة الإدارة لمدة يومين.';
             }
             const formatted = formatGregorianArabicDateTime(blockedUntilIso);
-            const suffix = formatted ? ` حتى ${formatted}` : "";
+            const suffix = formatted ? ` حتى ${formatted}` : '';
             return `تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظرك لمدة يومين${suffix}.`;
         }
 
         function getCachedBlockedUntil() {
-            const raw = localStorage.getItem("nour_admin_blocked_until");
+            const raw = localStorage.getItem('nour_admin_blocked_until');
             if (!raw) return null;
             const ms = new Date(raw).getTime();
             if (isNaN(ms) || ms <= Date.now()) {
-                localStorage.removeItem("nour_admin_blocked_until");
+                localStorage.removeItem('nour_admin_blocked_until');
                 return null;
             }
             return raw;
@@ -3246,13 +2222,13 @@
 
         function applyBlockedState(blockedUntilIso) {
             if (blockedUntilIso) {
-                localStorage.setItem("nour_admin_blocked_until", String(blockedUntilIso));
+                localStorage.setItem('nour_admin_blocked_until', String(blockedUntilIso));
             }
             toggleAdminDrawer(false, { force: true });
             showAppNotice(formatBlockUntilMessage(blockedUntilIso));
         }
 
-        function handleAttemptResponse(resData, fallbackWrongMsg = "الرمز السري غير صحيح") {
+        function handleAttemptResponse(resData, fallbackWrongMsg = 'الرمز السري غير صحيح') {
             if (!resData) {
                 showAppNotice(fallbackWrongMsg);
                 return false;
@@ -3262,12 +2238,12 @@
                 return false;
             }
             if (resData.ok === true) {
-                localStorage.removeItem("nour_admin_blocked_until");
+                localStorage.removeItem('nour_admin_blocked_until');
                 return true;
             }
-            const rem = typeof resData.remaining_attempts === "number"
+            const rem = typeof resData.remaining_attempts === 'number'
                 ? ` (المحاولات المتبقية اليوم: ${resData.remaining_attempts})`
-                : "";
+                : '';
             showAppNotice(`${fallbackWrongMsg}${rem}`);
             return false;
         }
@@ -3275,11 +2251,11 @@
         async function fetchServerBlockStatus() {
             if (!supabaseClient) return null;
             try {
-                const { data, error } = await supabaseClient.rpc("get_admin_block_status", {
+                const { data, error } = await supabaseClient.rpc('get_admin_block_status', {
                     p_client_key: adminClientKey
                 });
                 if (!error && data && data.blocked && data.blocked_until) {
-                    localStorage.setItem("nour_admin_blocked_until", String(data.blocked_until));
+                    localStorage.setItem('nour_admin_blocked_until', String(data.blocked_until));
                     return String(data.blocked_until);
                 }
             } catch (_) {}
@@ -3287,245 +2263,17 @@
         }
 
         function sanitizeBaseUrl(rawUrl) {
-            let u = String(rawUrl || "").trim();
-            if (!u) return "";
-            if (!/^https?:\/\//i.test(u)) u = "https://" + u;
-            u = u.replace(/\/\d{3}\.mp3$/i, "/");
-            if (!u.endsWith("/")) u += "/";
+            let u = String(rawUrl || '').trim();
+            if (!u) return '';
+            if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+            u = u.replace(/\/\d{3}\.mp3$/i, '/');
+            if (!u.endsWith('/')) u += '/';
             return u;
-        }
-
-        function getSurahAudioUrl(surahId, reciter = recitersList[currentReciterIndex]) {
-            const safeReciter = reciter || recitersList[0];
-            const padded = String(surahId).padStart(3, "0");
-            return `${sanitizeBaseUrl(safeReciter.baseUrl)}${padded}.mp3`;
-        }
-
-        function getOfflineItemByUrl(url) {
-            return offlineSurahItems.find(item => item.url === url) || null;
-        }
-
-        function saveOfflineMeta() {
-            localStorage.setItem(OFFLINE_META_KEY, JSON.stringify(offlineSurahItems));
-            renderOfflineDownloadsList();
-        }
-
-        async function syncOfflineMetaWithCache() {
-            if (!("caches" in window)) return;
-            try {
-                const cache = await caches.open(OFFLINE_AUDIO_CACHE);
-                const valid = [];
-                for (const item of offlineSurahItems) {
-                    const hit = await cache.match(item.url);
-                    if (hit) valid.push(item);
-                }
-                if (valid.length !== offlineSurahItems.length) {
-                    offlineSurahItems = valid;
-                    localStorage.setItem(OFFLINE_META_KEY, JSON.stringify(offlineSurahItems));
-                }
-            } catch (_) {}
-            renderOfflineDownloadsList();
-            renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
-            syncMobileDownloadBtn();
-        }
-
-        async function getCachedAudioObjectUrl(url) {
-            if (!("caches" in window)) return null;
-            try {
-                const cache = await caches.open(OFFLINE_AUDIO_CACHE);
-                const resp = await cache.match(url);
-                if (!resp) return null;
-                const blob = await resp.blob();
-                if (activeObjectUrls.has(url)) {
-                    return activeObjectUrls.get(url);
-                }
-                const objUrl = URL.createObjectURL(blob);
-                activeObjectUrls.set(url, objUrl);
-                return objUrl;
-            } catch (_) {
-                return null;
-            }
-        }
-
-        function syncMobileDownloadBtn() {
-            const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            const url = getSurahAudioUrl(currentSurahId, reciter);
-            const isSaved = Boolean(getOfflineItemByUrl(url));
-            const isDownloading = activeDownloadControllers.has(url);
-
-            const miniBtn = document.getElementById("mobileCurrentSurahDownloadBtn");
-            if (miniBtn) {
-                miniBtn.classList.toggle("downloaded", isSaved && !isDownloading);
-                miniBtn.classList.toggle("loading", isDownloading);
-                miniBtn.innerHTML = isDownloading ? svgSpinnerIcon : (isSaved ? svgCheckIcon : svgDownloadIcon);
-                miniBtn.title = isDownloading
-                    ? "جاري التحميل... اضغط للإلغاء"
-                    : (isSaved
-                        ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
-                        : `تحميل السورة بصوت ${reciter.name}`);
-            }
-        }
-
-        async function toggleSurahOfflineDownload(surahId, btnEl, specificUrl = null) {
-            if (!("caches" in window)) {
-                showAppNotice("متصفحك لا يدعم التخزين بدون إنترنت");
-                return;
-            }
-
-            const surah = surahsList.find(s => s.id === Number(surahId)) || surahsList[0];
-            const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            const targetUrl = specificUrl || getSurahAudioUrl(surah.id, reciter);
-
-            if (activeDownloadControllers.has(targetUrl)) {
-                activeDownloadControllers.get(targetUrl).abort();
-                activeDownloadControllers.delete(targetUrl);
-                setDownloadHint("");
-                syncMobileDownloadBtn();
-                renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
-                showAppNotice(`تم إلغاء تحميل سورة ${surah.name}`);
-                return;
-            }
-
-            const existingMeta = getOfflineItemByUrl(targetUrl);
-            const cache = await caches.open(OFFLINE_AUDIO_CACHE);
-            const existingResp = await cache.match(targetUrl);
-
-            if (existingResp || existingMeta) {
-                await cache.delete(targetUrl);
-                if (activeObjectUrls.has(targetUrl)) {
-                    URL.revokeObjectURL(activeObjectUrls.get(targetUrl));
-                    activeObjectUrls.delete(targetUrl);
-                }
-                offlineSurahItems = offlineSurahItems.filter(x => x.url !== targetUrl);
-                saveOfflineMeta();
-                renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
-                syncMobileDownloadBtn();
-                showAppNotice(`تم حذف سورة ${surah.name} من التحميلات`);
-                return;
-            }
-
-            const controller = new AbortController();
-            activeDownloadControllers.set(targetUrl, controller);
-
-            if (btnEl) {
-                btnEl.classList.add("loading");
-                btnEl.innerHTML = svgSpinnerIcon;
-            }
-            const mobileMiniBtn = document.getElementById("mobileCurrentSurahDownloadBtn");
-            if (mobileMiniBtn && mobileMiniBtn !== btnEl) {
-                mobileMiniBtn.classList.add("loading");
-                mobileMiniBtn.innerHTML = svgSpinnerIcon;
-            }
-
-            const isLongSurah = surah.verses > 100 || [2, 3, 4, 5, 6, 7, 9].includes(surah.id);
-            const longHint = isLongSurah
-                ? " (سورة طويلة — يفضل إبقاء الصفحة مفتوحة حتى اكتمال التحميل حسب سرعة الشبكة)"
-                : "";
-            setDownloadHint(`جاري تحميل سورة ${surah.name} بصوت ${reciter.name}...${longHint}`);
-
-            try {
-                const res = await fetch(targetUrl, {
-                    signal: controller.signal,
-                    cache: "no-cache"
-                });
-                if (!res.ok) throw new Error("HTTP " + res.status);
-                await cache.put(targetUrl, res);
-
-                offlineSurahItems = offlineSurahItems.filter(x => x.url !== targetUrl);
-                offlineSurahItems.unshift({
-                    id: `${surah.id}_${encodeURIComponent(reciter.name)}`,
-                    surahId: surah.id,
-                    surahName: surah.name,
-                    reciterName: reciter.name,
-                    url: targetUrl,
-                    savedAt: new Date().toLocaleDateString("ar-EG-u-ca-gregory")
-                });
-                saveOfflineMeta();
-                showAppNotice(`تم تحميل سورة ${surah.name} بصوت ${reciter.name} للاستماع بدون نت`);
-            } catch (err) {
-                if (err && err.name === "AbortError") {
-                    showAppNotice(`تم إيقاف تحميل سورة ${surah.name}`);
-                } else {
-                    showAppNotice(`تعذر إتمام تحميل سورة ${surah.name} حالياً، تحقق من الاتصال أو جرّب قارئاً آخر`);
-                }
-            } finally {
-                activeDownloadControllers.delete(targetUrl);
-                setDownloadHint("");
-                if (btnEl) btnEl.classList.remove("loading");
-                if (mobileMiniBtn) mobileMiniBtn.classList.remove("loading");
-                renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
-                syncMobileDownloadBtn();
-            }
-        }
-
-        async function playOfflineSurahItem(encodedUrl) {
-            const url = decodeURIComponent(encodedUrl);
-            const meta = getOfflineItemByUrl(url);
-            if (!meta) {
-                showAppNotice("لم يتم العثور على الملف المحمّل");
-                return;
-            }
-
-            stopAyahAudio();
-            currentSurahId = Number(meta.surahId) || 1;
-            const reciterIdx = recitersList.findIndex(r => r.name.trim() === String(meta.reciterName || "").trim());
-            if (reciterIdx >= 0) {
-                currentReciterIndex = reciterIdx;
-                localStorage.setItem("nour_reciter_idx", String(currentReciterIndex));
-                localStorage.setItem("nour_reciter_name", recitersList[currentReciterIndex].name);
-            }
-
-            const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
-            const sheikhLabel = meta.reciterName || recitersList[currentReciterIndex]?.name || "";
-
-            document.getElementById("playerSurahTitle").textContent = `سورة ${surah.name}`;
-            document.getElementById("playerReciterTitle").textContent = `الشيخ: ${sheikhLabel} (بدون نت)`;
-            const rSheikh = document.getElementById("recorderSheikhName");
-            const rSurah = document.getElementById("recorderSurahName");
-            if (rSheikh) rSheikh.textContent = `الشيخ: ${sheikhLabel} (بدون نت)`;
-            if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
-
-            const objUrl = await getCachedAudioObjectUrl(url);
-            if (!objUrl) {
-                showAppNotice("تعذر قراءة الملف من الذاكرة المحلية");
-                return;
-            }
-
-            audioEl.src = objUrl;
-            audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
-            showAppNotice(`تشغيل سورة ${surah.name} بصوت ${sheikhLabel} بدون إنترنت`);
-        }
-
-        function renderOfflineDownloadsList() {
-            const container = document.getElementById("offlineDownloadsContainer");
-            const countBadge = document.getElementById("offlineDownloadsCount");
-            if (countBadge) countBadge.textContent = String(offlineSurahItems.length);
-            if (!container) return;
-
-            if (!offlineSurahItems.length) {
-                container.textContent = "لا توجد سور محمّلة بدون إنترنت بعد. افتح قائمة السور واضغط على أيقونة التحميل بجانب السورة بصوت الشيخ الذي تفضله.";
-                return;
-            }
-
-            container.innerHTML = offlineSurahItems.map(item => `
-                <div class="offline-surah-card">
-                    <div>
-                        <div style="font-weight:800;color:var(--text-main);font-size:0.95rem;">${item.surahId}. سورة ${escapeHtml(item.surahName)}</div>
-                        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">الشيخ: <strong>${escapeHtml(item.reciterName)}</strong> • محمّلة بدون إنترنت${item.savedAt ? ` • ${escapeHtml(item.savedAt)}` : ""}</div>
-                    </div>
-                    <div style="display:flex;gap:8px;align-items:center;">
-                        <button type="button" class="action-pill-btn" onclick="playOfflineSurahItem('${encodeURIComponent(item.url)}')">تشغيل بدون نت</button>
-                        <button type="button" class="surah-download-btn downloaded" onclick="toggleSurahOfflineDownload(${item.surahId}, this, decodeURIComponent('${encodeURIComponent(item.url)}'))" title="حذف من التحميلات">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
-                        </button>
-                    </div>
-                </div>
-            `).join("");
         }
 
         function normalizeRecitersArray(raw) {
             let arr = raw;
-            if (typeof arr === "string") {
+            if (typeof arr === 'string') {
                 try {
                     arr = JSON.parse(arr);
                 } catch (_) {
@@ -3536,9 +2284,9 @@
 
             return arr
                 .map(item => {
-                    if (!item || typeof item !== "object") return null;
-                    const name = String(item.name || item.reciter_name || item.title || "").trim();
-                    const rawUrl = String(item.baseUrl || item.base_url || item.url || "").trim();
+                    if (!item || typeof item !== 'object') return null;
+                    const name = String(item.name || item.reciter_name || item.title || '').trim();
+                    const rawUrl = String(item.baseUrl || item.base_url || item.url || '').trim();
                     const baseUrl = sanitizeBaseUrl(rawUrl);
 
                     if (!name || !baseUrl) return null;
@@ -3578,14 +2326,14 @@
         }
 
         function toggleAddReciterForm() {
-            const box = document.getElementById("addReciterBox");
+            const box = document.getElementById('addReciterBox');
             if (!box) return;
-            box.style.display = box.style.display === "none" ? "flex" : "none";
+            box.style.display = box.style.display === 'none' ? 'flex' : 'none';
             renderStagedRecitersPreview();
         }
 
         function renderStagedRecitersPreview() {
-            const el = document.getElementById("customRecitersPreview");
+            const el = document.getElementById('customRecitersPreview');
             if (!el) return;
             if (!stagedCustomReciters.length) {
                 el.innerHTML = '<span style="color:var(--text-muted);">لا يوجد شيوخ مضافون حالياً.</span>';
@@ -3597,27 +2345,27 @@
                         <span>${escapeHtml(r.name)}</span>
                         <button type="button" style="border:none;background:none;color:#c0392b;cursor:pointer;font-size:1rem;font-weight:800;line-height:1;" onclick="deleteStagedReciter(${i})" title="حذف الشيخ">×</button>
                     </span>
-                `).join("");
+                `).join('');
         }
 
         window.stageCustomReciter = function () {
-            const nameEl = document.getElementById("newReciterNameInput");
-            const urlEl = document.getElementById("newReciterUrlInput");
-            const name = (nameEl?.value || "").trim();
-            const baseUrl = sanitizeBaseUrl(urlEl?.value || "");
+            const nameEl = document.getElementById('newReciterNameInput');
+            const urlEl = document.getElementById('newReciterUrlInput');
+            const name = (nameEl?.value || '').trim();
+            const baseUrl = sanitizeBaseUrl(urlEl?.value || '');
 
             if (!name) {
-                showAppNotice("اكتب اسم الشيخ أولاً");
+                showAppNotice('اكتب اسم الشيخ أولاً');
                 nameEl?.focus();
                 return;
             }
             if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) {
-                showAppNotice("الرابط لازم يكون صحيح ويبدأ بـ https");
+                showAppNotice('الرابط لازم يكون صحيح ويبدأ بـ https');
                 urlEl?.focus();
                 return;
             }
             if (defaultRecitersList.some(r => r.name.trim() === name)) {
-                showAppNotice("هذا الشيخ موجود أصلاً");
+                showAppNotice('هذا الشيخ موجود أصلاً');
                 return;
             }
 
@@ -3625,8 +2373,8 @@
             nextList.push({ name, baseUrl, ayahEdition: null, isCustom: true });
             updateRecitersEverywhere(nextList);
 
-            if (nameEl) nameEl.value = "";
-            if (urlEl) urlEl.value = "";
+            if (nameEl) nameEl.value = '';
+            if (urlEl) urlEl.value = '';
             showAppNotice(`تمت إضافة "${name}" للقائمة — اضغط "حفظ للجميع" لاعتماده للعامة`);
         };
 
@@ -3641,94 +2389,83 @@
 
         window.resetCustomReciters = function () {
             updateRecitersEverywhere([]);
-            showAppNotice("تمت استعادة القائمة الافتراضية — اضغط \"حفظ للجميع\" لتحديث قاعدة البيانات");
+            showAppNotice('تمت استعادة القائمة الافتراضية — اضغط "حفظ للجميع" لتحديث قاعدة البيانات');
         };
 
         function openAppSelectModal({ title, items, selectedValue, searchable, onSelect }) {
-            clearTimeout(closeSelectTimer);
+            isClosingSelect = false;
             currentPickerItems = items;
             currentPickerOnSelect = onSelect;
             window._currentPickerSelectedVal = String(selectedValue);
-
-            const titleEl = document.getElementById("appSelectTitle");
-            if (titleEl) titleEl.textContent = title;
-
-            const searchWrap = document.getElementById("appSelectSearchWrap");
-            const searchInput = document.getElementById("appSelectSearchInput");
-            if (searchWrap) searchWrap.style.display = searchable ? "block" : "none";
+            document.getElementById('appSelectTitle').textContent = title;
+            const searchWrap = document.getElementById('appSelectSearchWrap');
+            const searchInput = document.getElementById('appSelectSearchInput');
+            searchWrap.style.display = searchable ? 'block' : 'none';
             if (searchable && searchInput) {
-                searchInput.value = "";
-                setTimeout(() => searchInput.focus(), 50);
+                searchInput.value = '';
+                setTimeout(() => searchInput.focus(), 60);
             }
-
             renderAppSelectOptions(items, selectedValue);
-            const modal = document.getElementById("appSelectModal");
-            if (modal) modal.classList.add("open");
+            const modal = document.getElementById('appSelectModal');
+            modal.classList.remove('closing');
+            modal.classList.add('open');
         }
 
         function renderAppSelectOptions(items, selectedValue) {
-            const list = document.getElementById("appSelectList");
-            if (!list) return;
-            list.innerHTML = "";
+            const list = document.getElementById('appSelectList');
+            list.innerHTML = '';
             if (!items.length) {
                 list.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">لا توجد نتائج مطابقة</div>';
                 return;
             }
-            items.forEach((item) => {
+            items.forEach((item, idx) => {
                 const isSelected = String(item.value) === String(selectedValue);
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = `app-dropdown-option ${isSelected ? "active" : ""}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `app-dropdown-option ${isSelected ? 'active' : ''}`;
+                btn.style.animationDelay = `${Math.min(idx * 18, 180)}ms`;
                 btn.innerHTML = `
                     <span>${escapeHtml(item.label)}</span>
-                    <span class="app-option-check">${isSelected ? "✓" : ""}</span>
+                    <span class="app-option-check">${isSelected ? '✓' : ''}</span>
                 `;
-                btn.addEventListener("click", () => {
-                    btn.classList.add("picked-flash");
+                btn.addEventListener('click', () => {
+                    if (isClosingSelect) return;
+                    isClosingSelect = true;
+                    btn.classList.add('picked-flash');
                     const callback = currentPickerOnSelect;
-                    closeAppSelectModal();
-                    if (typeof callback === "function") {
-                        callback(item.value);
-                    }
+                    setTimeout(() => {
+                        closeAppSelectModal();
+                        if (typeof callback === 'function') {
+                            callback(item.value);
+                        }
+                    }, 170);
                 });
                 list.appendChild(btn);
             });
         }
 
         function filterAppSelectOptions(query) {
-            const q = norm(String(query || "").trim());
+            const q = norm(String(query || '').trim());
             const filtered = !q
                 ? currentPickerItems
-                : currentPickerItems.filter(i => norm(i.label).includes(q) || norm(i.searchMeta || "").includes(q));
-            renderAppSelectOptions(filtered, window._currentPickerSelectedVal ?? "");
+                : currentPickerItems.filter(i => norm(i.label).includes(q) || norm(i.searchMeta || '').includes(q));
+            renderAppSelectOptions(filtered, window._currentPickerSelectedVal ?? '');
         }
 
         function closeAppSelectModal() {
-            clearTimeout(closeSelectTimer);
-            const modal = document.getElementById("appSelectModal");
-            if (modal) modal.classList.remove("open");
-        }
-
-        function openContactTopicPicker() {
-            openAppSelectModal({
-                title: "اختر موضوع الرسالة",
-                searchable: false,
-                selectedValue: selectedContactTopic,
-                items: contactTopicsList.map(topic => ({
-                    value: topic,
-                    label: topic
-                })),
-                onSelect: (val) => {
-                    selectedContactTopic = String(val);
-                    const lbl = document.getElementById("contactTopicLabel");
-                    if (lbl) lbl.textContent = selectedContactTopic;
-                }
-            });
+            const modal = document.getElementById('appSelectModal');
+            if (!modal.classList.contains('open')) return;
+            modal.classList.add('closing');
+            setTimeout(() => {
+                modal.classList.remove('open');
+                modal.classList.remove('closing');
+                isClosingSelect = false;
+            }, 210);
         }
 
         function openSurahPicker(context) {
             openAppSelectModal({
-                title: "اختر السورة",
+                title: 'اختر السورة',
                 searchable: true,
                 selectedValue: currentSurahId,
                 items: surahsList.map(s => ({
@@ -3739,7 +2476,7 @@
                 onSelect: (val) => {
                     const id = Number(val);
                     const surah = surahsList.find(s => s.id === id);
-                    if (context === "reader") {
+                    if (context === 'reader') {
                         loadReaderSurah(id);
                         selectAndPlaySurah(id, false);
                     } else {
@@ -3752,7 +2489,7 @@
 
         function openReciterPicker(context) {
             openAppSelectModal({
-                title: "اختر القارئ",
+                title: 'اختر القارئ',
                 searchable: false,
                 selectedValue: currentReciterIndex,
                 items: recitersList.map((r, idx) => ({
@@ -3762,7 +2499,7 @@
                 onSelect: (val) => {
                     const idx = Number(val);
                     const reciter = recitersList[idx];
-                    changeReciter(idx, context === "listen");
+                    changeReciter(idx, context === 'listen');
                     if (reciter) showAppNotice(`تم اختيار القارئ: ${reciter.name}`);
                 }
             });
@@ -3770,67 +2507,64 @@
 
         function openModePicker() {
             openAppSelectModal({
-                title: "الوضع العام للجميع",
+                title: 'الوضع العام للجميع',
                 searchable: false,
                 selectedValue: adminGlobalMode,
                 items: [
-                    { value: "light", label: "نهاري" },
-                    { value: "dark", label: "ليلي" }
+                    { value: 'light', label: 'نهاري' },
+                    { value: 'dark', label: 'ليلي' }
                 ],
                 onSelect: (val) => {
                     adminGlobalMode = val;
-                    const modeLbl = document.getElementById("adminModeLabel");
-                    if (modeLbl) modeLbl.textContent = val === "dark" ? "ليلي" : "نهاري";
+                    document.getElementById('adminModeLabel').textContent = val === 'dark' ? 'ليلي' : 'نهاري';
                     setThemeMode(val);
                 }
             });
         }
 
         function openAppColorModal() {
-            const hexInput = document.getElementById("appHexInput");
+            const hexInput = document.getElementById('appHexInput');
             if (hexInput) hexInput.value = adminGlobalColor;
             highlightSwatch(adminGlobalColor);
-            document.getElementById("appColorModal")?.classList.add("open");
+            document.getElementById('appColorModal').classList.add('open');
         }
 
         function closeAppColorModal() {
-            document.getElementById("appColorModal")?.classList.remove("open");
+            document.getElementById('appColorModal').classList.remove('open');
         }
 
         function highlightSwatch(hex) {
-            document.querySelectorAll("#appColorSwatches .app-swatch-btn").forEach(btn => {
-                btn.classList.toggle("selected", btn.getAttribute("data-hex")?.toLowerCase() === String(hex).toLowerCase());
+            document.querySelectorAll('#appColorSwatches .app-swatch-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.getAttribute('data-hex')?.toLowerCase() === String(hex).toLowerCase());
             });
         }
 
         function pickSwatchColor(val) {
-            const cleaned = String(val || "").trim();
+            const cleaned = String(val || '').trim();
             if (!/^#[0-9A-Fa-f]{6}$/.test(cleaned)) return;
             adminGlobalColor = cleaned;
-            document.documentElement.style.setProperty("--primary-custom", cleaned);
-            const dot = document.getElementById("adminColorDot");
-            const lbl = document.getElementById("adminColorHexLabel");
-            if (dot) dot.style.background = cleaned;
-            if (lbl) lbl.textContent = cleaned.toUpperCase();
+            document.documentElement.style.setProperty('--primary-custom', cleaned);
+            document.getElementById('adminColorDot').style.background = cleaned;
+            document.getElementById('adminColorHexLabel').textContent = cleaned.toUpperCase();
             highlightSwatch(cleaned);
         }
 
         function setThemeMode(mode) {
-            const safeMode = mode === "dark" ? "dark" : "light";
-            document.body.setAttribute("data-theme", safeMode);
-            localStorage.setItem("nour_theme_v2", safeMode);
+            const safeMode = mode === 'dark' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', safeMode);
+            localStorage.setItem('nour_theme_v2', safeMode);
         }
 
         function toggleTheme() {
-            const cur = document.body.getAttribute("data-theme");
-            setThemeMode(cur === "dark" ? "light" : "dark");
+            const cur = document.body.getAttribute('data-theme');
+            setThemeMode(cur === 'dark' ? 'light' : 'dark');
         }
 
         function setArabicFontSize(px) {
             currentArabicSize = Math.min(36, Math.max(18, Number(px) || 24));
-            document.documentElement.style.setProperty("--arabic-font-size", currentArabicSize + "px");
-            const readout = document.getElementById("fontSizeReadout");
-            if (readout) readout.textContent = currentArabicSize + "px";
+            document.documentElement.style.setProperty('--arabic-font-size', currentArabicSize + 'px');
+            const readout = document.getElementById('fontSizeReadout');
+            if (readout) readout.textContent = currentArabicSize + 'px';
         }
 
         function adjustArabicFontStep(delta) {
@@ -3839,72 +2573,67 @@
         }
 
         function updateTranslationVisibility() {
-            const checked = document.getElementById("toggleTransCheck")?.checked ?? true;
-            document.querySelectorAll(".ayah-en").forEach(el => {
-                el.style.display = checked ? "block" : "none";
+            const checked = document.getElementById('toggleTransCheck')?.checked ?? true;
+            document.querySelectorAll('.ayah-en').forEach(el => {
+                el.style.display = checked ? 'block' : 'none';
             });
         }
 
         function openUpdateIntro() {
-            const overlay = document.getElementById("updateIntroOverlay");
-            const step0 = document.getElementById("introStep0");
-            const step1 = document.getElementById("introStep1");
-            const badge = document.getElementById("introVersionText");
+            const overlay = document.getElementById('updateIntroOverlay');
+            const step0 = document.getElementById('introStep0');
+            const step1 = document.getElementById('introStep1');
+            const badge = document.getElementById('introVersionText');
             if (!overlay || !step0 || !step1) return;
-            if (badge) badge.textContent = currentUpdateLabel || "التحديث الجديد";
-            step0.classList.add("active");
-            step1.classList.remove("active");
-            overlay.classList.add("show");
+            if (badge) badge.textContent = currentUpdateLabel || 'التحديث الجديد';
+            step0.classList.add('active');
+            step1.classList.remove('active');
+            overlay.style.display = 'flex';
+            requestAnimationFrame(() => overlay.classList.add('show'));
             setTimeout(() => {
-                step0.classList.remove("active");
-                step1.classList.add("active");
+                step0.classList.remove('active');
+                step1.classList.add('active');
             }, 1400);
             setTimeout(() => closeUpdateIntro(), 3100);
         }
 
         function closeUpdateIntro() {
-            const overlay = document.getElementById("updateIntroOverlay");
-            if (overlay) overlay.classList.remove("show");
+            const overlay = document.getElementById('updateIntroOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('show');
+            setTimeout(() => overlay.style.display = 'none', 300);
         }
 
         function switchTab(tabName) {
-            document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active-page"));
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
             const map = {
-                home: "pageHome",
-                reader: "pageReader",
-                listen: "pageListen",
-                rating: "pageRating",
-                contact: "pageContact",
-                account: "pageAccount",
-                settings: "pageSettings",
-                moderator: "pageModerator"
+                home: 'pageHome',
+                reader: 'pageReader',
+                listen: 'pageListen',
+                saved: 'pageSaved',
+                rating: 'pageRating',
+                contact: 'pageContact',
+                settings: 'pageSettings'
             };
-            const targetId = map[tabName] || "pageHome";
-            const targetSec = document.getElementById(targetId);
-            if (targetSec) targetSec.classList.add("active-page");
+            const targetId = map[tabName] || 'pageHome';
+            document.getElementById(targetId).classList.add('active-page');
 
-            document.querySelectorAll(".sidebar-nav-btn, .mobile-nav-btn").forEach(btn => {
-                btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+            document.querySelectorAll('.sidebar-nav-btn, .mobile-nav-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
             });
 
-            if (tabName === "reader") loadReaderSurah(currentSurahId);
-            if (tabName === "listen") initListenStudio();
-            if (tabName === "rating") {
+            if (tabName === 'reader') loadReaderSurah(currentSurahId);
+            if (tabName === 'listen') initListenStudio();
+            if (tabName === 'saved') renderSavedList();
+            if (tabName === 'rating') {
                 renderRatingUI();
                 loadPublicComments();
             }
-            if (tabName === "contact") {
-                syncSendMessageCooldownUI();
-                loadDirectMessages();
-            }
-            if (tabName === "account") {
-                syncAccountState();
-            }
-            if (tabName === "moderator") loadModInbox();
+            if (tabName === 'contact') loadDirectMessages();
         }
 
         function handleHomeSearch(val, goReader) {
-            const q = String(val || "").trim();
+            const q = String(val || '').trim();
             if (!q) return;
             const found = surahsList.find(s =>
                 norm(s.name).includes(norm(q)) ||
@@ -3913,30 +2642,32 @@
             );
             if (goReader && found) {
                 currentSurahId = found.id;
-                switchTab("reader");
+                switchTab('reader');
             } else if (goReader) {
-                switchTab("reader");
+                switchTab('reader');
             }
         }
 
         function rotateDhikr() {
-            const el = document.getElementById("dhikrText");
+            const el = document.getElementById('dhikrText');
             if (!el) return;
-            dhikrIdx = (dhikrIdx + 1) % adhkarPool.length;
-            el.textContent = adhkarPool[dhikrIdx];
+            el.style.opacity = 0;
+            setTimeout(() => {
+                dhikrIdx = (dhikrIdx + 1) % adhkarPool.length;
+                el.textContent = adhkarPool[dhikrIdx];
+                el.style.opacity = 1;
+            }, 250);
         }
 
         function copyCurrentDhikr() {
-            const txt = document.getElementById("dhikrText")?.textContent || "";
-            navigator.clipboard?.writeText(txt).then(() => showAppNotice("تم نسخ الذكر")).catch(() => {});
+            const txt = document.getElementById('dhikrText')?.textContent || '';
+            navigator.clipboard?.writeText(txt).then(() => showAppNotice('تم نسخ الذكر')).catch(() => {});
         }
 
         function cycleDailyVerse() {
             verseIdx = (verseIdx + 1) % versesPool.length;
-            const t = document.getElementById("dailyVerseText");
-            const r = document.getElementById("dailyVerseRef");
-            if (t) t.textContent = versesPool[verseIdx].ayah;
-            if (r) r.textContent = versesPool[verseIdx].ref;
+            document.getElementById('dailyVerseText').textContent = versesPool[verseIdx].ayah;
+            document.getElementById('dailyVerseRef').textContent = versesPool[verseIdx].ref;
         }
 
         function syncPlayerLabels() {
@@ -3944,43 +2675,38 @@
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const surahLabelText = `${surah.id}. سورة ${surah.name} (${surah.verses} آية)`;
 
-            const pSurah = document.getElementById("playerSurahTitle");
-            const pReciter = document.getElementById("playerReciterTitle");
-            const rSurahLbl = document.getElementById("readerSurahLabel");
-            const rReciterLbl = document.getElementById("readerReciterLabel");
-            if (pSurah) pSurah.textContent = `سورة ${surah.name}`;
-            if (pReciter) pReciter.textContent = `الشيخ: ${reciter.name}`;
-            if (rSurahLbl) rSurahLbl.textContent = surahLabelText;
-            if (rReciterLbl) rReciterLbl.textContent = reciter.name;
+            document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
+            document.getElementById('playerReciterTitle').textContent = `الشيخ: ${reciter.name}`;
+            document.getElementById('readerSurahLabel').textContent = surahLabelText;
+            document.getElementById('readerReciterLabel').textContent = reciter.name;
 
-            const lSurah = document.getElementById("listenSurahLabel");
-            const lReciter = document.getElementById("listenReciterLabel");
+            const lSurah = document.getElementById('listenSurahLabel');
+            const lReciter = document.getElementById('listenReciterLabel');
             if (lSurah) lSurah.textContent = surahLabelText;
             if (lReciter) lReciter.textContent = reciter.name;
 
-            const rSheikh = document.getElementById("recorderSheikhName");
-            const rSurah = document.getElementById("recorderSurahName");
+            const rSheikh = document.getElementById('recorderSheikhName');
+            const rSurah = document.getElementById('recorderSurahName');
             if (rSheikh) rSheikh.textContent = `الشيخ: ${reciter.name}`;
             if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
 
-            const badge = document.getElementById("listenRecitersCountBadge");
+            const badge = document.getElementById('listenRecitersCountBadge');
             if (badge) badge.textContent = String(recitersList.length);
 
             renderListenRecitersStrip();
-            renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
-            syncMobileDownloadBtn();
+            renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
         }
 
         function renderListenRecitersStrip() {
-            const strip = document.getElementById("listenRecitersStrip");
+            const strip = document.getElementById('listenRecitersStrip');
             if (!strip) return;
-            strip.innerHTML = "";
+            strip.innerHTML = '';
             recitersList.forEach((r, idx) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = `reciter-chip-btn ${idx === currentReciterIndex ? "active" : ""}`;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `reciter-chip-btn ${idx === currentReciterIndex ? 'active' : ''}`;
                 btn.textContent = r.name;
-                btn.addEventListener("click", () => {
+                btn.addEventListener('click', () => {
                     changeReciter(idx, true);
                     showAppNotice(`الشيخ: ${r.name}`);
                 });
@@ -3988,52 +2714,25 @@
             });
         }
 
-        function renderListenSurahsList(filterText = "") {
-            const list = document.getElementById("listenSurahsMiniList");
+        function renderListenSurahsList(filterText = '') {
+            const list = document.getElementById('listenSurahsMiniList');
             if (!list) return;
-            const q = norm(String(filterText || "").trim());
+            const q = norm(String(filterText || '').trim());
             const items = !q
                 ? surahsList
                 : surahsList.filter(s => norm(s.name).includes(q) || norm(s.en).includes(q) || String(s.id) === q);
 
-            const reciter = recitersList[currentReciterIndex] || recitersList[0];
-
-            list.innerHTML = "";
+            list.innerHTML = '';
             items.forEach(s => {
-                const isActive = s.id === Number(currentSurahId);
-                const urlForSelectedReciter = getSurahAudioUrl(s.id, reciter);
-                const isDownloading = activeDownloadControllers.has(urlForSelectedReciter);
-                const isDownloaded = Boolean(getOfflineItemByUrl(urlForSelectedReciter));
-
-                const row = document.createElement("div");
-                row.className = `listen-surah-row ${isActive ? "active" : ""}`;
-
-                const playBtn = document.createElement("button");
-                playBtn.type = "button";
-                playBtn.className = "listen-surah-mini-item";
-                playBtn.innerHTML = `<span>${s.id}. سورة ${escapeHtml(s.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} آية</span>`;
-                playBtn.addEventListener("click", () => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `listen-surah-mini-item ${s.id === Number(currentSurahId) ? 'active' : ''}`;
+                btn.innerHTML = `<span>${s.id}. سورة ${escapeHtml(s.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} آية</span>`;
+                btn.addEventListener('click', () => {
                     selectAndPlaySurah(s.id, true);
                     showAppNotice(`سورة ${s.name}`);
                 });
-
-                const dlBtn = document.createElement("button");
-                dlBtn.type = "button";
-                dlBtn.className = `surah-download-btn ${isDownloading ? "loading" : (isDownloaded ? "downloaded" : "")}`;
-                dlBtn.innerHTML = isDownloading ? svgSpinnerIcon : (isDownloaded ? svgCheckIcon : svgDownloadIcon);
-                dlBtn.title = isDownloading
-                    ? "جاري التحميل... اضغط للإلغاء"
-                    : (isDownloaded
-                        ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
-                        : `تحميل السورة بصوت ${reciter.name}`);
-                dlBtn.addEventListener("click", (ev) => {
-                    ev.stopPropagation();
-                    toggleSurahOfflineDownload(s.id, dlBtn, urlForSelectedReciter);
-                });
-
-                row.appendChild(playBtn);
-                row.appendChild(dlBtn);
-                list.appendChild(row);
+                list.appendChild(btn);
             });
         }
 
@@ -4045,21 +2744,19 @@
             activeAyahNum = null;
             ayahAudioEl.pause();
             ayahAudioEl.currentTime = 0;
-            document.querySelectorAll(".ayah-card").forEach(c => c.classList.remove("playing-ayah"));
-            document.querySelectorAll(".ayah-play-btn").forEach(b => b.textContent = "استماع");
+            document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah'));
+            document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع');
         }
 
-        async function selectAndPlaySurah(surahId, autoPlay = true) {
+        function selectAndPlaySurah(surahId, autoPlay = true) {
             stopAyahAudio();
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             syncPlayerLabels();
 
-            const remoteUrl = getSurahAudioUrl(surah.id, reciter);
-            const cachedObjUrl = await getCachedAudioObjectUrl(remoteUrl);
-            audioEl.src = cachedObjUrl || remoteUrl;
-
+            const padded = String(surah.id).padStart(3, '0');
+            audioEl.src = `${sanitizeBaseUrl(reciter.baseUrl)}${padded}.mp3`;
             if (autoPlay) {
                 audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
             }
@@ -4068,9 +2765,9 @@
         function changeReciter(idx, autoPlay = true) {
             currentReciterIndex = Number(idx) || 0;
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            savedReciterName = reciter ? reciter.name : "";
-            localStorage.setItem("nour_reciter_idx", String(currentReciterIndex));
-            if (savedReciterName) localStorage.setItem("nour_reciter_name", savedReciterName);
+            savedReciterName = reciter ? reciter.name : '';
+            localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
+            if (savedReciterName) localStorage.setItem('nour_reciter_name', savedReciterName);
             if (autoPlay || !audioEl.paused || audioEl.src) {
                 selectAndPlaySurah(currentSurahId, true);
             } else {
@@ -4097,10 +2794,10 @@
                 ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
                 : '<path d="M8 5v14l11-7z"/>';
 
-            const svg = document.getElementById("playIconSvg");
+            const svg = document.getElementById('playIconSvg');
             if (svg) svg.innerHTML = path;
 
-            const recSvg = document.getElementById("recorderPlayIconSvg");
+            const recSvg = document.getElementById('recorderPlayIconSvg');
             if (recSvg) recSvg.innerHTML = path;
         }
 
@@ -4118,25 +2815,25 @@
 
         function toggleMuteAudio() {
             audioEl.muted = !audioEl.muted;
-            showAppNotice(audioEl.muted ? "تم كتم الصوت" : "تم تشغيل الصوت");
+            showAppNotice(audioEl.muted ? 'تم كتم الصوت' : 'تم تشغيل الصوت');
         }
 
         function formatSec(sec) {
-            if (!sec || isNaN(sec)) return "0:00";
+            if (!sec || isNaN(sec)) return '0:00';
             const m = Math.floor(sec / 60);
             const s = Math.floor(sec % 60);
-            return `${m}:${String(s).padStart(2, "0")}`;
+            return `${m}:${String(s).padStart(2, '0')}`;
         }
 
-        audioEl.addEventListener("timeupdate", () => {
+        audioEl.addEventListener('timeupdate', () => {
             if (audioEl.duration) {
-                document.getElementById("playerSeekBar").value = (audioEl.currentTime / audioEl.duration) * 100;
-                document.getElementById("playerCurrentTime").textContent = formatSec(audioEl.currentTime);
-                document.getElementById("playerTotalTime").textContent = formatSec(audioEl.duration);
+                document.getElementById('playerSeekBar').value = (audioEl.currentTime / audioEl.duration) * 100;
+                document.getElementById('playerCurrentTime').textContent = formatSec(audioEl.currentTime);
+                document.getElementById('playerTotalTime').textContent = formatSec(audioEl.duration);
             }
         });
 
-        audioEl.addEventListener("ended", () => {
+        audioEl.addEventListener('ended', () => {
             setPlayIcon(false);
             playAdjacentSurah(1);
         });
@@ -4147,14 +2844,11 @@
             stopAyahAudio();
             syncPlayerLabels();
 
-            const heading = document.getElementById("readerSurahHeading");
-            const meta = document.getElementById("readerSurahMeta");
-            if (heading) heading.textContent = `سورة ${surah.name}`;
-            if (meta) meta.textContent = `${surah.verses} آيات • ${surah.type}`;
-            localStorage.setItem("nour_last_read_v2", JSON.stringify({ surahId: surah.id, surahName: surah.name }));
+            document.getElementById('readerSurahHeading').textContent = `سورة ${surah.name}`;
+            document.getElementById('readerSurahMeta').textContent = `${surah.verses} آيات • ${surah.type}`;
+            localStorage.setItem('nour_last_read_v2', JSON.stringify({ surahId: surah.id, surahName: surah.name }));
 
-            const listEl = document.getElementById("ayahsList");
-            if (!listEl) return;
+            const listEl = document.getElementById('ayahsList');
             listEl.innerHTML = '<div class="card-box">جاري تحميل الآيات...</div>';
 
             try {
@@ -4168,12 +2862,15 @@
                     <div class="ayah-card" id="ayah-card-${a.numberInSurah}">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
                             <span style="font-weight:700;color:var(--primary);">الآية ${a.numberInSurah}</span>
-                            <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
+                            <div style="display:flex;gap:6px;">
+                                <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
+                                <button type="button" class="action-pill-btn secondary" onclick="saveSingleVerse(${surah.id}, '${surah.name}', ${a.numberInSurah}, '${encodeURIComponent(a.text)}')">حفظ</button>
+                            </div>
                         </div>
                         <div class="ayah-ar">${escapeHtml(a.text)}</div>
-                        <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || "")}</div>
+                        <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || '')}</div>
                     </div>
-                `).join("");
+                `).join('');
                 updateTranslationVisibility();
             } catch (_) {
                 listEl.innerHTML = '<div class="card-box">تعذر تحميل الآيات حالياً.</div>';
@@ -4200,23 +2897,23 @@
             activeAyahNum = Number(ayahNumInSurah);
             const card = document.getElementById(`ayah-card-${activeAyahNum}`);
             const btn = document.getElementById(`ayah-play-btn-${activeAyahNum}`);
-            if (card) card.classList.add("playing-ayah");
-            if (btn) btn.textContent = "إيقاف";
+            if (card) card.classList.add('playing-ayah');
+            if (btn) btn.textContent = 'إيقاف';
 
             ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${reciter.ayahEdition}/${ayahObj.number}.mp3`;
             ayahAudioEl.play().catch(() => {
                 stopAyahAudio();
-                showAppNotice("تعذر تشغيل صوت الآية حالياً");
+                showAppNotice('تعذر تشغيل صوت الآية حالياً');
             });
         }
 
-        ayahAudioEl.addEventListener("ended", stopAyahAudio);
-        ayahAudioEl.addEventListener("error", stopAyahAudio);
+        ayahAudioEl.addEventListener('ended', stopAyahAudio);
+        ayahAudioEl.addEventListener('error', stopAyahAudio);
 
-        const SESSION_AYAH_CACHE = "nour-el-quran-session-ayah-v1";
+        const SESSION_AYAH_CACHE = 'nour-el-quran-session-ayah-v1';
 
         async function cacheSelectedAyahAudio(ayahUrl) {
-            if (!("caches" in window) || !ayahUrl) return;
+            if (!('caches' in window) || !ayahUrl) return;
             try {
                 const cache = await caches.open(SESSION_AYAH_CACHE);
                 await cache.add(ayahUrl);
@@ -4224,7 +2921,7 @@
         }
 
         async function clearSessionAyahCache() {
-            if (!("caches" in window)) return;
+            if (!('caches' in window)) return;
             try {
                 await caches.delete(SESSION_AYAH_CACHE);
             } catch (_) {}
@@ -4234,18 +2931,18 @@
             if (!ayahAudioEl || ayahAudioEl._sessionCacheBound) return;
             ayahAudioEl._sessionCacheBound = true;
 
-            ayahAudioEl.addEventListener("play", () => {
+            ayahAudioEl.addEventListener('play', () => {
                 if (ayahAudioEl.src) {
                     cacheSelectedAyahAudio(ayahAudioEl.src);
                 }
             });
 
-            window.addEventListener("pagehide", () => {
+            window.addEventListener('pagehide', () => {
                 clearSessionAyahCache();
             });
 
-            document.addEventListener("visibilitychange", () => {
-                if (document.visibilityState === "hidden") {
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'hidden') {
                     clearSessionAyahCache();
                 }
             });
@@ -4254,253 +2951,324 @@
         attachSessionAyahCacheToAudio();
 
         function searchAyahs(query) {
-            const q = norm(String(query || "").trim());
+            const q = norm(String(query || '').trim());
             let count = 0;
-            document.querySelectorAll("#ayahsList .ayah-card").forEach(card => {
-                const ar = norm(card.querySelector(".ayah-ar")?.textContent || "");
-                const en = norm(card.querySelector(".ayah-en")?.textContent || "");
+            document.querySelectorAll('#ayahsList .ayah-card').forEach(card => {
+                const ar = norm(card.querySelector('.ayah-ar')?.textContent || '');
+                const en = norm(card.querySelector('.ayah-en')?.textContent || '');
                 const match = !q || ar.includes(q) || en.includes(q);
-                card.style.display = match ? "" : "none";
+                card.style.display = match ? '' : 'none';
                 if (match && q) count++;
             });
-            const counter = document.getElementById("searchResultCount");
-            if (counter) counter.textContent = q ? `عدد الآيات المطابقة: ${count}` : "";
+            const counter = document.getElementById('searchResultCount');
+            if (counter) counter.textContent = q ? `عدد الآيات المطابقة: ${count}` : '';
+        }
+
+        function saveSingleVerse(surahId, surahName, ayahNum, encodedText) {
+            const text = decodeURIComponent(encodedText);
+            savedVerses.unshift({ surahId, surahName, ayahNum, text });
+            localStorage.setItem('nour_saved_v2', JSON.stringify(savedVerses));
+            updateHomeSavedLabels();
+            showAppNotice('تم حفظ الآية');
+        }
+
+        function resumeLastReading() {
+            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"surahId":1}');
+            switchTab('reader');
+            loadReaderSurah(last.surahId || 1);
+        }
+
+        function renderSavedList() {
+            const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"surahId":1,"surahName":"الفاتحة"}');
+            const lastEl = document.getElementById('lastReadInfo');
+            if (lastEl) lastEl.textContent = `آخر سورة مفتوحة: سورة ${last.surahName}`;
+
+            const box = document.getElementById('savedListContainer');
+            if (!savedVerses.length) {
+                box.textContent = 'لا توجد آيات محفوظة بعد.';
+                return;
+            }
+            box.innerHTML = savedVerses.map((item, idx) => `
+                <div class="ayah-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <span style="font-size:0.82rem;color:var(--text-muted);cursor:pointer;" onclick="switchTab('reader');loadReaderSurah(${item.surahId});">سورة ${escapeHtml(item.surahName)} • الآية ${item.ayahNum}</span>
+                        <button type="button" class="action-pill-btn secondary" onclick="removeSavedVerse(${idx})">حذف</button>
+                    </div>
+                    <div class="ayah-ar" style="font-size:1.3rem;">${escapeHtml(item.text)}</div>
+                </div>
+            `).join('');
+        }
+
+        function removeSavedVerse(idx) {
+            savedVerses.splice(idx, 1);
+            localStorage.setItem('nour_saved_v2', JSON.stringify(savedVerses));
+            updateHomeSavedLabels();
+            renderSavedList();
+            showAppNotice('تم حذف الآية');
+        }
+
+        function updateHomeSavedLabels() {
+            document.getElementById('homeSavedCountSub').textContent = savedVerses.length
+                ? `${savedVerses.length} آيات محفوظة`
+                : 'آراء الزوار والتقييم';
         }
 
         function setRating(stars) {
             selectedRating = stars;
-            localStorage.setItem("user_rating_6", String(stars));
+            localStorage.setItem('user_rating_6', String(stars));
             renderRatingUI();
         }
 
         function renderRatingUI() {
-            document.querySelectorAll("#starsContainer .star-btn").forEach(btn => {
-                btn.classList.toggle("active", Number(btn.getAttribute("data-star")) <= selectedRating);
+            document.querySelectorAll('#starsContainer .star-btn').forEach(btn => {
+                btn.classList.toggle('active', Number(btn.getAttribute('data-star')) <= selectedRating);
             });
-            const sumEl = document.getElementById("currentRatingSummary");
-            const lblEl = document.getElementById("ratingTextLabel");
-            if (sumEl) sumEl.textContent = selectedRating ? `${selectedRating} من 6 نجوم` : "لم يتم التقييم بعد";
-            if (lblEl) lblEl.textContent = selectedRating ? `تقييمك المختار: ${selectedRating} / 6` : "اختر تقييمك من 1 إلى 6";
+            const sumEl = document.getElementById('currentRatingSummary');
+            const lblEl = document.getElementById('ratingTextLabel');
+            if (sumEl) sumEl.textContent = selectedRating ? `${selectedRating} من 6 نجوم` : 'لم يتم التقييم بعد';
+            if (lblEl) lblEl.textContent = selectedRating ? `تقييمك المختار: ${selectedRating} / 6` : 'اختر تقييمك من 1 إلى 6';
         }
 
         async function addComment() {
-            const input = document.getElementById("commentInput");
-            const text = (input?.value || "").trim();
+            const input = document.getElementById('commentInput');
+            const text = (input?.value || '').trim();
             if (!text && !selectedRating) {
-                showAppNotice("اختر تقييماً أو اكتب تعليقاً أولاً");
+                showAppNotice('اختر تقييماً أو اكتب تعليقاً أولاً');
                 return;
             }
             if (!text) {
-                showAppNotice("اكتب تعليقك قبل الإرسال");
+                showAppNotice('اكتب تعليقك قبل الإرسال');
                 return;
             }
             if (!supabaseClient) {
-                showAppNotice("تعذر الاتصال بقاعدة البيانات");
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
-            const dateLabel = new Date().toLocaleString("ar-EG-u-ca-gregory", { dateStyle: "short", timeStyle: "short" });
+            const dateLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' });
             const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{
                 rating: selectedRating || null,
                 comment_text: text,
                 created_label: dateLabel
             }]);
             if (error) {
-                showAppNotice("تعذر الإرسال: " + (error.message || "خطأ"));
+                showAppNotice('تعذر الإرسال: ' + (error.message || 'خطأ'));
                 return;
             }
-            input.value = "";
+            input.value = '';
             await loadPublicComments();
-            showAppNotice("تم إرسال التعليق بنجاح");
+            showAppNotice('تم إرسال التعليق بنجاح');
         }
 
         async function loadPublicComments() {
-            const listEl = document.getElementById("commentsList");
-            const countEl = document.getElementById("commentsCountBadge");
+            const listEl = document.getElementById('commentsList');
+            const countEl = document.getElementById('commentsCountBadge');
             if (!supabaseClient || !listEl) return;
 
             const { data, error } = await supabaseClient
                 .from(COMMENTS_TABLE)
-                .select("*")
-                .order("created_at", { ascending: false });
+                .select('*')
+                .order('created_at', { ascending: false });
 
             if (error) {
-                listEl.textContent = "تعذر تحميل التعليقات";
+                listEl.textContent = 'تعذر تحميل التعليقات';
                 return;
             }
             const rows = data || [];
             if (countEl) countEl.textContent = String(rows.length);
             if (!rows.length) {
-                listEl.textContent = "لا توجد تعليقات بعد.";
+                listEl.textContent = 'لا توجد تعليقات بعد.';
                 return;
             }
             listEl.innerHTML = rows.map(c => {
                 const delBtn = verifiedAdminPin
                     ? `<button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin('${escapeHtml(c.id)}')">حذف</button>`
-                    : "";
+                    : '';
                 return `
                     <div class="comment-item">
                         <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">
-                            <span>${c.rating ? `★ ${escapeHtml(c.rating)}/6` : "بدون تقييم"} • ${escapeHtml(c.created_label || "")}</span>
+                            <span>${c.rating ? `★ ${escapeHtml(c.rating)}/6` : 'بدون تقييم'} • ${escapeHtml(c.created_label || '')}</span>
                             ${delBtn}
                         </div>
                         <div style="font-size:0.92rem;line-height:1.65;">${escapeHtml(c.comment_text)}</div>
                     </div>
                 `;
-            }).join("");
+            }).join('');
         }
 
         async function sendDirectAdminMessage() {
-            if (isSendingAdminMessage) return;
+            const nameEl = document.getElementById('contactNameInput');
+            const topicEl = document.getElementById('contactTopicInput');
+            const msgEl = document.getElementById('contactMessageInput');
 
-            const remSec = getRemainingCooldownSeconds();
-            if (remSec > 0) {
-                syncSendMessageCooldownUI();
-                showAppNotice(`يرجى الانتظار ${remSec} ثانية قبل إرسال رسالة أخرى`);
-                return;
-            }
-
-            const nameEl = document.getElementById("contactNameInput");
-            const msgEl = document.getElementById("contactMessageInput");
-            const [roleKey, roleLabel] = (document.getElementById("contactRoleTargetSelect")?.value || "replies|الرد على الرسائل").split("|");
-
-            const senderName = (nameEl?.value || "").trim() || "زائر";
-            const topic = `${selectedContactTopic || "رسالة عامة"} (${roleLabel})`;
-            const messageText = (msgEl?.value || "").trim();
+            const senderName = (nameEl?.value || '').trim() || 'زائر';
+            const topic = topicEl?.value || 'رسالة عامة';
+            const messageText = (msgEl?.value || '').trim();
 
             if (!messageText) {
-                showAppNotice("اكتب نص الرسالة أولاً");
+                showAppNotice('اكتب نص الرسالة أولاً');
                 msgEl?.focus();
                 return;
             }
             if (!supabaseClient) {
-                showAppNotice("تعذر الاتصال بقاعدة البيانات");
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
 
-            isSendingAdminMessage = true;
-            syncSendMessageCooldownUI();
-
-            const dateLabel = new Date().toLocaleString("ar-EG-u-ca-gregory", {
-                dateStyle: "short",
-                timeStyle: "short"
+            const dateLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', {
+                dateStyle: 'short',
+                timeStyle: 'short'
             });
 
-            try {
-                const { data: modData } = await supabaseClient
-                    .from("moderator_roles")
-                    .select("email")
-                    .eq("role_key", roleKey)
-                    .eq("is_active", true)
-                    .limit(1)
-                    .maybeSingle();
+            const { error } = await supabaseClient
+                .from(MESSAGES_TABLE)
+                .insert([{
+                    thread_id: currentUserThreadId,
+                    sender_name: senderName,
+                    topic,
+                    message_text: messageText,
+                    created_label: dateLabel
+                }]);
 
-                const { error } = await supabaseClient
-                    .from(MESSAGES_TABLE)
-                    .insert([{
-                        thread_id: currentUserThreadId,
-                        sender_name: senderName,
-                        sender_email: currentAuthUser?.email || null,
-                        target_role: roleKey,
-                        assigned_moderator_email: modData?.email || null,
-                        topic,
-                        message_text: messageText,
-                        created_label: dateLabel
-                    }]);
-
-                if (error) {
-                    showAppNotice("تعذر إرسال الرسالة: " + (error.message || "تحقق من صلاحيات الجدول"));
-                    return;
-                }
-
-                localStorage.setItem(LAST_MSG_TS_KEY, String(Date.now()));
-                if (msgEl) msgEl.value = "";
-                await loadDirectMessages();
-                showAppNotice(`تم إرسال رسالتك إلى المشرف المختص (${roleLabel})`);
-            } finally {
-                isSendingAdminMessage = false;
-                syncSendMessageCooldownUI();
+            if (error) {
+                showAppNotice('تعذر إرسال الرسالة: ' + (error.message || 'خطأ'));
+                return;
             }
+
+            if (msgEl) msgEl.value = '';
+            await loadDirectMessages();
+            showAppNotice('تم إرسال رسالتك إلى الإدارة في محادثتك الخاصة');
         }
 
         async function loadDirectMessages() {
-            const listEl = document.getElementById("directMessagesList");
-            const adminHint = document.getElementById("adminThreadHint");
-            if (adminHint) adminHint.style.display = verifiedAdminPin ? "block" : "none";
+            const listEl = document.getElementById('directMessagesList');
             if (!listEl) return;
             if (!supabaseClient) {
-                listEl.textContent = "تعذر الاتصال بقاعدة البيانات";
+                listEl.textContent = 'تعذر الاتصال بقاعدة البيانات';
                 return;
             }
 
-            const [selectedRoleKey] = (document.getElementById("contactRoleTargetSelect")?.value || "replies|الرد على الرسائل").split("|");
             let rows = [];
 
             if (verifiedAdminPin) {
-                const { data, error } = await supabaseClient.rpc("get_all_messages_admin", {
+                const { data, error } = await supabaseClient.rpc('get_all_messages_admin', {
                     p_pin: verifiedAdminPin
                 });
                 if (error) {
-                    listEl.textContent = "تعذر تحميل رسائل الإدارة";
+                    listEl.textContent = 'تعذر تحميل رسائل الإدارة';
                     return;
                 }
                 rows = Array.isArray(data) ? data : [];
-                adminAllMessagesCache = rows;
             } else {
                 const { data, error } = await supabaseClient
                     .from(MESSAGES_TABLE)
-                    .select("*")
-                    .eq("thread_id", currentUserThreadId)
-                    .order("created_at", { ascending: false });
+                    .select('*')
+                    .eq('thread_id', currentUserThreadId)
+                    .order('created_at', { ascending: false });
                 if (error) {
-                    listEl.textContent = "تعذر تحميل محادثتك";
+                    listEl.textContent = 'تعذر تحميل محادثتك';
                     return;
                 }
                 rows = data || [];
-                const repliesCount = rows.filter(r => (r.admin_reply && String(r.admin_reply).trim()) || (r.admin_warning && String(r.admin_warning).trim())).length;
-                updateRepliesBadges(repliesCount);
             }
 
-            const filteredRows = selectedRoleKey
-                ? rows.filter(r => !r.target_role || r.target_role === selectedRoleKey)
-                : rows;
-
-            if (!filteredRows.length) {
+            if (!rows.length) {
                 listEl.textContent = verifiedAdminPin
-                    ? "لا توجد رسائل واردة لهذا الدور حالياً."
-                    : "لا توجد رسائل في محادثتك الخاصة لهذا الدور بعد.";
+                    ? 'لا توجد رسائل واردة من المستخدمين حالياً.'
+                    : 'لا توجد رسائل في محادثتك الخاصة بعد.';
                 return;
             }
 
-            listEl.innerHTML = filteredRows.map(m => {
+            listEl.innerHTML = rows.map(m => {
                 const warningBlock = m.admin_warning
-                    ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>`
-                    : "";
+                    ? `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.45);color:#c0392b;font-size:0.86rem;font-weight:700;">
+                           ${escapeHtml(m.admin_warning)}
+                       </div>`
+                    : '';
 
                 const replyBlock = m.admin_reply
-                    ? `<div class="chat-reply-box"><strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}</div>`
-                    : "";
+                    ? `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--primary-light);border-right:3px solid var(--gold);font-size:0.86rem;">
+                           <strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}
+                       </div>`
+                    : '';
+
+                const adminControls = verifiedAdminPin
+                    ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                           <input type="text" id="reply-input-${escapeHtml(m.id)}" class="admin-input" style="flex:1;min-width:170px;" value="${escapeHtml(m.admin_reply || '')}" placeholder="اكتب رد الإدارة...">
+                           <input type="text" id="warn-input-${escapeHtml(m.id)}" class="admin-input" style="flex:1;min-width:170px;" placeholder="نص التحذير عند الحذف (اختياري)...">
+                           <button type="button" class="action-pill-btn" onclick="submitAdminMessageReply('${escapeHtml(m.id)}')">حفظ الرد</button>
+                           <button type="button" class="action-pill-btn secondary" style="color:#c0392b;" onclick="deleteDirectMessageAdmin('${escapeHtml(m.id)}')">حذف + تحذير</button>
+                       </div>`
+                    : '';
 
                 const threadBadge = verifiedAdminPin
-                    ? ` • <span style="color:var(--primary);font-weight:700;">فتح المحادثة ↩</span>`
-                    : "";
+                    ? ` • <span style="font-family:monospace;font-size:0.72rem;">${escapeHtml((m.thread_id || '').slice(0, 8))}</span>`
+                    : '';
 
                 return `
-                    <div class="comment-item ${verifiedAdminPin ? "admin-clickable" : ""}" ${verifiedAdminPin ? `onclick="openAdminThreadModal('${escapeHtml(m.id)}')"` : ""}>
+                    <div class="comment-item">
                         <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-                            <span><strong>${escapeHtml(m.sender_name || "زائر")}</strong> • ${escapeHtml(m.topic || "رسالة")}${threadBadge}</span>
-                            <span>${escapeHtml(m.created_label || "")}</span>
+                            <span><strong>${escapeHtml(m.sender_name || 'زائر')}</strong> • ${escapeHtml(m.topic || 'رسالة')}${threadBadge}</span>
+                            <span>${escapeHtml(m.created_label || '')}</span>
                         </div>
                         <div style="font-size:0.92rem;line-height:1.7;">${escapeHtml(m.message_text)}</div>
                         ${warningBlock}
                         ${replyBlock}
+                        ${adminControls}
                     </div>
                 `;
-            }).join("");
+            }).join('');
+        }
+
+        async function submitAdminMessageReply(messageId) {
+            if (!verifiedAdminPin || !supabaseClient) {
+                showAppNotice('فعّل وضع الإدارة أولاً عبر الرمز السري');
+                return;
+            }
+            const replyText = (document.getElementById(`reply-input-${messageId}`)?.value || '').trim();
+            const warnText = (document.getElementById(`warn-input-${messageId}`)?.value || '').trim();
+
+            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
+                p_pin: verifiedAdminPin,
+                p_message_id: messageId,
+                p_reply: replyText,
+                p_warning: warnText || null,
+                p_delete: false
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice('تعذر حفظ الرد');
+                return;
+            }
+            await loadDirectMessages();
+            showAppNotice('تم حفظ الرد');
+        }
+
+        async function deleteDirectMessageAdmin(messageId) {
+            if (!verifiedAdminPin || !supabaseClient) {
+                showAppNotice('فعّل وضع الإدارة أولاً عبر الرمز السري');
+                return;
+            }
+            const warnText = (document.getElementById(`warn-input-${messageId}`)?.value || '').trim();
+
+            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
+                p_pin: verifiedAdminPin,
+                p_message_id: messageId,
+                p_reply: null,
+                p_warning: warnText || null,
+                p_delete: true
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice('تعذر حذف الرسالة');
+                return;
+            }
+            await loadDirectMessages();
+            showAppNotice('تم حذف الرسالة وإرسال التحذير للمرسل');
         }
 
         async function toggleAdminDrawer(show, opts = {}) {
-            const panel = document.getElementById("adminDrawer");
-            const backdrop = document.getElementById("adminBackdrop");
+            const panel = document.getElementById('adminDrawer');
+            const backdrop = document.getElementById('adminBackdrop');
             if (!panel || !backdrop) return;
 
             if (show && !opts.force) {
@@ -4516,11 +3284,12 @@
 
             if (show) {
                 renderStagedRecitersPreview();
-                backdrop.style.display = "block";
-                panel.classList.add("show");
+                backdrop.style.display = 'block';
+                setTimeout(() => { backdrop.style.opacity = '1'; panel.classList.add('show'); }, 10);
             } else {
-                panel.classList.remove("show");
-                backdrop.style.display = "none";
+                panel.classList.remove('show');
+                backdrop.style.opacity = '0';
+                setTimeout(() => backdrop.style.display = 'none', 260);
             }
         }
 
@@ -4530,21 +3299,21 @@
             currentMaintenanceEndsAt = endsAt || null;
             if (updLabel && String(updLabel).trim()) currentUpdateLabel = String(updLabel).trim();
 
-            const bar = document.getElementById("maintenancePillBar");
-            const pillText = document.getElementById("maintenancePillText");
-            const updBadge = document.getElementById("maintenanceUpdateBadge");
+            const bar = document.getElementById('maintenancePillBar');
+            const pillText = document.getElementById('maintenancePillText');
+            const updBadge = document.getElementById('maintenanceUpdateBadge');
             if (pillText) pillText.textContent = maintenanceMessageText;
-            if (updBadge) updBadge.textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : "";
-            if (bar) bar.classList.toggle("active", isMaintenanceActive);
+            if (updBadge) updBadge.textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : '';
+            if (bar) bar.classList.toggle('active', isMaintenanceActive);
 
-            const mToggle = document.getElementById("adminMaintenanceToggle");
-            const mMsg = document.getElementById("adminMaintenanceMsg");
-            const mUpd = document.getElementById("adminUpdateLabel");
+            const mToggle = document.getElementById('adminMaintenanceToggle');
+            const mMsg = document.getElementById('adminMaintenanceMsg');
+            const mUpd = document.getElementById('adminUpdateLabel');
             if (mToggle) mToggle.checked = isMaintenanceActive;
-            if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || "";
+            if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || '';
             if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
 
-            const mMins = document.getElementById("adminMaintenanceMins");
+            const mMins = document.getElementById('adminMaintenanceMins');
             if (mMins && document.activeElement !== mMins) {
                 mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
             }
@@ -4553,21 +3322,21 @@
         }
 
         function updateMaintenanceEta() {
-            const timerEl = document.getElementById("maintenanceTimerBadge");
+            const timerEl = document.getElementById('maintenanceTimerBadge');
             if (!timerEl) return;
             if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
-                timerEl.textContent = "";
+                timerEl.textContent = '';
                 return;
             }
             const diff = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
             if (diff > 0) {
                 const totalSec = Math.floor(diff / 1000);
-                const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-                const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-                const s = String(totalSec % 60).padStart(2, "0");
+                const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+                const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+                const s = String(totalSec % 60).padStart(2, '0');
                 timerEl.textContent = `${h}:${m}:${s}`;
             } else {
-                timerEl.textContent = "";
+                timerEl.textContent = '';
                 applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel);
             }
         }
@@ -4579,26 +3348,25 @@
                 try {
                     const { data, error } = await supabaseClient
                         .from(SETTINGS_TABLE)
-                        .select("primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters")
-                        .eq("id", 1)
+                        .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters')
+                        .eq('id', 1)
                         .maybeSingle();
 
                     if (!error && data) {
                         loaded = true;
                         if (data.primary_color) {
                             adminGlobalColor = data.primary_color;
-                            document.documentElement.style.setProperty("--primary-custom", data.primary_color);
-                            const dot = document.getElementById("adminColorDot");
-                            const lbl = document.getElementById("adminColorHexLabel");
+                            document.documentElement.style.setProperty('--primary-custom', data.primary_color);
+                            const dot = document.getElementById('adminColorDot');
+                            const lbl = document.getElementById('adminColorHexLabel');
                             if (dot) dot.style.background = data.primary_color;
                             if (lbl) lbl.textContent = data.primary_color.toUpperCase();
                         }
                         if (data.theme_mode) {
                             adminGlobalMode = data.theme_mode;
-                            const modeLbl = document.getElementById("adminModeLabel");
-                            if (modeLbl) modeLbl.textContent = data.theme_mode === "dark" ? "ليلي" : "نهاري";
-                            if (localStorage.getItem("nour_admin_mode") !== data.theme_mode) {
-                                localStorage.setItem("nour_admin_mode", data.theme_mode);
+                            document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                            if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) {
+                                localStorage.setItem('nour_admin_mode', data.theme_mode);
                                 setThemeMode(data.theme_mode);
                             }
                         }
@@ -4617,7 +3385,7 @@
                 try {
                     const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=primary_color,theme_mode,maintenance_mode,maintenance_message,maintenance_ends_at,update_label,custom_reciters`;
                     const res = await fetch(endpoint, {
-                        cache: "no-store",
+                        cache: 'no-store',
                         headers: {
                             apikey: SUPABASE_ANON_KEY,
                             Authorization: `Bearer ${SUPABASE_ANON_KEY}`
@@ -4629,18 +3397,17 @@
                         if (data) {
                             if (data.primary_color) {
                                 adminGlobalColor = data.primary_color;
-                                document.documentElement.style.setProperty("--primary-custom", data.primary_color);
-                                const dot = document.getElementById("adminColorDot");
-                                const lbl = document.getElementById("adminColorHexLabel");
+                                document.documentElement.style.setProperty('--primary-custom', data.primary_color);
+                                const dot = document.getElementById('adminColorDot');
+                                const lbl = document.getElementById('adminColorHexLabel');
                                 if (dot) dot.style.background = data.primary_color;
                                 if (lbl) lbl.textContent = data.primary_color.toUpperCase();
                             }
                             if (data.theme_mode) {
                                 adminGlobalMode = data.theme_mode;
-                                const modeLbl = document.getElementById("adminModeLabel");
-                                if (modeLbl) modeLbl.textContent = data.theme_mode === "dark" ? "ليلي" : "نهاري";
-                                if (localStorage.getItem("nour_admin_mode") !== data.theme_mode) {
-                                    localStorage.setItem("nour_admin_mode", data.theme_mode);
+                                document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                                if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) {
+                                    localStorage.setItem('nour_admin_mode', data.theme_mode);
                                     setThemeMode(data.theme_mode);
                                 }
                             }
@@ -4664,25 +3431,25 @@
                 return;
             }
 
-            const pin = (document.getElementById("adminPinInput")?.value || "").trim();
+            const pin = (document.getElementById('adminPinInput')?.value || '').trim();
             if (!pin) {
-                showAppNotice("أدخل الرمز السري أولاً");
+                showAppNotice('أدخل الرمز السري أولاً');
                 return;
             }
             if (!supabaseClient) {
-                showAppNotice("تعذر الاتصال بقاعدة البيانات");
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
 
-            const maint = Boolean(document.getElementById("adminMaintenanceToggle")?.checked);
-            const msg = (document.getElementById("adminMaintenanceMsg")?.value || "").trim();
-            const mins = Number(document.getElementById("adminMaintenanceMins")?.value || 0);
-            const upd = (document.getElementById("adminUpdateLabel")?.value || "").trim() || "التحديث الجديد";
+            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
+            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
+            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
+            const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
 
-            localStorage.setItem("nour_admin_mode", adminGlobalMode);
+            localStorage.setItem('nour_admin_mode', adminGlobalMode);
             setThemeMode(adminGlobalMode);
 
-            const { data, error } = await supabaseClient.rpc("update_app_settings", {
+            const { data, error } = await supabaseClient.rpc('update_app_settings', {
                 p_pin: pin,
                 p_color: adminGlobalColor,
                 p_mode: adminGlobalMode,
@@ -4695,7 +3462,7 @@
             });
 
             if (error) {
-                showAppNotice("خطأ أثناء الحفظ: " + error.message);
+                showAppNotice('خطأ أثناء الحفظ: ' + error.message);
                 return;
             }
             if (!handleAttemptResponse(data)) {
@@ -4703,10 +3470,10 @@
             }
 
             verifiedAdminPin = pin;
-            document.getElementById("adminPinInput").value = "";
+            document.getElementById('adminPinInput').value = '';
             await loadGlobalSettings();
             toggleAdminDrawer(false, { force: true });
-            showAppNotice("تم حفظ الإعدادات والشيوخ للعامة بنجاح");
+            showAppNotice('تم حفظ الإعدادات والشيوخ للعامة بنجاح');
         }
 
         async function enableAdminCommentsMode() {
@@ -4718,24 +3485,24 @@
 
             if (verifiedAdminPin) {
                 toggleAdminDrawer(false, { force: true });
-                document.getElementById("exitAdminCommentsBtn").style.display = "inline-block";
-                switchTab("rating");
+                document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
+                switchTab('rating');
                 loadDirectMessages();
                 return;
             }
-            const pin = (document.getElementById("adminPinInput")?.value || "").trim();
+            const pin = (document.getElementById('adminPinInput')?.value || '').trim();
             if (!pin || !supabaseClient) {
-                showAppNotice("أدخل الرمز السري أولاً");
+                showAppNotice('أدخل الرمز السري أولاً');
                 return;
             }
 
-            const { data: checkRes, error: checkErr } = await supabaseClient.rpc("check_admin_pin_with_limit", {
+            const { data: checkRes, error: checkErr } = await supabaseClient.rpc('check_admin_pin_with_limit', {
                 p_client_key: adminClientKey,
                 p_pin: pin
             });
 
             if (checkErr) {
-                showAppNotice("تعذر التحقق من الرمز: " + checkErr.message);
+                showAppNotice('تعذر التحقق من الرمز: ' + checkErr.message);
                 return;
             }
             if (!handleAttemptResponse(checkRes)) {
@@ -4743,22 +3510,20 @@
             }
 
             verifiedAdminPin = pin;
-            document.getElementById("adminPinInput").value = "";
-            document.getElementById("exitAdminCommentsBtn").style.display = "inline-block";
+            document.getElementById('adminPinInput').value = '';
+            document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
             toggleAdminDrawer(false, { force: true });
-            switchTab("rating");
+            switchTab('rating');
             loadDirectMessages();
-            showAppNotice("تم تفعيل وضع إدارة التعليقات والرسائل");
+            showAppNotice('تم تفعيل وضع إدارة التعليقات والرسائل');
         }
 
         function disableAdminMode() {
-            verifiedAdminPin = "";
-            activeAdminThreadId = null;
-            activeAdminMessageId = null;
-            document.getElementById("exitAdminCommentsBtn").style.display = "none";
+            verifiedAdminPin = '';
+            document.getElementById('exitAdminCommentsBtn').style.display = 'none';
             loadPublicComments();
             loadDirectMessages();
-            showAppNotice("تم الخروج من وضع الإدارة");
+            showAppNotice('تم الخروج من وضع الإدارة');
         }
 
         async function deleteCommentAdmin(commentId) {
@@ -4770,70 +3535,59 @@
                 return;
             }
 
-            const { data, error } = await supabaseClient.rpc("delete_comment_admin", {
+            const { data, error } = await supabaseClient.rpc('delete_comment_admin', {
                 p_pin: verifiedAdminPin,
                 p_comment_id: String(commentId),
                 p_client_key: adminClientKey
             });
 
             if (error) {
-                showAppNotice("تعذر حذف التعليق: " + error.message);
+                showAppNotice('تعذر حذف التعليق: ' + error.message);
                 return;
             }
             if (!handleAttemptResponse(data)) {
-                verifiedAdminPin = "";
+                verifiedAdminPin = '';
                 return;
             }
 
             if (data && data.deleted) {
                 await loadPublicComments();
-                showAppNotice("تم حذف التعليق بنجاح");
+                showAppNotice('تم حذف التعليق بنجاح');
             } else {
-                showAppNotice("لم يتم العثور على التعليق لحذفه");
+                showAppNotice('لم يتم العثور على التعليق لحذفه');
             }
         }
 
-        const savedThemePref = localStorage.getItem("nour_theme_v2");
+        const savedThemePref = localStorage.getItem('nour_theme_v2');
         if (savedThemePref) setThemeMode(savedThemePref);
         updateRecitersEverywhere([]);
-        renderOfflineDownloadsList();
-        syncOfflineMetaWithCache();
+        updateHomeSavedLabels();
         loadGlobalSettings();
-        refreshUserRepliesCount();
-        syncSendMessageCooldownUI();
-        syncAccountState();
         setInterval(rotateDhikr, 4500);
         setInterval(updateMaintenanceEta, 1000);
-        setInterval(syncSendMessageCooldownUI, 1000);
-
-        supabaseClient?.auth.onAuthStateChange(() => {
-            syncAccountState();
-        });
 
         function refreshSettings() {
-            const adminDrawer = document.getElementById("adminDrawer");
-            if (adminDrawer && adminDrawer.classList.contains("show")) return;
+            const adminDrawer = document.getElementById('adminDrawer');
+            if (adminDrawer && adminDrawer.classList.contains('show')) return;
             loadGlobalSettings();
-            refreshUserRepliesCount();
-            syncAccountState();
         }
 
-        supabaseClient?.channel("settings-live")
-            .on("postgres_changes",
-                { event: "UPDATE", schema: "public", table: "app_settings" },
+        supabaseClient?.channel('settings-live')
+            .on('postgres_changes',
+                { event: 'UPDATE', schema: 'public', table: 'app_settings' },
                 refreshSettings)
             .subscribe();
 
         setInterval(refreshSettings, 60000);
-        document.addEventListener("visibilitychange", () => {
+        document.addEventListener('visibilitychange', () => {
             if (!document.hidden) refreshSettings();
         });
     </script>
     <script>
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js").catch((err) => {
-                    console.error("Service Worker registration failed:", err);
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch((err) => {
+                    console.error('Service Worker registration failed:', err);
                 });
             });
         }
