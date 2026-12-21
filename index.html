@@ -1281,6 +1281,27 @@
             font-size: 0.84rem;
             outline: none;
         }
+        .mod-login-box {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .mod-session-badge {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--primary-light);
+            border: 1px solid var(--gold);
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
 
         .mobile-top-bar, .mobile-bottom-nav { display: none; }
 
@@ -1708,36 +1729,6 @@
                 </div>
             </section>
 
-            <section id="pageContact" class="page-section">
-                <div class="inner-page-container">
-                    <div class="card-box">
-                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.65rem;margin-bottom:6px;">التواصل المباشر مع الإدارة</h2>
-                        <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">محادثة خاصة بينك وبين الإدارة؛ ستصلك الردود أو التنبيهات الإدارية هنا مباشرة.</div>
-
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
-                            <input id="contactNameInput" type="text" class="admin-input" style="padding:10px 12px;" maxlength="60" placeholder="الاسم (اختياري)">
-                            <select id="contactTopicInput" class="admin-input" style="padding:10px 12px;">
-                                <option value="اقتراح تطوير">اقتراح تطوير</option>
-                                <option value="إبلاغ عن خلل">إبلاغ عن خلل</option>
-                                <option value="طلب قارئ أو سورة">طلب قارئ أو سورة</option>
-                                <option value="رسالة عامة">رسالة عامة</option>
-                            </select>
-                        </div>
-
-                        <textarea id="contactMessageInput" class="comment-textarea" maxlength="700" placeholder="اكتب رسالتك هنا بوضوح..."></textarea>
-                        <button type="button" class="pill-submit-btn" onclick="sendDirectAdminMessage()">إرسال الرسالة للإدارة</button>
-                    </div>
-
-                    <div class="card-box">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                            <h3 style="color:var(--primary);">سجل المحادثة</h3>
-                            <button type="button" class="action-pill-btn secondary" onclick="loadDirectMessages()">تحديث</button>
-                        </div>
-                        <div id="directMessagesList">جاري تحميل الرسائل...</div>
-                    </div>
-                </div>
-            </section>
-
             <section id="pageSettings" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box">
@@ -1759,7 +1750,7 @@
                             <button type="button" class="action-pill-btn secondary" onclick="openUpdateIntro()">عرض</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
-                            <span>لوحة الإدارة (الصيانة، الألوان، الشيوخ، التعليقات والرسائل)</span>
+                            <span>لوحة الإدارة (الصيانة، الألوان، الشيوخ، والتعليقات)</span>
                             <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">فتح الإدارة</button>
                         </div>
                     </div>
@@ -1798,10 +1789,6 @@
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <span>التقييم</span>
                     </button>
-                    <button type="button" class="sidebar-nav-btn" data-tab="contact" onclick="switchTab('contact')">
-                        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-                        <span>التواصل</span>
-                    </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="settings" onclick="switchTab('settings')">
                         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
                         <span>الإعدادات</span>
@@ -1826,7 +1813,21 @@
             <button type="button" class="action-pill-btn secondary" onclick="toggleAdminDrawer(false)">إغلاق</button>
         </div>
 
-        <div class="admin-row">
+        <div id="modSessionBanner" class="mod-session-badge" style="display:none;">
+            <span id="modSessionText">حساب المشرف نشط</span>
+            <button type="button" class="action-pill-btn secondary" onclick="logoutModeratorSession()">خروج المشرف</button>
+        </div>
+
+        <div id="modLoginBox" class="mod-login-box">
+            <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-bottom:8px;">دخول المشرف بالمعرّف وكلمة المرور</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+                <input type="text" id="modCodeInput" class="admin-input" placeholder="المُعرّف (مثال: mouhamed/amine119)" autocomplete="username">
+                <input type="password" id="modPasswordInput" class="admin-input" placeholder="كلمة المرور" autocomplete="current-password">
+            </div>
+            <button type="button" class="action-pill-btn" onclick="loginModeratorByCode()">تسجيل دخول المشرف</button>
+        </div>
+
+        <div id="modThemeRow" class="admin-row">
             <span>لون التطبيق الرئيسي</span>
             <button type="button" class="app-select-trigger" style="width:auto;min-width:130px;" onclick="openAppColorModal()">
                 <span style="display:inline-flex;align-items:center;gap:8px;">
@@ -1836,31 +1837,32 @@
                 <span class="app-select-arrow">▾</span>
             </button>
         </div>
-        <div class="admin-row">
+        <div id="modModeRow" class="admin-row">
             <span>الوضع العام للجميع</span>
             <button type="button" class="app-select-trigger" style="width:auto;min-width:130px;" onclick="openModePicker()">
                 <span id="adminModeLabel">نهاري</span>
                 <span class="app-select-arrow">▾</span>
             </button>
         </div>
-        <div class="admin-row">
+        <div id="modMaintToggleRow" class="admin-row">
             <span>تنويه الصيانة</span>
             <input type="checkbox" id="adminMaintenanceToggle">
         </div>
-        <div class="admin-row">
+        <div id="modMaintMsgRow" class="admin-row">
             <span>رسالة الصيانة</span>
             <input type="text" id="adminMaintenanceMsg" class="admin-input" placeholder="رسالة الصيانة">
         </div>
-        <div class="admin-row">
+        <div id="modMaintMinsRow" class="admin-row">
             <span>مدة المؤقت (دقائق)</span>
             <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="1440" value="0" style="width:90px;">
         </div>
-        <div class="admin-row">
+
+        <div id="ownerOnlyUpdateRow" class="admin-row">
             <span>اسم / رقم التحديث</span>
             <input type="text" id="adminUpdateLabel" class="admin-input" placeholder="التحديث الجديد">
         </div>
 
-        <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+        <div id="ownerOnlyRecitersRow" class="admin-row" style="flex-direction:column;align-items:stretch;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-weight:700;color:var(--primary);">إضافة شيخ عبر الرابط الصوتي</span>
                 <button type="button" class="action-pill-btn secondary" onclick="toggleAddReciterForm()">+ إضافة شيخ</button>
@@ -1876,14 +1878,14 @@
             </div>
         </div>
 
-        <div class="admin-row">
-            <span>الرمز السري</span>
+        <div id="ownerPinRow" class="admin-row">
+            <span>الرمز السري (للإدارة الكاملة)</span>
             <input type="password" id="adminPinInput" class="admin-input" placeholder="أدخل الرمز" autocomplete="off">
         </div>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
-            <button type="button" class="pill-submit-btn" onclick="saveAdminSettings()">حفظ للجميع</button>
-            <button type="button" class="action-pill-btn secondary" style="justify-content:center;padding:11px;" onclick="enableAdminCommentsMode()">إدارة التعليقات والرسائل</button>
+        <div id="adminActionButtons" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+            <button type="button" id="saveAdminSettingsBtn" class="pill-submit-btn" onclick="saveAdminSettings()">حفظ للجميع</button>
+            <button type="button" id="adminCommentsBtn" class="action-pill-btn secondary" style="justify-content:center;padding:11px;" onclick="enableAdminCommentsMode()">إدارة التعليقات</button>
         </div>
     </div>
 
@@ -1945,10 +1947,6 @@
         <button type="button" class="mobile-nav-btn" data-tab="saved" onclick="switchTab('saved')">
             <svg viewBox="0 0 24 24"><path d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/></svg>
             <span>المحفوظات</span>
-        </button>
-        <button type="button" class="mobile-nav-btn" data-tab="contact" onclick="switchTab('contact')">
-            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
-            <span>التواصل</span>
         </button>
         <button type="button" class="mobile-nav-btn" data-tab="settings" onclick="switchTab('settings')">
             <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
@@ -2115,7 +2113,6 @@
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
         const COMMENTS_TABLE = "nour_quran_comments";
-        const MESSAGES_TABLE = "nour_quran_messages";
         const SETTINGS_TABLE = "app_settings";
         const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
@@ -2128,16 +2125,6 @@
             return key;
         }
         const adminClientKey = getOrCreateClientKey();
-
-        function getUserThreadId() {
-            let tid = localStorage.getItem('nour_private_thread_id');
-            if (!tid) {
-                tid = (crypto?.randomUUID ? crypto.randomUUID() : `th_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`);
-                localStorage.setItem('nour_private_thread_id', tid);
-            }
-            return tid;
-        }
-        const currentUserThreadId = getUserThreadId();
 
         const audioEl = document.getElementById('audioEl');
         const ayahAudioEl = document.getElementById('ayahAudioEl');
@@ -2155,6 +2142,7 @@
         let activeAyahNum = null;
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let verifiedAdminPin = '';
+        let activeModSession = null; // { mod_code, password, role_key, role_label, allowed_sections }
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
         let currentMaintenanceEndsAt = null;
@@ -2260,6 +2248,113 @@
                 }
             } catch (_) {}
             return null;
+        }
+
+        function applyModeratorDrawerPermissions() {
+            const banner = document.getElementById('modSessionBanner');
+            const bannerText = document.getElementById('modSessionText');
+            const loginBox = document.getElementById('modLoginBox');
+
+            const themeRow = document.getElementById('modThemeRow');
+            const modeRow = document.getElementById('modModeRow');
+            const maintToggleRow = document.getElementById('modMaintToggleRow');
+            const maintMsgRow = document.getElementById('modMaintMsgRow');
+            const maintMinsRow = document.getElementById('modMaintMinsRow');
+
+            const updateRow = document.getElementById('ownerOnlyUpdateRow');
+            const recitersRow = document.getElementById('ownerOnlyRecitersRow');
+            const pinRow = document.getElementById('ownerPinRow');
+            const commentsBtn = document.getElementById('adminCommentsBtn');
+            const actionBtns = document.getElementById('adminActionButtons');
+
+            if (!activeModSession) {
+                if (banner) banner.style.display = 'none';
+                if (loginBox) loginBox.style.display = 'block';
+                if (themeRow) themeRow.style.display = 'flex';
+                if (modeRow) modeRow.style.display = 'flex';
+                if (maintToggleRow) maintToggleRow.style.display = 'flex';
+                if (maintMsgRow) maintMsgRow.style.display = 'flex';
+                if (maintMinsRow) maintMinsRow.style.display = 'flex';
+                if (updateRow) updateRow.style.display = 'flex';
+                if (recitersRow) recitersRow.style.display = 'flex';
+                if (pinRow) pinRow.style.display = 'flex';
+                if (commentsBtn) commentsBtn.style.display = 'inline-flex';
+                if (actionBtns) actionBtns.style.gridTemplateColumns = '1fr 1fr';
+                return;
+            }
+
+            const allowed = Array.isArray(activeModSession.allowed_sections)
+                ? activeModSession.allowed_sections
+                : ['maintenance', 'theme'];
+
+            const canTheme = allowed.includes('theme');
+            const canMaint = allowed.includes('maintenance');
+
+            if (banner) banner.style.display = 'flex';
+            if (bannerText) {
+                bannerText.textContent = `${activeModSession.mod_code} • ${activeModSession.role_label || 'صيانة وألوان'}`;
+            }
+            if (loginBox) loginBox.style.display = 'none';
+
+            if (themeRow) themeRow.style.display = canTheme ? 'flex' : 'none';
+            if (modeRow) modeRow.style.display = canTheme ? 'flex' : 'none';
+            if (maintToggleRow) maintToggleRow.style.display = canMaint ? 'flex' : 'none';
+            if (maintMsgRow) maintMsgRow.style.display = canMaint ? 'flex' : 'none';
+            if (maintMinsRow) maintMinsRow.style.display = canMaint ? 'flex' : 'none';
+
+            if (updateRow) updateRow.style.display = 'none';
+            if (recitersRow) recitersRow.style.display = 'none';
+            if (pinRow) pinRow.style.display = 'none';
+            if (commentsBtn) commentsBtn.style.display = 'none';
+            if (actionBtns) actionBtns.style.gridTemplateColumns = '1fr';
+        }
+
+        async function loginModeratorByCode() {
+            const codeEl = document.getElementById('modCodeInput');
+            const passEl = document.getElementById('modPasswordInput');
+            const modCode = (codeEl?.value || '').trim();
+            const password = (passEl?.value || '').trim();
+
+            if (!modCode || !password) {
+                showAppNotice('أدخل المُعرّف وكلمة المرور');
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                return;
+            }
+
+            const { data, error } = await supabaseClient.rpc('moderator_login', {
+                p_mod_code: modCode,
+                p_password: password
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice(data?.error || error?.message || 'بيانات الدخول غير صحيحة');
+                return;
+            }
+
+            activeModSession = {
+                mod_code: data.mod_code,
+                password,
+                role_key: data.role_key,
+                role_label: data.role_label,
+                allowed_sections: Array.isArray(data.allowed_sections) ? data.allowed_sections : ['maintenance', 'theme']
+            };
+
+            if (passEl) passEl.value = '';
+            applyModeratorDrawerPermissions();
+            showAppNotice(`مرحباً ${activeModSession.mod_code} — تم تفعيل صلاحية ${activeModSession.role_label}`);
+        }
+
+        function logoutModeratorSession() {
+            activeModSession = null;
+            const codeEl = document.getElementById('modCodeInput');
+            const passEl = document.getElementById('modPasswordInput');
+            if (codeEl) codeEl.value = '';
+            if (passEl) passEl.value = '';
+            applyModeratorDrawerPermissions();
+            showAppNotice('تم تسجيل خروج المشرف');
         }
 
         function sanitizeBaseUrl(rawUrl) {
@@ -2612,7 +2707,6 @@
                 listen: 'pageListen',
                 saved: 'pageSaved',
                 rating: 'pageRating',
-                contact: 'pageContact',
                 settings: 'pageSettings'
             };
             const targetId = map[tabName] || 'pageHome';
@@ -2629,7 +2723,6 @@
                 renderRatingUI();
                 loadPublicComments();
             }
-            if (tabName === 'contact') loadDirectMessages();
         }
 
         function handleHomeSearch(val, goReader) {
@@ -3095,177 +3188,6 @@
             }).join('');
         }
 
-        async function sendDirectAdminMessage() {
-            const nameEl = document.getElementById('contactNameInput');
-            const topicEl = document.getElementById('contactTopicInput');
-            const msgEl = document.getElementById('contactMessageInput');
-
-            const senderName = (nameEl?.value || '').trim() || 'زائر';
-            const topic = topicEl?.value || 'رسالة عامة';
-            const messageText = (msgEl?.value || '').trim();
-
-            if (!messageText) {
-                showAppNotice('اكتب نص الرسالة أولاً');
-                msgEl?.focus();
-                return;
-            }
-            if (!supabaseClient) {
-                showAppNotice('تعذر الاتصال بقاعدة البيانات');
-                return;
-            }
-
-            const dateLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', {
-                dateStyle: 'short',
-                timeStyle: 'short'
-            });
-
-            const { error } = await supabaseClient
-                .from(MESSAGES_TABLE)
-                .insert([{
-                    thread_id: currentUserThreadId,
-                    sender_name: senderName,
-                    topic,
-                    message_text: messageText,
-                    created_label: dateLabel
-                }]);
-
-            if (error) {
-                showAppNotice('تعذر إرسال الرسالة: ' + (error.message || 'خطأ'));
-                return;
-            }
-
-            if (msgEl) msgEl.value = '';
-            await loadDirectMessages();
-            showAppNotice('تم إرسال رسالتك إلى الإدارة في محادثتك الخاصة');
-        }
-
-        async function loadDirectMessages() {
-            const listEl = document.getElementById('directMessagesList');
-            if (!listEl) return;
-            if (!supabaseClient) {
-                listEl.textContent = 'تعذر الاتصال بقاعدة البيانات';
-                return;
-            }
-
-            let rows = [];
-
-            if (verifiedAdminPin) {
-                const { data, error } = await supabaseClient.rpc('get_all_messages_admin', {
-                    p_pin: verifiedAdminPin
-                });
-                if (error) {
-                    listEl.textContent = 'تعذر تحميل رسائل الإدارة';
-                    return;
-                }
-                rows = Array.isArray(data) ? data : [];
-            } else {
-                const { data, error } = await supabaseClient
-                    .from(MESSAGES_TABLE)
-                    .select('*')
-                    .eq('thread_id', currentUserThreadId)
-                    .order('created_at', { ascending: false });
-                if (error) {
-                    listEl.textContent = 'تعذر تحميل محادثتك';
-                    return;
-                }
-                rows = data || [];
-            }
-
-            if (!rows.length) {
-                listEl.textContent = verifiedAdminPin
-                    ? 'لا توجد رسائل واردة من المستخدمين حالياً.'
-                    : 'لا توجد رسائل في محادثتك الخاصة بعد.';
-                return;
-            }
-
-            listEl.innerHTML = rows.map(m => {
-                const warningBlock = m.admin_warning
-                    ? `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.45);color:#c0392b;font-size:0.86rem;font-weight:700;">
-                           ${escapeHtml(m.admin_warning)}
-                       </div>`
-                    : '';
-
-                const replyBlock = m.admin_reply
-                    ? `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--primary-light);border-right:3px solid var(--gold);font-size:0.86rem;">
-                           <strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}
-                       </div>`
-                    : '';
-
-                const adminControls = verifiedAdminPin
-                    ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                           <input type="text" id="reply-input-${escapeHtml(m.id)}" class="admin-input" style="flex:1;min-width:170px;" value="${escapeHtml(m.admin_reply || '')}" placeholder="اكتب رد الإدارة...">
-                           <input type="text" id="warn-input-${escapeHtml(m.id)}" class="admin-input" style="flex:1;min-width:170px;" placeholder="نص التحذير عند الحذف (اختياري)...">
-                           <button type="button" class="action-pill-btn" onclick="submitAdminMessageReply('${escapeHtml(m.id)}')">حفظ الرد</button>
-                           <button type="button" class="action-pill-btn secondary" style="color:#c0392b;" onclick="deleteDirectMessageAdmin('${escapeHtml(m.id)}')">حذف + تحذير</button>
-                       </div>`
-                    : '';
-
-                const threadBadge = verifiedAdminPin
-                    ? ` • <span style="font-family:monospace;font-size:0.72rem;">${escapeHtml((m.thread_id || '').slice(0, 8))}</span>`
-                    : '';
-
-                return `
-                    <div class="comment-item">
-                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-                            <span><strong>${escapeHtml(m.sender_name || 'زائر')}</strong> • ${escapeHtml(m.topic || 'رسالة')}${threadBadge}</span>
-                            <span>${escapeHtml(m.created_label || '')}</span>
-                        </div>
-                        <div style="font-size:0.92rem;line-height:1.7;">${escapeHtml(m.message_text)}</div>
-                        ${warningBlock}
-                        ${replyBlock}
-                        ${adminControls}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        async function submitAdminMessageReply(messageId) {
-            if (!verifiedAdminPin || !supabaseClient) {
-                showAppNotice('فعّل وضع الإدارة أولاً عبر الرمز السري');
-                return;
-            }
-            const replyText = (document.getElementById(`reply-input-${messageId}`)?.value || '').trim();
-            const warnText = (document.getElementById(`warn-input-${messageId}`)?.value || '').trim();
-
-            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
-                p_pin: verifiedAdminPin,
-                p_message_id: messageId,
-                p_reply: replyText,
-                p_warning: warnText || null,
-                p_delete: false
-            });
-
-            if (error || !data?.ok) {
-                showAppNotice('تعذر حفظ الرد');
-                return;
-            }
-            await loadDirectMessages();
-            showAppNotice('تم حفظ الرد');
-        }
-
-        async function deleteDirectMessageAdmin(messageId) {
-            if (!verifiedAdminPin || !supabaseClient) {
-                showAppNotice('فعّل وضع الإدارة أولاً عبر الرمز السري');
-                return;
-            }
-            const warnText = (document.getElementById(`warn-input-${messageId}`)?.value || '').trim();
-
-            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
-                p_pin: verifiedAdminPin,
-                p_message_id: messageId,
-                p_reply: null,
-                p_warning: warnText || null,
-                p_delete: true
-            });
-
-            if (error || !data?.ok) {
-                showAppNotice('تعذر حذف الرسالة');
-                return;
-            }
-            await loadDirectMessages();
-            showAppNotice('تم حذف الرسالة وإرسال التحذير للمرسل');
-        }
-
         async function toggleAdminDrawer(show, opts = {}) {
             const panel = document.getElementById('adminDrawer');
             const backdrop = document.getElementById('adminBackdrop');
@@ -3283,6 +3205,7 @@
             }
 
             if (show) {
+                applyModeratorDrawerPermissions();
                 renderStagedRecitersPreview();
                 backdrop.style.display = 'block';
                 setTimeout(() => { backdrop.style.opacity = '1'; panel.classList.add('show'); }, 10);
@@ -3425,6 +3348,40 @@
         }
 
         async function saveAdminSettings() {
+            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
+            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
+            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
+
+            localStorage.setItem('nour_admin_mode', adminGlobalMode);
+            setThemeMode(adminGlobalMode);
+
+            if (!supabaseClient) {
+                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                return;
+            }
+
+            if (activeModSession) {
+                const { data, error } = await supabaseClient.rpc('update_app_settings_mod', {
+                    p_mod_code: activeModSession.mod_code,
+                    p_password: activeModSession.password,
+                    p_color: adminGlobalColor,
+                    p_mode: adminGlobalMode,
+                    p_maintenance_mode: maint,
+                    p_maintenance_message: msg,
+                    p_maintenance_minutes: maint ? mins : 0
+                });
+
+                if (error || !data?.ok) {
+                    showAppNotice(data?.error || error?.message || 'تعذر حفظ إعدادات المشرف');
+                    return;
+                }
+
+                await loadGlobalSettings();
+                toggleAdminDrawer(false, { force: true });
+                showAppNotice('تم حفظ الصيانة والألوان بنجاح');
+                return;
+            }
+
             const cachedBlock = getCachedBlockedUntil();
             if (cachedBlock) {
                 applyBlockedState(cachedBlock);
@@ -3433,21 +3390,11 @@
 
             const pin = (document.getElementById('adminPinInput')?.value || '').trim();
             if (!pin) {
-                showAppNotice('أدخل الرمز السري أولاً');
-                return;
-            }
-            if (!supabaseClient) {
-                showAppNotice('تعذر الاتصال بقاعدة البيانات');
+                showAppNotice('أدخل الرمز السري أو سجّل دخول المشرف أولاً');
                 return;
             }
 
-            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
-            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
-            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
             const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
-
-            localStorage.setItem('nour_admin_mode', adminGlobalMode);
-            setThemeMode(adminGlobalMode);
 
             const { data, error } = await supabaseClient.rpc('update_app_settings', {
                 p_pin: pin,
@@ -3487,7 +3434,6 @@
                 toggleAdminDrawer(false, { force: true });
                 document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
                 switchTab('rating');
-                loadDirectMessages();
                 return;
             }
             const pin = (document.getElementById('adminPinInput')?.value || '').trim();
@@ -3514,15 +3460,13 @@
             document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
             toggleAdminDrawer(false, { force: true });
             switchTab('rating');
-            loadDirectMessages();
-            showAppNotice('تم تفعيل وضع إدارة التعليقات والرسائل');
+            showAppNotice('تم تفعيل وضع إدارة التعليقات');
         }
 
         function disableAdminMode() {
             verifiedAdminPin = '';
             document.getElementById('exitAdminCommentsBtn').style.display = 'none';
             loadPublicComments();
-            loadDirectMessages();
             showAppNotice('تم الخروج من وضع الإدارة');
         }
 
@@ -3560,6 +3504,7 @@
 
         const savedThemePref = localStorage.getItem('nour_theme_v2');
         if (savedThemePref) setThemeMode(savedThemePref);
+        applyModeratorDrawerPermissions();
         updateRecitersEverywhere([]);
         updateHomeSavedLabels();
         loadGlobalSettings();
