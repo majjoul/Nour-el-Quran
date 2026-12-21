@@ -1921,7 +1921,7 @@
                         </div>
 
                         <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
-                            <input id="moderatorClaimCodeInput" type="text" class="admin-input" style="flex:1;min-width:190px;padding:10px 12px;" placeholder="أدخل الرمز السري للمشرف (MOD-XXXXXX)">
+                            <input id="moderatorClaimCodeInput" type="text" class="admin-input" style="flex:1;min-width:190px;padding:10px 12px;" placeholder="أدخل الرمز السري للمشرف (MOD-XXXXXX / MoD-Dz46D)">
                             <button type="button" class="action-pill-btn" onclick="claimModeratorRoleCode()">تفعيل الرمز</button>
                         </div>
 
@@ -1933,14 +1933,19 @@
                         <div id="ownerAdminSection" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--border-color);">
                             <h3 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.3rem;margin-bottom:8px;">لوحة إدارة المشرفين وإرسال الرموز (grhhf11223344@gmail.com)</h3>
                             <div style="display:flex;flex-direction:column;gap:8px;">
-                                <input id="inviteModEmailInput" type="email" class="admin-input" style="padding:10px 12px;" placeholder="بريد المشرف الإلكتروني">
-                                <select id="inviteModRoleSelect" class="admin-input" style="padding:10px 12px;">
+                                <input id="inviteModEmailInput" type="email" class="admin-input" style="padding:10px 12px;" placeholder="بريد المشرف الإلكتروني" oninput="refreshInvitePreview()">
+                                <select id="inviteModRoleSelect" class="admin-input" style="padding:10px 12px;" onchange="refreshInvitePreview()">
                                     <option value="warnings|الرسائل التحذيرية">الرسائل التحذيرية</option>
                                     <option value="colors|ألوان التطبيق">ألوان التطبيق</option>
                                     <option value="replies|الرد على الرسائل">الرد على الرسائل</option>
                                 </select>
-                                <textarea id="inviteModNoteInput" class="comment-textarea" style="min-height:72px;" placeholder="رسالة إضافية في البريد الإلكتروني للمشرف..."></textarea>
-                                <button type="button" class="pill-submit-btn" onclick="createAndSendModeratorInviteEmail()">توليد رمز سري وإرسال البريد للمشرف</button>
+                                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--border-color);">
+                                    <span style="font-size:0.84rem;font-weight:700;">الرمز السري الجاهز قبل الإرسال:</span>
+                                    <strong id="previewSecretCodeBadge" style="color:var(--primary);letter-spacing:0.5px;">MoD-Dz46D</strong>
+                                    <button type="button" class="action-pill-btn secondary" onclick="regeneratePreviewSecretCode()">توليد رمز جديد</button>
+                                </div>
+                                <textarea id="inviteModNoteInput" class="comment-textarea" style="min-height:84px;" placeholder="نص الرسالة / البريد للمشرف..."></textarea>
+                                <button type="button" class="pill-submit-btn" onclick="createAndSendModeratorInviteEmail()">اعتماد الرمز وإرسال البريد للمشرف</button>
                             </div>
 
                             <div style="margin-top:16px;">
@@ -2399,6 +2404,8 @@
         let savedReciterName = localStorage.getItem("nour_reciter_name") || "";
         let selectedContactTopic = contactTopicsList[0];
         let adminAllMessagesCache = [];
+        let repliesModMessagesCache = [];
+        let activeRepliesModMessageId = null;
         let activeAdminThreadId = null;
         let activeAdminMessageId = null;
         let isSendingAdminMessage = false;
@@ -2406,6 +2413,7 @@
         let isListenOfflineMode = false;
         let currentAuthUser = null;
         let currentModeratorRoleRecord = null;
+        let previewSecretCode = "MoD-Dz46D";
 
         let adminGlobalMode = "light";
         let adminGlobalColor = "#153f34";
@@ -2444,6 +2452,32 @@
             el.classList.add("show");
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+        }
+
+        function generateRandomModCode() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let part = "";
+            for (let i = 0; i < 6; i++) {
+                part += chars[Math.floor(Math.random() * chars.length)];
+            }
+            return `MoD-${part}`;
+        }
+
+        function regeneratePreviewSecretCode() {
+            previewSecretCode = generateRandomModCode();
+            refreshInvitePreview();
+        }
+
+        function refreshInvitePreview() {
+            const badge = document.getElementById("previewSecretCodeBadge");
+            const emailVal = (document.getElementById("inviteModEmailInput")?.value || "").trim() || "majhoulxks12@gmail.com";
+            const [, roleLabel] = (document.getElementById("inviteModRoleSelect")?.value || "replies|الرد على الرسائل").split("|");
+            const noteEl = document.getElementById("inviteModNoteInput");
+
+            if (badge) badge.textContent = previewSecretCode;
+            if (noteEl && !noteEl.value.trim()) {
+                noteEl.value = `مرحباً ${emailVal}\nتم منحك مهمة مشرف: ${roleLabel}\nالرمز السري الخاص بك: ${previewSecretCode}`;
+            }
         }
 
         function setDownloadHint(text = "") {
@@ -2761,7 +2795,10 @@
 
             const isOwner = emailLower === OWNER_ADMIN_EMAIL.toLowerCase();
             const ownerSec = document.getElementById("ownerAdminSection");
-            if (ownerSec) ownerSec.style.display = isOwner ? "block" : "none";
+            if (ownerSec) {
+                ownerSec.style.display = isOwner ? "block" : "none";
+                if (isOwner) refreshInvitePreview();
+            }
             if (isOwner) loadModeratorsAdminTable();
 
             const { data: alerts } = await supabaseClient
@@ -2832,9 +2869,129 @@
                 `;
             } else {
                 body.innerHTML = `
-                    <div style="font-size:0.84rem;color:var(--text-muted);">دورك: الرد على الرسائل الموجهة إلى هذا الدور من قسم التواصل.</div>
+                    <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+                        دورك: <strong>الرد على الرسائل</strong> — يمكنك استعراض رسائل المبلّغين، الرد عليهم، أو إرسال التحذيرات لهم مباشرة.
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                        <strong>رسائل وبلاغات المبلّغين</strong>
+                        <button type="button" class="action-pill-btn secondary" onclick="loadRepliesModeratorInbox()">تحديث القائمة</button>
+                    </div>
+                    <div id="repliesModInboxList" style="margin-bottom:14px;">جاري تحميل الرسائل...</div>
+                    <div id="repliesModActionBox" style="display:none;padding:12px;border-radius:12px;background:var(--card-bg);border:1px solid var(--border-color);">
+                        <div style="font-size:0.86rem;font-weight:700;color:var(--primary);margin-bottom:8px;">
+                            المحددة: <span id="repliesModSelectedLabel">-</span>
+                        </div>
+                        <label style="display:block;font-size:0.82rem;margin-bottom:4px;">نوع الإجراء</label>
+                        <select id="repliesModActionType" class="admin-input" style="width:100%;padding:9px 10px;margin-bottom:8px;">
+                            <option value="reply">رد على المبلّغ</option>
+                            <option value="warning">إرسال تحذير للمبلّغ</option>
+                            <option value="reply_and_warning">رد مع تحذير للمبلّغ</option>
+                        </select>
+                        <textarea id="repliesModMessageText" class="comment-textarea" style="min-height:80px;" placeholder="اكتب الرد أو نص التحذير للمبلّغ..."></textarea>
+                        <button type="button" class="pill-submit-btn" onclick="submitRepliesModeratorAction()">إرسال للمبلّغ</button>
+                        <div id="repliesModStatusMsg" style="font-size:0.8rem;margin-top:8px;color:var(--text-muted);"></div>
+                    </div>
                 `;
+                loadRepliesModeratorInbox();
             }
+        }
+
+        async function loadRepliesModeratorInbox() {
+            const listEl = document.getElementById("repliesModInboxList");
+            if (!listEl || !supabaseClient) return;
+            listEl.textContent = "جاري تحميل الرسائل...";
+
+            const { data, error } = await supabaseClient
+                .from(MESSAGES_TABLE)
+                .select("*")
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                listEl.textContent = "تعذر تحميل الرسائل: " + error.message;
+                return;
+            }
+
+            const rows = (data || []).filter(r => !r.target_role || r.target_role === "replies");
+            repliesModMessagesCache = rows;
+
+            if (!rows.length) {
+                listEl.textContent = "لا توجد رسائل أو بلاغات حالياً.";
+                return;
+            }
+
+            listEl.innerHTML = rows.map(m => `
+                <div class="comment-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-muted);margin-bottom:4px;">
+                        <span><strong>${escapeHtml(m.sender_name || "مبلّغ")}</strong>${m.sender_email ? ` (${escapeHtml(m.sender_email)})` : ""} • ${escapeHtml(m.topic || "رسالة")}</span>
+                        <span>${escapeHtml(m.created_label || "")}</span>
+                    </div>
+                    <div style="font-size:0.9rem;line-height:1.65;margin-bottom:8px;">${escapeHtml(m.message_text)}</div>
+                    ${m.admin_reply ? `<div class="chat-reply-box"><strong>الرد السابق:</strong> ${escapeHtml(m.admin_reply)}</div>` : ""}
+                    ${m.admin_warning ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>` : ""}
+                    <div style="margin-top:8px;">
+                        <button type="button" class="action-pill-btn" onclick="selectMessageForRepliesMod('${escapeHtml(m.id)}')">رد / تحذير للمبلّغ</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function selectMessageForRepliesMod(messageId) {
+            const target = repliesModMessagesCache.find(m => String(m.id) === String(messageId));
+            if (!target) return;
+            activeRepliesModMessageId = target.id;
+            const box = document.getElementById("repliesModActionBox");
+            const lbl = document.getElementById("repliesModSelectedLabel");
+            const status = document.getElementById("repliesModStatusMsg");
+            if (box) box.style.display = "block";
+            if (lbl) lbl.textContent = `${target.sender_name || "مبلّغ"} — ${target.topic || "رسالة"}`;
+            if (status) status.textContent = "";
+        }
+
+        async function submitRepliesModeratorAction() {
+            if (!activeRepliesModMessageId) return showAppNotice("اختر رسالة أو مبلّغاً أولاً");
+            const target = repliesModMessagesCache.find(m => String(m.id) === String(activeRepliesModMessageId));
+            if (!target || !supabaseClient) return;
+
+            const actionType = document.getElementById("repliesModActionType")?.value || "reply";
+            const text = (document.getElementById("repliesModMessageText")?.value || "").trim();
+            const statusEl = document.getElementById("repliesModStatusMsg");
+
+            if (!text) return showAppNotice("اكتب نص الرد أو التحذير أولاً");
+
+            const nextReply = (actionType === "reply" || actionType === "reply_and_warning")
+                ? text
+                : (target.admin_reply || null);
+
+            const nextWarning = (actionType === "warning" || actionType === "reply_and_warning")
+                ? `تحذير من مشرف الرد على الرسائل: ${text}`
+                : (target.admin_warning || null);
+
+            const { error } = await supabaseClient
+                .from(MESSAGES_TABLE)
+                .update({
+                    admin_reply: nextReply,
+                    admin_warning: nextWarning
+                })
+                .eq("id", target.id);
+
+            if (error) {
+                if (statusEl) statusEl.textContent = "تعذر الحفظ: " + error.message;
+                return showAppNotice("تعذر إرسال الرد أو التحذير");
+            }
+
+            if ((actionType === "warning" || actionType === "reply_and_warning") && target.sender_email) {
+                await supabaseClient.from("user_alerts").insert({
+                    user_email: String(target.sender_email).trim().toLowerCase(),
+                    alert_type: "warning",
+                    title: "تحذير بخصوص بلاغك / رسالتك",
+                    message: text
+                });
+            }
+
+            document.getElementById("repliesModMessageText").value = "";
+            if (statusEl) statusEl.textContent = "تم الإرسال للمبلّغ بنجاح.";
+            showAppNotice("تم إرسال الرد/التحذير بنجاح");
+            await loadRepliesModeratorInbox();
         }
 
         async function sendModeratorWarningAlert() {
@@ -2872,6 +3029,7 @@
         async function createAndSendModeratorInviteEmail() {
             const email = (document.getElementById("inviteModEmailInput")?.value || "").trim().toLowerCase();
             const [roleKey, roleLabel] = (document.getElementById("inviteModRoleSelect")?.value || "").split("|");
+            const chosenCode = (previewSecretCode || generateRandomModCode()).trim();
             const noteMessage = (document.getElementById("inviteModNoteInput")?.value || "").trim();
 
             if (!email) return showAppNotice("أدخل بريد المشرف الإلكتروني");
@@ -2889,24 +3047,34 @@
                 return showAppNotice(roleErr?.message || roleRes?.error || "تعذر توليد الرمز");
             }
 
+            const finalCode = chosenCode || roleRes.secret_code;
+            if (chosenCode && roleRes.id) {
+                await supabaseClient
+                    .from("moderator_roles")
+                    .update({ secret_code: chosenCode })
+                    .eq("id", roleRes.id);
+            }
+
             const { data: fnData, error: fnErr } = await supabaseClient.functions.invoke(MOD_INVITE_FUNCTION, {
                 body: {
                     toEmail: email,
                     roleLabel,
-                    secretCode: roleRes.secret_code,
+                    secretCode: finalCode,
                     noteMessage,
                     appName: "نور القرآن"
                 }
             });
 
             if (fnErr || fnData?.error) {
-                showAppNotice(`تم إنشاء الرمز (${roleRes.secret_code}) لكن تعذر إرسال البريد تلقائياً`);
+                showAppNotice(`تم اعتماد الرمز (${finalCode}) لكن تعذر إرسال البريد تلقائياً`);
             } else {
-                showAppNotice(`تم منح رتبة (${roleLabel}) وإرسال الرمز (${roleRes.secret_code}) إلى ${email}`);
+                showAppNotice(`تم منح رتبة (${roleLabel}) وإرسال الرمز (${finalCode}) إلى ${email}`);
             }
 
+            previewSecretCode = generateRandomModCode();
             document.getElementById("inviteModEmailInput").value = "";
             document.getElementById("inviteModNoteInput").value = "";
+            refreshInvitePreview();
             await loadModeratorsAdminTable();
         }
 
