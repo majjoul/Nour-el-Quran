@@ -809,7 +809,7 @@
 
         .listen-studio-grid {
             display: grid;
-            grid-template-columns: 290px minmax(0, 1fr);
+            grid-template-columns: 310px minmax(0, 1fr);
             gap: 16px;
             align-items: start;
         }
@@ -852,35 +852,86 @@
             border-color: var(--gold);
         }
         .listen-surah-mini-list {
-            max-height: 380px;
+            max-height: 410px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 5px;
+        }
+        .listen-surah-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-radius: 10px;
+            padding: 4px 6px;
+            border: 1px solid transparent;
+        }
+        .listen-surah-row.active {
+            background: var(--primary-light);
+            border-color: var(--gold);
         }
         .listen-surah-mini-item {
-            width: 100%;
-            border: 1px solid transparent;
+            flex: 1;
+            min-width: 0;
+            border: none;
             background: transparent;
             color: var(--text-main);
-            border-radius: 10px;
-            padding: 8px 10px;
+            border-radius: 8px;
+            padding: 6px 4px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.85rem;
+            gap: 6px;
+            font-size: 0.84rem;
             font-weight: 600;
             cursor: pointer;
             text-align: right;
         }
-        .listen-surah-mini-item:hover {
-            background: var(--primary-light);
-        }
-        .listen-surah-mini-item.active {
-            background: var(--primary-light);
-            border-color: var(--gold);
+        .listen-surah-row.active .listen-surah-mini-item {
             color: var(--primary);
             font-weight: 800;
+        }
+
+        .surah-download-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .surah-download-btn:hover {
+            border-color: var(--gold);
+            background: var(--primary-light);
+        }
+        .surah-download-btn.downloaded {
+            background: var(--primary-light);
+            border-color: var(--gold);
+            color: #1d6b4b;
+        }
+        .surah-download-btn.loading svg {
+            animation: spinDownload 0.9s linear infinite;
+        }
+        @keyframes spinDownload {
+            to { transform: rotate(360deg); }
+        }
+
+        .offline-surah-card {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
         }
 
         .digital-recorder-hero {
@@ -1323,9 +1374,13 @@
             .listen-desktop-only { display: none; }
             .mobile-listen-pickers {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
+                grid-template-columns: 1fr auto;
+                gap: 8px;
                 margin-top: 12px;
+                align-items: center;
+            }
+            .mobile-listen-reciter-wrap {
+                grid-column: 1 / -1;
             }
             .digital-recorder-hero {
                 flex-direction: column;
@@ -1372,7 +1427,7 @@
         }
 
         @media (max-width: 560px) {
-            .mobile-listen-pickers { grid-template-columns: 1fr; }
+            .mobile-listen-pickers { grid-template-columns: 1fr auto; }
         }
     </style>
 </head>
@@ -1507,7 +1562,7 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">الاستماع</div>
-                                    <div class="feature-card-sub">تلاوات متصلة</div>
+                                    <div class="feature-card-sub">تلاوات متصلة وتحميل</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -1520,7 +1575,7 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">المحفوظات</div>
-                                    <div class="feature-card-sub" id="homeLastReadSub">عد إلى موضعك</div>
+                                    <div class="feature-card-sub" id="homeLastReadSub">السور المحمّلة والآيات</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -1652,10 +1707,13 @@
                                     <span id="listenSurahLabel">1. سورة الفاتحة (7 آية)</span>
                                     <span class="app-select-arrow">▾</span>
                                 </button>
-                                <button type="button" class="app-select-trigger" onclick="openReciterPicker('listen')">
-                                    <span id="listenReciterLabel">أنس العمادي</span>
-                                    <span class="app-select-arrow">▾</span>
-                                </button>
+                                <button type="button" id="mobileCurrentSurahDownloadBtn" class="surah-download-btn" style="width:44px;height:44px;" onclick="toggleSurahOfflineDownload(currentSurahId, this)" title="تحميل السورة بصوت الشيخ المحدد"></button>
+                                <div class="mobile-listen-reciter-wrap">
+                                    <button type="button" class="app-select-trigger" onclick="openReciterPicker('listen')">
+                                        <span id="listenReciterLabel">أنس العمادي</span>
+                                        <span class="app-select-arrow">▾</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1666,12 +1724,22 @@
                 <div class="inner-page-container">
                     <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                         <div>
-                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">المحفوظات</h2>
+                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">المحفوظات والسور المحمّلة</h2>
                             <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر موضع قراءة: سورة الفاتحة • الآية 1</div>
                         </div>
                         <button type="button" class="action-pill-btn" onclick="resumeLastReading()">متابعة القراءة</button>
                     </div>
+
                     <div class="card-box">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;">
+                            <h3 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.3rem;">السور المحمّلة للاستماع بدون إنترنت (<span id="offlineDownloadsCount">0</span>)</h3>
+                            <button type="button" class="action-pill-btn secondary" onclick="switchTab('listen')">تحميل سور إضافية</button>
+                        </div>
+                        <div id="offlineDownloadsContainer">لا توجد سور محمّلة بدون إنترنت بعد.</div>
+                    </div>
+
+                    <div class="card-box">
+                        <h3 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.3rem;margin-bottom:10px;">الآيات المحفوظة</h3>
                         <div id="savedListContainer">لا توجد آيات محفوظة بعد.</div>
                     </div>
                 </div>
@@ -2139,6 +2207,15 @@
         }
         const currentUserThreadId = getUserThreadId();
 
+        const OFFLINE_AUDIO_CACHE = 'nour-el-quran-offline-surahs-v1';
+        const OFFLINE_META_KEY = 'nour_offline_surahs_meta_v1';
+        let offlineSurahItems = JSON.parse(localStorage.getItem(OFFLINE_META_KEY) || '[]');
+        const activeObjectUrls = new Map();
+
+        const svgDownloadIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>`;
+        const svgCheckIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
+        const svgSpinnerIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>`;
+
         const audioEl = document.getElementById('audioEl');
         const ayahAudioEl = document.getElementById('ayahAudioEl');
 
@@ -2269,6 +2346,215 @@
             u = u.replace(/\/\d{3}\.mp3$/i, '/');
             if (!u.endsWith('/')) u += '/';
             return u;
+        }
+
+        function getSurahAudioUrl(surahId, reciter = recitersList[currentReciterIndex]) {
+            const safeReciter = reciter || recitersList[0];
+            const padded = String(surahId).padStart(3, '0');
+            return `${sanitizeBaseUrl(safeReciter.baseUrl)}${padded}.mp3`;
+        }
+
+        function getOfflineItemByUrl(url) {
+            return offlineSurahItems.find(item => item.url === url) || null;
+        }
+
+        function saveOfflineMeta() {
+            localStorage.setItem(OFFLINE_META_KEY, JSON.stringify(offlineSurahItems));
+            updateHomeSavedLabels();
+            renderOfflineDownloadsList();
+        }
+
+        async function syncOfflineMetaWithCache() {
+            if (!('caches' in window)) return;
+            try {
+                const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+                const valid = [];
+                for (const item of offlineSurahItems) {
+                    const hit = await cache.match(item.url);
+                    if (hit) valid.push(item);
+                }
+                if (valid.length !== offlineSurahItems.length) {
+                    offlineSurahItems = valid;
+                    localStorage.setItem(OFFLINE_META_KEY, JSON.stringify(offlineSurahItems));
+                }
+            } catch (_) {}
+            updateHomeSavedLabels();
+            renderOfflineDownloadsList();
+            renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
+            syncMobileDownloadBtn();
+        }
+
+        async function getCachedAudioObjectUrl(url) {
+            if (!('caches' in window)) return null;
+            try {
+                const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+                const resp = await cache.match(url);
+                if (!resp) return null;
+                const blob = await resp.blob();
+                if (activeObjectUrls.has(url)) {
+                    return activeObjectUrls.get(url);
+                }
+                const objUrl = URL.createObjectURL(blob);
+                activeObjectUrls.set(url, objUrl);
+                return objUrl;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function syncMobileDownloadBtn() {
+            const btn = document.getElementById('mobileCurrentSurahDownloadBtn');
+            if (!btn) return;
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const url = getSurahAudioUrl(currentSurahId, reciter);
+            const isSaved = Boolean(getOfflineItemByUrl(url));
+            btn.classList.toggle('downloaded', isSaved);
+            btn.innerHTML = isSaved ? svgCheckIcon : svgDownloadIcon;
+            btn.title = isSaved
+                ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                : `تحميل السورة بصوت ${reciter.name}`;
+        }
+
+        async function toggleSurahOfflineDownload(surahId, btnEl, specificUrl = null) {
+            if (!('caches' in window)) {
+                showAppNotice('متصفحك لا يدعم التخزين بدون إنترنت');
+                return;
+            }
+
+            const surah = surahsList.find(s => s.id === Number(surahId)) || surahsList[0];
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const targetUrl = specificUrl || getSurahAudioUrl(surah.id, reciter);
+            const existingMeta = getOfflineItemByUrl(targetUrl);
+
+            const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+            const existingResp = await cache.match(targetUrl);
+
+            if (existingResp || existingMeta) {
+                await cache.delete(targetUrl);
+                if (activeObjectUrls.has(targetUrl)) {
+                    URL.revokeObjectURL(activeObjectUrls.get(targetUrl));
+                    activeObjectUrls.delete(targetUrl);
+                }
+                offlineSurahItems = offlineSurahItems.filter(x => x.url !== targetUrl);
+                saveOfflineMeta();
+                renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
+                syncMobileDownloadBtn();
+                showAppNotice(`تم حذف سورة ${surah.name} من التحميلات`);
+                return;
+            }
+
+            if (btnEl) {
+                btnEl.classList.add('loading');
+                btnEl.innerHTML = svgSpinnerIcon;
+            }
+            if (!specificUrl) {
+                const mobileBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+                if (mobileBtn && mobileBtn !== btnEl) {
+                    mobileBtn.classList.add('loading');
+                    mobileBtn.innerHTML = svgSpinnerIcon;
+                }
+            }
+
+            try {
+                const res = await fetch(targetUrl);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                await cache.put(targetUrl, res);
+
+                offlineSurahItems = offlineSurahItems.filter(x => x.url !== targetUrl);
+                offlineSurahItems.unshift({
+                    id: `${surah.id}_${encodeURIComponent(reciter.name)}`,
+                    surahId: surah.id,
+                    surahName: surah.name,
+                    reciterName: reciter.name,
+                    url: targetUrl,
+                    savedAt: new Date().toLocaleDateString('ar-EG-u-ca-gregory')
+                });
+                saveOfflineMeta();
+
+                if (btnEl) btnEl.classList.remove('loading');
+                const mobileBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+                if (mobileBtn) mobileBtn.classList.remove('loading');
+
+                renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
+                syncMobileDownloadBtn();
+                showAppNotice(`تم تحميل سورة ${surah.name} بصوت ${reciter.name} للاستماع بدون نت`);
+            } catch (_) {
+                if (btnEl) {
+                    btnEl.classList.remove('loading');
+                    btnEl.innerHTML = svgDownloadIcon;
+                }
+                const mobileBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+                if (mobileBtn) {
+                    mobileBtn.classList.remove('loading');
+                    mobileBtn.innerHTML = svgDownloadIcon;
+                }
+                showAppNotice('تعذر تحميل السورة، تحقق من الاتصال أو رابط القارئ');
+            }
+        }
+
+        async function playOfflineSurahItem(encodedUrl) {
+            const url = decodeURIComponent(encodedUrl);
+            const meta = getOfflineItemByUrl(url);
+            if (!meta) {
+                showAppNotice('لم يتم العثور على الملف المحمّل');
+                return;
+            }
+
+            stopAyahAudio();
+            currentSurahId = Number(meta.surahId) || 1;
+            const reciterIdx = recitersList.findIndex(r => r.name.trim() === String(meta.reciterName || '').trim());
+            if (reciterIdx >= 0) {
+                currentReciterIndex = reciterIdx;
+                localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
+                localStorage.setItem('nour_reciter_name', recitersList[currentReciterIndex].name);
+            }
+
+            const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
+            const sheikhLabel = meta.reciterName || recitersList[currentReciterIndex]?.name || '';
+
+            document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
+            document.getElementById('playerReciterTitle').textContent = `الشيخ: ${sheikhLabel} (بدون نت)`;
+            const rSheikh = document.getElementById('recorderSheikhName');
+            const rSurah = document.getElementById('recorderSurahName');
+            if (rSheikh) rSheikh.textContent = `الشيخ: ${sheikhLabel} (بدون نت)`;
+            if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
+
+            const objUrl = await getCachedAudioObjectUrl(url);
+            if (!objUrl) {
+                showAppNotice('تعذر قراءة الملف من الذاكرة المحلية');
+                return;
+            }
+
+            audioEl.src = objUrl;
+            audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
+            showAppNotice(`تشغيل سورة ${surah.name} بصوت ${sheikhLabel} بدون إنترنت`);
+        }
+
+        function renderOfflineDownloadsList() {
+            const container = document.getElementById('offlineDownloadsContainer');
+            const countBadge = document.getElementById('offlineDownloadsCount');
+            if (countBadge) countBadge.textContent = String(offlineSurahItems.length);
+            if (!container) return;
+
+            if (!offlineSurahItems.length) {
+                container.textContent = 'لا توجد سور محمّلة بدون إنترنت بعد. افتح قسم الاستماع واضغط على أيقونة التحميل بجانب السورة بصوت الشيخ الذي تفضله.';
+                return;
+            }
+
+            container.innerHTML = offlineSurahItems.map(item => `
+                <div class="offline-surah-card">
+                    <div>
+                        <div style="font-weight:800;color:var(--text-main);font-size:0.95rem;">${item.surahId}. سورة ${escapeHtml(item.surahName)}</div>
+                        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">الشيخ: <strong>${escapeHtml(item.reciterName)}</strong> • محمّلة بدون إنترنت${item.savedAt ? ` • ${escapeHtml(item.savedAt)}` : ''}</div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <button type="button" class="action-pill-btn" onclick="playOfflineSurahItem('${encodeURIComponent(item.url)}')">تشغيل بدون نت</button>
+                        <button type="button" class="surah-download-btn downloaded" onclick="toggleSurahOfflineDownload(${item.surahId}, this, decodeURIComponent('${encodeURIComponent(item.url)}'))" title="حذف من التحميلات">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
 
         function normalizeRecitersArray(raw) {
@@ -2695,6 +2981,7 @@
 
             renderListenRecitersStrip();
             renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
+            syncMobileDownloadBtn();
         }
 
         function renderListenRecitersStrip() {
@@ -2722,17 +3009,41 @@
                 ? surahsList
                 : surahsList.filter(s => norm(s.name).includes(q) || norm(s.en).includes(q) || String(s.id) === q);
 
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+
             list.innerHTML = '';
             items.forEach(s => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `listen-surah-mini-item ${s.id === Number(currentSurahId) ? 'active' : ''}`;
-                btn.innerHTML = `<span>${s.id}. سورة ${escapeHtml(s.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} آية</span>`;
-                btn.addEventListener('click', () => {
+                const isActive = s.id === Number(currentSurahId);
+                const urlForSelectedReciter = getSurahAudioUrl(s.id, reciter);
+                const isDownloaded = Boolean(getOfflineItemByUrl(urlForSelectedReciter));
+
+                const row = document.createElement('div');
+                row.className = `listen-surah-row ${isActive ? 'active' : ''}`;
+
+                const playBtn = document.createElement('button');
+                playBtn.type = 'button';
+                playBtn.className = 'listen-surah-mini-item';
+                playBtn.innerHTML = `<span>${s.id}. سورة ${escapeHtml(s.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} آية</span>`;
+                playBtn.addEventListener('click', () => {
                     selectAndPlaySurah(s.id, true);
                     showAppNotice(`سورة ${s.name}`);
                 });
-                list.appendChild(btn);
+
+                const dlBtn = document.createElement('button');
+                dlBtn.type = 'button';
+                dlBtn.className = `surah-download-btn ${isDownloaded ? 'downloaded' : ''}`;
+                dlBtn.innerHTML = isDownloaded ? svgCheckIcon : svgDownloadIcon;
+                dlBtn.title = isDownloaded
+                    ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                    : `تحميل السورة بصوت ${reciter.name}`;
+                dlBtn.addEventListener('click', (ev) => {
+                    ev.stopPropagation();
+                    toggleSurahOfflineDownload(s.id, dlBtn, urlForSelectedReciter);
+                });
+
+                row.appendChild(playBtn);
+                row.appendChild(dlBtn);
+                list.appendChild(row);
             });
         }
 
@@ -2748,15 +3059,17 @@
             document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع');
         }
 
-        function selectAndPlaySurah(surahId, autoPlay = true) {
+        async function selectAndPlaySurah(surahId, autoPlay = true) {
             stopAyahAudio();
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             syncPlayerLabels();
 
-            const padded = String(surah.id).padStart(3, '0');
-            audioEl.src = `${sanitizeBaseUrl(reciter.baseUrl)}${padded}.mp3`;
+            const remoteUrl = getSurahAudioUrl(surah.id, reciter);
+            const cachedObjUrl = await getCachedAudioObjectUrl(remoteUrl);
+            audioEl.src = cachedObjUrl || remoteUrl;
+
             if (autoPlay) {
                 audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
             }
@@ -2983,6 +3296,8 @@
             const lastEl = document.getElementById('lastReadInfo');
             if (lastEl) lastEl.textContent = `آخر سورة مفتوحة: سورة ${last.surahName}`;
 
+            renderOfflineDownloadsList();
+
             const box = document.getElementById('savedListContainer');
             if (!savedVerses.length) {
                 box.textContent = 'لا توجد آيات محفوظة بعد.';
@@ -3008,6 +3323,12 @@
         }
 
         function updateHomeSavedLabels() {
+            const subEl = document.getElementById('homeLastReadSub');
+            if (subEl) {
+                subEl.textContent = offlineSurahItems.length
+                    ? `${offlineSurahItems.length} سور محمّلة • ${savedVerses.length} آيات`
+                    : 'السور المحمّلة والآيات';
+            }
             document.getElementById('homeSavedCountSub').textContent = savedVerses.length
                 ? `${savedVerses.length} آيات محفوظة`
                 : 'آراء الزوار والتقييم';
@@ -3562,6 +3883,8 @@
         if (savedThemePref) setThemeMode(savedThemePref);
         updateRecitersEverywhere([]);
         updateHomeSavedLabels();
+        renderOfflineDownloadsList();
+        syncOfflineMetaWithCache();
         loadGlobalSettings();
         setInterval(rotateDhikr, 4500);
         setInterval(updateMaintenanceEta, 1000);
