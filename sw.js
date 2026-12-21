@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nour-el-quran-v3';
+const CACHE_NAME = 'nour-el-quran-v4';
 const AUDIO_CACHE = 'nour-el-quran-audio-v1';
 
 const CORE_ASSETS = [
