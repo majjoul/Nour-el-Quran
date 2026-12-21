@@ -155,7 +155,7 @@
         .app-dropdown-sheet {
             width: 100%;
             max-width: 440px;
-            max-height: 78vh;
+            max-height: 82vh;
             background: var(--card-bg);
             border: 1.5px solid var(--border-color);
             border-radius: 20px;
@@ -499,6 +499,7 @@
             justify-content: center;
             gap: 8px;
             margin-bottom: 10px;
+            flex-wrap: wrap;
         }
         .sidebar-mini-icon-btn {
             width: 30px;
@@ -511,12 +512,42 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
+            position: relative;
+        }
+        .sidebar-replies-pill {
+            height: 30px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 223, 150, 0.45);
+            background: rgba(214, 178, 76, 0.18);
+            color: var(--gold-soft);
+            font-size: 0.74rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
         }
         .sidebar-quote {
             font-family: 'Amiri', serif;
             font-size: 0.95rem;
             color: rgba(255, 255, 255, 0.82);
             line-height: 1.5;
+        }
+
+        .replies-badge-dot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 4px;
+            border-radius: 999px;
+            background: var(--gold);
+            color: #142620;
+            font-size: 0.68rem;
+            font-weight: 800;
+            line-height: 1;
         }
 
         .hero-banner {
@@ -1254,6 +1285,10 @@
             cursor: pointer;
             width: 100%;
         }
+        .pill-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
 
         .stars-row {
             display: flex;
@@ -1295,6 +1330,39 @@
             border-radius: 12px;
             padding: 12px;
             margin-bottom: 8px;
+        }
+        .comment-item.admin-clickable {
+            cursor: pointer;
+        }
+        .comment-item.admin-clickable:hover {
+            border-color: var(--gold);
+            background: var(--primary-light);
+        }
+
+        .chat-thread-bubble {
+            padding: 10px 12px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+        }
+        .chat-reply-box {
+            margin-top: 7px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            border-right: 3px solid var(--gold);
+            font-size: 0.85rem;
+        }
+        .chat-warning-box {
+            margin-top: 7px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            background: rgba(192, 57, 43, 0.12);
+            border: 1px solid rgba(192, 57, 43, 0.45);
+            color: #c0392b;
+            font-size: 0.84rem;
+            font-weight: 700;
         }
 
         .admin-drawer-backdrop {
@@ -1355,27 +1423,40 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: 10px 14px;
+                padding: 10px 12px;
                 background: var(--sidebar-bg);
                 color: #ffffff;
                 position: sticky;
                 top: 0;
                 z-index: 2200;
+                gap: 8px;
             }
             .mobile-top-brand {
                 display: flex;
                 align-items: center;
-                gap: 8px;
+                gap: 7px;
                 font-family: 'Amiri', serif;
-                font-size: 1.25rem;
+                font-size: 1.18rem;
                 font-weight: 700;
                 color: var(--gold-soft);
+                min-width: 0;
             }
             .mobile-top-brand img {
-                width: 30px;
-                height: 30px;
+                width: 28px;
+                height: 28px;
                 border-radius: 8px;
                 object-fit: cover;
+                flex-shrink: 0;
+            }
+            .mobile-top-actions {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-shrink: 0;
+            }
+            .mobile-top-actions .action-pill-btn {
+                padding: 6px 9px;
+                font-size: 0.73rem;
             }
             .hero-banner { min-height: 220px; padding: 14px 14px 22px; }
             .hero-main-title { font-size: 1.95rem; }
@@ -1479,6 +1560,39 @@
         </div>
     </div>
 
+    <div id="userRepliesModal" class="app-modal-backdrop" onclick="closeUserRepliesModal()">
+        <div class="app-dropdown-sheet" style="max-width:480px;" onclick="event.stopPropagation()">
+            <div class="app-dropdown-header">
+                <span class="app-dropdown-title">ردود الإدارة عليك</span>
+                <button type="button" class="action-pill-btn secondary" onclick="closeUserRepliesModal()">إغلاق</button>
+            </div>
+            <div id="userRepliesModalBody" class="app-dropdown-list" style="padding:14px;gap:10px;">
+                جاري تحميل ردود الإدارة...
+            </div>
+        </div>
+    </div>
+
+    <div id="adminThreadModal" class="app-modal-backdrop" onclick="closeAdminThreadModal()">
+        <div class="app-dropdown-sheet" style="max-width:520px;" onclick="event.stopPropagation()">
+            <div class="app-dropdown-header">
+                <div>
+                    <div id="adminThreadTitle" class="app-dropdown-title">محادثة مع المستخدم</div>
+                    <div id="adminThreadSubtitle" style="font-size:0.75rem;color:var(--text-muted);"></div>
+                </div>
+                <button type="button" class="action-pill-btn secondary" onclick="closeAdminThreadModal()">إغلاق</button>
+            </div>
+            <div id="adminThreadMessagesBox" class="app-dropdown-list" style="padding:14px;gap:8px;max-height:42vh;"></div>
+            <div style="padding:12px 14px;border-top:1px solid var(--border-color);background:var(--surface);display:flex;flex-direction:column;gap:8px;">
+                <input type="text" id="adminThreadReplyInput" class="admin-input" style="padding:9px 12px;" placeholder="اكتب رد الإدارة هنا...">
+                <input type="text" id="adminThreadWarnInput" class="admin-input" style="padding:8px 12px;" placeholder="نص تحذير عند الحذف (اختياري)...">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="action-pill-btn" style="flex:1;justify-content:center;padding:9px;" onclick="sendThreadReplyFromModal()">إرسال الرد</button>
+                    <button type="button" class="action-pill-btn secondary" style="color:#c0392b;padding:9px 12px;" onclick="deleteThreadMessageFromModal()">حذف الرسالة + تحذير</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="updateIntroOverlay" class="update-intro-overlay" role="dialog" aria-modal="true" onclick="closeUpdateIntro()">
         <div class="update-intro-card" onclick="event.stopPropagation()">
             <div class="intro-step active" id="introStep0">
@@ -1496,8 +1610,12 @@
             <img src="https://majjoul.github.io/Nour-el-Quran/icon-512.png" alt="نور القرآن">
             <span>نور القرآن</span>
         </div>
-        <div style="display:flex;gap:8px;">
+        <div class="mobile-top-actions">
             <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
+            <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">
+                <span>الردود</span>
+                <span class="replies-badge-dot" id="mobileRepliesCountBadge" style="display:none;">0</span>
+            </button>
             <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">الإدارة</button>
         </div>
     </div>
@@ -1516,6 +1634,7 @@
                             <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(0)">A</button>
                             <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">◐</button>
+                            <button type="button" class="hero-pill-btn" onclick="openUserRepliesModal()" title="ردود الإدارة">✉</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleAdminDrawer(true)" title="الإدارة والمظهر">⚙</button>
                         </div>
                     </div>
@@ -1789,7 +1908,13 @@
             <section id="pageContact" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box">
-                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.65rem;margin-bottom:6px;">التواصل المباشر مع الإدارة</h2>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">
+                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.65rem;">التواصل المباشر مع الإدارة</h2>
+                            <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">
+                                <span>ردود الإدارة</span>
+                                <span class="replies-badge-dot" id="contactRepliesCountBadge" style="display:none;">0</span>
+                            </button>
+                        </div>
                         <div style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">محادثة خاصة بينك وبين الإدارة؛ ستصلك الردود أو التنبيهات الإدارية هنا مباشرة.</div>
 
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
@@ -1801,12 +1926,16 @@
                         </div>
 
                         <textarea id="contactMessageInput" class="comment-textarea" maxlength="700" placeholder="اكتب رسالتك هنا بوضوح..."></textarea>
-                        <button type="button" class="pill-submit-btn" onclick="sendDirectAdminMessage()">إرسال الرسالة للإدارة</button>
+                        <button type="button" id="sendAdminMessageBtn" class="pill-submit-btn" onclick="sendDirectAdminMessage()">إرسال الرسالة للإدارة</button>
+                        <div id="sendCooldownHint" style="font-size:0.78rem;color:var(--text-muted);margin-top:8px;text-align:center;">مسموح بإرسال رسالة واحدة كل 60 ثانية لمنع التكرار.</div>
                     </div>
 
                     <div class="card-box">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                            <h3 style="color:var(--primary);">سجل المحادثة</h3>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+                            <div>
+                                <h3 style="color:var(--primary);">سجل المحادثة</h3>
+                                <div id="adminThreadHint" style="display:none;font-size:0.76rem;color:var(--text-muted);">وضع الإدارة مفعّل: اضغط على أي رسالة لفتح المحادثة الكاملة مع المرسل.</div>
+                            </div>
                             <button type="button" class="action-pill-btn secondary" onclick="loadDirectMessages()">تحديث</button>
                         </div>
                         <div id="directMessagesList">جاري تحميل الرسائل...</div>
@@ -1821,6 +1950,10 @@
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
                             <span>الوضع الليلي / النهاري</span>
                             <button type="button" class="action-pill-btn" onclick="toggleTheme()">تبديل الوضع</button>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                            <span>ردود الإدارة على رسائلك</span>
+                            <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">عرض الردود</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
                             <span>حجم خط المصحف (<span id="fontSizeReadout">24px</span>)</span>
@@ -1889,6 +2022,10 @@
                 <div class="sidebar-theme-row">
                     <button type="button" class="sidebar-mini-icon-btn" onclick="setThemeMode('light')" title="الوضع النهاري">☀</button>
                     <button type="button" class="sidebar-mini-icon-btn" onclick="setThemeMode('dark')" title="الوضع الليلي">☾</button>
+                    <button type="button" class="sidebar-replies-pill" onclick="openUserRepliesModal()" title="ردود الإدارة">
+                        <span>ردود الإدارة</span>
+                        <span class="replies-badge-dot" id="sidebarRepliesCountBadge" style="display:none;">0</span>
+                    </button>
                 </div>
                 <div class="sidebar-quote">اللهم اجعل القرآن نوراً في قلوبنا</div>
             </div>
@@ -2173,6 +2310,9 @@
             "رسالة عامة"
         ];
 
+        const MESSAGE_COOLDOWN_SECONDS = 60;
+        const LAST_MSG_TS_KEY = 'nour_last_contact_msg_ts_v1';
+
         let stagedCustomReciters = [];
         let recitersList = [...defaultRecitersList];
 
@@ -2239,6 +2379,10 @@
         let currentReciterIndex = Number(localStorage.getItem('nour_reciter_idx') || 0);
         let savedReciterName = localStorage.getItem('nour_reciter_name') || '';
         let selectedContactTopic = contactTopicsList[0];
+        let adminAllMessagesCache = [];
+        let activeAdminThreadId = null;
+        let activeAdminMessageId = null;
+        let isSendingAdminMessage = false;
 
         let adminGlobalMode = 'light';
         let adminGlobalColor = '#153f34';
@@ -2290,6 +2434,235 @@
             }
             el.textContent = text;
             el.classList.add('active');
+        }
+
+        function getRemainingCooldownSeconds() {
+            const lastTs = Number(localStorage.getItem(LAST_MSG_TS_KEY) || 0);
+            if (!lastTs) return 0;
+            const elapsedSec = Math.floor((Date.now() - lastTs) / 1000);
+            return Math.max(0, MESSAGE_COOLDOWN_SECONDS - elapsedSec);
+        }
+
+        function syncSendMessageCooldownUI() {
+            const btn = document.getElementById('sendAdminMessageBtn');
+            const hint = document.getElementById('sendCooldownHint');
+            const rem = getRemainingCooldownSeconds();
+
+            if (isSendingAdminMessage) {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = 'جاري الإرسال...';
+                }
+                return;
+            }
+
+            if (rem > 0) {
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = `انتظر ${rem} ثانية قبل الإرسال التالي`;
+                }
+                if (hint) {
+                    hint.textContent = `الحد الزمني للإرسال: يمكنك إرسال الرسالة التالية بعد ${rem} ثانية.`;
+                }
+            } else {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'إرسال الرسالة للإدارة';
+                }
+                if (hint) {
+                    hint.textContent = `مسموح بإرسال رسالة واحدة كل ${MESSAGE_COOLDOWN_SECONDS} ثانية لمنع التكرار.`;
+                }
+            }
+        }
+
+        function updateRepliesBadges(count) {
+            const safeCount = Math.max(0, Number(count) || 0);
+            ['mobileRepliesCountBadge', 'sidebarRepliesCountBadge', 'contactRepliesCountBadge'].forEach(id => {
+                const badge = document.getElementById(id);
+                if (!badge) return;
+                badge.textContent = String(safeCount);
+                badge.style.display = safeCount > 0 ? 'inline-flex' : 'none';
+            });
+        }
+
+        async function refreshUserRepliesCount() {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from(MESSAGES_TABLE)
+                    .select('id, admin_reply, admin_warning')
+                    .eq('thread_id', currentUserThreadId);
+                if (!error && Array.isArray(data)) {
+                    const repliesCount = data.filter(r => (r.admin_reply && String(r.admin_reply).trim()) || (r.admin_warning && String(r.admin_warning).trim())).length;
+                    updateRepliesBadges(repliesCount);
+                }
+            } catch (_) {}
+        }
+
+        async function openUserRepliesModal() {
+            const modal = document.getElementById('userRepliesModal');
+            const body = document.getElementById('userRepliesModalBody');
+            if (!modal || !body) return;
+            modal.classList.remove('closing');
+            modal.classList.add('open');
+            body.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text-muted);">جاري تحميل ردود الإدارة...</div>';
+
+            if (!supabaseClient) {
+                body.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text-muted);">تعذر الاتصال بقاعدة البيانات.</div>';
+                return;
+            }
+
+            const { data, error } = await supabaseClient
+                .from(MESSAGES_TABLE)
+                .select('*')
+                .eq('thread_id', currentUserThreadId)
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                body.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text-muted);">تعذر جلب الردود حالياً.</div>';
+                return;
+            }
+
+            const rows = data || [];
+            const withResponses = rows.filter(r => (r.admin_reply && String(r.admin_reply).trim()) || (r.admin_warning && String(r.admin_warning).trim()));
+            updateRepliesBadges(withResponses.length);
+
+            if (!withResponses.length) {
+                body.innerHTML = `
+                    <div style="padding:16px;text-align:center;color:var(--text-muted);font-size:0.88rem;line-height:1.7;">
+                        لا توجد ردود أو تنبيهات من الإدارة على رسائلك حتى الآن.
+                    </div>
+                `;
+                return;
+            }
+
+            body.innerHTML = withResponses.map(item => `
+                <div class="chat-thread-bubble">
+                    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;color:var(--text-muted);margin-bottom:4px;">
+                        <strong>${escapeHtml(item.topic || 'رسالة')}</strong>
+                        <span>${escapeHtml(item.created_label || '')}</span>
+                    </div>
+                    <div style="font-size:0.86rem;color:var(--text-main);line-height:1.6;">رسالتك: ${escapeHtml(item.message_text)}</div>
+                    ${item.admin_reply ? `<div class="chat-reply-box"><strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(item.admin_reply)}</div>` : ''}
+                    ${item.admin_warning ? `<div class="chat-warning-box">${escapeHtml(item.admin_warning)}</div>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function closeUserRepliesModal() {
+            const modal = document.getElementById('userRepliesModal');
+            if (!modal || !modal.classList.contains('open')) return;
+            modal.classList.add('closing');
+            setTimeout(() => {
+                modal.classList.remove('open');
+                modal.classList.remove('closing');
+            }, 210);
+        }
+
+        function openAdminThreadModal(messageId) {
+            if (!verifiedAdminPin) {
+                showAppNotice('فعّل وضع الإدارة أولاً لفتح المحادثة مع المستخدم');
+                return;
+            }
+            const targetMsg = adminAllMessagesCache.find(m => String(m.id) === String(messageId));
+            if (!targetMsg) return;
+
+            activeAdminMessageId = targetMsg.id;
+            activeAdminThreadId = targetMsg.thread_id;
+
+            const threadRows = adminAllMessagesCache
+                .filter(m => m.thread_id === activeAdminThreadId)
+                .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+
+            document.getElementById('adminThreadTitle').textContent = `محادثة: ${targetMsg.sender_name || 'زائر'}`;
+            document.getElementById('adminThreadSubtitle').textContent = `الموضوع: ${targetMsg.topic || 'رسالة'} • معرف المحادثة: ${(activeAdminThreadId || '').slice(0, 8)}`;
+
+            const box = document.getElementById('adminThreadMessagesBox');
+            box.innerHTML = threadRows.map(m => {
+                const isSelected = String(m.id) === String(activeAdminMessageId);
+                return `
+                    <div class="chat-thread-bubble" onclick="selectAdminMessageInThread('${escapeHtml(m.id)}')" style="cursor:pointer;${isSelected ? 'border-color:var(--gold);background:var(--primary-light);' : ''}">
+                        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">
+                            <span><strong>${escapeHtml(m.sender_name || 'زائر')}</strong> ${isSelected ? '• (محددة للرد/الحذف)' : ''}</span>
+                            <span>${escapeHtml(m.created_label || '')}</span>
+                        </div>
+                        <div style="font-size:0.88rem;line-height:1.65;">${escapeHtml(m.message_text)}</div>
+                        ${m.admin_reply ? `<div class="chat-reply-box"><strong>رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}</div>` : ''}
+                        ${m.admin_warning ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('adminThreadReplyInput').value = targetMsg.admin_reply || '';
+            document.getElementById('adminThreadWarnInput').value = targetMsg.admin_warning || '';
+
+            const modal = document.getElementById('adminThreadModal');
+            modal.classList.remove('closing');
+            modal.classList.add('open');
+        }
+
+        function selectAdminMessageInThread(messageId) {
+            const msg = adminAllMessagesCache.find(m => String(m.id) === String(messageId));
+            if (!msg) return;
+            activeAdminMessageId = msg.id;
+            document.getElementById('adminThreadReplyInput').value = msg.admin_reply || '';
+            document.getElementById('adminThreadWarnInput').value = msg.admin_warning || '';
+            openAdminThreadModal(messageId);
+        }
+
+        function closeAdminThreadModal() {
+            const modal = document.getElementById('adminThreadModal');
+            if (!modal || !modal.classList.contains('open')) return;
+            modal.classList.add('closing');
+            setTimeout(() => {
+                modal.classList.remove('open');
+                modal.classList.remove('closing');
+            }, 210);
+        }
+
+        async function sendThreadReplyFromModal() {
+            if (!activeAdminMessageId) return;
+            const replyText = (document.getElementById('adminThreadReplyInput')?.value || '').trim();
+            const warnText = (document.getElementById('adminThreadWarnInput')?.value || '').trim();
+            if (!verifiedAdminPin || !supabaseClient) return;
+
+            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
+                p_pin: verifiedAdminPin,
+                p_message_id: activeAdminMessageId,
+                p_reply: replyText,
+                p_warning: warnText || null,
+                p_delete: false
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice('تعذر حفظ الرد');
+                return;
+            }
+            await loadDirectMessages();
+            openAdminThreadModal(activeAdminMessageId);
+            showAppNotice('تم إرسال الرد للمحادثة');
+        }
+
+        async function deleteThreadMessageFromModal() {
+            if (!activeAdminMessageId) return;
+            const warnText = (document.getElementById('adminThreadWarnInput')?.value || '').trim();
+            if (!verifiedAdminPin || !supabaseClient) return;
+
+            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
+                p_pin: verifiedAdminPin,
+                p_message_id: activeAdminMessageId,
+                p_reply: null,
+                p_warning: warnText || null,
+                p_delete: true
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice('تعذر حذف الرسالة');
+                return;
+            }
+            closeAdminThreadModal();
+            await loadDirectMessages();
+            showAppNotice('تم حذف الرسالة وإرسال التحذير');
         }
 
         function formatGregorianArabicDateTime(isoStr) {
@@ -2982,7 +3355,10 @@
                 renderRatingUI();
                 loadPublicComments();
             }
-            if (tabName === 'contact') loadDirectMessages();
+            if (tabName === 'contact') {
+                syncSendMessageCooldownUI();
+                loadDirectMessages();
+            }
         }
 
         function handleHomeSearch(val, goReader) {
@@ -3487,6 +3863,15 @@
         }
 
         async function sendDirectAdminMessage() {
+            if (isSendingAdminMessage) return;
+
+            const remSec = getRemainingCooldownSeconds();
+            if (remSec > 0) {
+                syncSendMessageCooldownUI();
+                showAppNotice(`يرجى الانتظار ${remSec} ثانية قبل إرسال رسالة أخرى`);
+                return;
+            }
+
             const nameEl = document.getElementById('contactNameInput');
             const msgEl = document.getElementById('contactMessageInput');
 
@@ -3504,33 +3889,44 @@
                 return;
             }
 
+            isSendingAdminMessage = true;
+            syncSendMessageCooldownUI();
+
             const dateLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', {
                 dateStyle: 'short',
                 timeStyle: 'short'
             });
 
-            const { error } = await supabaseClient
-                .from(MESSAGES_TABLE)
-                .insert([{
-                    thread_id: currentUserThreadId,
-                    sender_name: senderName,
-                    topic,
-                    message_text: messageText,
-                    created_label: dateLabel
-                }]);
+            try {
+                const { error } = await supabaseClient
+                    .from(MESSAGES_TABLE)
+                    .insert([{
+                        thread_id: currentUserThreadId,
+                        sender_name: senderName,
+                        topic,
+                        message_text: messageText,
+                        created_label: dateLabel
+                    }]);
 
-            if (error) {
-                showAppNotice('تعذر إرسال الرسالة: ' + (error.message || 'خطأ'));
-                return;
+                if (error) {
+                    showAppNotice('تعذر إرسال الرسالة: ' + (error.message || 'تحقق من صلاحيات الجدول'));
+                    return;
+                }
+
+                localStorage.setItem(LAST_MSG_TS_KEY, String(Date.now()));
+                if (msgEl) msgEl.value = '';
+                await loadDirectMessages();
+                showAppNotice('تم إرسال رسالتك إلى الإدارة في محادثتك الخاصة');
+            } finally {
+                isSendingAdminMessage = false;
+                syncSendMessageCooldownUI();
             }
-
-            if (msgEl) msgEl.value = '';
-            await loadDirectMessages();
-            showAppNotice('تم إرسال رسالتك إلى الإدارة في محادثتك الخاصة');
         }
 
         async function loadDirectMessages() {
             const listEl = document.getElementById('directMessagesList');
+            const adminHint = document.getElementById('adminThreadHint');
+            if (adminHint) adminHint.style.display = verifiedAdminPin ? 'block' : 'none';
             if (!listEl) return;
             if (!supabaseClient) {
                 listEl.textContent = 'تعذر الاتصال بقاعدة البيانات';
@@ -3548,6 +3944,7 @@
                     return;
                 }
                 rows = Array.isArray(data) ? data : [];
+                adminAllMessagesCache = rows;
             } else {
                 const { data, error } = await supabaseClient
                     .from(MESSAGES_TABLE)
@@ -3559,6 +3956,8 @@
                     return;
                 }
                 rows = data || [];
+                const repliesCount = rows.filter(r => (r.admin_reply && String(r.admin_reply).trim()) || (r.admin_warning && String(r.admin_warning).trim())).length;
+                updateRepliesBadges(repliesCount);
             }
 
             if (!rows.length) {
@@ -3570,32 +3969,19 @@
 
             listEl.innerHTML = rows.map(m => {
                 const warningBlock = m.admin_warning
-                    ? `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(192,57,43,0.12);border:1px solid rgba(192,57,43,0.45);color:#c0392b;font-size:0.86rem;font-weight:700;">
-                           ${escapeHtml(m.admin_warning)}
-                       </div>`
+                    ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>`
                     : '';
 
                 const replyBlock = m.admin_reply
-                    ? `<div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--primary-light);border-right:3px solid var(--gold);font-size:0.86rem;">
-                           <strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}
-                       </div>`
-                    : '';
-
-                const adminControls = verifiedAdminPin
-                    ? `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                           <input type="text" id="reply-input-${escapeHtml(m.id)}" class="admin-input" style="flex:1;min-width:170px;" value="${escapeHtml(m.admin_reply || '')}" placeholder="اكتب رد الإدارة...">
-                           <input type="text" id="warn-input-${escapeHtml(m.id)}" class="admin-input" style="flex:1;min-width:170px;" placeholder="نص التحذير عند الحذف (اختياري)...">
-                           <button type="button" class="action-pill-btn" onclick="submitAdminMessageReply('${escapeHtml(m.id)}')">حفظ الرد</button>
-                           <button type="button" class="action-pill-btn secondary" style="color:#c0392b;" onclick="deleteDirectMessageAdmin('${escapeHtml(m.id)}')">حذف + تحذير</button>
-                       </div>`
+                    ? `<div class="chat-reply-box"><strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}</div>`
                     : '';
 
                 const threadBadge = verifiedAdminPin
-                    ? ` • <span style="font-family:monospace;font-size:0.72rem;">${escapeHtml((m.thread_id || '').slice(0, 8))}</span>`
+                    ? ` • <span style="color:var(--primary);font-weight:700;">فتح المحادثة ↩</span>`
                     : '';
 
                 return `
-                    <div class="comment-item">
+                    <div class="comment-item ${verifiedAdminPin ? 'admin-clickable' : ''}" ${verifiedAdminPin ? `onclick="openAdminThreadModal('${escapeHtml(m.id)}')"` : ''}>
                         <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;gap:8px;flex-wrap:wrap;">
                             <span><strong>${escapeHtml(m.sender_name || 'زائر')}</strong> • ${escapeHtml(m.topic || 'رسالة')}${threadBadge}</span>
                             <span>${escapeHtml(m.created_label || '')}</span>
@@ -3603,57 +3989,9 @@
                         <div style="font-size:0.92rem;line-height:1.7;">${escapeHtml(m.message_text)}</div>
                         ${warningBlock}
                         ${replyBlock}
-                        ${adminControls}
                     </div>
                 `;
             }).join('');
-        }
-
-        async function submitAdminMessageReply(messageId) {
-            if (!verifiedAdminPin || !supabaseClient) {
-                showAppNotice('فعّل وضع الإدارة أولاً عبر الرمز السري');
-                return;
-            }
-            const replyText = (document.getElementById(`reply-input-${messageId}`)?.value || '').trim();
-            const warnText = (document.getElementById(`warn-input-${messageId}`)?.value || '').trim();
-
-            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
-                p_pin: verifiedAdminPin,
-                p_message_id: messageId,
-                p_reply: replyText,
-                p_warning: warnText || null,
-                p_delete: false
-            });
-
-            if (error || !data?.ok) {
-                showAppNotice('تعذر حفظ الرد');
-                return;
-            }
-            await loadDirectMessages();
-            showAppNotice('تم حفظ الرد');
-        }
-
-        async function deleteDirectMessageAdmin(messageId) {
-            if (!verifiedAdminPin || !supabaseClient) {
-                showAppNotice('فعّل وضع الإدارة أولاً عبر الرمز السري');
-                return;
-            }
-            const warnText = (document.getElementById(`warn-input-${messageId}`)?.value || '').trim();
-
-            const { data, error } = await supabaseClient.rpc('manage_message_admin', {
-                p_pin: verifiedAdminPin,
-                p_message_id: messageId,
-                p_reply: null,
-                p_warning: warnText || null,
-                p_delete: true
-            });
-
-            if (error || !data?.ok) {
-                showAppNotice('تعذر حذف الرسالة');
-                return;
-            }
-            await loadDirectMessages();
-            showAppNotice('تم حذف الرسالة وإرسال التحذير للمرسل');
         }
 
         async function toggleAdminDrawer(show, opts = {}) {
@@ -3910,6 +4248,8 @@
 
         function disableAdminMode() {
             verifiedAdminPin = '';
+            activeAdminThreadId = null;
+            activeAdminMessageId = null;
             document.getElementById('exitAdminCommentsBtn').style.display = 'none';
             loadPublicComments();
             loadDirectMessages();
@@ -3955,13 +4295,17 @@
         renderOfflineDownloadsList();
         syncOfflineMetaWithCache();
         loadGlobalSettings();
+        refreshUserRepliesCount();
+        syncSendMessageCooldownUI();
         setInterval(rotateDhikr, 4500);
         setInterval(updateMaintenanceEta, 1000);
+        setInterval(syncSendMessageCooldownUI, 1000);
 
         function refreshSettings() {
             const adminDrawer = document.getElementById('adminDrawer');
             if (adminDrawer && adminDrawer.classList.contains('show')) return;
             loadGlobalSettings();
+            refreshUserRepliesCount();
         }
 
         supabaseClient?.channel('settings-live')
