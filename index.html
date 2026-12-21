@@ -976,6 +976,37 @@
             fill: currentColor;
         }
 
+        .dl-svg-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1.5px solid var(--gold);
+            background: var(--primary);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(12, 38, 31, 0.18);
+            flex-shrink: 0;
+        }
+        .dl-svg-icon-btn:hover {
+            transform: translateY(-1px);
+        }
+        .dl-svg-icon-btn.cached {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+        .dl-svg-icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
         .mobile-listen-pickers {
             display: none;
         }
@@ -1570,7 +1601,7 @@
                                 </div>
                                 <div>
                                     <div class="feature-card-title">المحفوظات</div>
-                                    <div class="feature-card-sub" id="homeLastReadSub">سور وآيات محفوظة</div>
+                                    <div class="feature-card-sub" id="homeLastReadSub">آيات وتلاوات محفوظة</div>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -1625,7 +1656,9 @@
                             </div>
                             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                                 <button type="button" id="saveCurrentSurahBtn" class="action-pill-btn secondary" onclick="saveCurrentSurah()">حفظ السورة</button>
-                                <button type="button" id="offlineSaveSurahReaderBtn" class="action-pill-btn" onclick="toggleOfflineCacheCurrentSurah()">حفظ للاستماع بدون نت</button>
+                                <button type="button" id="offlineSaveSurahReaderBtn" class="dl-svg-icon-btn" onclick="toggleOfflineCacheCurrentSurah()" aria-label="حفظ بدون نت">
+                                    <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                                </button>
                             </div>
                             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;width:100%;max-width:440px;">
                                 <button type="button" id="readerSurahTrigger" class="app-select-trigger" onclick="openSurahPicker('reader')">
@@ -1717,12 +1750,15 @@
 
                             <div class="card-box" style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
                                 <div>
-                                    <strong style="color:var(--primary);font-size:0.95rem;">الاستماع من دون نت (Offline)</strong>
-                                    <div id="offlineCacheStatusText" style="font-size:0.78rem;color:var(--text-muted);">احفظ التلاوات لتشغيلها بدون اتصال بالإنترنت</div>
+                                    <strong style="color:var(--primary);font-size:0.95rem;">الاستماع من دون نت</strong>
+                                    <div id="offlineCacheStatusText" style="font-size:0.78rem;color:var(--text-muted);">حفظ التلاوات للتشغيل بدون اتصال بالإنترنت</div>
                                 </div>
-                                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                                    <button type="button" id="offlineSaveSurahBtn" class="action-pill-btn" onclick="toggleOfflineCacheCurrentSurah()">حفظ السورة بدون نت</button>
-                                    <button type="button" class="action-pill-btn secondary" onclick="clearAllOfflineAudioCache()">مسح المحفوظ صوتياً</button>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                                    <button type="button" class="action-pill-btn secondary" onclick="openSavedSurahsHiddenPage()">السور المحفوظة</button>
+                                    <button type="button" id="offlineSaveSurahBtn" class="dl-svg-icon-btn" onclick="toggleOfflineCacheCurrentSurah()" aria-label="تحميل السورة بدون نت">
+                                        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                                    </button>
+                                    <button type="button" class="action-pill-btn secondary" onclick="clearAllOfflineAudioCache()">مسح الصوتيات</button>
                                 </div>
                             </div>
 
@@ -1737,6 +1773,22 @@
                                 </button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pageSavedSurahs" class="page-section">
+                <div class="inner-page-container">
+                    <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                        <div>
+                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">السور المحفوظة</h2>
+                            <div style="font-size:0.84rem;color:var(--text-muted);">جميع السور المحفوظة فقط</div>
+                        </div>
+                        <button type="button" class="action-pill-btn" onclick="switchTab('listen')">العودة للاستماع</button>
+                    </div>
+
+                    <div class="card-box">
+                        <div id="hiddenSavedSurahsContainer">لا توجد سور محفوظة بعد.</div>
                     </div>
                 </div>
             </section>
@@ -1756,11 +1808,6 @@
                                 <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر سورة مفتوحة: سورة الفاتحة</div>
                             </div>
                             <button type="button" class="action-pill-btn" onclick="resumeLastReading()">متابعة القراءة</button>
-                        </div>
-
-                        <div class="card-box">
-                            <h3 style="color:var(--primary);font-size:1.05rem;margin-bottom:10px;">السور المحفوظة</h3>
-                            <div id="savedSurahsContainer">لا توجد سور محفوظة بعد.</div>
                         </div>
 
                         <div class="card-box">
@@ -2277,6 +2324,14 @@
             return offlineAudioMeta.some(item => Number(item.surahId) === sid && String(item.reciterName).trim() === rName);
         }
 
+        function setDownloadBtnIconState(btn, isCached) {
+            if (!btn) return;
+            btn.classList.toggle('cached', Boolean(isCached));
+            btn.innerHTML = isCached
+                ? '<svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>'
+                : '<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>';
+        }
+
         function refreshOfflineCacheButtons() {
             const surah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
@@ -2286,16 +2341,13 @@
             const readerBtn = document.getElementById('offlineSaveSurahReaderBtn');
             const statusEl = document.getElementById('offlineCacheStatusText');
 
-            if (listenBtn) {
-                listenBtn.textContent = cached ? 'محفوظ بدون نت (حذف)' : 'حفظ السورة بدون نت';
-            }
-            if (readerBtn) {
-                readerBtn.textContent = cached ? 'محفوظ بدون نت' : 'حفظ للاستماع بدون نت';
-            }
+            setDownloadBtnIconState(listenBtn, cached);
+            setDownloadBtnIconState(readerBtn, cached);
+
             if (statusEl) {
                 statusEl.textContent = cached
-                    ? `سورة ${surah.name} بصوت ${reciter.name} جاهزة للتشغيل بدون نت`
-                    : `احفظ التلاوات لتشغيلها بدون اتصال بالإنترنت (${offlineAudioMeta.length} محفوظة)`;
+                    ? `سورة ${surah.name} بصوت ${reciter.name} محفوظة بدون نت`
+                    : `حفظ التلاوات للتشغيل بدون اتصال بالإنترنت (${offlineAudioMeta.length})`;
             }
         }
 
@@ -2320,14 +2372,14 @@
                     if (document.getElementById('pageSaved')?.classList.contains('active-page')) {
                         renderSavedList();
                     }
-                    showAppNotice(`تم حذف سورة ${surah.name} من الحفظ بدون نت`);
+                    showAppNotice(`تم حذف سورة ${surah.name} من المحفوظ بدون نت`);
                     return;
                 }
 
-                showAppNotice(`جاري حفظ سورة ${surah.name} للاستماع بدون نت...`);
+                showAppNotice(`جاري حفظ سورة ${surah.name}...`);
                 const resp = await fetch(audioUrl);
                 if (!resp || !resp.ok) {
-                    showAppNotice('تعذر تحميل ملف الصوت للحفظ بدون نت');
+                    showAppNotice('تعذر تحميل ملف الصوت');
                     return;
                 }
                 await cache.put(audioUrl, resp);
@@ -2944,25 +2996,32 @@
                 reader: 'pageReader',
                 listen: 'pageListen',
                 saved: 'pageSaved',
+                savedSurahs: 'pageSavedSurahs',
                 rating: 'pageRating',
                 settings: 'pageSettings'
             };
             const targetId = map[tabName] || 'pageHome';
             document.getElementById(targetId).classList.add('active-page');
 
+            const navTab = tabName === 'savedSurahs' ? 'listen' : tabName;
             document.querySelectorAll('.sidebar-nav-btn, .mobile-nav-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+                btn.classList.toggle('active', btn.getAttribute('data-tab') === navTab);
             });
 
             refreshPageLockViews();
 
             if (tabName === 'reader' && !isPageLockedForVisitor('reader')) loadReaderSurah(currentSurahId);
             if (tabName === 'listen' && !isPageLockedForVisitor('listen')) initListenStudio();
+            if (tabName === 'savedSurahs') renderSavedSurahsHiddenPage();
             if (tabName === 'saved' && !isPageLockedForVisitor('saved')) renderSavedList();
             if (tabName === 'rating' && !isPageLockedForVisitor('rating')) {
                 renderRatingUI();
                 loadPublicComments();
             }
+        }
+
+        function openSavedSurahsHiddenPage() {
+            switchTab('savedSurahs');
         }
 
         function handleHomeSearch(val, goReader) {
@@ -3320,8 +3379,10 @@
                     type: surah.type
                 });
                 localStorage.setItem('nour_saved_surahs_v1', JSON.stringify(savedSurahs));
-                updateHomeSavedLabels();
-                showAppNotice(`تم حفظ سورة ${surah.name} في المحفوظات`);
+                if (document.getElementById('pageSavedSurahs')?.classList.contains('active-page')) {
+                    renderSavedSurahsHiddenPage();
+                }
+                showAppNotice(`تم حفظ سورة ${surah.name}`);
             } else {
                 showAppNotice(`سورة ${surah.name} محفوظة بالفعل`);
             }
@@ -3330,9 +3391,25 @@
         function removeSavedSurah(idx) {
             savedSurahs.splice(idx, 1);
             localStorage.setItem('nour_saved_surahs_v1', JSON.stringify(savedSurahs));
-            updateHomeSavedLabels();
-            renderSavedList();
-            showAppNotice('تم حذف السورة من المحفوظات');
+            renderSavedSurahsHiddenPage();
+            showAppNotice('تم حذف السورة');
+        }
+
+        function renderSavedSurahsHiddenPage() {
+            const box = document.getElementById('hiddenSavedSurahsContainer');
+            if (!box) return;
+            if (!savedSurahs.length) {
+                box.textContent = 'لا توجد سور محفوظة بعد.';
+                return;
+            }
+            box.innerHTML = savedSurahs.map((item, idx) => `
+                <div class="ayah-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;">
+                    <span style="font-weight:700;color:var(--primary);cursor:pointer;" onclick="selectAndPlaySurah(${Number(item.surahId)}, true);switchTab('listen');">
+                        ${Number(item.surahId)}. سورة ${escapeHtml(item.surahName)} (${escapeHtml(item.verses || '')} آية)
+                    </span>
+                    <button type="button" class="action-pill-btn secondary" onclick="removeSavedSurah(${idx})">حذف</button>
+                </div>
+            `).join('');
         }
 
         function saveSingleVerse(surahId, surahName, ayahNum, encodedText) {
@@ -3353,22 +3430,6 @@
             const last = JSON.parse(localStorage.getItem('nour_last_read_v2') || '{"surahId":1,"surahName":"الفاتحة"}');
             const lastEl = document.getElementById('lastReadInfo');
             if (lastEl) lastEl.textContent = `آخر سورة مفتوحة: سورة ${last.surahName}`;
-
-            const surahsBox = document.getElementById('savedSurahsContainer');
-            if (surahsBox) {
-                if (!savedSurahs.length) {
-                    surahsBox.textContent = 'لا توجد سور محفوظة بعد.';
-                } else {
-                    surahsBox.innerHTML = savedSurahs.map((item, idx) => `
-                        <div class="ayah-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;">
-                            <span style="font-weight:700;color:var(--primary);cursor:pointer;" onclick="switchTab('reader');loadReaderSurah(${Number(item.surahId)});">
-                                ${Number(item.surahId)}. سورة ${escapeHtml(item.surahName)} (${escapeHtml(item.verses || '')} آية)
-                            </span>
-                            <button type="button" class="action-pill-btn secondary" onclick="removeSavedSurah(${idx})">حذف</button>
-                        </div>
-                    `).join('');
-                }
-            }
 
             const box = document.getElementById('savedListContainer');
             if (!savedVerses.length) {
@@ -3417,10 +3478,10 @@
         function updateHomeSavedLabels() {
             const subEl = document.getElementById('homeLastReadSub');
             if (subEl) {
-                subEl.textContent = `${savedSurahs.length} سور • ${savedVerses.length} آيات`;
+                subEl.textContent = `${savedVerses.length} آيات • ${offlineAudioMeta.length} صوتيات`;
             }
-            document.getElementById('homeSavedCountSub').textContent = (savedVerses.length + savedSurahs.length)
-                ? `${savedSurahs.length + savedVerses.length} محفوظات`
+            document.getElementById('homeSavedCountSub').textContent = (savedVerses.length + offlineAudioMeta.length)
+                ? `${savedVerses.length + offlineAudioMeta.length} محفوظات`
                 : 'آراء الزوار والتقييم';
         }
 
