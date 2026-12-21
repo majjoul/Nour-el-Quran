@@ -68,8 +68,15 @@
             margin: 0;
             padding: 0;
             font-family: 'Tajawal', sans-serif;
-            transition: background-color 0.24s ease, color 0.24s ease, border-color 0.24s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        button, input, select, textarea, .app-select-trigger, .feature-card, .reciter-chip-btn {
+            cursor: pointer;
+        }
+
+        input, textarea, select {
+            cursor: text;
         }
 
         body {
@@ -99,6 +106,7 @@
             line-height: 1.55;
             opacity: 0;
             pointer-events: none;
+            transition: opacity 0.24s ease, transform 0.24s ease;
         }
         .app-toast.show {
             opacity: 1;
@@ -119,7 +127,6 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            cursor: pointer;
             text-align: right;
         }
         .app-select-trigger:hover {
@@ -142,14 +149,9 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
-            opacity: 0;
         }
         .app-modal-backdrop.open {
             display: flex;
-            opacity: 1;
-        }
-        .app-modal-backdrop.closing {
-            opacity: 0;
         }
 
         .app-dropdown-sheet {
@@ -163,16 +165,6 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            transform: translateY(18px) scale(0.97);
-            opacity: 0;
-        }
-        .app-modal-backdrop.open .app-dropdown-sheet {
-            transform: translateY(0) scale(1);
-            opacity: 1;
-        }
-        .app-modal-backdrop.closing .app-dropdown-sheet {
-            transform: translateY(14px) scale(0.96);
-            opacity: 0;
         }
 
         .app-dropdown-header {
@@ -225,13 +217,7 @@
             gap: 10px;
             font-size: 0.92rem;
             font-weight: 600;
-            cursor: pointer;
             text-align: right;
-            animation: optionSlideIn 0.24s ease backwards;
-        }
-        @keyframes optionSlideIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         .app-dropdown-option:hover {
             background: var(--primary-light);
@@ -245,7 +231,6 @@
         .app-dropdown-option.picked-flash {
             background: var(--primary);
             color: #ffffff;
-            transform: scale(0.985);
         }
         .app-option-check {
             width: 20px;
@@ -275,7 +260,6 @@
             height: 44px;
             border-radius: 12px;
             border: 2px solid rgba(0, 0, 0, 0.12);
-            cursor: pointer;
             box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
         }
         .app-swatch-btn.selected {
@@ -340,12 +324,9 @@
             align-items: center;
             justify-content: center;
             padding: 24px;
-            opacity: 0;
-            transition: opacity 0.45s ease;
         }
         .update-intro-overlay.show {
             display: flex;
-            opacity: 1;
         }
         .update-intro-card {
             width: 100%;
@@ -359,14 +340,9 @@
         }
         .intro-step {
             display: none;
-            animation: introFadeIn 0.5s ease;
         }
         .intro-step.active {
             display: block;
-        }
-        @keyframes introFadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         .intro-basmala {
             font-family: 'Amiri', serif;
@@ -469,7 +445,6 @@
             color: rgba(255, 255, 255, 0.85);
             font-size: 0.9rem;
             font-weight: 600;
-            cursor: pointer;
             text-align: right;
         }
         .sidebar-nav-btn svg {
@@ -511,7 +486,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
             position: relative;
         }
         .sidebar-replies-pill {
@@ -526,7 +500,6 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
-            cursor: pointer;
         }
         .sidebar-quote {
             font-family: 'Amiri', serif;
@@ -594,7 +567,6 @@
             color: #ffffff;
             font-size: 0.78rem;
             font-weight: 700;
-            cursor: pointer;
             padding: 2px 5px;
             border-radius: 999px;
         }
@@ -675,13 +647,11 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            cursor: pointer;
             border: 1px solid rgba(20, 58, 49, 0.12);
             box-shadow: 0 6px 16px rgba(15, 42, 35, 0.06);
             text-align: right;
         }
         .feature-card:hover {
-            transform: translateY(-2px);
             box-shadow: 0 10px 22px rgba(15, 42, 35, 0.11);
         }
         .feature-card-mushaf { background: linear-gradient(135deg, #f3e9f7 0%, #faf6fc 100%); }
@@ -776,7 +746,6 @@
             color: var(--text-main);
             text-align: center;
             margin-bottom: 12px;
-            transition: opacity 0.35s ease;
         }
         .dhikr-copy-btn {
             background: rgba(255, 255, 255, 0.85);
@@ -786,7 +755,6 @@
             padding: 5px 10px;
             font-size: 0.74rem;
             font-weight: 700;
-            cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -807,7 +775,6 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            cursor: pointer;
         }
         [data-theme="dark"] .verse-panel {
             background: var(--card-bg);
@@ -882,7 +849,6 @@
             color: var(--text-main);
             font-size: 0.82rem;
             font-weight: 700;
-            cursor: pointer;
             text-align: center;
         }
         .reciter-chip-btn.active {
@@ -923,7 +889,6 @@
             gap: 6px;
             font-size: 0.84rem;
             font-weight: 600;
-            cursor: pointer;
             text-align: right;
         }
         .listen-surah-row.active .listen-surah-mini-item {
@@ -941,7 +906,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
             flex-shrink: 0;
         }
         .surah-download-btn:hover {
@@ -1059,7 +1023,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
         }
         .recorder-btn.primary-play {
             width: 48px;
@@ -1146,7 +1109,6 @@
             background: transparent;
             border: none;
             color: var(--text-main);
-            cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -1167,7 +1129,6 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
             box-shadow: 0 4px 12px rgba(21, 63, 52, 0.28);
         }
         .player-main-play-btn svg {
@@ -1191,7 +1152,6 @@
             background: rgba(21, 63, 52, 0.2);
             border-radius: 999px;
             outline: none;
-            cursor: pointer;
             accent-color: var(--primary);
         }
 
@@ -1209,7 +1169,6 @@
             background: rgba(21, 63, 52, 0.22);
             border-radius: 999px;
             outline: none;
-            cursor: pointer;
             accent-color: var(--primary);
         }
 
@@ -1218,11 +1177,6 @@
         }
         .page-section.active-page {
             display: block;
-            animation: fadeInPage 0.25s ease;
-        }
-        @keyframes fadeInPage {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
         }
 
         .inner-page-container {
@@ -1275,7 +1229,6 @@
             padding: 6px 12px;
             font-size: 0.78rem;
             font-weight: 700;
-            cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 5px;
@@ -1291,7 +1244,6 @@
             padding: 11px 16px;
             border-radius: 12px;
             font-weight: 700;
-            cursor: pointer;
             width: 100%;
         }
         .pill-submit-btn:disabled {
@@ -1312,7 +1264,6 @@
             width: 40px;
             height: 40px;
             border-radius: 10px;
-            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1339,9 +1290,6 @@
             border-radius: 12px;
             padding: 12px;
             margin-bottom: 8px;
-        }
-        .comment-item.admin-clickable {
-            cursor: pointer;
         }
         .comment-item.admin-clickable:hover {
             border-color: var(--gold);
@@ -1397,11 +1345,10 @@
             overflow-y: auto;
             z-index: 3201;
             box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
-            transform: translateY(100%);
-            transition: transform 0.28s ease;
+            display: none;
         }
         .admin-drawer-panel.show {
-            transform: translateY(0);
+            display: block;
         }
         .admin-row {
             display: flex;
@@ -1520,7 +1467,6 @@
                 flex-direction: column;
                 align-items: center;
                 gap: 2px;
-                cursor: pointer;
                 padding: 4px 2px;
                 white-space: nowrap;
             }
@@ -1641,9 +1587,9 @@
                             <button type="button" class="hero-pill-btn" onclick="showAppNotice('الواجهة العربية مفعّلة والترجمة الإنجليزية متاحة في المصحف')">العربية / EN</button>
                         </div>
                         <div class="hero-pill-group">
-                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(-2)">A</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(-2)">A-</button>
                             <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(0)">A</button>
-                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A+</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">◐</button>
                             <button type="button" class="hero-pill-btn" onclick="openUserRepliesModal()" title="ردود الإدارة">✉</button>
                             <button type="button" class="hero-pill-btn" onclick="toggleAdminDrawer(true)" title="الإدارة والمظهر">⚙</button>
@@ -2476,7 +2422,7 @@
         let currentUpdateLabel = "التحديث الجديد";
         let currentPickerItems = [];
         let currentPickerOnSelect = null;
-        let isClosingSelect = false;
+        let closeSelectTimer = null;
 
         const escapeHtml = (str) => String(str ?? "")
             .replace(/&/g, "&amp;")
@@ -2608,7 +2554,6 @@
             const modal = document.getElementById("userRepliesModal");
             const body = document.getElementById("userRepliesModalBody");
             if (!modal || !body) return;
-            modal.classList.remove("closing");
             modal.classList.add("open");
             body.innerHTML = '<div style="padding:12px;text-align:center;color:var(--text-muted);">جاري تحميل ردود الإدارة...</div>';
 
@@ -2656,15 +2601,1973 @@
 
         function closeUserRepliesModal() {
             const modal = document.getElementById("userRepliesModal");
-            if (!modal || !modal.classList.contains("open")) return;
-            modal.classList.add("closing");
-            setTimeout(() => {
-                modal.classList.remove("open");
-                modal.classList.remove("closing");
-            }, 210);
+            if (modal) modal.classList.remove("open");
         }
 
         function openAdminThreadModal(messageId) {
             if (!verifiedAdminPin) {
+                showAppNotice("فعّل وضع الإدارة أولاً لفتح المحادثة مع المستخدم");
+                return;
+            }
+            const targetMsg = adminAllMessagesCache.find(m => String(m.id) === String(messageId));
+            if (!targetMsg) return;
 
-                showAppNotice("فعّل وضع الإدارة أولاً لفتح المحادثة مع المس
+            activeAdminMessageId = targetMsg.id;
+            activeAdminThreadId = targetMsg.thread_id;
+
+            const threadRows = adminAllMessagesCache
+                .filter(m => m.thread_id === activeAdminThreadId)
+                .sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+
+            document.getElementById("adminThreadTitle").textContent = `محادثة: ${targetMsg.sender_name || "زائر"}`;
+            document.getElementById("adminThreadSubtitle").textContent = `الموضوع: ${targetMsg.topic || "رسالة"} • معرف المحادثة: ${(activeAdminThreadId || "").slice(0, 8)}`;
+
+            const box = document.getElementById("adminThreadMessagesBox");
+            box.innerHTML = threadRows.map(m => {
+                const isSelected = String(m.id) === String(activeAdminMessageId);
+                return `
+                    <div class="chat-thread-bubble" onclick="selectAdminMessageInThread('${escapeHtml(m.id)}')" style="cursor:pointer;${isSelected ? "border-color:var(--gold);background:var(--primary-light);" : ""}">
+                        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-muted);margin-bottom:4px;">
+                            <span><strong>${escapeHtml(m.sender_name || "زائر")}</strong> ${isSelected ? "• (محددة للرد/الحذف)" : ""}</span>
+                            <span>${escapeHtml(m.created_label || "")}</span>
+                        </div>
+                        <div style="font-size:0.88rem;line-height:1.65;">${escapeHtml(m.message_text)}</div>
+                        ${m.admin_reply ? `<div class="chat-reply-box"><strong>رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}</div>` : ""}
+                        ${m.admin_warning ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>` : ""}
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("adminThreadReplyInput").value = targetMsg.admin_reply || "";
+            document.getElementById("adminThreadWarnInput").value = targetMsg.admin_warning || "";
+
+            document.getElementById("adminThreadModal").classList.add("open");
+        }
+
+        function selectAdminMessageInThread(messageId) {
+            const msg = adminAllMessagesCache.find(m => String(m.id) === String(messageId));
+            if (!msg) return;
+            activeAdminMessageId = msg.id;
+            document.getElementById("adminThreadReplyInput").value = msg.admin_reply || "";
+            document.getElementById("adminThreadWarnInput").value = msg.admin_warning || "";
+            openAdminThreadModal(messageId);
+        }
+
+        function closeAdminThreadModal() {
+            const modal = document.getElementById("adminThreadModal");
+            if (modal) modal.classList.remove("open");
+        }
+
+        async function sendThreadReplyFromModal() {
+            if (!activeAdminMessageId) return;
+            const replyText = (document.getElementById("adminThreadReplyInput")?.value || "").trim();
+            const warnText = (document.getElementById("adminThreadWarnInput")?.value || "").trim();
+            if (!verifiedAdminPin || !supabaseClient) return;
+
+            const { data, error } = await supabaseClient.rpc("manage_message_admin", {
+                p_pin: verifiedAdminPin,
+                p_message_id: activeAdminMessageId,
+                p_reply: replyText,
+                p_warning: warnText || null,
+                p_delete: false
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice("تعذر حفظ الرد");
+                return;
+            }
+            await loadDirectMessages();
+            openAdminThreadModal(activeAdminMessageId);
+            showAppNotice("تم إرسال الرد للمحادثة");
+        }
+
+        async function deleteThreadMessageFromModal() {
+            if (!activeAdminMessageId) return;
+            const warnText = (document.getElementById("adminThreadWarnInput")?.value || "").trim();
+            if (!verifiedAdminPin || !supabaseClient) return;
+
+            const { data, error } = await supabaseClient.rpc("manage_message_admin", {
+                p_pin: verifiedAdminPin,
+                p_message_id: activeAdminMessageId,
+                p_reply: null,
+                p_warning: warnText || null,
+                p_delete: true
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice("تعذر حذف الرسالة");
+                return;
+            }
+            closeAdminThreadModal();
+            await loadDirectMessages();
+            showAppNotice("تم حذف الرسالة وإرسال التحذير");
+        }
+
+        async function authSignIn() {
+            const email = (document.getElementById("authEmailInput")?.value || "").trim();
+            const password = document.getElementById("authPasswordInput")?.value || "";
+            if (!email || !password) return showAppNotice("أدخل البريد الإلكتروني وكلمة المرور");
+            if (!supabaseClient) return showAppNotice("تعذر الاتصال بقاعدة البيانات");
+
+            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) return showAppNotice("تعذر تسجيل الدخول: " + error.message);
+            showAppNotice("تم تسجيل الدخول بنجاح");
+            await syncAccountState();
+        }
+
+        async function authSignUp() {
+            const email = (document.getElementById("authEmailInput")?.value || "").trim();
+            const password = document.getElementById("authPasswordInput")?.value || "";
+            if (!email || !password) return showAppNotice("أدخل البريد الإلكتروني وكلمة المرور");
+            if (!supabaseClient) return showAppNotice("تعذر الاتصال بقاعدة البيانات");
+
+            const { error } = await supabaseClient.auth.signUp({ email, password });
+            if (error) return showAppNotice("تعذر إنشاء الحساب: " + error.message);
+            showAppNotice("تم إنشاء الحساب بنجاح");
+            await syncAccountState();
+        }
+
+        async function authSignOut() {
+            if (!supabaseClient) return;
+            await supabaseClient.auth.signOut();
+            await syncAccountState();
+        }
+
+        async function syncAccountState() {
+            if (!supabaseClient) return;
+            const { data } = await supabaseClient.auth.getUser();
+            currentAuthUser = data?.user || null;
+
+            const loginCard = document.getElementById("authLoginCard");
+            const profileCard = document.getElementById("accountProfileCard");
+            const homeBanner = document.getElementById("globalRoleAlertBanner");
+            const topAccountBanner = document.getElementById("accountTopAlertBanner");
+
+            if (!currentAuthUser) {
+                currentModeratorRoleRecord = null;
+                if (loginCard) loginCard.style.display = "block";
+                if (profileCard) profileCard.style.display = "none";
+                if (homeBanner) homeBanner.style.display = "none";
+                if (topAccountBanner) topAccountBanner.innerHTML = "";
+                return;
+            }
+
+            if (loginCard) loginCard.style.display = "none";
+            if (profileCard) profileCard.style.display = "block";
+
+            const emailLower = (currentAuthUser.email || "").toLowerCase();
+            const emailLabel = document.getElementById("profileEmailLabel");
+            if (emailLabel) emailLabel.textContent = emailLower;
+
+            const isOwner = emailLower === OWNER_ADMIN_EMAIL.toLowerCase();
+            const ownerSec = document.getElementById("ownerAdminSection");
+            if (ownerSec) ownerSec.style.display = isOwner ? "block" : "none";
+            if (isOwner) loadModeratorsAdminTable();
+
+            const { data: alerts } = await supabaseClient
+                .from("user_alerts")
+                .select("*")
+                .eq("user_email", emailLower)
+                .order("created_at", { ascending: false });
+
+            const alertsListEl = document.getElementById("accountAlertsList");
+            if (alerts && alerts.length) {
+                if (alertsListEl) {
+                    alertsListEl.innerHTML = alerts.map(a => `<div class="chat-warning-box"><strong>${escapeHtml(a.title)}:</strong> ${escapeHtml(a.message)}</div>`).join("");
+                }
+                const revokedAlert = alerts.find(a => a.alert_type === "role_revoked");
+                if (revokedAlert) {
+                    const htmlAlert = `<div class="chat-warning-box"><strong>${escapeHtml(revokedAlert.title)}:</strong> ${escapeHtml(revokedAlert.message)}</div>`;
+                    if (homeBanner) {
+                        homeBanner.innerHTML = htmlAlert;
+                        homeBanner.style.display = "block";
+                    }
+                    if (topAccountBanner) topAccountBanner.innerHTML = htmlAlert;
+                }
+            } else {
+                if (alertsListEl) alertsListEl.textContent = "لا توجد تحذيرات.";
+                if (homeBanner) homeBanner.style.display = "none";
+                if (topAccountBanner) topAccountBanner.innerHTML = "";
+            }
+
+            const { data: modRole } = await supabaseClient
+                .from("moderator_roles")
+                .select("*")
+                .eq("email", emailLower)
+                .eq("is_active", true)
+                .maybeSingle();
+
+            currentModeratorRoleRecord = modRole || null;
+            const badgeText = document.getElementById("profileRoleBadgeText");
+            const workspace = document.getElementById("moderatorRoleWorkspace");
+
+            if (currentModeratorRoleRecord) {
+                if (badgeText) badgeText.textContent = `مشرف — ${currentModeratorRoleRecord.role_label}`;
+                if (workspace) workspace.style.display = "block";
+                renderModeratorTools(currentModeratorRoleRecord.role_key);
+            } else {
+                if (badgeText) badgeText.textContent = isOwner ? "الإدارة العامة" : "مستخدم عادي";
+                if (workspace) workspace.style.display = "none";
+            }
+        }
+
+        function renderModeratorTools(roleKey) {
+            const body = document.getElementById("moderatorRoleToolsBody");
+            if (!body) return;
+            if (roleKey === "colors") {
+                body.innerHTML = `
+                    <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">دورك: ألوان التطبيق</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <button type="button" class="action-pill-btn secondary" onclick="pickSwatchColor('#153f34')">أخضر نور القرآن</button>
+                        <button type="button" class="action-pill-btn secondary" onclick="pickSwatchColor('#1f4e78')">أزرق هادئ</button>
+                        <button type="button" class="action-pill-btn secondary" onclick="pickSwatchColor('#5c3a21')">بني دافئ</button>
+                    </div>
+                `;
+            } else if (roleKey === "warnings") {
+                body.innerHTML = `
+                    <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">دورك: الرسائل التحذيرية</div>
+                    <input id="modWarnTargetEmail" type="email" class="admin-input" style="width:100%;margin-bottom:8px;" placeholder="بريد المستخدم">
+                    <input id="modWarnMessageInput" type="text" class="admin-input" style="width:100%;margin-bottom:8px;" placeholder="نص الرسالة التحذيرية">
+                    <button type="button" class="action-pill-btn" onclick="sendModeratorWarningAlert()">إرسال التحذير</button>
+                `;
+            } else {
+                body.innerHTML = `
+                    <div style="font-size:0.84rem;color:var(--text-muted);">دورك: الرد على الرسائل الموجهة إلى هذا الدور من قسم التواصل.</div>
+                `;
+            }
+        }
+
+        async function sendModeratorWarningAlert() {
+            const targetEmail = (document.getElementById("modWarnTargetEmail")?.value || "").trim().toLowerCase();
+            const message = (document.getElementById("modWarnMessageInput")?.value || "").trim();
+            if (!targetEmail || !message) return showAppNotice("أدخل البريد ونص التحذير");
+
+            const { error } = await supabaseClient.from("user_alerts").insert({
+                user_email: targetEmail,
+                alert_type: "warning",
+                title: "رسالة تحذيرية من المشرف",
+                message
+            });
+            if (error) return showAppNotice(error.message);
+            showAppNotice("تم إرسال التحذير");
+        }
+
+        async function claimModeratorRoleCode() {
+            const code = (document.getElementById("moderatorClaimCodeInput")?.value || "").trim();
+            if (!code) return showAppNotice("أدخل الرمز السري أولاً");
+            if (!currentAuthUser) return showAppNotice("سجّل الدخول أولاً لتفعيل الرمز");
+
+            const { data, error } = await supabaseClient.rpc("claim_moderator_code", { p_code: code });
+            if (error) return showAppNotice(error.message);
+
+            if (!data?.ok) {
+                showAppNotice(data?.error || "تعذر تفعيل الرمز");
+                return syncAccountState();
+            }
+
+            showAppNotice(`تم تفعيل رتبة المشرف: ${data.role_label}`);
+            await syncAccountState();
+        }
+
+        async function createAndSendModeratorInviteEmail() {
+            const email = (document.getElementById("inviteModEmailInput")?.value || "").trim().toLowerCase();
+            const [roleKey, roleLabel] = (document.getElementById("inviteModRoleSelect")?.value || "").split("|");
+            const noteMessage = (document.getElementById("inviteModNoteInput")?.value || "").trim();
+
+            if (!email) return showAppNotice("أدخل بريد المشرف الإلكتروني");
+            if (!currentAuthUser || (currentAuthUser.email || "").toLowerCase() !== OWNER_ADMIN_EMAIL.toLowerCase()) {
+                return showAppNotice("هذه اللوحة مخصصة للإدارة فقط");
+            }
+
+            const { data: roleRes, error: roleErr } = await supabaseClient.rpc("assign_moderator_role", {
+                p_email: email,
+                p_role_key: roleKey,
+                p_role_label: roleLabel
+            });
+
+            if (roleErr || !roleRes?.ok) {
+                return showAppNotice(roleErr?.message || roleRes?.error || "تعذر توليد الرمز");
+            }
+
+            const { data: fnData, error: fnErr } = await supabaseClient.functions.invoke(MOD_INVITE_FUNCTION, {
+                body: {
+                    toEmail: email,
+                    roleLabel,
+                    secretCode: roleRes.secret_code,
+                    noteMessage,
+                    appName: "نور القرآن"
+                }
+            });
+
+            if (fnErr || fnData?.error) {
+                showAppNotice(`تم إنشاء الرمز (${roleRes.secret_code}) لكن تعذر إرسال البريد تلقائياً`);
+            } else {
+                showAppNotice(`تم منح رتبة (${roleLabel}) وإرسال الرمز (${roleRes.secret_code}) إلى ${email}`);
+            }
+
+            document.getElementById("inviteModEmailInput").value = "";
+            document.getElementById("inviteModNoteInput").value = "";
+            await loadModeratorsAdminTable();
+        }
+
+        async function loadModeratorsAdminTable() {
+            const box = document.getElementById("moderatorsAdminTableBody");
+            if (!box || !supabaseClient) return;
+
+            const { data, error } = await supabaseClient
+                .from("moderator_roles")
+                .select("*")
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                box.textContent = "تعذر تحميل قائمة المشرفين";
+                return;
+            }
+            if (!data || !data.length) {
+                box.textContent = "لا يوجد مشرفون حالياً.";
+                return;
+            }
+
+            box.innerHTML = data.map(m => `
+                <div class="comment-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong>${escapeHtml(m.email)}</strong>
+                        <span style="font-size:0.78rem;color:var(--primary);font-weight:700;">${escapeHtml(m.role_label)}</span>
+                    </div>
+                    <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">
+                        الرمز: <strong>${escapeHtml(m.secret_code)}</strong> • الحالة: ${m.is_active ? "نشط" : "مسحوب / ملغى"}
+                    </div>
+                    ${m.bound_email ? `<div style="font-size:0.78rem;color:var(--text-muted);">مرتبط بحساب: ${escapeHtml(m.bound_email)}</div>` : ""}
+                    ${m.revoked_reason ? `<div class="chat-warning-box">${escapeHtml(m.revoked_reason)}</div>` : ""}
+                </div>
+            `).join("");
+        }
+
+        function formatGregorianArabicDateTime(isoStr) {
+            if (!isoStr) return "";
+            const dt = new Date(isoStr);
+            if (isNaN(dt.getTime())) return "";
+            return new Intl.DateTimeFormat("ar-EG-u-ca-gregory", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+            }).format(dt);
+        }
+
+        function formatBlockUntilMessage(blockedUntilIso) {
+            if (!blockedUntilIso) {
+                return "تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظر الدخول للوحة الإدارة لمدة يومين.";
+            }
+            const formatted = formatGregorianArabicDateTime(blockedUntilIso);
+            const suffix = formatted ? ` حتى ${formatted}` : "";
+            return `تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظرك لمدة يومين${suffix}.`;
+        }
+
+        function getCachedBlockedUntil() {
+            const raw = localStorage.getItem("nour_admin_blocked_until");
+            if (!raw) return null;
+            const ms = new Date(raw).getTime();
+            if (isNaN(ms) || ms <= Date.now()) {
+                localStorage.removeItem("nour_admin_blocked_until");
+                return null;
+            }
+            return raw;
+        }
+
+        function applyBlockedState(blockedUntilIso) {
+            if (blockedUntilIso) {
+                localStorage.setItem("nour_admin_blocked_until", String(blockedUntilIso));
+            }
+            toggleAdminDrawer(false, { force: true });
+            showAppNotice(formatBlockUntilMessage(blockedUntilIso));
+        }
+
+        function handleAttemptResponse(resData, fallbackWrongMsg = "الرمز السري غير صحيح") {
+            if (!resData) {
+                showAppNotice(fallbackWrongMsg);
+                return false;
+            }
+            if (resData.blocked) {
+                applyBlockedState(resData.blocked_until);
+                return false;
+            }
+            if (resData.ok === true) {
+                localStorage.removeItem("nour_admin_blocked_until");
+                return true;
+            }
+            const rem = typeof resData.remaining_attempts === "number"
+                ? ` (المحاولات المتبقية اليوم: ${resData.remaining_attempts})`
+                : "";
+            showAppNotice(`${fallbackWrongMsg}${rem}`);
+            return false;
+        }
+
+        async function fetchServerBlockStatus() {
+            if (!supabaseClient) return null;
+            try {
+                const { data, error } = await supabaseClient.rpc("get_admin_block_status", {
+                    p_client_key: adminClientKey
+                });
+                if (!error && data && data.blocked && data.blocked_until) {
+                    localStorage.setItem("nour_admin_blocked_until", String(data.blocked_until));
+                    return String(data.blocked_until);
+                }
+            } catch (_) {}
+            return null;
+        }
+
+        function sanitizeBaseUrl(rawUrl) {
+            let u = String(rawUrl || "").trim();
+            if (!u) return "";
+            if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+            u = u.replace(/\/\d{3}\.mp3$/i, "/");
+            if (!u.endsWith("/")) u += "/";
+            return u;
+        }
+
+        function getSurahAudioUrl(surahId, reciter = recitersList[currentReciterIndex]) {
+            const safeReciter = reciter || recitersList[0];
+            const padded = String(surahId).padStart(3, "0");
+            return `${sanitizeBaseUrl(safeReciter.baseUrl)}${padded}.mp3`;
+        }
+
+        function getOfflineItemByUrl(url) {
+            return offlineSurahItems.find(item => item.url === url) || null;
+        }
+
+        function saveOfflineMeta() {
+            localStorage.setItem(OFFLINE_META_KEY, JSON.stringify(offlineSurahItems));
+            renderOfflineDownloadsList();
+        }
+
+        async function syncOfflineMetaWithCache() {
+            if (!("caches" in window)) return;
+            try {
+                const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+                const valid = [];
+                for (const item of offlineSurahItems) {
+                    const hit = await cache.match(item.url);
+                    if (hit) valid.push(item);
+                }
+                if (valid.length !== offlineSurahItems.length) {
+                    offlineSurahItems = valid;
+                    localStorage.setItem(OFFLINE_META_KEY, JSON.stringify(offlineSurahItems));
+                }
+            } catch (_) {}
+            renderOfflineDownloadsList();
+            renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
+            syncMobileDownloadBtn();
+        }
+
+        async function getCachedAudioObjectUrl(url) {
+            if (!("caches" in window)) return null;
+            try {
+                const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+                const resp = await cache.match(url);
+                if (!resp) return null;
+                const blob = await resp.blob();
+                if (activeObjectUrls.has(url)) {
+                    return activeObjectUrls.get(url);
+                }
+                const objUrl = URL.createObjectURL(blob);
+                activeObjectUrls.set(url, objUrl);
+                return objUrl;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function syncMobileDownloadBtn() {
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const url = getSurahAudioUrl(currentSurahId, reciter);
+            const isSaved = Boolean(getOfflineItemByUrl(url));
+            const isDownloading = activeDownloadControllers.has(url);
+
+            const miniBtn = document.getElementById("mobileCurrentSurahDownloadBtn");
+            if (miniBtn) {
+                miniBtn.classList.toggle("downloaded", isSaved && !isDownloading);
+                miniBtn.classList.toggle("loading", isDownloading);
+                miniBtn.innerHTML = isDownloading ? svgSpinnerIcon : (isSaved ? svgCheckIcon : svgDownloadIcon);
+                miniBtn.title = isDownloading
+                    ? "جاري التحميل... اضغط للإلغاء"
+                    : (isSaved
+                        ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                        : `تحميل السورة بصوت ${reciter.name}`);
+            }
+        }
+
+        async function toggleSurahOfflineDownload(surahId, btnEl, specificUrl = null) {
+            if (!("caches" in window)) {
+                showAppNotice("متصفحك لا يدعم التخزين بدون إنترنت");
+                return;
+            }
+
+            const surah = surahsList.find(s => s.id === Number(surahId)) || surahsList[0];
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const targetUrl = specificUrl || getSurahAudioUrl(surah.id, reciter);
+
+            if (activeDownloadControllers.has(targetUrl)) {
+                activeDownloadControllers.get(targetUrl).abort();
+                activeDownloadControllers.delete(targetUrl);
+                setDownloadHint("");
+                syncMobileDownloadBtn();
+                renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
+                showAppNotice(`تم إلغاء تحميل سورة ${surah.name}`);
+                return;
+            }
+
+            const existingMeta = getOfflineItemByUrl(targetUrl);
+            const cache = await caches.open(OFFLINE_AUDIO_CACHE);
+            const existingResp = await cache.match(targetUrl);
+
+            if (existingResp || existingMeta) {
+                await cache.delete(targetUrl);
+                if (activeObjectUrls.has(targetUrl)) {
+                    URL.revokeObjectURL(activeObjectUrls.get(targetUrl));
+                    activeObjectUrls.delete(targetUrl);
+                }
+                offlineSurahItems = offlineSurahItems.filter(x => x.url !== targetUrl);
+                saveOfflineMeta();
+                renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
+                syncMobileDownloadBtn();
+                showAppNotice(`تم حذف سورة ${surah.name} من التحميلات`);
+                return;
+            }
+
+            const controller = new AbortController();
+            activeDownloadControllers.set(targetUrl, controller);
+
+            if (btnEl) {
+                btnEl.classList.add("loading");
+                btnEl.innerHTML = svgSpinnerIcon;
+            }
+            const mobileMiniBtn = document.getElementById("mobileCurrentSurahDownloadBtn");
+            if (mobileMiniBtn && mobileMiniBtn !== btnEl) {
+                mobileMiniBtn.classList.add("loading");
+                mobileMiniBtn.innerHTML = svgSpinnerIcon;
+            }
+
+            const isLongSurah = surah.verses > 100 || [2, 3, 4, 5, 6, 7, 9].includes(surah.id);
+            const longHint = isLongSurah
+                ? " (سورة طويلة — يفضل إبقاء الصفحة مفتوحة حتى اكتمال التحميل حسب سرعة الشبكة)"
+                : "";
+            setDownloadHint(`جاري تحميل سورة ${surah.name} بصوت ${reciter.name}...${longHint}`);
+
+            try {
+                const res = await fetch(targetUrl, {
+                    signal: controller.signal,
+                    cache: "no-cache"
+                });
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                await cache.put(targetUrl, res);
+
+                offlineSurahItems = offlineSurahItems.filter(x => x.url !== targetUrl);
+                offlineSurahItems.unshift({
+                    id: `${surah.id}_${encodeURIComponent(reciter.name)}`,
+                    surahId: surah.id,
+                    surahName: surah.name,
+                    reciterName: reciter.name,
+                    url: targetUrl,
+                    savedAt: new Date().toLocaleDateString("ar-EG-u-ca-gregory")
+                });
+                saveOfflineMeta();
+                showAppNotice(`تم تحميل سورة ${surah.name} بصوت ${reciter.name} للاستماع بدون نت`);
+            } catch (err) {
+                if (err && err.name === "AbortError") {
+                    showAppNotice(`تم إيقاف تحميل سورة ${surah.name}`);
+                } else {
+                    showAppNotice(`تعذر إتمام تحميل سورة ${surah.name} حالياً، تحقق من الاتصال أو جرّب قارئاً آخر`);
+                }
+            } finally {
+                activeDownloadControllers.delete(targetUrl);
+                setDownloadHint("");
+                if (btnEl) btnEl.classList.remove("loading");
+                if (mobileMiniBtn) mobileMiniBtn.classList.remove("loading");
+                renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
+                syncMobileDownloadBtn();
+            }
+        }
+
+        async function playOfflineSurahItem(encodedUrl) {
+            const url = decodeURIComponent(encodedUrl);
+            const meta = getOfflineItemByUrl(url);
+            if (!meta) {
+                showAppNotice("لم يتم العثور على الملف المحمّل");
+                return;
+            }
+
+            stopAyahAudio();
+            currentSurahId = Number(meta.surahId) || 1;
+            const reciterIdx = recitersList.findIndex(r => r.name.trim() === String(meta.reciterName || "").trim());
+            if (reciterIdx >= 0) {
+                currentReciterIndex = reciterIdx;
+                localStorage.setItem("nour_reciter_idx", String(currentReciterIndex));
+                localStorage.setItem("nour_reciter_name", recitersList[currentReciterIndex].name);
+            }
+
+            const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
+            const sheikhLabel = meta.reciterName || recitersList[currentReciterIndex]?.name || "";
+
+            document.getElementById("playerSurahTitle").textContent = `سورة ${surah.name}`;
+            document.getElementById("playerReciterTitle").textContent = `الشيخ: ${sheikhLabel} (بدون نت)`;
+            const rSheikh = document.getElementById("recorderSheikhName");
+            const rSurah = document.getElementById("recorderSurahName");
+            if (rSheikh) rSheikh.textContent = `الشيخ: ${sheikhLabel} (بدون نت)`;
+            if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
+
+            const objUrl = await getCachedAudioObjectUrl(url);
+            if (!objUrl) {
+                showAppNotice("تعذر قراءة الملف من الذاكرة المحلية");
+                return;
+            }
+
+            audioEl.src = objUrl;
+            audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
+            showAppNotice(`تشغيل سورة ${surah.name} بصوت ${sheikhLabel} بدون إنترنت`);
+        }
+
+        function renderOfflineDownloadsList() {
+            const container = document.getElementById("offlineDownloadsContainer");
+            const countBadge = document.getElementById("offlineDownloadsCount");
+            if (countBadge) countBadge.textContent = String(offlineSurahItems.length);
+            if (!container) return;
+
+            if (!offlineSurahItems.length) {
+                container.textContent = "لا توجد سور محمّلة بدون إنترنت بعد. افتح قائمة السور واضغط على أيقونة التحميل بجانب السورة بصوت الشيخ الذي تفضله.";
+                return;
+            }
+
+            container.innerHTML = offlineSurahItems.map(item => `
+                <div class="offline-surah-card">
+                    <div>
+                        <div style="font-weight:800;color:var(--text-main);font-size:0.95rem;">${item.surahId}. سورة ${escapeHtml(item.surahName)}</div>
+                        <div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">الشيخ: <strong>${escapeHtml(item.reciterName)}</strong> • محمّلة بدون إنترنت${item.savedAt ? ` • ${escapeHtml(item.savedAt)}` : ""}</div>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;">
+                        <button type="button" class="action-pill-btn" onclick="playOfflineSurahItem('${encodeURIComponent(item.url)}')">تشغيل بدون نت</button>
+                        <button type="button" class="surah-download-btn downloaded" onclick="toggleSurahOfflineDownload(${item.surahId}, this, decodeURIComponent('${encodeURIComponent(item.url)}'))" title="حذف من التحميلات">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function normalizeRecitersArray(raw) {
+            let arr = raw;
+            if (typeof arr === "string") {
+                try {
+                    arr = JSON.parse(arr);
+                } catch (_) {
+                    arr = [];
+                }
+            }
+            if (!Array.isArray(arr)) return [];
+
+            return arr
+                .map(item => {
+                    if (!item || typeof item !== "object") return null;
+                    const name = String(item.name || item.reciter_name || item.title || "").trim();
+                    const rawUrl = String(item.baseUrl || item.base_url || item.url || "").trim();
+                    const baseUrl = sanitizeBaseUrl(rawUrl);
+
+                    if (!name || !baseUrl) return null;
+                    if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) return null;
+                    if (defaultRecitersList.some(r => r.name.trim() === name)) return null;
+
+                    return {
+                        name,
+                        baseUrl,
+                        ayahEdition: item.ayahEdition || null,
+                        isCustom: true
+                    };
+                })
+                .filter(Boolean);
+        }
+
+        function updateRecitersEverywhere(customArr) {
+            stagedCustomReciters = normalizeRecitersArray(customArr);
+            const merged = [...defaultRecitersList];
+            stagedCustomReciters.forEach(c => {
+                const existingIdx = merged.findIndex(m => m.name.trim() === c.name.trim());
+                if (existingIdx >= 0) merged[existingIdx] = { ...merged[existingIdx], ...c };
+                else merged.push(c);
+            });
+            recitersList = merged;
+
+            if (savedReciterName) {
+                const idxByName = recitersList.findIndex(r => r.name.trim() === savedReciterName.trim());
+                if (idxByName >= 0) currentReciterIndex = idxByName;
+            }
+            if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) {
+                currentReciterIndex = 0;
+            }
+
+            renderStagedRecitersPreview();
+            syncPlayerLabels();
+        }
+
+        function toggleAddReciterForm() {
+            const box = document.getElementById("addReciterBox");
+            if (!box) return;
+            box.style.display = box.style.display === "none" ? "flex" : "none";
+            renderStagedRecitersPreview();
+        }
+
+        function renderStagedRecitersPreview() {
+            const el = document.getElementById("customRecitersPreview");
+            if (!el) return;
+            if (!stagedCustomReciters.length) {
+                el.innerHTML = '<span style="color:var(--text-muted);">لا يوجد شيوخ مضافون حالياً.</span>';
+                return;
+            }
+            el.innerHTML = '<div style="margin-bottom:4px;font-weight:700;">الشيوخ المضافون:</div>' + stagedCustomReciters
+                .map((r, i) => `
+                    <span style="display:inline-flex;align-items:center;gap:6px;background:var(--card-bg);border:1px solid var(--gold);padding:4px 10px;border-radius:10px;margin:2px;font-weight:700;">
+                        <span>${escapeHtml(r.name)}</span>
+                        <button type="button" style="border:none;background:none;color:#c0392b;cursor:pointer;font-size:1rem;font-weight:800;line-height:1;" onclick="deleteStagedReciter(${i})" title="حذف الشيخ">×</button>
+                    </span>
+                `).join("");
+        }
+
+        window.stageCustomReciter = function () {
+            const nameEl = document.getElementById("newReciterNameInput");
+            const urlEl = document.getElementById("newReciterUrlInput");
+            const name = (nameEl?.value || "").trim();
+            const baseUrl = sanitizeBaseUrl(urlEl?.value || "");
+
+            if (!name) {
+                showAppNotice("اكتب اسم الشيخ أولاً");
+                nameEl?.focus();
+                return;
+            }
+            if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) {
+                showAppNotice("الرابط لازم يكون صحيح ويبدأ بـ https");
+                urlEl?.focus();
+                return;
+            }
+            if (defaultRecitersList.some(r => r.name.trim() === name)) {
+                showAppNotice("هذا الشيخ موجود أصلاً");
+                return;
+            }
+
+            const nextList = stagedCustomReciters.filter(x => x.name.trim() !== name);
+            nextList.push({ name, baseUrl, ayahEdition: null, isCustom: true });
+            updateRecitersEverywhere(nextList);
+
+            if (nameEl) nameEl.value = "";
+            if (urlEl) urlEl.value = "";
+            showAppNotice(`تمت إضافة "${name}" للقائمة — اضغط "حفظ للجميع" لاعتماده للعامة`);
+        };
+
+        window.deleteStagedReciter = function (index) {
+            const removed = stagedCustomReciters[index];
+            const nextList = stagedCustomReciters.filter((_, i) => i !== index);
+            updateRecitersEverywhere(nextList);
+            if (removed) {
+                showAppNotice(`تم حذف "${removed.name}" — اضغط "حفظ للجميع" لتحديث قاعدة البيانات`);
+            }
+        };
+
+        window.resetCustomReciters = function () {
+            updateRecitersEverywhere([]);
+            showAppNotice("تمت استعادة القائمة الافتراضية — اضغط \"حفظ للجميع\" لتحديث قاعدة البيانات");
+        };
+
+        function openAppSelectModal({ title, items, selectedValue, searchable, onSelect }) {
+            clearTimeout(closeSelectTimer);
+            currentPickerItems = items;
+            currentPickerOnSelect = onSelect;
+            window._currentPickerSelectedVal = String(selectedValue);
+
+            const titleEl = document.getElementById("appSelectTitle");
+            if (titleEl) titleEl.textContent = title;
+
+            const searchWrap = document.getElementById("appSelectSearchWrap");
+            const searchInput = document.getElementById("appSelectSearchInput");
+            if (searchWrap) searchWrap.style.display = searchable ? "block" : "none";
+            if (searchable && searchInput) {
+                searchInput.value = "";
+                setTimeout(() => searchInput.focus(), 50);
+            }
+
+            renderAppSelectOptions(items, selectedValue);
+            const modal = document.getElementById("appSelectModal");
+            if (modal) modal.classList.add("open");
+        }
+
+        function renderAppSelectOptions(items, selectedValue) {
+            const list = document.getElementById("appSelectList");
+            if (!list) return;
+            list.innerHTML = "";
+            if (!items.length) {
+                list.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">لا توجد نتائج مطابقة</div>';
+                return;
+            }
+            items.forEach((item) => {
+                const isSelected = String(item.value) === String(selectedValue);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `app-dropdown-option ${isSelected ? "active" : ""}`;
+                btn.innerHTML = `
+                    <span>${escapeHtml(item.label)}</span>
+                    <span class="app-option-check">${isSelected ? "✓" : ""}</span>
+                `;
+                btn.addEventListener("click", () => {
+                    btn.classList.add("picked-flash");
+                    const callback = currentPickerOnSelect;
+                    closeAppSelectModal();
+                    if (typeof callback === "function") {
+                        callback(item.value);
+                    }
+                });
+                list.appendChild(btn);
+            });
+        }
+
+        function filterAppSelectOptions(query) {
+            const q = norm(String(query || "").trim());
+            const filtered = !q
+                ? currentPickerItems
+                : currentPickerItems.filter(i => norm(i.label).includes(q) || norm(i.searchMeta || "").includes(q));
+            renderAppSelectOptions(filtered, window._currentPickerSelectedVal ?? "");
+        }
+
+        function closeAppSelectModal() {
+            clearTimeout(closeSelectTimer);
+            const modal = document.getElementById("appSelectModal");
+            if (modal) modal.classList.remove("open");
+        }
+
+        function openContactTopicPicker() {
+            openAppSelectModal({
+                title: "اختر موضوع الرسالة",
+                searchable: false,
+                selectedValue: selectedContactTopic,
+                items: contactTopicsList.map(topic => ({
+                    value: topic,
+                    label: topic
+                })),
+                onSelect: (val) => {
+                    selectedContactTopic = String(val);
+                    const lbl = document.getElementById("contactTopicLabel");
+                    if (lbl) lbl.textContent = selectedContactTopic;
+                }
+            });
+        }
+
+        function openSurahPicker(context) {
+            openAppSelectModal({
+                title: "اختر السورة",
+                searchable: true,
+                selectedValue: currentSurahId,
+                items: surahsList.map(s => ({
+                    value: s.id,
+                    label: `${s.id}. سورة ${s.name} (${s.verses} آية)`,
+                    searchMeta: `${s.en} ${s.type}`
+                })),
+                onSelect: (val) => {
+                    const id = Number(val);
+                    const surah = surahsList.find(s => s.id === id);
+                    if (context === "reader") {
+                        loadReaderSurah(id);
+                        selectAndPlaySurah(id, false);
+                    } else {
+                        selectAndPlaySurah(id, true);
+                    }
+                    if (surah) showAppNotice(`تم اختيار سورة ${surah.name}`);
+                }
+            });
+        }
+
+        function openReciterPicker(context) {
+            openAppSelectModal({
+                title: "اختر القارئ",
+                searchable: false,
+                selectedValue: currentReciterIndex,
+                items: recitersList.map((r, idx) => ({
+                    value: idx,
+                    label: r.name
+                })),
+                onSelect: (val) => {
+                    const idx = Number(val);
+                    const reciter = recitersList[idx];
+                    changeReciter(idx, context === "listen");
+                    if (reciter) showAppNotice(`تم اختيار القارئ: ${reciter.name}`);
+                }
+            });
+        }
+
+        function openModePicker() {
+            openAppSelectModal({
+                title: "الوضع العام للجميع",
+                searchable: false,
+                selectedValue: adminGlobalMode,
+                items: [
+                    { value: "light", label: "نهاري" },
+                    { value: "dark", label: "ليلي" }
+                ],
+                onSelect: (val) => {
+                    adminGlobalMode = val;
+                    const modeLbl = document.getElementById("adminModeLabel");
+                    if (modeLbl) modeLbl.textContent = val === "dark" ? "ليلي" : "نهاري";
+                    setThemeMode(val);
+                }
+            });
+        }
+
+        function openAppColorModal() {
+            const hexInput = document.getElementById("appHexInput");
+            if (hexInput) hexInput.value = adminGlobalColor;
+            highlightSwatch(adminGlobalColor);
+            document.getElementById("appColorModal")?.classList.add("open");
+        }
+
+        function closeAppColorModal() {
+            document.getElementById("appColorModal")?.classList.remove("open");
+        }
+
+        function highlightSwatch(hex) {
+            document.querySelectorAll("#appColorSwatches .app-swatch-btn").forEach(btn => {
+                btn.classList.toggle("selected", btn.getAttribute("data-hex")?.toLowerCase() === String(hex).toLowerCase());
+            });
+        }
+
+        function pickSwatchColor(val) {
+            const cleaned = String(val || "").trim();
+            if (!/^#[0-9A-Fa-f]{6}$/.test(cleaned)) return;
+            adminGlobalColor = cleaned;
+            document.documentElement.style.setProperty("--primary-custom", cleaned);
+            const dot = document.getElementById("adminColorDot");
+            const lbl = document.getElementById("adminColorHexLabel");
+            if (dot) dot.style.background = cleaned;
+            if (lbl) lbl.textContent = cleaned.toUpperCase();
+            highlightSwatch(cleaned);
+        }
+
+        function setThemeMode(mode) {
+            const safeMode = mode === "dark" ? "dark" : "light";
+            document.body.setAttribute("data-theme", safeMode);
+            localStorage.setItem("nour_theme_v2", safeMode);
+        }
+
+        function toggleTheme() {
+            const cur = document.body.getAttribute("data-theme");
+            setThemeMode(cur === "dark" ? "light" : "dark");
+        }
+
+        function setArabicFontSize(px) {
+            currentArabicSize = Math.min(36, Math.max(18, Number(px) || 24));
+            document.documentElement.style.setProperty("--arabic-font-size", currentArabicSize + "px");
+            const readout = document.getElementById("fontSizeReadout");
+            if (readout) readout.textContent = currentArabicSize + "px";
+        }
+
+        function adjustArabicFontStep(delta) {
+            if (delta === 0) setArabicFontSize(24);
+            else setArabicFontSize(currentArabicSize + delta);
+        }
+
+        function updateTranslationVisibility() {
+            const checked = document.getElementById("toggleTransCheck")?.checked ?? true;
+            document.querySelectorAll(".ayah-en").forEach(el => {
+                el.style.display = checked ? "block" : "none";
+            });
+        }
+
+        function openUpdateIntro() {
+            const overlay = document.getElementById("updateIntroOverlay");
+            const step0 = document.getElementById("introStep0");
+            const step1 = document.getElementById("introStep1");
+            const badge = document.getElementById("introVersionText");
+            if (!overlay || !step0 || !step1) return;
+            if (badge) badge.textContent = currentUpdateLabel || "التحديث الجديد";
+            step0.classList.add("active");
+            step1.classList.remove("active");
+            overlay.classList.add("show");
+            setTimeout(() => {
+                step0.classList.remove("active");
+                step1.classList.add("active");
+            }, 1400);
+            setTimeout(() => closeUpdateIntro(), 3100);
+        }
+
+        function closeUpdateIntro() {
+            const overlay = document.getElementById("updateIntroOverlay");
+            if (overlay) overlay.classList.remove("show");
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active-page"));
+            const map = {
+                home: "pageHome",
+                reader: "pageReader",
+                listen: "pageListen",
+                rating: "pageRating",
+                contact: "pageContact",
+                account: "pageAccount",
+                settings: "pageSettings"
+            };
+            const targetId = map[tabName] || "pageHome";
+            const targetSec = document.getElementById(targetId);
+            if (targetSec) targetSec.classList.add("active-page");
+
+            document.querySelectorAll(".sidebar-nav-btn, .mobile-nav-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+            });
+
+            if (tabName === "reader") loadReaderSurah(currentSurahId);
+            if (tabName === "listen") initListenStudio();
+            if (tabName === "rating") {
+                renderRatingUI();
+                loadPublicComments();
+            }
+            if (tabName === "contact") {
+                syncSendMessageCooldownUI();
+                loadDirectMessages();
+            }
+            if (tabName === "account") {
+                syncAccountState();
+            }
+        }
+
+        function handleHomeSearch(val, goReader) {
+            const q = String(val || "").trim();
+            if (!q) return;
+            const found = surahsList.find(s =>
+                norm(s.name).includes(norm(q)) ||
+                norm(s.en).includes(norm(q)) ||
+                String(s.id) === q
+            );
+            if (goReader && found) {
+                currentSurahId = found.id;
+                switchTab("reader");
+            } else if (goReader) {
+                switchTab("reader");
+            }
+        }
+
+        function rotateDhikr() {
+            const el = document.getElementById("dhikrText");
+            if (!el) return;
+            dhikrIdx = (dhikrIdx + 1) % adhkarPool.length;
+            el.textContent = adhkarPool[dhikrIdx];
+        }
+
+        function copyCurrentDhikr() {
+            const txt = document.getElementById("dhikrText")?.textContent || "";
+            navigator.clipboard?.writeText(txt).then(() => showAppNotice("تم نسخ الذكر")).catch(() => {});
+        }
+
+        function cycleDailyVerse() {
+            verseIdx = (verseIdx + 1) % versesPool.length;
+            const t = document.getElementById("dailyVerseText");
+            const r = document.getElementById("dailyVerseRef");
+            if (t) t.textContent = versesPool[verseIdx].ayah;
+            if (r) r.textContent = versesPool[verseIdx].ref;
+        }
+
+        function syncPlayerLabels() {
+            const surah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const surahLabelText = `${surah.id}. سورة ${surah.name} (${surah.verses} آية)`;
+
+            const pSurah = document.getElementById("playerSurahTitle");
+            const pReciter = document.getElementById("playerReciterTitle");
+            const rSurahLbl = document.getElementById("readerSurahLabel");
+            const rReciterLbl = document.getElementById("readerReciterLabel");
+            if (pSurah) pSurah.textContent = `سورة ${surah.name}`;
+            if (pReciter) pReciter.textContent = `الشيخ: ${reciter.name}`;
+            if (rSurahLbl) rSurahLbl.textContent = surahLabelText;
+            if (rReciterLbl) rReciterLbl.textContent = reciter.name;
+
+            const lSurah = document.getElementById("listenSurahLabel");
+            const lReciter = document.getElementById("listenReciterLabel");
+            if (lSurah) lSurah.textContent = surahLabelText;
+            if (lReciter) lReciter.textContent = reciter.name;
+
+            const rSheikh = document.getElementById("recorderSheikhName");
+            const rSurah = document.getElementById("recorderSurahName");
+            if (rSheikh) rSheikh.textContent = `الشيخ: ${reciter.name}`;
+            if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
+
+            const badge = document.getElementById("listenRecitersCountBadge");
+            if (badge) badge.textContent = String(recitersList.length);
+
+            renderListenRecitersStrip();
+            renderListenSurahsList(document.getElementById("listenSurahFilterInput")?.value || "");
+            syncMobileDownloadBtn();
+        }
+
+        function renderListenRecitersStrip() {
+            const strip = document.getElementById("listenRecitersStrip");
+            if (!strip) return;
+            strip.innerHTML = "";
+            recitersList.forEach((r, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `reciter-chip-btn ${idx === currentReciterIndex ? "active" : ""}`;
+                btn.textContent = r.name;
+                btn.addEventListener("click", () => {
+                    changeReciter(idx, true);
+                    showAppNotice(`الشيخ: ${r.name}`);
+                });
+                strip.appendChild(btn);
+            });
+        }
+
+        function renderListenSurahsList(filterText = "") {
+            const list = document.getElementById("listenSurahsMiniList");
+            if (!list) return;
+            const q = norm(String(filterText || "").trim());
+            const items = !q
+                ? surahsList
+                : surahsList.filter(s => norm(s.name).includes(q) || norm(s.en).includes(q) || String(s.id) === q);
+
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+
+            list.innerHTML = "";
+            items.forEach(s => {
+                const isActive = s.id === Number(currentSurahId);
+                const urlForSelectedReciter = getSurahAudioUrl(s.id, reciter);
+                const isDownloading = activeDownloadControllers.has(urlForSelectedReciter);
+                const isDownloaded = Boolean(getOfflineItemByUrl(urlForSelectedReciter));
+
+                const row = document.createElement("div");
+                row.className = `listen-surah-row ${isActive ? "active" : ""}`;
+
+                const playBtn = document.createElement("button");
+                playBtn.type = "button";
+                playBtn.className = "listen-surah-mini-item";
+                playBtn.innerHTML = `<span>${s.id}. سورة ${escapeHtml(s.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} آية</span>`;
+                playBtn.addEventListener("click", () => {
+                    selectAndPlaySurah(s.id, true);
+                    showAppNotice(`سورة ${s.name}`);
+                });
+
+                const dlBtn = document.createElement("button");
+                dlBtn.type = "button";
+                dlBtn.className = `surah-download-btn ${isDownloading ? "loading" : (isDownloaded ? "downloaded" : "")}`;
+                dlBtn.innerHTML = isDownloading ? svgSpinnerIcon : (isDownloaded ? svgCheckIcon : svgDownloadIcon);
+                dlBtn.title = isDownloading
+                    ? "جاري التحميل... اضغط للإلغاء"
+                    : (isDownloaded
+                        ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                        : `تحميل السورة بصوت ${reciter.name}`);
+                dlBtn.addEventListener("click", (ev) => {
+                    ev.stopPropagation();
+                    toggleSurahOfflineDownload(s.id, dlBtn, urlForSelectedReciter);
+                });
+
+                row.appendChild(playBtn);
+                row.appendChild(dlBtn);
+                list.appendChild(row);
+            });
+        }
+
+        function initListenStudio() {
+            syncPlayerLabels();
+        }
+
+        function stopAyahAudio() {
+            activeAyahNum = null;
+            ayahAudioEl.pause();
+            ayahAudioEl.currentTime = 0;
+            document.querySelectorAll(".ayah-card").forEach(c => c.classList.remove("playing-ayah"));
+            document.querySelectorAll(".ayah-play-btn").forEach(b => b.textContent = "استماع");
+        }
+
+        async function selectAndPlaySurah(surahId, autoPlay = true) {
+            stopAyahAudio();
+            currentSurahId = Number(surahId);
+            const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            syncPlayerLabels();
+
+            const remoteUrl = getSurahAudioUrl(surah.id, reciter);
+            const cachedObjUrl = await getCachedAudioObjectUrl(remoteUrl);
+            audioEl.src = cachedObjUrl || remoteUrl;
+
+            if (autoPlay) {
+                audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
+            }
+        }
+
+        function changeReciter(idx, autoPlay = true) {
+            currentReciterIndex = Number(idx) || 0;
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            savedReciterName = reciter ? reciter.name : "";
+            localStorage.setItem("nour_reciter_idx", String(currentReciterIndex));
+            if (savedReciterName) localStorage.setItem("nour_reciter_name", savedReciterName);
+            if (autoPlay || !audioEl.paused || audioEl.src) {
+                selectAndPlaySurah(currentSurahId, true);
+            } else {
+                syncPlayerLabels();
+            }
+        }
+
+        function togglePlayPause() {
+            if (!audioEl.src) {
+                selectAndPlaySurah(currentSurahId, true);
+                return;
+            }
+            if (audioEl.paused) {
+                stopAyahAudio();
+                audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
+            } else {
+                audioEl.pause();
+                setPlayIcon(false);
+            }
+        }
+
+        function setPlayIcon(playing) {
+            const path = playing
+                ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
+                : '<path d="M8 5v14l11-7z"/>';
+
+            const svg = document.getElementById("playIconSvg");
+            if (svg) svg.innerHTML = path;
+
+            const recSvg = document.getElementById("recorderPlayIconSvg");
+            if (recSvg) recSvg.innerHTML = path;
+        }
+
+        function playAdjacentSurah(step) {
+            const idx = surahsList.findIndex(s => s.id === Number(currentSurahId));
+            const nextIdx = (idx + step + surahsList.length) % surahsList.length;
+            selectAndPlaySurah(surahsList[nextIdx].id, true);
+        }
+
+        function seekToPercent(val) {
+            if (audioEl.duration) {
+                audioEl.currentTime = (Number(val) / 100) * audioEl.duration;
+            }
+        }
+
+        function toggleMuteAudio() {
+            audioEl.muted = !audioEl.muted;
+            showAppNotice(audioEl.muted ? "تم كتم الصوت" : "تم تشغيل الصوت");
+        }
+
+        function formatSec(sec) {
+            if (!sec || isNaN(sec)) return "0:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, "0")}`;
+        }
+
+        audioEl.addEventListener("timeupdate", () => {
+            if (audioEl.duration) {
+                document.getElementById("playerSeekBar").value = (audioEl.currentTime / audioEl.duration) * 100;
+                document.getElementById("playerCurrentTime").textContent = formatSec(audioEl.currentTime);
+                document.getElementById("playerTotalTime").textContent = formatSec(audioEl.duration);
+            }
+        });
+
+        audioEl.addEventListener("ended", () => {
+            setPlayIcon(false);
+            playAdjacentSurah(1);
+        });
+
+        async function loadReaderSurah(surahId) {
+            currentSurahId = Number(surahId);
+            const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
+            stopAyahAudio();
+            syncPlayerLabels();
+
+            const heading = document.getElementById("readerSurahHeading");
+            const meta = document.getElementById("readerSurahMeta");
+            if (heading) heading.textContent = `سورة ${surah.name}`;
+            if (meta) meta.textContent = `${surah.verses} آيات • ${surah.type}`;
+            localStorage.setItem("nour_last_read_v2", JSON.stringify({ surahId: surah.id, surahName: surah.name }));
+
+            const listEl = document.getElementById("ayahsList");
+            if (!listEl) return;
+            listEl.innerHTML = '<div class="card-box">جاري تحميل الآيات...</div>';
+
+            try {
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah.id}/editions/quran-simple,en.sahih`);
+                const json = await res.json();
+                const arAyahs = json.data[0].ayahs;
+                const enAyahs = json.data[1].ayahs;
+                currentReaderAyahs = arAyahs;
+
+                listEl.innerHTML = arAyahs.map((a, i) => `
+                    <div class="ayah-card" id="ayah-card-${a.numberInSurah}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                            <span style="font-weight:700;color:var(--primary);">الآية ${a.numberInSurah}</span>
+                            <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
+                        </div>
+                        <div class="ayah-ar">${escapeHtml(a.text)}</div>
+                        <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || "")}</div>
+                    </div>
+                `).join("");
+                updateTranslationVisibility();
+            } catch (_) {
+                listEl.innerHTML = '<div class="card-box">تعذر تحميل الآيات حالياً.</div>';
+            }
+        }
+
+        function toggleAyahAudio(ayahNumInSurah) {
+            if (activeAyahNum === ayahNumInSurah && !ayahAudioEl.paused) {
+                stopAyahAudio();
+                return;
+            }
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            if (!reciter.ayahEdition) {
+                showAppNotice(`القارئ (${reciter.name}) يدعم تشغيل السورة كاملة عبر الشريط السفلي`);
+                return;
+            }
+            const ayahObj = currentReaderAyahs.find(x => Number(x.numberInSurah) === Number(ayahNumInSurah));
+            if (!ayahObj) return;
+
+            audioEl.pause();
+            setPlayIcon(false);
+            stopAyahAudio();
+
+            activeAyahNum = Number(ayahNumInSurah);
+            const card = document.getElementById(`ayah-card-${activeAyahNum}`);
+            const btn = document.getElementById(`ayah-play-btn-${activeAyahNum}`);
+            if (card) card.classList.add("playing-ayah");
+            if (btn) btn.textContent = "إيقاف";
+
+            ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${reciter.ayahEdition}/${ayahObj.number}.mp3`;
+            ayahAudioEl.play().catch(() => {
+                stopAyahAudio();
+                showAppNotice("تعذر تشغيل صوت الآية حالياً");
+            });
+        }
+
+        ayahAudioEl.addEventListener("ended", stopAyahAudio);
+        ayahAudioEl.addEventListener("error", stopAyahAudio);
+
+        const SESSION_AYAH_CACHE = "nour-el-quran-session-ayah-v1";
+
+        async function cacheSelectedAyahAudio(ayahUrl) {
+            if (!("caches" in window) || !ayahUrl) return;
+            try {
+                const cache = await caches.open(SESSION_AYAH_CACHE);
+                await cache.add(ayahUrl);
+            } catch (_) {}
+        }
+
+        async function clearSessionAyahCache() {
+            if (!("caches" in window)) return;
+            try {
+                await caches.delete(SESSION_AYAH_CACHE);
+            } catch (_) {}
+        }
+
+        function attachSessionAyahCacheToAudio() {
+            if (!ayahAudioEl || ayahAudioEl._sessionCacheBound) return;
+            ayahAudioEl._sessionCacheBound = true;
+
+            ayahAudioEl.addEventListener("play", () => {
+                if (ayahAudioEl.src) {
+                    cacheSelectedAyahAudio(ayahAudioEl.src);
+                }
+            });
+
+            window.addEventListener("pagehide", () => {
+                clearSessionAyahCache();
+            });
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "hidden") {
+                    clearSessionAyahCache();
+                }
+            });
+        }
+
+        attachSessionAyahCacheToAudio();
+
+        function searchAyahs(query) {
+            const q = norm(String(query || "").trim());
+            let count = 0;
+            document.querySelectorAll("#ayahsList .ayah-card").forEach(card => {
+                const ar = norm(card.querySelector(".ayah-ar")?.textContent || "");
+                const en = norm(card.querySelector(".ayah-en")?.textContent || "");
+                const match = !q || ar.includes(q) || en.includes(q);
+                card.style.display = match ? "" : "none";
+                if (match && q) count++;
+            });
+            const counter = document.getElementById("searchResultCount");
+            if (counter) counter.textContent = q ? `عدد الآيات المطابقة: ${count}` : "";
+        }
+
+        function setRating(stars) {
+            selectedRating = stars;
+            localStorage.setItem("user_rating_6", String(stars));
+            renderRatingUI();
+        }
+
+        function renderRatingUI() {
+            document.querySelectorAll("#starsContainer .star-btn").forEach(btn => {
+                btn.classList.toggle("active", Number(btn.getAttribute("data-star")) <= selectedRating);
+            });
+            const sumEl = document.getElementById("currentRatingSummary");
+            const lblEl = document.getElementById("ratingTextLabel");
+            if (sumEl) sumEl.textContent = selectedRating ? `${selectedRating} من 6 نجوم` : "لم يتم التقييم بعد";
+            if (lblEl) lblEl.textContent = selectedRating ? `تقييمك المختار: ${selectedRating} / 6` : "اختر تقييمك من 1 إلى 6";
+        }
+
+        async function addComment() {
+            const input = document.getElementById("commentInput");
+            const text = (input?.value || "").trim();
+            if (!text && !selectedRating) {
+                showAppNotice("اختر تقييماً أو اكتب تعليقاً أولاً");
+                return;
+            }
+            if (!text) {
+                showAppNotice("اكتب تعليقك قبل الإرسال");
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice("تعذر الاتصال بقاعدة البيانات");
+                return;
+            }
+            const dateLabel = new Date().toLocaleString("ar-EG-u-ca-gregory", { dateStyle: "short", timeStyle: "short" });
+            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{
+                rating: selectedRating || null,
+                comment_text: text,
+                created_label: dateLabel
+            }]);
+            if (error) {
+                showAppNotice("تعذر الإرسال: " + (error.message || "خطأ"));
+                return;
+            }
+            input.value = "";
+            await loadPublicComments();
+            showAppNotice("تم إرسال التعليق بنجاح");
+        }
+
+        async function loadPublicComments() {
+            const listEl = document.getElementById("commentsList");
+            const countEl = document.getElementById("commentsCountBadge");
+            if (!supabaseClient || !listEl) return;
+
+            const { data, error } = await supabaseClient
+                .from(COMMENTS_TABLE)
+                .select("*")
+                .order("created_at", { ascending: false });
+
+            if (error) {
+                listEl.textContent = "تعذر تحميل التعليقات";
+                return;
+            }
+            const rows = data || [];
+            if (countEl) countEl.textContent = String(rows.length);
+            if (!rows.length) {
+                listEl.textContent = "لا توجد تعليقات بعد.";
+                return;
+            }
+            listEl.innerHTML = rows.map(c => {
+                const delBtn = verifiedAdminPin
+                    ? `<button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin('${escapeHtml(c.id)}')">حذف</button>`
+                    : "";
+                return `
+                    <div class="comment-item">
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">
+                            <span>${c.rating ? `★ ${escapeHtml(c.rating)}/6` : "بدون تقييم"} • ${escapeHtml(c.created_label || "")}</span>
+                            ${delBtn}
+                        </div>
+                        <div style="font-size:0.92rem;line-height:1.65;">${escapeHtml(c.comment_text)}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function sendDirectAdminMessage() {
+            if (isSendingAdminMessage) return;
+
+            const remSec = getRemainingCooldownSeconds();
+            if (remSec > 0) {
+                syncSendMessageCooldownUI();
+                showAppNotice(`يرجى الانتظار ${remSec} ثانية قبل إرسال رسالة أخرى`);
+                return;
+            }
+
+            const nameEl = document.getElementById("contactNameInput");
+            const msgEl = document.getElementById("contactMessageInput");
+            const [roleKey, roleLabel] = (document.getElementById("contactRoleTargetSelect")?.value || "replies|الرد على الرسائل").split("|");
+
+            const senderName = (nameEl?.value || "").trim() || "زائر";
+            const topic = `${selectedContactTopic || "رسالة عامة"} (${roleLabel})`;
+            const messageText = (msgEl?.value || "").trim();
+
+            if (!messageText) {
+                showAppNotice("اكتب نص الرسالة أولاً");
+                msgEl?.focus();
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice("تعذر الاتصال بقاعدة البيانات");
+                return;
+            }
+
+            isSendingAdminMessage = true;
+            syncSendMessageCooldownUI();
+
+            const dateLabel = new Date().toLocaleString("ar-EG-u-ca-gregory", {
+                dateStyle: "short",
+                timeStyle: "short"
+            });
+
+            try {
+                const { data: modData } = await supabaseClient
+                    .from("moderator_roles")
+                    .select("email")
+                    .eq("role_key", roleKey)
+                    .eq("is_active", true)
+                    .limit(1)
+                    .maybeSingle();
+
+                const { error } = await supabaseClient
+                    .from(MESSAGES_TABLE)
+                    .insert([{
+                        thread_id: currentUserThreadId,
+                        sender_name: senderName,
+                        sender_email: currentAuthUser?.email || null,
+                        target_role: roleKey,
+                        assigned_moderator_email: modData?.email || null,
+                        topic,
+                        message_text: messageText,
+                        created_label: dateLabel
+                    }]);
+
+                if (error) {
+                    showAppNotice("تعذر إرسال الرسالة: " + (error.message || "تحقق من صلاحيات الجدول"));
+                    return;
+                }
+
+                localStorage.setItem(LAST_MSG_TS_KEY, String(Date.now()));
+                if (msgEl) msgEl.value = "";
+                await loadDirectMessages();
+                showAppNotice(`تم إرسال رسالتك إلى المشرف المختص (${roleLabel})`);
+            } finally {
+                isSendingAdminMessage = false;
+                syncSendMessageCooldownUI();
+            }
+        }
+
+        async function loadDirectMessages() {
+            const listEl = document.getElementById("directMessagesList");
+            const adminHint = document.getElementById("adminThreadHint");
+            if (adminHint) adminHint.style.display = verifiedAdminPin ? "block" : "none";
+            if (!listEl) return;
+            if (!supabaseClient) {
+                listEl.textContent = "تعذر الاتصال بقاعدة البيانات";
+                return;
+            }
+
+            const [selectedRoleKey] = (document.getElementById("contactRoleTargetSelect")?.value || "replies|الرد على الرسائل").split("|");
+            let rows = [];
+
+            if (verifiedAdminPin) {
+                const { data, error } = await supabaseClient.rpc("get_all_messages_admin", {
+                    p_pin: verifiedAdminPin
+                });
+                if (error) {
+                    listEl.textContent = "تعذر تحميل رسائل الإدارة";
+                    return;
+                }
+                rows = Array.isArray(data) ? data : [];
+                adminAllMessagesCache = rows;
+            } else {
+                const { data, error } = await supabaseClient
+                    .from(MESSAGES_TABLE)
+                    .select("*")
+                    .eq("thread_id", currentUserThreadId)
+                    .order("created_at", { ascending: false });
+                if (error) {
+                    listEl.textContent = "تعذر تحميل محادثتك";
+                    return;
+                }
+                rows = data || [];
+                const repliesCount = rows.filter(r => (r.admin_reply && String(r.admin_reply).trim()) || (r.admin_warning && String(r.admin_warning).trim())).length;
+                updateRepliesBadges(repliesCount);
+            }
+
+            const filteredRows = selectedRoleKey
+                ? rows.filter(r => !r.target_role || r.target_role === selectedRoleKey)
+                : rows;
+
+            if (!filteredRows.length) {
+                listEl.textContent = verifiedAdminPin
+                    ? "لا توجد رسائل واردة لهذا الدور حالياً."
+                    : "لا توجد رسائل في محادثتك الخاصة لهذا الدور بعد.";
+                return;
+            }
+
+            listEl.innerHTML = filteredRows.map(m => {
+                const warningBlock = m.admin_warning
+                    ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>`
+                    : "";
+
+                const replyBlock = m.admin_reply
+                    ? `<div class="chat-reply-box"><strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(m.admin_reply)}</div>`
+                    : "";
+
+                const threadBadge = verifiedAdminPin
+                    ? ` • <span style="color:var(--primary);font-weight:700;">فتح المحادثة ↩</span>`
+                    : "";
+
+                return `
+                    <div class="comment-item ${verifiedAdminPin ? "admin-clickable" : ""}" ${verifiedAdminPin ? `onclick="openAdminThreadModal('${escapeHtml(m.id)}')"` : ""}>
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+                            <span><strong>${escapeHtml(m.sender_name || "زائر")}</strong> • ${escapeHtml(m.topic || "رسالة")}${threadBadge}</span>
+                            <span>${escapeHtml(m.created_label || "")}</span>
+                        </div>
+                        <div style="font-size:0.92rem;line-height:1.7;">${escapeHtml(m.message_text)}</div>
+                        ${warningBlock}
+                        ${replyBlock}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        async function toggleAdminDrawer(show, opts = {}) {
+            const panel = document.getElementById("adminDrawer");
+            const backdrop = document.getElementById("adminBackdrop");
+            if (!panel || !backdrop) return;
+
+            if (show && !opts.force) {
+                let activeBlockUntil = getCachedBlockedUntil();
+                if (!activeBlockUntil) {
+                    activeBlockUntil = await fetchServerBlockStatus();
+                }
+                if (activeBlockUntil) {
+                    showAppNotice(formatBlockUntilMessage(activeBlockUntil));
+                    return;
+                }
+            }
+
+            if (show) {
+                renderStagedRecitersPreview();
+                backdrop.style.display = "block";
+                panel.classList.add("show");
+            } else {
+                panel.classList.remove("show");
+                backdrop.style.display = "none";
+            }
+        }
+
+        function applyMaintenanceUI(active, msg, endsAt, updLabel) {
+            isMaintenanceActive = Boolean(active);
+            if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
+            currentMaintenanceEndsAt = endsAt || null;
+            if (updLabel && String(updLabel).trim()) currentUpdateLabel = String(updLabel).trim();
+
+            const bar = document.getElementById("maintenancePillBar");
+            const pillText = document.getElementById("maintenancePillText");
+            const updBadge = document.getElementById("maintenanceUpdateBadge");
+            if (pillText) pillText.textContent = maintenanceMessageText;
+            if (updBadge) updBadge.textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : "";
+            if (bar) bar.classList.toggle("active", isMaintenanceActive);
+
+            const mToggle = document.getElementById("adminMaintenanceToggle");
+            const mMsg = document.getElementById("adminMaintenanceMsg");
+            const mUpd = document.getElementById("adminUpdateLabel");
+            if (mToggle) mToggle.checked = isMaintenanceActive;
+            if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || "";
+            if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
+
+            const mMins = document.getElementById("adminMaintenanceMins");
+            if (mMins && document.activeElement !== mMins) {
+                mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
+            }
+
+            updateMaintenanceEta();
+        }
+
+        function updateMaintenanceEta() {
+            const timerEl = document.getElementById("maintenanceTimerBadge");
+            if (!timerEl) return;
+            if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
+                timerEl.textContent = "";
+                return;
+            }
+            const diff = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
+            if (diff > 0) {
+                const totalSec = Math.floor(diff / 1000);
+                const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+                const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+                const s = String(totalSec % 60).padStart(2, "0");
+                timerEl.textContent = `${h}:${m}:${s}`;
+            } else {
+                timerEl.textContent = "";
+                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel);
+            }
+        }
+
+        async function loadGlobalSettings() {
+            let loaded = false;
+
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient
+                        .from(SETTINGS_TABLE)
+                        .select("primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters")
+                        .eq("id", 1)
+                        .maybeSingle();
+
+                    if (!error && data) {
+                        loaded = true;
+                        if (data.primary_color) {
+                            adminGlobalColor = data.primary_color;
+                            document.documentElement.style.setProperty("--primary-custom", data.primary_color);
+                            const dot = document.getElementById("adminColorDot");
+                            const lbl = document.getElementById("adminColorHexLabel");
+                            if (dot) dot.style.background = data.primary_color;
+                            if (lbl) lbl.textContent = data.primary_color.toUpperCase();
+                        }
+                        if (data.theme_mode) {
+                            adminGlobalMode = data.theme_mode;
+                            const modeLbl = document.getElementById("adminModeLabel");
+                            if (modeLbl) modeLbl.textContent = data.theme_mode === "dark" ? "ليلي" : "نهاري";
+                            if (localStorage.getItem("nour_admin_mode") !== data.theme_mode) {
+                                localStorage.setItem("nour_admin_mode", data.theme_mode);
+                                setThemeMode(data.theme_mode);
+                            }
+                        }
+                        updateRecitersEverywhere(data.custom_reciters ?? []);
+                        applyMaintenanceUI(
+                            data.maintenance_mode,
+                            data.maintenance_message,
+                            data.maintenance_ends_at,
+                            data.update_label
+                        );
+                    }
+                } catch (_) {}
+            }
+
+            if (!loaded) {
+                try {
+                    const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=primary_color,theme_mode,maintenance_mode,maintenance_message,maintenance_ends_at,update_label,custom_reciters`;
+                    const res = await fetch(endpoint, {
+                        cache: "no-store",
+                        headers: {
+                            apikey: SUPABASE_ANON_KEY,
+                            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    });
+                    if (res.ok) {
+                        const rows = await res.json();
+                        const data = Array.isArray(rows) ? rows[0] : null;
+                        if (data) {
+                            if (data.primary_color) {
+                                adminGlobalColor = data.primary_color;
+                                document.documentElement.style.setProperty("--primary-custom", data.primary_color);
+                                const dot = document.getElementById("adminColorDot");
+                                const lbl = document.getElementById("adminColorHexLabel");
+                                if (dot) dot.style.background = data.primary_color;
+                                if (lbl) lbl.textContent = data.primary_color.toUpperCase();
+                            }
+                            if (data.theme_mode) {
+                                adminGlobalMode = data.theme_mode;
+                                const modeLbl = document.getElementById("adminModeLabel");
+                                if (modeLbl) modeLbl.textContent = data.theme_mode === "dark" ? "ليلي" : "نهاري";
+                                if (localStorage.getItem("nour_admin_mode") !== data.theme_mode) {
+                                    localStorage.setItem("nour_admin_mode", data.theme_mode);
+                                    setThemeMode(data.theme_mode);
+                                }
+                            }
+                            updateRecitersEverywhere(data.custom_reciters ?? []);
+                            applyMaintenanceUI(
+                                data.maintenance_mode,
+                                data.maintenance_message,
+                                data.maintenance_ends_at,
+                                data.update_label
+                            );
+                        }
+                    }
+                } catch (_) {}
+            }
+        }
+
+        async function saveAdminSettings() {
+            const cachedBlock = getCachedBlockedUntil();
+            if (cachedBlock) {
+                applyBlockedState(cachedBlock);
+                return;
+            }
+
+            const pin = (document.getElementById("adminPinInput")?.value || "").trim();
+            if (!pin) {
+                showAppNotice("أدخل الرمز السري أولاً");
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice("تعذر الاتصال بقاعدة البيانات");
+                return;
+            }
+
+            const maint = Boolean(document.getElementById("adminMaintenanceToggle")?.checked);
+            const msg = (document.getElementById("adminMaintenanceMsg")?.value || "").trim();
+            const mins = Number(document.getElementById("adminMaintenanceMins")?.value || 0);
+            const upd = (document.getElementById("adminUpdateLabel")?.value || "").trim() || "التحديث الجديد";
+
+            localStorage.setItem("nour_admin_mode", adminGlobalMode);
+            setThemeMode(adminGlobalMode);
+
+            const { data, error } = await supabaseClient.rpc("update_app_settings", {
+                p_pin: pin,
+                p_color: adminGlobalColor,
+                p_mode: adminGlobalMode,
+                p_maintenance_mode: maint,
+                p_maintenance_message: msg,
+                p_update_label: upd,
+                p_maintenance_minutes: maint ? mins : 0,
+                p_custom_reciters: stagedCustomReciters,
+                p_client_key: adminClientKey
+            });
+
+            if (error) {
+                showAppNotice("خطأ أثناء الحفظ: " + error.message);
+                return;
+            }
+            if (!handleAttemptResponse(data)) {
+                return;
+            }
+
+            verifiedAdminPin = pin;
+            document.getElementById("adminPinInput").value = "";
+            await loadGlobalSettings();
+            toggleAdminDrawer(false, { force: true });
+            showAppNotice("تم حفظ الإعدادات والشيوخ للعامة بنجاح");
+        }
+
+        async function enableAdminCommentsMode() {
+            const cachedBlock = getCachedBlockedUntil();
+            if (cachedBlock) {
+                applyBlockedState(cachedBlock);
+                return;
+            }
+
+            if (verifiedAdminPin) {
+                toggleAdminDrawer(false, { force: true });
+                document.getElementById("exitAdminCommentsBtn").style.display = "inline-block";
+                switchTab("rating");
+                loadDirectMessages();
+                return;
+            }
+            const pin = (document.getElementById("adminPinInput")?.value || "").trim();
+            if (!pin || !supabaseClient) {
+                showAppNotice("أدخل الرمز السري أولاً");
+                return;
+            }
+
+            const { data: checkRes, error: checkErr } = await supabaseClient.rpc("check_admin_pin_with_limit", {
+                p_client_key: adminClientKey,
+                p_pin: pin
+            });
+
+            if (checkErr) {
+                showAppNotice("تعذر التحقق من الرمز: " + checkErr.message);
+                return;
+            }
+            if (!handleAttemptResponse(checkRes)) {
+                return;
+            }
+
+            verifiedAdminPin = pin;
+            document.getElementById("adminPinInput").value = "";
+            document.getElementById("exitAdminCommentsBtn").style.display = "inline-block";
+            toggleAdminDrawer(false, { force: true });
+            switchTab("rating");
+            loadDirectMessages();
+            showAppNotice("تم تفعيل وضع إدارة التعليقات والرسائل");
+        }
+
+        function disableAdminMode() {
+            verifiedAdminPin = "";
+            activeAdminThreadId = null;
+            activeAdminMessageId = null;
+            document.getElementById("exitAdminCommentsBtn").style.display = "none";
+            loadPublicComments();
+            loadDirectMessages();
+            showAppNotice("تم الخروج من وضع الإدارة");
+        }
+
+        async function deleteCommentAdmin(commentId) {
+            if (!verifiedAdminPin || !supabaseClient) return;
+
+            const cachedBlock = getCachedBlockedUntil();
+            if (cachedBlock) {
+                applyBlockedState(cachedBlock);
+                return;
+            }
+
+            const { data, error } = await supabaseClient.rpc("delete_comment_admin", {
+                p_pin: verifiedAdminPin,
+                p_comment_id: String(commentId),
+                p_client_key: adminClientKey
+            });
+
+            if (error) {
+                showAppNotice("تعذر حذف التعليق: " + error.message);
+                return;
+            }
+            if (!handleAttemptResponse(data)) {
+                verifiedAdminPin = "";
+                return;
+            }
+
+            if (data && data.deleted) {
+                await loadPublicComments();
+                showAppNotice("تم حذف التعليق بنجاح");
+            } else {
+                showAppNotice("لم يتم العثور على التعليق لحذفه");
+            }
+        }
+
+        const savedThemePref = localStorage.getItem("nour_theme_v2");
+        if (savedThemePref) setThemeMode(savedThemePref);
+        updateRecitersEverywhere([]);
+        renderOfflineDownloadsList();
+        syncOfflineMetaWithCache();
+        loadGlobalSettings();
+        refreshUserRepliesCount();
+        syncSendMessageCooldownUI();
+        syncAccountState();
+        setInterval(rotateDhikr, 4500);
+        setInterval(updateMaintenanceEta, 1000);
+        setInterval(syncSendMessageCooldownUI, 1000);
+
+        supabaseClient?.auth.onAuthStateChange(() => {
+            syncAccountState();
+        });
+
+        function refreshSettings() {
+            const adminDrawer = document.getElementById("adminDrawer");
+            if (adminDrawer && adminDrawer.classList.contains("show")) return;
+            loadGlobalSettings();
+            refreshUserRepliesCount();
+            syncAccountState();
+        }
+
+        supabaseClient?.channel("settings-live")
+            .on("postgres_changes",
+                { event: "UPDATE", schema: "public", table: "app_settings" },
+                refreshSettings)
+            .subscribe();
+
+        setInterval(refreshSettings, 60000);
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) refreshSettings();
+        });
+    </script>
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./sw.js").catch((err) => {
+                    console.error("Service Worker registration failed:", err);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
