@@ -959,6 +959,7 @@
             color: var(--text-muted);
             font-weight: 700;
             text-align: center;
+            line-height: 1.6;
         }
         .download-status-hint.active {
             display: block;
@@ -1611,11 +1612,13 @@
             <span>نور القرآن</span>
         </div>
         <div class="mobile-top-actions">
-            <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
-            <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">
-                <span>الردود</span>
-                <span class="replies-badge-dot" id="mobileRepliesCountBadge" style="display:none;">0</span>
-            </button>
+            <div style="display:inline-flex;align-items:center;gap:5px;">
+                <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
+                <button type="button" class="action-pill-btn secondary" onclick="openUserRepliesModal()">
+                    <span>الرسائل</span>
+                    <span class="replies-badge-dot" id="mobileRepliesCountBadge" style="display:none;">0</span>
+                </button>
+            </div>
             <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">الإدارة</button>
         </div>
     </div>
@@ -2862,8 +2865,6 @@
             }
 
             const controller = new AbortController();
-            const timeoutMs = surah.verses > 120 ? 45000 : 25000;
-            const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
             activeDownloadControllers.set(targetUrl, controller);
 
             if (btnEl) {
@@ -2876,7 +2877,10 @@
                 mobileMiniBtn.innerHTML = svgSpinnerIcon;
             }
 
-            const longHint = surah.verses > 120 ? ' (سورة طويلة — يفضل الاتصال بشبكة مستقرة)' : '';
+            const isLongSurah = surah.verses > 100 || [2, 3, 4, 5, 6, 7, 9].includes(surah.id);
+            const longHint = isLongSurah
+                ? ' (سورة طويلة — يفضل إبقاء الصفحة مفتوحة حتى اكتمال التحميل حسب سرعة الشبكة)'
+                : '';
             setDownloadHint(`جاري تحميل سورة ${surah.name} بصوت ${reciter.name}...${longHint}`);
 
             try {
@@ -2900,12 +2904,11 @@
                 showAppNotice(`تم تحميل سورة ${surah.name} بصوت ${reciter.name} للاستماع بدون نت`);
             } catch (err) {
                 if (err && err.name === 'AbortError') {
-                    showAppNotice(`تم إيقاف التحميل أو انتهت المهلة لسورة ${surah.name}؛ يمكنك الاستماع مباشرة بدون انتظار`);
+                    showAppNotice(`تم إيقاف تحميل سورة ${surah.name}`);
                 } else {
-                    showAppNotice('تعذر تحميل السورة حالياً، جرّب الاستماع المباشر أو قارئاً آخر');
+                    showAppNotice(`تعذر إتمام تحميل سورة ${surah.name} حالياً، تحقق من الاتصال أو جرّب قارئاً آخر`);
                 }
             } finally {
-                clearTimeout(timeoutId);
                 activeDownloadControllers.delete(targetUrl);
                 setDownloadHint('');
                 if (btnEl) btnEl.classList.remove('loading');
