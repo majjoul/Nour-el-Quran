@@ -893,8 +893,8 @@
         }
 
         .surah-download-btn {
-            width: 32px;
-            height: 32px;
+            width: 34px;
+            height: 34px;
             border-radius: 9px;
             border: 1px solid var(--border-color);
             background: var(--surface);
@@ -919,6 +919,18 @@
         }
         @keyframes spinDownload {
             to { transform: rotate(360deg); }
+        }
+
+        .download-status-hint {
+            display: none;
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-align: center;
+        }
+        .download-status-hint.active {
+            display: block;
         }
 
         .offline-surah-card {
@@ -1029,36 +1041,6 @@
 
         .mobile-listen-pickers {
             display: none;
-        }
-
-        .mobile-save-surah-btn {
-            display: inline-flex;
-            width: 100%;
-            margin-top: 8px;
-            padding: 11px 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--card-bg);
-            color: var(--primary);
-            font-size: 0.86rem;
-            font-weight: 800;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-        .mobile-save-surah-btn:hover {
-            border-color: var(--gold);
-            background: var(--primary-light);
-        }
-        .mobile-save-surah-btn.downloaded {
-            background: var(--primary-light);
-            border-color: var(--gold);
-            color: #1d6b4b;
-        }
-        .mobile-save-surah-btn.loading svg {
-            animation: spinDownload 0.9s linear infinite;
         }
 
         .bottom-player-bar {
@@ -1412,9 +1394,6 @@
             .mobile-listen-reciter-wrap {
                 grid-column: 1 / -1;
             }
-            .mobile-save-surah-btn {
-                grid-column: 1 / -1;
-            }
             .digital-recorder-hero {
                 flex-direction: column;
                 align-items: stretch;
@@ -1457,10 +1436,6 @@
             }
             .mobile-nav-btn.active { color: var(--primary); }
             .mobile-nav-btn svg { width: 18px; height: 18px; fill: currentColor; }
-        }
-
-        @media (max-width: 560px) {
-            .mobile-listen-pickers { grid-template-columns: 1fr auto; }
         }
     </style>
 </head>
@@ -1735,11 +1710,6 @@
                                 </div>
                             </div>
 
-                            <button type="button" id="mobileSaveSurahFullBtn" class="mobile-save-surah-btn" onclick="toggleSurahOfflineDownload(currentSurahId, this)">
-                                <span id="mobileSaveSurahIcon"></span>
-                                <span id="mobileSaveSurahText">تحميل السورة بدون نت</span>
-                            </button>
-
                             <div class="mobile-listen-pickers">
                                 <button type="button" class="app-select-trigger" onclick="openSurahPicker('listen')">
                                     <span id="listenSurahLabel">1. سورة الفاتحة (7 آية)</span>
@@ -1753,6 +1723,8 @@
                                     </button>
                                 </div>
                             </div>
+
+                            <div id="downloadStatusHint" class="download-status-hint"></div>
                         </div>
                     </div>
                 </div>
@@ -1822,12 +1794,10 @@
 
                         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px;">
                             <input id="contactNameInput" type="text" class="admin-input" style="padding:10px 12px;" maxlength="60" placeholder="الاسم (اختياري)">
-                            <select id="contactTopicInput" class="admin-input" style="padding:10px 12px;">
-                                <option value="اقتراح تطوير">اقتراح تطوير</option>
-                                <option value="إبلاغ عن خلل">إبلاغ عن خلل</option>
-                                <option value="طلب قارئ أو سورة">طلب قارئ أو سورة</option>
-                                <option value="رسالة عامة">رسالة عامة</option>
-                            </select>
+                            <button type="button" id="contactTopicTrigger" class="app-select-trigger" onclick="openContactTopicPicker()">
+                                <span id="contactTopicLabel">اقتراح تطوير</span>
+                                <span class="app-select-arrow">▾</span>
+                            </button>
                         </div>
 
                         <textarea id="contactMessageInput" class="comment-textarea" maxlength="700" placeholder="اكتب رسالتك هنا بوضوح..."></textarea>
@@ -2196,6 +2166,13 @@
             { name: "هزاع البلوشي", baseUrl: "https://server11.mp3quran.net/hazza/", ayahEdition: null }
         ];
 
+        const contactTopicsList = [
+            "اقتراح تطوير",
+            "إبلاغ عن خلل",
+            "طلب قارئ أو سورة",
+            "رسالة عامة"
+        ];
+
         let stagedCustomReciters = [];
         let recitersList = [...defaultRecitersList];
 
@@ -2249,6 +2226,7 @@
         const OFFLINE_META_KEY = 'nour_offline_surahs_meta_v1';
         let offlineSurahItems = JSON.parse(localStorage.getItem(OFFLINE_META_KEY) || '[]');
         const activeObjectUrls = new Map();
+        const activeDownloadControllers = new Map();
 
         const svgDownloadIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>`;
         const svgCheckIcon = `<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
@@ -2260,6 +2238,7 @@
         let currentSurahId = 1;
         let currentReciterIndex = Number(localStorage.getItem('nour_reciter_idx') || 0);
         let savedReciterName = localStorage.getItem('nour_reciter_name') || '';
+        let selectedContactTopic = contactTopicsList[0];
 
         let adminGlobalMode = 'light';
         let adminGlobalColor = '#153f34';
@@ -2299,6 +2278,18 @@
             el.classList.add('show');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+        }
+
+        function setDownloadHint(text = '') {
+            const el = document.getElementById('downloadStatusHint');
+            if (!el) return;
+            if (!text) {
+                el.textContent = '';
+                el.classList.remove('active');
+                return;
+            }
+            el.textContent = text;
+            el.classList.add('active');
         }
 
         function formatGregorianArabicDateTime(isoStr) {
@@ -2444,25 +2435,18 @@
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const url = getSurahAudioUrl(currentSurahId, reciter);
             const isSaved = Boolean(getOfflineItemByUrl(url));
+            const isDownloading = activeDownloadControllers.has(url);
 
             const miniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
             if (miniBtn) {
-                miniBtn.classList.toggle('downloaded', isSaved);
-                miniBtn.innerHTML = isSaved ? svgCheckIcon : svgDownloadIcon;
-                miniBtn.title = isSaved
-                    ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
-                    : `تحميل السورة بصوت ${reciter.name}`;
-            }
-
-            const fullBtn = document.getElementById('mobileSaveSurahFullBtn');
-            const iconEl = document.getElementById('mobileSaveSurahIcon');
-            const textEl = document.getElementById('mobileSaveSurahText');
-            if (fullBtn && iconEl && textEl) {
-                fullBtn.classList.toggle('downloaded', isSaved);
-                iconEl.innerHTML = isSaved ? svgCheckIcon : svgDownloadIcon;
-                textEl.textContent = isSaved
-                    ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
-                    : `تحميل السورة بدون نت (${reciter.name})`;
+                miniBtn.classList.toggle('downloaded', isSaved && !isDownloading);
+                miniBtn.classList.toggle('loading', isDownloading);
+                miniBtn.innerHTML = isDownloading ? svgSpinnerIcon : (isSaved ? svgCheckIcon : svgDownloadIcon);
+                miniBtn.title = isDownloading
+                    ? 'جاري التحميل... اضغط للإلغاء'
+                    : (isSaved
+                        ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                        : `تحميل السورة بصوت ${reciter.name}`);
             }
         }
 
@@ -2475,8 +2459,18 @@
             const surah = surahsList.find(s => s.id === Number(surahId)) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const targetUrl = specificUrl || getSurahAudioUrl(surah.id, reciter);
-            const existingMeta = getOfflineItemByUrl(targetUrl);
 
+            if (activeDownloadControllers.has(targetUrl)) {
+                activeDownloadControllers.get(targetUrl).abort();
+                activeDownloadControllers.delete(targetUrl);
+                setDownloadHint('');
+                syncMobileDownloadBtn();
+                renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
+                showAppNotice(`تم إلغاء تحميل سورة ${surah.name}`);
+                return;
+            }
+
+            const existingMeta = getOfflineItemByUrl(targetUrl);
             const cache = await caches.open(OFFLINE_AUDIO_CACHE);
             const existingResp = await cache.match(targetUrl);
 
@@ -2494,25 +2488,29 @@
                 return;
             }
 
+            const controller = new AbortController();
+            const timeoutMs = surah.verses > 120 ? 45000 : 25000;
+            const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+            activeDownloadControllers.set(targetUrl, controller);
+
             if (btnEl) {
                 btnEl.classList.add('loading');
-                if (btnEl.id === 'mobileSaveSurahFullBtn') {
-                    const iconEl = document.getElementById('mobileSaveSurahIcon');
-                    if (iconEl) iconEl.innerHTML = svgSpinnerIcon;
-                } else {
-                    btnEl.innerHTML = svgSpinnerIcon;
-                }
+                btnEl.innerHTML = svgSpinnerIcon;
             }
-            if (!specificUrl) {
-                const mobileMiniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
-                if (mobileMiniBtn && mobileMiniBtn !== btnEl) {
-                    mobileMiniBtn.classList.add('loading');
-                    mobileMiniBtn.innerHTML = svgSpinnerIcon;
-                }
+            const mobileMiniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+            if (mobileMiniBtn && mobileMiniBtn !== btnEl) {
+                mobileMiniBtn.classList.add('loading');
+                mobileMiniBtn.innerHTML = svgSpinnerIcon;
             }
 
+            const longHint = surah.verses > 120 ? ' (سورة طويلة — يفضل الاتصال بشبكة مستقرة)' : '';
+            setDownloadHint(`جاري تحميل سورة ${surah.name} بصوت ${reciter.name}...${longHint}`);
+
             try {
-                const res = await fetch(targetUrl);
+                const res = await fetch(targetUrl, {
+                    signal: controller.signal,
+                    cache: 'no-cache'
+                });
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 await cache.put(targetUrl, res);
 
@@ -2526,30 +2524,21 @@
                     savedAt: new Date().toLocaleDateString('ar-EG-u-ca-gregory')
                 });
                 saveOfflineMeta();
-
+                showAppNotice(`تم تحميل سورة ${surah.name} بصوت ${reciter.name} للاستماع بدون نت`);
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    showAppNotice(`تم إيقاف التحميل أو انتهت المهلة لسورة ${surah.name}؛ يمكنك الاستماع مباشرة بدون انتظار`);
+                } else {
+                    showAppNotice('تعذر تحميل السورة حالياً، جرّب الاستماع المباشر أو قارئاً آخر');
+                }
+            } finally {
+                clearTimeout(timeoutId);
+                activeDownloadControllers.delete(targetUrl);
+                setDownloadHint('');
                 if (btnEl) btnEl.classList.remove('loading');
-                const mobileMiniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
                 if (mobileMiniBtn) mobileMiniBtn.classList.remove('loading');
-
                 renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
                 syncMobileDownloadBtn();
-                showAppNotice(`تم تحميل سورة ${surah.name} بصوت ${reciter.name} للاستماع بدون نت`);
-            } catch (_) {
-                if (btnEl) {
-                    btnEl.classList.remove('loading');
-                    if (btnEl.id === 'mobileSaveSurahFullBtn') {
-                        const iconEl = document.getElementById('mobileSaveSurahIcon');
-                        if (iconEl) iconEl.innerHTML = svgDownloadIcon;
-                    } else {
-                        btnEl.innerHTML = svgDownloadIcon;
-                    }
-                }
-                const mobileMiniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
-                if (mobileMiniBtn) {
-                    mobileMiniBtn.classList.remove('loading');
-                    mobileMiniBtn.innerHTML = svgDownloadIcon;
-                }
-                showAppNotice('تعذر تحميل السورة، تحقق من الاتصال أو رابط القارئ');
             }
         }
 
@@ -2808,6 +2797,23 @@
                 modal.classList.remove('closing');
                 isClosingSelect = false;
             }, 210);
+        }
+
+        function openContactTopicPicker() {
+            openAppSelectModal({
+                title: 'اختر موضوع الرسالة',
+                searchable: false,
+                selectedValue: selectedContactTopic,
+                items: contactTopicsList.map(topic => ({
+                    value: topic,
+                    label: topic
+                })),
+                onSelect: (val) => {
+                    selectedContactTopic = String(val);
+                    const lbl = document.getElementById('contactTopicLabel');
+                    if (lbl) lbl.textContent = selectedContactTopic;
+                }
+            });
         }
 
         function openSurahPicker(context) {
@@ -3076,6 +3082,7 @@
             items.forEach(s => {
                 const isActive = s.id === Number(currentSurahId);
                 const urlForSelectedReciter = getSurahAudioUrl(s.id, reciter);
+                const isDownloading = activeDownloadControllers.has(urlForSelectedReciter);
                 const isDownloaded = Boolean(getOfflineItemByUrl(urlForSelectedReciter));
 
                 const row = document.createElement('div');
@@ -3092,11 +3099,13 @@
 
                 const dlBtn = document.createElement('button');
                 dlBtn.type = 'button';
-                dlBtn.className = `surah-download-btn ${isDownloaded ? 'downloaded' : ''}`;
-                dlBtn.innerHTML = isDownloaded ? svgCheckIcon : svgDownloadIcon;
-                dlBtn.title = isDownloaded
-                    ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
-                    : `تحميل السورة بصوت ${reciter.name}`;
+                dlBtn.className = `surah-download-btn ${isDownloading ? 'loading' : (isDownloaded ? 'downloaded' : '')}`;
+                dlBtn.innerHTML = isDownloading ? svgSpinnerIcon : (isDownloaded ? svgCheckIcon : svgDownloadIcon);
+                dlBtn.title = isDownloading
+                    ? 'جاري التحميل... اضغط للإلغاء'
+                    : (isDownloaded
+                        ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                        : `تحميل السورة بصوت ${reciter.name}`);
                 dlBtn.addEventListener('click', (ev) => {
                     ev.stopPropagation();
                     toggleSurahOfflineDownload(s.id, dlBtn, urlForSelectedReciter);
@@ -3479,11 +3488,10 @@
 
         async function sendDirectAdminMessage() {
             const nameEl = document.getElementById('contactNameInput');
-            const topicEl = document.getElementById('contactTopicInput');
             const msgEl = document.getElementById('contactMessageInput');
 
             const senderName = (nameEl?.value || '').trim() || 'زائر';
-            const topic = topicEl?.value || 'رسالة عامة';
+            const topic = selectedContactTopic || 'رسالة عامة';
             const messageText = (msgEl?.value || '').trim();
 
             if (!messageText) {
