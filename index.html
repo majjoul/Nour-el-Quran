@@ -1031,6 +1031,36 @@
             display: none;
         }
 
+        .mobile-save-surah-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--primary);
+            font-size: 0.86rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .mobile-save-surah-btn:hover {
+            border-color: var(--gold);
+            background: var(--primary-light);
+        }
+        .mobile-save-surah-btn.downloaded {
+            background: var(--primary-light);
+            border-color: var(--gold);
+            color: #1d6b4b;
+        }
+        .mobile-save-surah-btn.loading svg {
+            animation: spinDownload 0.9s linear infinite;
+        }
+
         .bottom-player-bar {
             position: fixed;
             bottom: 0;
@@ -1382,6 +1412,9 @@
             .mobile-listen-reciter-wrap {
                 grid-column: 1 / -1;
             }
+            .mobile-save-surah-btn {
+                grid-column: 1 / -1;
+            }
             .digital-recorder-hero {
                 flex-direction: column;
                 align-items: stretch;
@@ -1714,6 +1747,10 @@
                                         <span class="app-select-arrow">▾</span>
                                     </button>
                                 </div>
+                                <button type="button" id="mobileSaveSurahFullBtn" class="mobile-save-surah-btn" onclick="toggleSurahOfflineDownload(currentSurahId, this)">
+                                    <span id="mobileSaveSurahIcon"></span>
+                                    <span id="mobileSaveSurahText">تحميل السورة بدون نت</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -2403,16 +2440,29 @@
         }
 
         function syncMobileDownloadBtn() {
-            const btn = document.getElementById('mobileCurrentSurahDownloadBtn');
-            if (!btn) return;
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const url = getSurahAudioUrl(currentSurahId, reciter);
             const isSaved = Boolean(getOfflineItemByUrl(url));
-            btn.classList.toggle('downloaded', isSaved);
-            btn.innerHTML = isSaved ? svgCheckIcon : svgDownloadIcon;
-            btn.title = isSaved
-                ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
-                : `تحميل السورة بصوت ${reciter.name}`;
+
+            const miniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+            if (miniBtn) {
+                miniBtn.classList.toggle('downloaded', isSaved);
+                miniBtn.innerHTML = isSaved ? svgCheckIcon : svgDownloadIcon;
+                miniBtn.title = isSaved
+                    ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                    : `تحميل السورة بصوت ${reciter.name}`;
+            }
+
+            const fullBtn = document.getElementById('mobileSaveSurahFullBtn');
+            const iconEl = document.getElementById('mobileSaveSurahIcon');
+            const textEl = document.getElementById('mobileSaveSurahText');
+            if (fullBtn && iconEl && textEl) {
+                fullBtn.classList.toggle('downloaded', isSaved);
+                iconEl.innerHTML = isSaved ? svgCheckIcon : svgDownloadIcon;
+                textEl.textContent = isSaved
+                    ? `محمّلة بصوت ${reciter.name} (اضغط للحذف)`
+                    : `تحميل السورة بدون نت (${reciter.name})`;
+            }
         }
 
         async function toggleSurahOfflineDownload(surahId, btnEl, specificUrl = null) {
@@ -2445,13 +2495,18 @@
 
             if (btnEl) {
                 btnEl.classList.add('loading');
-                btnEl.innerHTML = svgSpinnerIcon;
+                if (btnEl.id === 'mobileSaveSurahFullBtn') {
+                    const iconEl = document.getElementById('mobileSaveSurahIcon');
+                    if (iconEl) iconEl.innerHTML = svgSpinnerIcon;
+                } else {
+                    btnEl.innerHTML = svgSpinnerIcon;
+                }
             }
             if (!specificUrl) {
-                const mobileBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
-                if (mobileBtn && mobileBtn !== btnEl) {
-                    mobileBtn.classList.add('loading');
-                    mobileBtn.innerHTML = svgSpinnerIcon;
+                const mobileMiniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+                if (mobileMiniBtn && mobileMiniBtn !== btnEl) {
+                    mobileMiniBtn.classList.add('loading');
+                    mobileMiniBtn.innerHTML = svgSpinnerIcon;
                 }
             }
 
@@ -2472,8 +2527,8 @@
                 saveOfflineMeta();
 
                 if (btnEl) btnEl.classList.remove('loading');
-                const mobileBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
-                if (mobileBtn) mobileBtn.classList.remove('loading');
+                const mobileMiniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+                if (mobileMiniBtn) mobileMiniBtn.classList.remove('loading');
 
                 renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
                 syncMobileDownloadBtn();
@@ -2481,12 +2536,17 @@
             } catch (_) {
                 if (btnEl) {
                     btnEl.classList.remove('loading');
-                    btnEl.innerHTML = svgDownloadIcon;
+                    if (btnEl.id === 'mobileSaveSurahFullBtn') {
+                        const iconEl = document.getElementById('mobileSaveSurahIcon');
+                        if (iconEl) iconEl.innerHTML = svgDownloadIcon;
+                    } else {
+                        btnEl.innerHTML = svgDownloadIcon;
+                    }
                 }
-                const mobileBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
-                if (mobileBtn) {
-                    mobileBtn.classList.remove('loading');
-                    mobileBtn.innerHTML = svgDownloadIcon;
+                const mobileMiniBtn = document.getElementById('mobileCurrentSurahDownloadBtn');
+                if (mobileMiniBtn) {
+                    mobileMiniBtn.classList.remove('loading');
+                    mobileMiniBtn.innerHTML = svgDownloadIcon;
                 }
                 showAppNotice('تعذر تحميل السورة، تحقق من الاتصال أو رابط القارئ');
             }
