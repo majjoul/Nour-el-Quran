@@ -1890,6 +1890,22 @@
                 </div>
             </section>
 
+            <section id="pageModerator" class="page-section">
+                <div class="inner-page-container">
+                    <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                        <div>
+                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.7rem;">صفحة مشرف الرد على الرسائل</h2>
+                            <div style="font-size:0.84rem;color:var(--text-muted);">استعراض رسائل الأشخاص والرد عليها أو إرسال تنبيه للمرسل.</div>
+                        </div>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button type="button" class="action-pill-btn" onclick="loadModInbox()">تحديث الرسائل</button>
+                            <button type="button" class="action-pill-btn secondary" onclick="switchTab('account')">حسابي</button>
+                        </div>
+                    </div>
+                    <div id="modInboxContainer">جاري تحميل الرسائل...</div>
+                </div>
+            </section>
+
             <section id="pageAccount" class="page-section">
                 <div class="inner-page-container">
                     <div id="accountTopAlertBanner"></div>
@@ -2028,6 +2044,10 @@
                     <button type="button" class="sidebar-nav-btn" data-tab="contact" onclick="switchTab('contact')">
                         <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
                         <span>التواصل</span>
+                    </button>
+                    <button type="button" id="navModBtn" class="sidebar-nav-btn" data-tab="moderator" style="display:none;" onclick="switchTab('moderator')">
+                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        <span>الرد على الرسائل</span>
                     </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="account" onclick="switchTab('account')">
                         <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
@@ -2180,6 +2200,10 @@
         <button type="button" class="mobile-nav-btn" data-tab="contact" onclick="switchTab('contact')">
             <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
             <span>التواصل</span>
+        </button>
+        <button type="button" id="navModBtnM" class="mobile-nav-btn" data-tab="moderator" style="display:none;" onclick="switchTab('moderator')">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <span>الردود</span>
         </button>
         <button type="button" class="mobile-nav-btn" data-tab="account" onclick="switchTab('account')">
             <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
@@ -2779,6 +2803,10 @@
 
             if (!currentAuthUser) {
                 currentModeratorRoleRecord = null;
+                ["navModBtn", "navModBtnM"].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.style.display = "none";
+                });
                 if (loginCard) loginCard.style.display = "block";
                 if (profileCard) profileCard.style.display = "none";
                 if (homeBanner) homeBanner.style.display = "none";
@@ -2827,14 +2855,14 @@
                 if (topAccountBanner) topAccountBanner.innerHTML = "";
             }
 
-            const { data: modRole } = await supabaseClient
-                .from("moderator_roles")
-                .select("*")
-                .eq("email", emailLower)
-                .eq("is_active", true)
-                .maybeSingle();
+            const { data: modRole } = await supabaseClient.rpc("my_mod_role");
 
             currentModeratorRoleRecord = modRole || null;
+            ["navModBtn", "navModBtnM"].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = currentModeratorRoleRecord?.role_key === "replies" ? "" : "none";
+            });
+
             const badgeText = document.getElementById("profileRoleBadgeText");
             const workspace = document.getElementById("moderatorRoleWorkspace");
 
@@ -2870,7 +2898,10 @@
             } else {
                 body.innerHTML = `
                     <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
-                        دورك: <strong>الرد على الرسائل</strong> — يمكنك استعراض رسائل المبلّغين، الرد عليهم، أو إرسال التحذيرات لهم مباشرة.
+                        دورك: <strong>الرد على الرسائل</strong> — يمكنك فتح الصفحة الكاملة لإدارة الردود أو الرد من هنا مباشرة.
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <button type="button" class="pill-submit-btn" onclick="switchTab('moderator')">فتح صفحة الرد على الرسائل الكاملة</button>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
                         <strong>رسائل وبلاغات المبلّغين</strong>
@@ -2894,6 +2925,72 @@
                 `;
                 loadRepliesModeratorInbox();
             }
+        }
+
+        async function loadModInbox() {
+            const container = document.getElementById("modInboxContainer");
+            if (!container || !supabaseClient) return;
+            container.innerHTML = '<div class="card-box">جاري تحميل الرسائل...</div>';
+
+            const { data, error } = await supabaseClient.rpc("mod_get_messages");
+            if (error) {
+                container.innerHTML = `<div class="card-box"><div class="chat-warning-box">تعذر تحميل الرسائل: ${escapeHtml(error.message)}</div></div>`;
+                return;
+            }
+
+            const rows = Array.isArray(data) ? data : [];
+            if (!rows.length) {
+                container.innerHTML = '<div class="card-box" style="text-align:center;color:var(--text-muted);">لا توجد رسائل واردة حالياً.</div>';
+                return;
+            }
+
+            container.innerHTML = rows.map(m => `
+                <div class="card-box">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">
+                        <span><strong>المرسل:</strong> ${escapeHtml(m.sender_name || "زائر")}${m.sender_email ? ` (${escapeHtml(m.sender_email)})` : ""} • ${escapeHtml(m.topic || "رسالة")}</span>
+                        <span>${escapeHtml(m.created_label || "")}</span>
+                    </div>
+                    <div style="font-size:0.95rem;line-height:1.7;margin-bottom:10px;">${escapeHtml(m.message_text || m.message || m.body || "")}</div>
+                    ${m.admin_reply ? `<div class="chat-reply-box"><strong>الرد الحالي:</strong> ${escapeHtml(m.admin_reply)}</div>` : ""}
+                    ${m.admin_warning ? `<div class="chat-warning-box">${escapeHtml(m.admin_warning)}</div>` : ""}
+                    <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+                        <textarea id="modPageReply_${escapeHtml(m.id)}" class="comment-textarea" style="min-height:72px;margin-bottom:0;" placeholder="اكتب ردك هنا...">${escapeHtml(m.admin_reply || "")}</textarea>
+                        <input id="modPageWarn_${escapeHtml(m.id)}" type="text" class="admin-input" style="padding:9px 12px;" placeholder="تحذير للمرسل (اختياري)" value="${escapeHtml(m.admin_warning || "")}">
+                        <button type="button" class="action-pill-btn" style="align-self:flex-start;padding:8px 16px;" onclick="sendModReply('${escapeHtml(m.id)}')">إرسال الرد</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        async function sendModReply(msgId) {
+            const replyEl = document.getElementById(`modPageReply_${msgId}`);
+            const warnEl = document.getElementById(`modPageWarn_${msgId}`);
+            const p_reply = replyEl ? replyEl.value.trim() : "";
+            const p_warning = warnEl ? warnEl.value.trim() : "";
+
+            if (!p_reply && !p_warning) {
+                showAppNotice("اكتب رداً أو تحذيراً قبل الإرسال");
+                return;
+            }
+            if (!supabaseClient) {
+                showAppNotice("تعذر الاتصال بقاعدة البيانات");
+                return;
+            }
+
+            const { data, error } = await supabaseClient.rpc("mod_reply", {
+                p_id: msgId,
+                p_reply,
+                p_warning
+            });
+
+            if (error || !data?.ok) {
+                showAppNotice(`فشل إرسال الرد: ${error?.message || "خطأ غير معروف"}`);
+                return;
+            }
+
+            showAppNotice("تم حفظ الرد بنجاح");
+            await loadModInbox();
+            await loadRepliesModeratorInbox();
         }
 
         async function loadRepliesModeratorInbox() {
@@ -3066,16 +3163,18 @@
             });
 
             if (fnErr || fnData?.error) {
-                showAppNotice(`تم اعتماد الرمز (${finalCode}) لكن تعذر إرسال البريد تلقائياً`);
+                console.error(fnErr || fnData);
+                try { await navigator.clipboard.writeText(`${roleLabel}\n${finalCode}`); } catch (_) {}
+                showAppNotice(`فشل الإرسال (${fnData?.error || fnErr?.message}). تم نسخ الرمز ${finalCode}`);
             } else {
                 showAppNotice(`تم منح رتبة (${roleLabel}) وإرسال الرمز (${finalCode}) إلى ${email}`);
-            }
 
-            previewSecretCode = generateRandomModCode();
-            document.getElementById("inviteModEmailInput").value = "";
-            document.getElementById("inviteModNoteInput").value = "";
-            refreshInvitePreview();
-            await loadModeratorsAdminTable();
+                previewSecretCode = generateRandomModCode();
+                document.getElementById("inviteModEmailInput").value = "";
+                document.getElementById("inviteModNoteInput").value = "";
+                refreshInvitePreview();
+                await loadModeratorsAdminTable();
+            }
         }
 
         async function loadModeratorsAdminTable() {
@@ -3777,7 +3876,8 @@
                 rating: "pageRating",
                 contact: "pageContact",
                 account: "pageAccount",
-                settings: "pageSettings"
+                settings: "pageSettings",
+                moderator: "pageModerator"
             };
             const targetId = map[tabName] || "pageHome";
             const targetSec = document.getElementById(targetId);
@@ -3800,6 +3900,7 @@
             if (tabName === "account") {
                 syncAccountState();
             }
+            if (tabName === "moderator") loadModInbox();
         }
 
         function handleHomeSearch(val, goReader) {
