@@ -1750,7 +1750,7 @@
                             <button type="button" class="action-pill-btn secondary" onclick="openUpdateIntro()">عرض</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
-                            <span>لوحة الإدارة (الصيانة، الألوان، الشيوخ، والتعليقات)</span>
+                            <span>لوحة الإدارة (حسب صلاحية الحساب في Supabase)</span>
                             <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">فتح الإدارة</button>
                         </div>
                     </div>
@@ -1814,20 +1814,20 @@
         </div>
 
         <div id="modSessionBanner" class="mod-session-badge" style="display:none;">
-            <span id="modSessionText">حساب المشرف نشط</span>
-            <button type="button" class="action-pill-btn secondary" onclick="logoutModeratorSession()">خروج المشرف</button>
+            <span id="modSessionText">حساب نشط</span>
+            <button type="button" class="action-pill-btn secondary" onclick="logoutModeratorSession()">خروج</button>
         </div>
 
         <div id="modLoginBox" class="mod-login-box">
-            <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-bottom:8px;">دخول المشرف بالمعرّف وكلمة المرور</div>
+            <div style="font-size:0.84rem;font-weight:700;color:var(--primary);margin-bottom:8px;">تسجيل الدخول بالمعرّف وكلمة المرور</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
                 <input type="text" id="modCodeInput" class="admin-input" placeholder="المُعرّف (مثال: mouhamed/amine119)" autocomplete="username">
                 <input type="password" id="modPasswordInput" class="admin-input" placeholder="كلمة المرور" autocomplete="current-password">
             </div>
-            <button type="button" class="action-pill-btn" onclick="loginModeratorByCode()">تسجيل دخول المشرف</button>
+            <button type="button" class="action-pill-btn" onclick="loginModeratorByCode()">فحص الدخول</button>
         </div>
 
-        <div id="modThemeRow" class="admin-row">
+        <div id="modThemeRow" class="admin-row" style="display:none;">
             <span>لون التطبيق الرئيسي</span>
             <button type="button" class="app-select-trigger" style="width:auto;min-width:130px;" onclick="openAppColorModal()">
                 <span style="display:inline-flex;align-items:center;gap:8px;">
@@ -1837,32 +1837,32 @@
                 <span class="app-select-arrow">▾</span>
             </button>
         </div>
-        <div id="modModeRow" class="admin-row">
+        <div id="modModeRow" class="admin-row" style="display:none;">
             <span>الوضع العام للجميع</span>
             <button type="button" class="app-select-trigger" style="width:auto;min-width:130px;" onclick="openModePicker()">
                 <span id="adminModeLabel">نهاري</span>
                 <span class="app-select-arrow">▾</span>
             </button>
         </div>
-        <div id="modMaintToggleRow" class="admin-row">
+        <div id="modMaintToggleRow" class="admin-row" style="display:none;">
             <span>تنويه الصيانة</span>
             <input type="checkbox" id="adminMaintenanceToggle">
         </div>
-        <div id="modMaintMsgRow" class="admin-row">
+        <div id="modMaintMsgRow" class="admin-row" style="display:none;">
             <span>رسالة الصيانة</span>
             <input type="text" id="adminMaintenanceMsg" class="admin-input" placeholder="رسالة الصيانة">
         </div>
-        <div id="modMaintMinsRow" class="admin-row">
+        <div id="modMaintMinsRow" class="admin-row" style="display:none;">
             <span>مدة المؤقت (دقائق)</span>
             <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="1440" value="0" style="width:90px;">
         </div>
 
-        <div id="ownerOnlyUpdateRow" class="admin-row">
+        <div id="ownerOnlyUpdateRow" class="admin-row" style="display:none;">
             <span>اسم / رقم التحديث</span>
             <input type="text" id="adminUpdateLabel" class="admin-input" placeholder="التحديث الجديد">
         </div>
 
-        <div id="ownerOnlyRecitersRow" class="admin-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+        <div id="ownerOnlyRecitersRow" class="admin-row" style="display:none;flex-direction:column;align-items:stretch;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <span style="font-weight:700;color:var(--primary);">إضافة شيخ عبر الرابط الصوتي</span>
                 <button type="button" class="action-pill-btn secondary" onclick="toggleAddReciterForm()">+ إضافة شيخ</button>
@@ -1878,14 +1878,9 @@
             </div>
         </div>
 
-        <div id="ownerPinRow" class="admin-row">
-            <span>الرمز السري (للإدارة الكاملة)</span>
-            <input type="password" id="adminPinInput" class="admin-input" placeholder="أدخل الرمز" autocomplete="off">
-        </div>
-
-        <div id="adminActionButtons" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+        <div id="adminActionButtons" style="display:none;grid-template-columns:1fr;gap:10px;margin-top:14px;">
             <button type="button" id="saveAdminSettingsBtn" class="pill-submit-btn" onclick="saveAdminSettings()">حفظ للجميع</button>
-            <button type="button" id="adminCommentsBtn" class="action-pill-btn secondary" style="justify-content:center;padding:11px;" onclick="enableAdminCommentsMode()">إدارة التعليقات</button>
+            <button type="button" id="adminCommentsBtn" class="action-pill-btn secondary" style="display:none;justify-content:center;padding:11px;" onclick="enableAdminCommentsMode()">إدارة التعليقات</button>
         </div>
     </div>
 
@@ -2116,16 +2111,6 @@
         const SETTINGS_TABLE = "app_settings";
         const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
-        function getOrCreateClientKey() {
-            let key = localStorage.getItem('nour_admin_client_key');
-            if (!key) {
-                key = (crypto?.randomUUID ? crypto.randomUUID() : `ck_${Date.now()}_${Math.random().toString(36).slice(2, 12)}`);
-                localStorage.setItem('nour_admin_client_key', key);
-            }
-            return key;
-        }
-        const adminClientKey = getOrCreateClientKey();
-
         const audioEl = document.getElementById('audioEl');
         const ayahAudioEl = document.getElementById('ayahAudioEl');
 
@@ -2141,7 +2126,6 @@
         let currentReaderAyahs = [];
         let activeAyahNum = null;
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
-        let verifiedAdminPin = '';
         let activeModSession = null; // { mod_code, password, role_key, role_label, allowed_sections }
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
@@ -2174,82 +2158,6 @@
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
         }
 
-        function formatGregorianArabicDateTime(isoStr) {
-            if (!isoStr) return '';
-            const dt = new Date(isoStr);
-            if (isNaN(dt.getTime())) return '';
-            return new Intl.DateTimeFormat('ar-EG-u-ca-gregory', {
-                year: 'numeric',
-                month: '2-digit',
-                day: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit',
-                hour12: true
-            }).format(dt);
-        }
-
-        function formatBlockUntilMessage(blockedUntilIso) {
-            if (!blockedUntilIso) {
-                return 'تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظر الدخول للوحة الإدارة لمدة يومين.';
-            }
-            const formatted = formatGregorianArabicDateTime(blockedUntilIso);
-            const suffix = formatted ? ` حتى ${formatted}` : '';
-            return `تجاوزت الحد المسموح (5 محاولات خلال اليوم). تم حظرك لمدة يومين${suffix}.`;
-        }
-
-        function getCachedBlockedUntil() {
-            const raw = localStorage.getItem('nour_admin_blocked_until');
-            if (!raw) return null;
-            const ms = new Date(raw).getTime();
-            if (isNaN(ms) || ms <= Date.now()) {
-                localStorage.removeItem('nour_admin_blocked_until');
-                return null;
-            }
-            return raw;
-        }
-
-        function applyBlockedState(blockedUntilIso) {
-            if (blockedUntilIso) {
-                localStorage.setItem('nour_admin_blocked_until', String(blockedUntilIso));
-            }
-            toggleAdminDrawer(false, { force: true });
-            showAppNotice(formatBlockUntilMessage(blockedUntilIso));
-        }
-
-        function handleAttemptResponse(resData, fallbackWrongMsg = 'الرمز السري غير صحيح') {
-            if (!resData) {
-                showAppNotice(fallbackWrongMsg);
-                return false;
-            }
-            if (resData.blocked) {
-                applyBlockedState(resData.blocked_until);
-                return false;
-            }
-            if (resData.ok === true) {
-                localStorage.removeItem('nour_admin_blocked_until');
-                return true;
-            }
-            const rem = typeof resData.remaining_attempts === 'number'
-                ? ` (المحاولات المتبقية اليوم: ${resData.remaining_attempts})`
-                : '';
-            showAppNotice(`${fallbackWrongMsg}${rem}`);
-            return false;
-        }
-
-        async function fetchServerBlockStatus() {
-            if (!supabaseClient) return null;
-            try {
-                const { data, error } = await supabaseClient.rpc('get_admin_block_status', {
-                    p_client_key: adminClientKey
-                });
-                if (!error && data && data.blocked && data.blocked_until) {
-                    localStorage.setItem('nour_admin_blocked_until', String(data.blocked_until));
-                    return String(data.blocked_until);
-                }
-            } catch (_) {}
-            return null;
-        }
-
         function applyModeratorDrawerPermissions() {
             const banner = document.getElementById('modSessionBanner');
             const bannerText = document.getElementById('modSessionText');
@@ -2263,36 +2171,39 @@
 
             const updateRow = document.getElementById('ownerOnlyUpdateRow');
             const recitersRow = document.getElementById('ownerOnlyRecitersRow');
-            const pinRow = document.getElementById('ownerPinRow');
             const commentsBtn = document.getElementById('adminCommentsBtn');
             const actionBtns = document.getElementById('adminActionButtons');
 
             if (!activeModSession) {
                 if (banner) banner.style.display = 'none';
                 if (loginBox) loginBox.style.display = 'block';
-                if (themeRow) themeRow.style.display = 'flex';
-                if (modeRow) modeRow.style.display = 'flex';
-                if (maintToggleRow) maintToggleRow.style.display = 'flex';
-                if (maintMsgRow) maintMsgRow.style.display = 'flex';
-                if (maintMinsRow) maintMinsRow.style.display = 'flex';
-                if (updateRow) updateRow.style.display = 'flex';
-                if (recitersRow) recitersRow.style.display = 'flex';
-                if (pinRow) pinRow.style.display = 'flex';
-                if (commentsBtn) commentsBtn.style.display = 'inline-flex';
-                if (actionBtns) actionBtns.style.gridTemplateColumns = '1fr 1fr';
+
+                if (themeRow) themeRow.style.display = 'none';
+                if (modeRow) modeRow.style.display = 'none';
+                if (maintToggleRow) maintToggleRow.style.display = 'none';
+                if (maintMsgRow) maintMsgRow.style.display = 'none';
+                if (maintMinsRow) maintMinsRow.style.display = 'none';
+                if (updateRow) updateRow.style.display = 'none';
+                if (recitersRow) recitersRow.style.display = 'none';
+                if (commentsBtn) commentsBtn.style.display = 'none';
+                if (actionBtns) actionBtns.style.display = 'none';
                 return;
             }
 
             const allowed = Array.isArray(activeModSession.allowed_sections)
                 ? activeModSession.allowed_sections
-                : ['maintenance', 'theme'];
+                : [];
 
             const canTheme = allowed.includes('theme');
             const canMaint = allowed.includes('maintenance');
+            const canUpdate = allowed.includes('update');
+            const canReciters = allowed.includes('reciters');
+            const canComments = allowed.includes('comments');
+            const canSaveAnything = canTheme || canMaint || canUpdate || canReciters;
 
             if (banner) banner.style.display = 'flex';
             if (bannerText) {
-                bannerText.textContent = `${activeModSession.mod_code} • ${activeModSession.role_label || 'صيانة وألوان'}`;
+                bannerText.textContent = `${activeModSession.mod_code} • ${activeModSession.role_label || activeModSession.role_key}`;
             }
             if (loginBox) loginBox.style.display = 'none';
 
@@ -2302,11 +2213,16 @@
             if (maintMsgRow) maintMsgRow.style.display = canMaint ? 'flex' : 'none';
             if (maintMinsRow) maintMinsRow.style.display = canMaint ? 'flex' : 'none';
 
-            if (updateRow) updateRow.style.display = 'none';
-            if (recitersRow) recitersRow.style.display = 'none';
-            if (pinRow) pinRow.style.display = 'none';
-            if (commentsBtn) commentsBtn.style.display = 'none';
-            if (actionBtns) actionBtns.style.gridTemplateColumns = '1fr';
+            if (updateRow) updateRow.style.display = canUpdate ? 'flex' : 'none';
+            if (recitersRow) recitersRow.style.display = canReciters ? 'flex' : 'none';
+            if (commentsBtn) commentsBtn.style.display = canComments ? 'inline-flex' : 'none';
+
+            if (actionBtns) {
+                actionBtns.style.display = (canSaveAnything || canComments) ? 'grid' : 'none';
+                actionBtns.style.gridTemplateColumns = (canSaveAnything && canComments) ? '1fr 1fr' : '1fr';
+            }
+            const saveBtn = document.getElementById('saveAdminSettingsBtn');
+            if (saveBtn) saveBtn.style.display = canSaveAnything ? 'block' : 'none';
         }
 
         async function loginModeratorByCode() {
@@ -2330,7 +2246,9 @@
             });
 
             if (error || !data?.ok) {
-                showAppNotice(data?.error || error?.message || 'بيانات الدخول غير صحيحة');
+                activeModSession = null;
+                applyModeratorDrawerPermissions();
+                showAppNotice(data?.error || error?.message || 'المُعرّف أو كلمة المرور غير صحيحة');
                 return;
             }
 
@@ -2339,12 +2257,12 @@
                 password,
                 role_key: data.role_key,
                 role_label: data.role_label,
-                allowed_sections: Array.isArray(data.allowed_sections) ? data.allowed_sections : ['maintenance', 'theme']
+                allowed_sections: Array.isArray(data.allowed_sections) ? data.allowed_sections : []
             };
 
             if (passEl) passEl.value = '';
             applyModeratorDrawerPermissions();
-            showAppNotice(`مرحباً ${activeModSession.mod_code} — تم تفعيل صلاحية ${activeModSession.role_label}`);
+            showAppNotice(`تم التحقق بنجاح (${activeModSession.role_label || activeModSession.role_key})`);
         }
 
         function logoutModeratorSession() {
@@ -2353,8 +2271,9 @@
             const passEl = document.getElementById('modPasswordInput');
             if (codeEl) codeEl.value = '';
             if (passEl) passEl.value = '';
+            disableAdminMode(true);
             applyModeratorDrawerPermissions();
-            showAppNotice('تم تسجيل خروج المشرف');
+            showAppNotice('تم تسجيل الخروج');
         }
 
         function sanitizeBaseUrl(rawUrl) {
@@ -3152,6 +3071,14 @@
             showAppNotice('تم إرسال التعليق بنجاح');
         }
 
+        function canManageComments() {
+            if (!activeModSession) return false;
+            const allowed = Array.isArray(activeModSession.allowed_sections)
+                ? activeModSession.allowed_sections
+                : [];
+            return allowed.includes('comments') || activeModSession.role_key === 'owner';
+        }
+
         async function loadPublicComments() {
             const listEl = document.getElementById('commentsList');
             const countEl = document.getElementById('commentsCountBadge');
@@ -3173,7 +3100,7 @@
                 return;
             }
             listEl.innerHTML = rows.map(c => {
-                const delBtn = verifiedAdminPin
+                const delBtn = canManageComments()
                     ? `<button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin('${escapeHtml(c.id)}')">حذف</button>`
                     : '';
                 return `
@@ -3188,21 +3115,10 @@
             }).join('');
         }
 
-        async function toggleAdminDrawer(show, opts = {}) {
+        async function toggleAdminDrawer(show) {
             const panel = document.getElementById('adminDrawer');
             const backdrop = document.getElementById('adminBackdrop');
             if (!panel || !backdrop) return;
-
-            if (show && !opts.force) {
-                let activeBlockUntil = getCachedBlockedUntil();
-                if (!activeBlockUntil) {
-                    activeBlockUntil = await fetchServerBlockStatus();
-                }
-                if (activeBlockUntil) {
-                    showAppNotice(formatBlockUntilMessage(activeBlockUntil));
-                    return;
-                }
-            }
 
             if (show) {
                 applyModeratorDrawerPermissions();
@@ -3348,157 +3264,84 @@
         }
 
         async function saveAdminSettings() {
-            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
-            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
-            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
-
-            localStorage.setItem('nour_admin_mode', adminGlobalMode);
-            setThemeMode(adminGlobalMode);
-
+            if (!activeModSession) {
+                showAppNotice('سجّل الدخول بالمعرّف وكلمة المرور أولاً');
+                return;
+            }
             if (!supabaseClient) {
                 showAppNotice('تعذر الاتصال بقاعدة البيانات');
                 return;
             }
 
-            if (activeModSession) {
-                const { data, error } = await supabaseClient.rpc('update_app_settings_mod', {
-                    p_mod_code: activeModSession.mod_code,
-                    p_password: activeModSession.password,
-                    p_color: adminGlobalColor,
-                    p_mode: adminGlobalMode,
-                    p_maintenance_mode: maint,
-                    p_maintenance_message: msg,
-                    p_maintenance_minutes: maint ? mins : 0
-                });
+            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
+            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
+            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
+            const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد';
 
-                if (error || !data?.ok) {
-                    showAppNotice(data?.error || error?.message || 'تعذر حفظ إعدادات المشرف');
-                    return;
-                }
+            localStorage.setItem('nour_admin_mode', adminGlobalMode);
+            setThemeMode(adminGlobalMode);
 
-                await loadGlobalSettings();
-                toggleAdminDrawer(false, { force: true });
-                showAppNotice('تم حفظ الصيانة والألوان بنجاح');
-                return;
-            }
-
-            const cachedBlock = getCachedBlockedUntil();
-            if (cachedBlock) {
-                applyBlockedState(cachedBlock);
-                return;
-            }
-
-            const pin = (document.getElementById('adminPinInput')?.value || '').trim();
-            if (!pin) {
-                showAppNotice('أدخل الرمز السري أو سجّل دخول المشرف أولاً');
-                return;
-            }
-
-            const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
-
-            const { data, error } = await supabaseClient.rpc('update_app_settings', {
-                p_pin: pin,
+            const { data, error } = await supabaseClient.rpc('update_app_settings_mod', {
+                p_mod_code: activeModSession.mod_code,
+                p_password: activeModSession.password,
                 p_color: adminGlobalColor,
                 p_mode: adminGlobalMode,
                 p_maintenance_mode: maint,
                 p_maintenance_message: msg,
-                p_update_label: upd,
                 p_maintenance_minutes: maint ? mins : 0,
-                p_custom_reciters: stagedCustomReciters,
-                p_client_key: adminClientKey
+                p_update_label: upd,
+                p_custom_reciters: stagedCustomReciters
             });
 
-            if (error) {
-                showAppNotice('خطأ أثناء الحفظ: ' + error.message);
-                return;
-            }
-            if (!handleAttemptResponse(data)) {
+            if (error || !data?.ok) {
+                showAppNotice(data?.error || error?.message || 'تعذر حفظ التغييرات أو لا تملك الصلاحية');
                 return;
             }
 
-            verifiedAdminPin = pin;
-            document.getElementById('adminPinInput').value = '';
             await loadGlobalSettings();
-            toggleAdminDrawer(false, { force: true });
-            showAppNotice('تم حفظ الإعدادات والشيوخ للعامة بنجاح');
+            toggleAdminDrawer(false);
+            showAppNotice('تم حفظ التغييرات بنجاح');
         }
 
         async function enableAdminCommentsMode() {
-            const cachedBlock = getCachedBlockedUntil();
-            if (cachedBlock) {
-                applyBlockedState(cachedBlock);
+            if (!canManageComments()) {
+                showAppNotice('هذا الحساب لا يملك صلاحية إدارة التعليقات');
                 return;
             }
-
-            if (verifiedAdminPin) {
-                toggleAdminDrawer(false, { force: true });
-                document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
-                switchTab('rating');
-                return;
-            }
-            const pin = (document.getElementById('adminPinInput')?.value || '').trim();
-            if (!pin || !supabaseClient) {
-                showAppNotice('أدخل الرمز السري أولاً');
-                return;
-            }
-
-            const { data: checkRes, error: checkErr } = await supabaseClient.rpc('check_admin_pin_with_limit', {
-                p_client_key: adminClientKey,
-                p_pin: pin
-            });
-
-            if (checkErr) {
-                showAppNotice('تعذر التحقق من الرمز: ' + checkErr.message);
-                return;
-            }
-            if (!handleAttemptResponse(checkRes)) {
-                return;
-            }
-
-            verifiedAdminPin = pin;
-            document.getElementById('adminPinInput').value = '';
             document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
-            toggleAdminDrawer(false, { force: true });
+            toggleAdminDrawer(false);
             switchTab('rating');
             showAppNotice('تم تفعيل وضع إدارة التعليقات');
         }
 
-        function disableAdminMode() {
-            verifiedAdminPin = '';
+        function disableAdminMode(silent = false) {
             document.getElementById('exitAdminCommentsBtn').style.display = 'none';
             loadPublicComments();
-            showAppNotice('تم الخروج من وضع الإدارة');
+            if (!silent) showAppNotice('تم الخروج من وضع إدارة التعليقات');
         }
 
         async function deleteCommentAdmin(commentId) {
-            if (!verifiedAdminPin || !supabaseClient) return;
-
-            const cachedBlock = getCachedBlockedUntil();
-            if (cachedBlock) {
-                applyBlockedState(cachedBlock);
+            if (!canManageComments() || !supabaseClient) {
+                showAppNotice('لا تملك صلاحية حذف التعليقات');
                 return;
             }
 
-            const { data, error } = await supabaseClient.rpc('delete_comment_admin', {
-                p_pin: verifiedAdminPin,
-                p_comment_id: String(commentId),
-                p_client_key: adminClientKey
+            const { data, error } = await supabaseClient.rpc('delete_comment_mod', {
+                p_mod_code: activeModSession.mod_code,
+                p_password: activeModSession.password,
+                p_comment_id: String(commentId)
             });
 
-            if (error) {
-                showAppNotice('تعذر حذف التعليق: ' + error.message);
-                return;
-            }
-            if (!handleAttemptResponse(data)) {
-                verifiedAdminPin = '';
+            if (error || !data?.ok) {
+                showAppNotice(data?.error || error?.message || 'تعذر حذف التعليق');
                 return;
             }
 
-            if (data && data.deleted) {
+            if (data.deleted) {
                 await loadPublicComments();
                 showAppNotice('تم حذف التعليق بنجاح');
             } else {
-                showAppNotice('لم يتم العثور على التعليق لحذفه');
+                showAppNotice('لم يتم العثور على التعليق');
             }
         }
 
