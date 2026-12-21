@@ -1281,6 +1281,35 @@
             font-size: 0.84rem;
             outline: none;
         }
+        .locked-pages-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .lock-page-chip {
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-main);
+            border-radius: 999px;
+            padding: 5px 11px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .lock-page-chip.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--gold);
+        }
+        .page-lock-banner {
+            background: var(--card-bg);
+            border: 1.5px solid var(--gold);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
         .mod-login-box {
             background: var(--surface);
             border: 1px solid var(--border-color);
@@ -1582,41 +1611,55 @@
 
             <section id="pageReader" class="page-section">
                 <div class="inner-page-container">
-                    <div class="card-box" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-                        <div>
-                            <h2 id="readerSurahHeading" style="font-family:'Amiri',serif;color:var(--primary);font-size:1.7rem;">سورة الفاتحة</h2>
-                            <div id="readerSurahMeta" style="font-size:0.84rem;color:var(--text-muted);">7 آيات • مكية</div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;width:100%;max-width:440px;">
-                            <button type="button" id="readerSurahTrigger" class="app-select-trigger" onclick="openSurahPicker('reader')">
-                                <span id="readerSurahLabel">1. سورة الفاتحة (7 آية)</span>
-                                <span class="app-select-arrow">▾</span>
-                            </button>
-                            <button type="button" id="readerReciterTrigger" class="app-select-trigger" onclick="openReciterPicker('reader')">
-                                <span id="readerReciterLabel">أنس العمادي</span>
-                                <span class="app-select-arrow">▾</span>
-                            </button>
-                        </div>
+                    <div id="pageLockNoticeReader" class="page-lock-banner" style="display:none;margin-bottom:14px;">
+                        <h3 style="color:var(--primary);font-family:'Amiri',serif;font-size:1.45rem;margin-bottom:6px;">صفحة المصحف مغلقة مؤقتاً للصيانة</h3>
+                        <p id="pageLockMsgReader" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">نعمل حالياً على تحسين التجربة، سنعود قريباً.</p>
+                        <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
-                    <div class="card-box" style="padding:12px 16px;">
-                        <input
-                            id="ayahSearchInput"
-                            type="search"
-                            placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
-                            oninput="searchAyahs(this.value)"
-                            style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);outline:none;"
-                        >
-                        <div id="searchResultCount" style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;"></div>
-                    </div>
+                    <div id="readerContentWrap">
+                        <div class="card-box" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+                            <div>
+                                <h2 id="readerSurahHeading" style="font-family:'Amiri',serif;color:var(--primary);font-size:1.7rem;">سورة الفاتحة</h2>
+                                <div id="readerSurahMeta" style="font-size:0.84rem;color:var(--text-muted);">7 آيات • مكية</div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;width:100%;max-width:440px;">
+                                <button type="button" id="readerSurahTrigger" class="app-select-trigger" onclick="openSurahPicker('reader')">
+                                    <span id="readerSurahLabel">1. سورة الفاتحة (7 آية)</span>
+                                    <span class="app-select-arrow">▾</span>
+                                </button>
+                                <button type="button" id="readerReciterTrigger" class="app-select-trigger" onclick="openReciterPicker('reader')">
+                                    <span id="readerReciterLabel">أنس العمادي</span>
+                                    <span class="app-select-arrow">▾</span>
+                                </button>
+                            </div>
+                        </div>
 
-                    <div id="ayahsList">جاري تحميل الآيات...</div>
+                        <div class="card-box" style="padding:12px 16px;">
+                            <input
+                                id="ayahSearchInput"
+                                type="search"
+                                placeholder="ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)..."
+                                oninput="searchAyahs(this.value)"
+                                style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border-color);background:var(--surface);color:var(--text-main);outline:none;"
+                            >
+                            <div id="searchResultCount" style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;"></div>
+                        </div>
+
+                        <div id="ayahsList">جاري تحميل الآيات...</div>
+                    </div>
                 </div>
             </section>
 
             <section id="pageListen" class="page-section">
                 <div class="inner-page-container">
-                    <div class="listen-studio-grid">
+                    <div id="pageLockNoticeListen" class="page-lock-banner" style="display:none;margin-bottom:14px;">
+                        <h3 style="color:var(--primary);font-family:'Amiri',serif;font-size:1.45rem;margin-bottom:6px;">صفحة الاستماع مغلقة مؤقتاً للصيانة</h3>
+                        <p id="pageLockMsgListen" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">نعمل حالياً على تحسين التلاوات، سنعود قريباً.</p>
+                        <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
+                    </div>
+
+                    <div id="listenContentWrap" class="listen-studio-grid">
                         <aside class="listen-side-card listen-desktop-only">
                             <div class="listen-side-title">
                                 <span>السور (114)</span>
@@ -1685,46 +1728,62 @@
 
             <section id="pageSaved" class="page-section">
                 <div class="inner-page-container">
-                    <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-                        <div>
-                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">المحفوظات</h2>
-                            <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر موضع قراءة: سورة الفاتحة • الآية 1</div>
-                        </div>
-                        <button type="button" class="action-pill-btn" onclick="resumeLastReading()">متابعة القراءة</button>
+                    <div id="pageLockNoticeSaved" class="page-lock-banner" style="display:none;margin-bottom:14px;">
+                        <h3 style="color:var(--primary);font-family:'Amiri',serif;font-size:1.45rem;margin-bottom:6px;">صفحة المحفوظات مغلقة مؤقتاً للصيانة</h3>
+                        <p id="pageLockMsgSaved" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">نعمل حالياً على تحسين الخدمة، سنعود قريباً.</p>
+                        <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
-                    <div class="card-box">
-                        <div id="savedListContainer">لا توجد آيات محفوظة بعد.</div>
+
+                    <div id="savedContentWrap">
+                        <div class="card-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+                            <div>
+                                <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;">المحفوظات</h2>
+                                <div id="lastReadInfo" style="font-size:0.84rem;color:var(--text-muted);">آخر موضع قراءة: سورة الفاتحة • الآية 1</div>
+                            </div>
+                            <button type="button" class="action-pill-btn" onclick="resumeLastReading()">متابعة القراءة</button>
+                        </div>
+                        <div class="card-box">
+                            <div id="savedListContainer">لا توجد آيات محفوظة بعد.</div>
+                        </div>
                     </div>
                 </div>
             </section>
 
             <section id="pageRating" class="page-section">
                 <div class="inner-page-container">
-                    <div class="card-box">
-                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;text-align:center;margin-bottom:6px;">تقييم التطبيق والتعليقات</h2>
-                        <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">
-                            <span>تقييمك الحالي: <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
-                            <span>عدد التعليقات: <strong id="commentsCountBadge">0</strong></span>
-                        </div>
-                        <div class="stars-row" id="starsContainer">
-                            <button type="button" class="star-btn" data-star="1" onclick="setRating(1)">★</button>
-                            <button type="button" class="star-btn" data-star="2" onclick="setRating(2)">★</button>
-                            <button type="button" class="star-btn" data-star="3" onclick="setRating(3)">★</button>
-                            <button type="button" class="star-btn" data-star="4" onclick="setRating(4)">★</button>
-                            <button type="button" class="star-btn" data-star="5" onclick="setRating(5)">★</button>
-                            <button type="button" class="star-btn" data-star="6" onclick="setRating(6)">★</button>
-                        </div>
-                        <div id="ratingTextLabel" style="text-align:center;font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">اختر تقييمك من 1 إلى 6</div>
-                        <textarea id="commentInput" class="comment-textarea" maxlength="500" placeholder="اكتب تعليقك أو اقتراحك هنا..."></textarea>
-                        <button type="button" id="submitCommentBtn" class="pill-submit-btn" onclick="addComment()">إرسال التقييم والتعليق</button>
+                    <div id="pageLockNoticeRating" class="page-lock-banner" style="display:none;margin-bottom:14px;">
+                        <h3 style="color:var(--primary);font-family:'Amiri',serif;font-size:1.45rem;margin-bottom:6px;">صفحة التقييم والتعليقات مغلقة مؤقتاً للصيانة</h3>
+                        <p id="pageLockMsgRating" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">نعمل حالياً على تحسين الخدمة، سنعود قريباً.</p>
+                        <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
-                    <div class="card-box">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                            <h3 style="color:var(--primary);">تعليقات الزوار</h3>
-                            <button type="button" id="exitAdminCommentsBtn" class="action-pill-btn secondary" style="display:none;" onclick="disableAdminMode()">خروج من الإدارة</button>
+                    <div id="ratingContentWrap">
+                        <div class="card-box">
+                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;text-align:center;margin-bottom:6px;">تقييم التطبيق والتعليقات</h2>
+                            <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">
+                                <span>تقييمك الحالي: <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
+                                <span>عدد التعليقات: <strong id="commentsCountBadge">0</strong></span>
+                            </div>
+                            <div class="stars-row" id="starsContainer">
+                                <button type="button" class="star-btn" data-star="1" onclick="setRating(1)">★</button>
+                                <button type="button" class="star-btn" data-star="2" onclick="setRating(2)">★</button>
+                                <button type="button" class="star-btn" data-star="3" onclick="setRating(3)">★</button>
+                                <button type="button" class="star-btn" data-star="4" onclick="setRating(4)">★</button>
+                                <button type="button" class="star-btn" data-star="5" onclick="setRating(5)">★</button>
+                                <button type="button" class="star-btn" data-star="6" onclick="setRating(6)">★</button>
+                            </div>
+                            <div id="ratingTextLabel" style="text-align:center;font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">اختر تقييمك من 1 إلى 6</div>
+                            <textarea id="commentInput" class="comment-textarea" maxlength="500" placeholder="اكتب تعليقك أو اقتراحك هنا..."></textarea>
+                            <button type="button" id="submitCommentBtn" class="pill-submit-btn" onclick="addComment()">إرسال التقييم والتعليق</button>
                         </div>
-                        <div id="commentsList">جاري تحميل التعليقات...</div>
+
+                        <div class="card-box">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                                <h3 style="color:var(--primary);">تعليقات الزوار</h3>
+                                <button type="button" id="exitAdminCommentsBtn" class="action-pill-btn secondary" style="display:none;" onclick="disableAdminMode()">خروج من الإدارة</button>
+                            </div>
+                            <div id="commentsList">جاري تحميل التعليقات...</div>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1854,7 +1913,17 @@
         </div>
         <div id="modMaintMinsRow" class="admin-row" style="display:none;">
             <span>مدة المؤقت (دقائق)</span>
-            <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="1440" value="0" style="width:90px;">
+            <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="10080" value="0" style="width:100px;">
+        </div>
+        <div id="modLockPagesRow" class="admin-row" style="display:none;flex-direction:column;align-items:stretch;gap:4px;">
+            <span>إغلاق الصفحات أثناء الصيانة</span>
+            <div class="locked-pages-chips" id="lockedPagesChips">
+                <button type="button" class="lock-page-chip" data-page="all" onclick="toggleLockedPage('all')">كل الصفحات</button>
+                <button type="button" class="lock-page-chip" data-page="reader" onclick="toggleLockedPage('reader')">المصحف</button>
+                <button type="button" class="lock-page-chip" data-page="listen" onclick="toggleLockedPage('listen')">الاستماع</button>
+                <button type="button" class="lock-page-chip" data-page="saved" onclick="toggleLockedPage('saved')">المحفوظات</button>
+                <button type="button" class="lock-page-chip" data-page="rating" onclick="toggleLockedPage('rating')">التقييم</button>
+            </div>
         </div>
 
         <div id="ownerOnlyUpdateRow" class="admin-row" style="display:none;">
@@ -2126,11 +2195,12 @@
         let currentReaderAyahs = [];
         let activeAyahNum = null;
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
-        let activeModSession = null; // { mod_code, password, role_key, role_label, allowed_sections }
+        let activeModSession = null;
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
         let currentMaintenanceEndsAt = null;
         let currentUpdateLabel = 'التحديث الجديد';
+        let lockedPages = [];
         let savedVerses = JSON.parse(localStorage.getItem('nour_saved_v2') || '[]');
         let currentPickerItems = [];
         let currentPickerOnSelect = null;
@@ -2158,6 +2228,65 @@
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
         }
 
+        function normalizeLockedPages(raw) {
+            let arr = raw;
+            if (typeof arr === 'string') {
+                try { arr = JSON.parse(arr); } catch (_) { arr = []; }
+            }
+            if (!Array.isArray(arr)) return [];
+            const valid = ['all', 'reader', 'listen', 'saved', 'rating'];
+            return [...new Set(arr.map(x => String(x || '').trim().toLowerCase()).filter(x => valid.includes(x)))];
+        }
+
+        function isPageLockedForVisitor(tabName) {
+            if (!isMaintenanceActive) return false;
+            if (activeModSession && activeModSession.role_key === 'owner') return false;
+            if (!Array.isArray(lockedPages) || !lockedPages.length) return false;
+            return lockedPages.includes('all') || lockedPages.includes(tabName);
+        }
+
+        function renderLockedPagesChips() {
+            document.querySelectorAll('#lockedPagesChips .lock-page-chip').forEach(btn => {
+                const p = btn.getAttribute('data-page');
+                const active = lockedPages.includes(p);
+                btn.classList.toggle('active', active);
+            });
+        }
+
+        function toggleLockedPage(pageKey) {
+            const key = String(pageKey || '').trim().toLowerCase();
+            if (!key) return;
+            if (key === 'all') {
+                lockedPages = lockedPages.includes('all') ? [] : ['all'];
+            } else {
+                lockedPages = lockedPages.filter(x => x !== 'all');
+                if (lockedPages.includes(key)) {
+                    lockedPages = lockedPages.filter(x => x !== key);
+                } else {
+                    lockedPages.push(key);
+                }
+            }
+            renderLockedPagesChips();
+        }
+
+        function refreshPageLockViews() {
+            const configs = [
+                { tab: 'reader', noticeId: 'pageLockNoticeReader', msgId: 'pageLockMsgReader', wrapId: 'readerContentWrap' },
+                { tab: 'listen', noticeId: 'pageLockNoticeListen', msgId: 'pageLockMsgListen', wrapId: 'listenContentWrap' },
+                { tab: 'saved', noticeId: 'pageLockNoticeSaved', msgId: 'pageLockMsgSaved', wrapId: 'savedContentWrap' },
+                { tab: 'rating', noticeId: 'pageLockNoticeRating', msgId: 'pageLockMsgRating', wrapId: 'ratingContentWrap' }
+            ];
+            configs.forEach(cfg => {
+                const locked = isPageLockedForVisitor(cfg.tab);
+                const noticeEl = document.getElementById(cfg.noticeId);
+                const msgEl = document.getElementById(cfg.msgId);
+                const wrapEl = document.getElementById(cfg.wrapId);
+                if (noticeEl) noticeEl.style.display = locked ? 'block' : 'none';
+                if (msgEl && maintenanceMessageText) msgEl.textContent = maintenanceMessageText;
+                if (wrapEl) wrapEl.style.display = locked ? 'none' : '';
+            });
+        }
+
         function applyModeratorDrawerPermissions() {
             const banner = document.getElementById('modSessionBanner');
             const bannerText = document.getElementById('modSessionText');
@@ -2168,6 +2297,7 @@
             const maintToggleRow = document.getElementById('modMaintToggleRow');
             const maintMsgRow = document.getElementById('modMaintMsgRow');
             const maintMinsRow = document.getElementById('modMaintMinsRow');
+            const lockPagesRow = document.getElementById('modLockPagesRow');
 
             const updateRow = document.getElementById('ownerOnlyUpdateRow');
             const recitersRow = document.getElementById('ownerOnlyRecitersRow');
@@ -2183,6 +2313,7 @@
                 if (maintToggleRow) maintToggleRow.style.display = 'none';
                 if (maintMsgRow) maintMsgRow.style.display = 'none';
                 if (maintMinsRow) maintMinsRow.style.display = 'none';
+                if (lockPagesRow) lockPagesRow.style.display = 'none';
                 if (updateRow) updateRow.style.display = 'none';
                 if (recitersRow) recitersRow.style.display = 'none';
                 if (commentsBtn) commentsBtn.style.display = 'none';
@@ -2190,15 +2321,16 @@
                 return;
             }
 
+            const isOwner = activeModSession.role_key === 'owner';
             const allowed = Array.isArray(activeModSession.allowed_sections)
                 ? activeModSession.allowed_sections
                 : [];
 
-            const canTheme = allowed.includes('theme');
-            const canMaint = allowed.includes('maintenance');
-            const canUpdate = allowed.includes('update');
-            const canReciters = allowed.includes('reciters');
-            const canComments = allowed.includes('comments');
+            const canTheme = isOwner || allowed.includes('theme');
+            const canMaint = isOwner || allowed.includes('maintenance');
+            const canUpdate = isOwner || allowed.includes('update');
+            const canReciters = isOwner || allowed.includes('reciters');
+            const canComments = isOwner || allowed.includes('comments');
             const canSaveAnything = canTheme || canMaint || canUpdate || canReciters;
 
             if (banner) banner.style.display = 'flex';
@@ -2212,6 +2344,7 @@
             if (maintToggleRow) maintToggleRow.style.display = canMaint ? 'flex' : 'none';
             if (maintMsgRow) maintMsgRow.style.display = canMaint ? 'flex' : 'none';
             if (maintMinsRow) maintMinsRow.style.display = canMaint ? 'flex' : 'none';
+            if (lockPagesRow) lockPagesRow.style.display = canMaint ? 'flex' : 'none';
 
             if (updateRow) updateRow.style.display = canUpdate ? 'flex' : 'none';
             if (recitersRow) recitersRow.style.display = canReciters ? 'flex' : 'none';
@@ -2223,6 +2356,7 @@
             }
             const saveBtn = document.getElementById('saveAdminSettingsBtn');
             if (saveBtn) saveBtn.style.display = canSaveAnything ? 'block' : 'none';
+            renderLockedPagesChips();
         }
 
         async function loginModeratorByCode() {
@@ -2262,6 +2396,7 @@
 
             if (passEl) passEl.value = '';
             applyModeratorDrawerPermissions();
+            refreshPageLockViews();
             showAppNotice(`تم التحقق بنجاح (${activeModSession.role_label || activeModSession.role_key})`);
         }
 
@@ -2273,6 +2408,7 @@
             if (passEl) passEl.value = '';
             disableAdminMode(true);
             applyModeratorDrawerPermissions();
+            refreshPageLockViews();
             showAppNotice('تم تسجيل الخروج');
         }
 
@@ -2619,6 +2755,10 @@
         }
 
         function switchTab(tabName) {
+            if (isPageLockedForVisitor(tabName)) {
+                showAppNotice('هذه الصفحة مغلقة مؤقتاً أثناء الصيانة');
+            }
+
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
             const map = {
                 home: 'pageHome',
@@ -2635,10 +2775,12 @@
                 btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
             });
 
-            if (tabName === 'reader') loadReaderSurah(currentSurahId);
-            if (tabName === 'listen') initListenStudio();
-            if (tabName === 'saved') renderSavedList();
-            if (tabName === 'rating') {
+            refreshPageLockViews();
+
+            if (tabName === 'reader' && !isPageLockedForVisitor('reader')) loadReaderSurah(currentSurahId);
+            if (tabName === 'listen' && !isPageLockedForVisitor('listen')) initListenStudio();
+            if (tabName === 'saved' && !isPageLockedForVisitor('saved')) renderSavedList();
+            if (tabName === 'rating' && !isPageLockedForVisitor('rating')) {
                 renderRatingUI();
                 loadPublicComments();
             }
@@ -3132,11 +3274,14 @@
             }
         }
 
-        function applyMaintenanceUI(active, msg, endsAt, updLabel) {
+        function applyMaintenanceUI(active, msg, endsAt, updLabel, rawLockedPages) {
             isMaintenanceActive = Boolean(active);
             if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
             currentMaintenanceEndsAt = endsAt || null;
             if (updLabel && String(updLabel).trim()) currentUpdateLabel = String(updLabel).trim();
+            if (rawLockedPages !== undefined) {
+                lockedPages = normalizeLockedPages(rawLockedPages);
+            }
 
             const bar = document.getElementById('maintenancePillBar');
             const pillText = document.getElementById('maintenancePillText');
@@ -3157,6 +3302,8 @@
                 mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
             }
 
+            renderLockedPagesChips();
+            refreshPageLockViews();
             updateMaintenanceEta();
         }
 
@@ -3176,7 +3323,7 @@
                 timerEl.textContent = `${h}:${m}:${s}`;
             } else {
                 timerEl.textContent = '';
-                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel);
+                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, []);
             }
         }
 
@@ -3187,7 +3334,7 @@
                 try {
                     const { data, error } = await supabaseClient
                         .from(SETTINGS_TABLE)
-                        .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters')
+                        .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters, locked_pages')
                         .eq('id', 1)
                         .maybeSingle();
 
@@ -3214,7 +3361,8 @@
                             data.maintenance_mode,
                             data.maintenance_message,
                             data.maintenance_ends_at,
-                            data.update_label
+                            data.update_label,
+                            data.locked_pages ?? []
                         );
                     }
                 } catch (_) {}
@@ -3222,7 +3370,7 @@
 
             if (!loaded) {
                 try {
-                    const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=primary_color,theme_mode,maintenance_mode,maintenance_message,maintenance_ends_at,update_label,custom_reciters`;
+                    const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=primary_color,theme_mode,maintenance_mode,maintenance_message,maintenance_ends_at,update_label,custom_reciters,locked_pages`;
                     const res = await fetch(endpoint, {
                         cache: 'no-store',
                         headers: {
@@ -3255,7 +3403,8 @@
                                 data.maintenance_mode,
                                 data.maintenance_message,
                                 data.maintenance_ends_at,
-                                data.update_label
+                                data.update_label,
+                                data.locked_pages ?? []
                             );
                         }
                     }
@@ -3290,7 +3439,8 @@
                 p_maintenance_message: msg,
                 p_maintenance_minutes: maint ? mins : 0,
                 p_update_label: upd,
-                p_custom_reciters: stagedCustomReciters
+                p_custom_reciters: stagedCustomReciters,
+                p_locked_pages: maint ? lockedPages : []
             });
 
             if (error || !data?.ok) {
