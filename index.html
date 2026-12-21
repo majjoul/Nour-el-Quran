@@ -1032,6 +1032,7 @@
         }
 
         .mobile-save-surah-btn {
+            display: inline-flex;
             width: 100%;
             margin-top: 8px;
             padding: 11px 14px;
@@ -1041,7 +1042,6 @@
             color: var(--primary);
             font-size: 0.86rem;
             font-weight: 800;
-            display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
@@ -1735,6 +1735,11 @@
                                 </div>
                             </div>
 
+                            <button type="button" id="mobileSaveSurahFullBtn" class="mobile-save-surah-btn" onclick="toggleSurahOfflineDownload(currentSurahId, this)">
+                                <span id="mobileSaveSurahIcon"></span>
+                                <span id="mobileSaveSurahText">تحميل السورة بدون نت</span>
+                            </button>
+
                             <div class="mobile-listen-pickers">
                                 <button type="button" class="app-select-trigger" onclick="openSurahPicker('listen')">
                                     <span id="listenSurahLabel">1. سورة الفاتحة (7 آية)</span>
@@ -1747,10 +1752,6 @@
                                         <span class="app-select-arrow">▾</span>
                                     </button>
                                 </div>
-                                <button type="button" id="mobileSaveSurahFullBtn" class="mobile-save-surah-btn" onclick="toggleSurahOfflineDownload(currentSurahId, this)">
-                                    <span id="mobileSaveSurahIcon"></span>
-                                    <span id="mobileSaveSurahText">تحميل السورة بدون نت</span>
-                                </button>
                             </div>
                         </div>
                     </div>
