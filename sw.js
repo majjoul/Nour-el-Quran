@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nour-el-quran-v1';
+const CACHE_NAME = 'nour-el-quran-v2';
 const AUDIO_CACHE = 'nour-el-quran-audio-v1';
 
 const CORE_ASSETS = [
@@ -44,6 +44,26 @@ self.addEventListener('fetch', (event) => {
         if (cached) return cached;
         return fetch(request).catch(() => cached);
       })
+    );
+    return;
+  }
+
+  const isHtmlRequest =
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html');
+
+  if (isHtmlRequest) {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200 && url.origin === self.location.origin) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
