@@ -1747,6 +1747,7 @@
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
         const COMMENTS_TABLE = "nour_quran_comments";
         const SETTINGS_TABLE = "app_settings";
+        const MAINT_LOCAL_KEY = "nour_maint_state_v1";
         const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
         const audioEl = document.getElementById('audioEl');
@@ -1793,6 +1794,41 @@
             el.classList.add('show');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 3800);
+        }
+
+        function persistMaintenanceLocalSnapshot() {
+            try {
+                localStorage.setItem(MAINT_LOCAL_KEY, JSON.stringify({
+                    active: Boolean(isMaintenanceActive),
+                    message: maintenanceMessageText,
+                    endsAt: currentMaintenanceEndsAt,
+                    updateLabel: currentUpdateLabel,
+                    lockedPages: Array.isArray(lockedPages) ? lockedPages : [],
+                    savedAt: Date.now()
+                }));
+            } catch (_) {}
+        }
+
+        function hydrateMaintenanceLocalSnapshot() {
+            try {
+                const raw = localStorage.getItem(MAINT_LOCAL_KEY);
+                if (!raw) return;
+                const snap = JSON.parse(raw);
+                if (!snap || typeof snap !== 'object') return;
+                const expired = snap.endsAt && new Date(snap.endsAt).getTime() <= Date.now();
+                if (expired) {
+                    applyMaintenanceUI(false, snap.message || maintenanceMessageText, null, snap.updateLabel || currentUpdateLabel, [], false);
+                    return;
+                }
+                applyMaintenanceUI(
+                    Boolean(snap.active),
+                    snap.message || maintenanceMessageText,
+                    snap.endsAt || null,
+                    snap.updateLabel || currentUpdateLabel,
+                    snap.lockedPages || [],
+                    false
+                );
+            } catch (_) {}
         }
 
         function resolveAdminColorRole(session) {
@@ -1966,7 +2002,7 @@
             const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
             const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد';
             const endsAt = active && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null;
-            applyMaintenanceUI(active, msg || maintenanceMessageText, endsAt, upd);
+            applyMaintenanceUI(active, msg || maintenanceMessageText, endsAt, upd, undefined, false);
         }
 
         function applyAnnouncementBanner() {
@@ -2467,6 +2503,18 @@
             }
             if (isPageLockedForVisitor('reader')) {
                 stopAyahAudio();
+            }
+
+            const activeSecId = document.querySelector('.page-section.active-page')?.id || '';
+            const activeTabMap = { pageReader: 'reader', pageListen: 'listen', pageRating: 'rating' };
+            const currentTab = activeTabMap[activeSecId];
+            if (currentTab && isPageLockedForVisitor(currentTab)) {
+                document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
+                document.getElementById('pageHome')?.classList.add('active-page');
+                document.querySelectorAll('.sidebar-nav-btn, .mobile-nav-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-tab') === 'home');
+                });
+                showAppNotice(`صفحة ${pageNames[currentTab]} مغلقة حالياً بسبب الصيانة`);
             }
 
             [
@@ -3197,7 +3245,7 @@
             }
         }
 
-        function applyMaintenanceUI(active, msg, endsAt, updLabel, rawLockedPages) {
+        function applyMaintenanceUI(active, msg, endsAt, updLabel, rawLockedPages, persist = true) {
             isMaintenanceActive = Boolean(active);
             if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
             currentMaintenanceEndsAt = endsAt || null;
@@ -3210,6 +3258,7 @@
             const mMsg = document.getElementById('adminMaintenanceMsg'); if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || '';
             const mUpd = document.getElementById('adminUpdateLabel'); if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
             const mMins = document.getElementById('adminMaintenanceMins'); if (mMins && document.activeElement !== mMins) mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
+            if (persist) persistMaintenanceLocalSnapshot();
             renderLockedPagesChips(); refreshPageLockViews(); updateMaintenanceEta();
         }
 
@@ -3227,11 +3276,11 @@
         async function loadGlobalSettings() {
             if (!supabaseClient) return;
             try {
-                const { data } = await supabaseClient
+                const { data, error } = await supabaseClient
                     .from(SETTINGS_TABLE)
                     .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters, locked_pages, announcement_active, announcement_text, daily_verses, daily_adhkar')
                     .eq('id', 1).maybeSingle();
-                if (!data) return;
+                if (error || !data) return;
                 if (data.primary_color) {
                     adminGlobalColor = data.primary_color;
                     document.documentElement.style.setProperty('--primary-custom', data.primary_color);
@@ -3255,7 +3304,18 @@
                 renderDailyWidgets();
                 renderAdminDailyContent();
                 updateRecitersEverywhere(data.custom_reciters ?? []);
-                applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label, data.locked_pages ?? []);
+
+                const hasServerMaintCols = ('maintenance_mode' in data) || ('locked_pages' in data);
+                if (hasServerMaintCols) {
+                    applyMaintenanceUI(
+                        Boolean(data.maintenance_mode),
+                        data.maintenance_message,
+                        data.maintenance_ends_at,
+                        data.update_label,
+                        data.locked_pages ?? [],
+                        true
+                    );
+                }
             } catch (_) {}
         }
 
@@ -3268,6 +3328,16 @@
             const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد';
             const annActive = Boolean(document.getElementById('adminAnnouncementToggle')?.checked);
             const annText = (document.getElementById('adminAnnouncementInput')?.value || '').trim();
+            const finalLockedPages = maint ? [...lockedPages] : [];
+
+            applyMaintenanceUI(
+                maint,
+                msg || maintenanceMessageText,
+                maint && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null,
+                upd,
+                finalLockedPages,
+                true
+            );
 
             localStorage.setItem('nour_admin_mode', adminGlobalMode);
             setThemeMode(adminGlobalMode);
@@ -3282,14 +3352,14 @@
                 p_maintenance_minutes: maint ? mins : 0,
                 p_update_label: upd,
                 p_custom_reciters: stagedCustomReciters,
-                p_locked_pages: maint ? lockedPages : [],
+                p_locked_pages: finalLockedPages,
                 p_announcement_active: annActive,
                 p_announcement_text: annText,
                 p_daily_verses: versesPool,
                 p_daily_adhkar: adhkarPool
             });
             if (error || !data?.ok) {
-                showAppNotice(data?.error || error?.message || 'تعذر حفظ التغييرات');
+                showAppNotice(data?.error || error?.message || 'تعذر حفظ التغييرات في الخادم — تحقق من دالة RPC في Supabase');
                 return;
             }
             await loadGlobalSettings();
@@ -3336,6 +3406,7 @@
         updateHomeDownloadedLabel();
         renderDailyWidgets();
         renderAdminDailyContent();
+        hydrateMaintenanceLocalSnapshot();
         refreshPageLockViews();
         loadGlobalSettings();
         setInterval(rotateDhikr, 15000);
