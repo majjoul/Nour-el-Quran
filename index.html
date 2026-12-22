@@ -19,7 +19,7 @@
     <link rel="canonical" href="https://majjoul.github.io/Nour-el-Quran/">
     <meta property="og:site_name" content="نور القرآن - Nour el Quran">
     <meta property="og:title" content="نور القرآن | قراءة واستماع القرآن الكريم - Nour el Quran">
-    <meta property="og:description" content="تطبيق نور القرآن (Nour el Quran) لقراءة القرآن الكريم مع الترجمة والاستماع لتلاوات نخبة من القراء مجاناً بتصميم دافئ ومريح للعين.">
+    <meta property="og:description" content="تطبيق نور القرآن (Nour el-Quran) لقراءة القرآن الكريم مع الترجمة والاستماع لتلاوات نخبة من القراء مجاناً بتصميم دافئ ومريح للعين.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://majjoul.github.io/Nour-el-Quran/">
     <meta property="og:image" content="https://majjoul.github.io/Nour-el-Quran/icon-512.png">
@@ -442,8 +442,29 @@
             border: 1px solid rgba(20, 58, 49, 0.12);
             box-shadow: 0 6px 16px rgba(15, 42, 35, 0.06);
             text-align: right;
+            position: relative;
         }
         .feature-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 42, 35, 0.11); }
+        .feature-card.locked-nav {
+            opacity: 0.65;
+            border-color: #c0392b;
+            background: var(--surface) !important;
+        }
+        .feature-card.locked-nav:hover { transform: none; }
+        .locked-tag {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            background: #fee2e2;
+            color: #991b1b;
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+        .sidebar-nav-btn.locked-nav,
+        .mobile-nav-btn.locked-nav {
+            opacity: 0.55;
+        }
         .feature-card-mushaf { background: linear-gradient(135deg, #f3e9f7 0%, #faf6fc 100%); }
         .feature-card-listen { background: linear-gradient(135deg, #e7f0fb 0%, #f5f9fe 100%); }
         .feature-card-fav { background: linear-gradient(135deg, #fbf3dc 0%, #fefaf0 100%); }
@@ -639,9 +660,12 @@
         .comment-item.pinned { border-color: var(--gold); background: var(--primary-light); }
         .admin-reply-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--card-bg); border-right: 3px solid var(--gold); font-size: 0.84rem; }
 
-        /* خط رفيع وأنيق وأزرار فتح وغلق في لوحة الإدارة */
+        /* ألوان رتب لوحة الإدارة: المالك ذهبي، المشرف بنفسجي، المسؤول العام والرتب الثانية أزرق */
         .admin-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 3200; display: none; backdrop-filter: blur(3px); }
         .admin-drawer-panel {
+            --role-accent: var(--gold);
+            --role-soft: var(--primary-light);
+            --role-text: var(--primary);
             position: fixed;
             bottom: 0;
             left: 0;
@@ -649,7 +673,7 @@
             max-width: 780px;
             margin: 0 auto;
             background: var(--card-bg);
-            border-top: 2px solid var(--gold);
+            border-top: 2px solid var(--role-accent);
             border-radius: 22px 22px 0 0;
             padding: 16px 16px 28px;
             max-height: 88vh;
@@ -661,6 +685,60 @@
             font-weight: 300;
         }
         .admin-drawer-panel.show { transform: translateY(0); }
+
+        .admin-drawer-panel[data-admin-role="owner"] {
+            --role-accent: #d6b24c;
+            --role-soft: rgba(214, 178, 76, 0.16);
+            --role-text: #8a6412;
+        }
+        [data-theme="dark"] .admin-drawer-panel[data-admin-role="owner"] {
+            --role-accent: #e2be52;
+            --role-soft: rgba(226, 190, 82, 0.18);
+            --role-text: #f8e39d;
+        }
+
+        .admin-drawer-panel[data-admin-role="moderator"] {
+            --role-accent: #7c3aed;
+            --role-soft: rgba(124, 58, 237, 0.12);
+            --role-text: #6d28d9;
+        }
+        [data-theme="dark"] .admin-drawer-panel[data-admin-role="moderator"] {
+            --role-accent: #a78bfa;
+            --role-soft: rgba(167, 139, 250, 0.18);
+            --role-text: #ddd6fe;
+        }
+
+        .admin-drawer-panel[data-admin-role="general"] {
+            --role-accent: #2563eb;
+            --role-soft: rgba(37, 99, 235, 0.12);
+            --role-text: #1d4ed8;
+        }
+        [data-theme="dark"] .admin-drawer-panel[data-admin-role="general"] {
+            --role-accent: #60a5fa;
+            --role-soft: rgba(96, 165, 250, 0.18);
+            --role-text: #bfdbfe;
+        }
+
+        .admin-drawer-panel[data-admin-role] .admin-accordion-group {
+            border-color: color-mix(in srgb, var(--role-accent) 32%, var(--border-color));
+        }
+        .admin-drawer-panel[data-admin-role] .admin-accordion-toggle-pill,
+        .admin-drawer-panel[data-admin-role] .admin-accordion-arrow,
+        .admin-drawer-panel[data-admin-role] .admin-stat-num {
+            color: var(--role-text);
+        }
+        .admin-drawer-panel[data-admin-role] .admin-accordion-group.open .admin-accordion-toggle-pill {
+            background: var(--role-soft);
+            border-color: var(--role-accent);
+        }
+        .admin-drawer-panel[data-admin-role] .pill-submit-btn {
+            background: linear-gradient(135deg, var(--role-accent), color-mix(in srgb, var(--role-accent) 72%, #000000));
+            color: #ffffff;
+            border-color: var(--role-accent);
+        }
+        .admin-drawer-panel[data-admin-role="owner"] .pill-submit-btn {
+            color: #182924;
+        }
 
         .admin-accordion-group { border: 1px solid var(--border-color); border-radius: 14px; background: var(--surface); margin-bottom: 8px; overflow: hidden; }
         .admin-accordion-trigger {
@@ -724,9 +802,22 @@
         .locked-pages-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
         .lock-page-chip { border: 1px solid var(--border-color); background: var(--surface); color: var(--text-main); border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 400; cursor: pointer; }
         .lock-page-chip.active { background: var(--primary); color: #ffffff; border-color: var(--gold); }
-        .page-lock-banner { background: var(--card-bg); border: 1.5px solid var(--gold); border-radius: 16px; padding: 20px; text-align: center; box-shadow: var(--shadow); }
+        .page-lock-banner { background: var(--card-bg); border: 1.5px solid #c0392b; border-radius: 16px; padding: 22px; text-align: center; box-shadow: var(--shadow); }
         .mod-login-box { background: var(--surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
-        .mod-session-badge { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--primary-light); border: 1px solid var(--gold); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; font-size: 0.84rem; font-weight: 400; color: var(--primary); }
+        .mod-session-badge {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: var(--role-soft);
+            border: 1.5px solid var(--role-accent);
+            border-radius: 12px;
+            padding: 9px 12px;
+            margin-bottom: 10px;
+            font-size: 0.84rem;
+            font-weight: 400;
+            color: var(--role-text);
+        }
 
         .admin-sub-box { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; width: 100%; font-weight: 300; }
         .mod-card-item { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; font-weight: 300; }
@@ -905,7 +996,7 @@
                     </div>
 
                     <div class="quick-cards-row" style="margin-top:12px;">
-                        <button type="button" class="feature-card feature-card-mushaf" onclick="switchTab('reader')">
+                        <button type="button" class="feature-card feature-card-mushaf" data-nav-target="reader" onclick="switchTab('reader')">
                             <div class="feature-card-left">
                                 <div class="feature-icon-box">
                                     <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1z"/></svg>
@@ -913,12 +1004,13 @@
                                 <div>
                                     <div class="feature-card-title">المصحف</div>
                                     <div class="feature-card-sub">114 سورة • قراءة وترجمة</div>
+                                    <span class="locked-tag" data-lock-badge="reader" style="display:none;">مغلق للصيانة</span>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
                         </button>
 
-                        <button type="button" class="feature-card feature-card-listen" onclick="switchTab('listen')">
+                        <button type="button" class="feature-card feature-card-listen" data-nav-target="listen" onclick="switchTab('listen')">
                             <div class="feature-card-left">
                                 <div class="feature-icon-box">
                                     <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
@@ -926,12 +1018,13 @@
                                 <div>
                                     <div class="feature-card-title">الاستماع</div>
                                     <div class="feature-card-sub" id="homeDownloadedSub">تلاوات وتحميل السور والشيوخ</div>
+                                    <span class="locked-tag" data-lock-badge="listen" style="display:none;">مغلق للصيانة</span>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
                         </button>
 
-                        <button type="button" class="feature-card feature-card-fav" onclick="switchTab('rating')">
+                        <button type="button" class="feature-card feature-card-fav" data-nav-target="rating" onclick="switchTab('rating')">
                             <div class="feature-card-left">
                                 <div class="feature-icon-box">
                                     <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
@@ -939,6 +1032,7 @@
                                 <div>
                                     <div class="feature-card-title">التقييم</div>
                                     <div class="feature-card-sub">آراء الزوار والتقييم</div>
+                                    <span class="locked-tag" data-lock-badge="rating" style="display:none;">مغلق للصيانة</span>
                                 </div>
                             </div>
                             <span class="feature-card-arrow">‹</span>
@@ -967,8 +1061,8 @@
             <section id="pageReader" class="page-section">
                 <div class="inner-page-container">
                     <div id="pageLockNoticeReader" class="page-lock-banner" style="display:none;margin-bottom:14px;">
-                        <h3 style="color:var(--primary);font-family:'Amiri',serif;font-size:1.45rem;margin-bottom:6px;">صفحة المصحف مغلقة مؤقتاً للصيانة</h3>
-                        <p id="pageLockMsgReader" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">نعمل حالياً على تحسين التجربة، سنعود قريباً.</p>
+                        <h3 style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة المصحف مغلقة ولا يمكن فتحها حالياً</h3>
+                        <p id="pageLockMsgReader" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">نعمل حالياً على تحسين التجربة، سنعود قريباً.</p>
                         <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
@@ -1014,8 +1108,8 @@
             <section id="pageListen" class="page-section">
                 <div class="inner-page-container">
                     <div id="pageLockNoticeListen" class="page-lock-banner" style="display:none;margin-bottom:14px;">
-                        <h3 style="color:var(--primary);font-family:'Amiri',serif;font-size:1.45rem;margin-bottom:6px;">صفحة الاستماع مغلقة مؤقتاً للصيانة</h3>
-                        <p id="pageLockMsgListen" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">نعمل حالياً على تحسين التلاوات، سنعود قريباً.</p>
+                        <h3 style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة الاستماع مغلقة ولا يمكن فتحها حالياً</h3>
+                        <p id="pageLockMsgListen" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">نعمل حالياً على تحسين التلاوات، سنعود قريباً.</p>
                         <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
@@ -1106,8 +1200,8 @@
             <section id="pageRating" class="page-section">
                 <div class="inner-page-container">
                     <div id="pageLockNoticeRating" class="page-lock-banner" style="display:none;margin-bottom:14px;">
-                        <h3 style="color:var(--primary);font-family:'Amiri',serif;font-size:1.45rem;margin-bottom:6px;">صفحة التقييم والتعليقات مغلقة مؤقتاً للصيانة</h3>
-                        <p id="pageLockMsgRating" style="color:var(--text-muted);font-size:0.88rem;margin-bottom:12px;">نعمل حالياً على تحسين الخدمة، سنعود قريباً.</p>
+                        <h3 style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة التقييم والتعليقات مغلقة ولا يمكن فتحها حالياً</h3>
+                        <p id="pageLockMsgRating" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">نعمل حالياً على تحسين الخدمة، سنعود قريباً.</p>
                         <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
@@ -1182,23 +1276,23 @@
                 </div>
 
                 <nav class="sidebar-nav-list">
-                    <button type="button" class="sidebar-nav-btn active" data-tab="home" onclick="switchTab('home')">
+                    <button type="button" class="sidebar-nav-btn active" data-tab="home" data-nav-target="home" onclick="switchTab('home')">
                         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
                         <span>الرئيسية</span>
                     </button>
-                    <button type="button" class="sidebar-nav-btn" data-tab="reader" onclick="switchTab('reader')">
+                    <button type="button" class="sidebar-nav-btn" data-tab="reader" data-nav-target="reader" onclick="switchTab('reader')">
                         <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
                         <span>المصحف</span>
                     </button>
-                    <button type="button" class="sidebar-nav-btn" data-tab="listen" onclick="switchTab('listen')">
+                    <button type="button" class="sidebar-nav-btn" data-tab="listen" data-nav-target="listen" onclick="switchTab('listen')">
                         <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
                         <span>الاستماع</span>
                     </button>
-                    <button type="button" class="sidebar-nav-btn" data-tab="rating" onclick="switchTab('rating')">
+                    <button type="button" class="sidebar-nav-btn" data-tab="rating" data-nav-target="rating" onclick="switchTab('rating')">
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                         <span>التقييم</span>
                     </button>
-                    <button type="button" class="sidebar-nav-btn" data-tab="settings" onclick="switchTab('settings')">
+                    <button type="button" class="sidebar-nav-btn" data-tab="settings" data-nav-target="settings" onclick="switchTab('settings')">
                         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
                         <span>الإعدادات</span>
                     </button>
@@ -1224,13 +1318,16 @@
 
         <div id="modSessionBanner" class="mod-session-badge" style="display:none;">
             <span id="modSessionText">حساب نشط</span>
-            <button type="button" class="action-pill-btn secondary" onclick="logoutModeratorSession()">غلق الجلسة</button>
+            <div style="display:flex;gap:6px;align-items:center;">
+                <button type="button" id="previewVisitorLockBtn" class="action-pill-btn secondary" style="display:none;" onclick="toggleVisitorLockPreview()">معاينة قفل الزائر</button>
+                <button type="button" class="action-pill-btn secondary" onclick="logoutModeratorSession()">غلق الجلسة</button>
+            </div>
         </div>
 
         <div id="modLoginBox" class="mod-login-box">
             <div style="font-size:0.84rem;font-weight:400;color:var(--primary);margin-bottom:8px;">تسجيل الدخول بالمعرّف وكلمة المرور</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-                <input type="text" id="modCodeInput" class="admin-input" placeholder="المُعرّف (مثال: owner/555)" autocomplete="username">
+                <input type="text" id="modCodeInput" class="admin-input" placeholder="أدخل المُعرّف" autocomplete="username">
                 <input type="password" id="modPasswordInput" class="admin-input" placeholder="كلمة المرور" autocomplete="current-password">
             </div>
             <button type="button" class="action-pill-btn" onclick="loginModeratorByCode()">فحص الدخول</button>
@@ -1321,7 +1418,7 @@
                         <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="10080" value="0" style="width:110px;" oninput="syncMaintenanceDraft()">
                     </div>
                     <div class="admin-field-row" style="flex-direction:column;align-items:stretch;">
-                        <span>إغلاق الصفحات أثناء الصيانة</span>
+                        <span>إغلاق الصفحات أثناء الصيانة (يمنع فتحها)</span>
                         <div class="locked-pages-chips" id="lockedPagesChips">
                             <button type="button" class="lock-page-chip" data-page="all" onclick="toggleLockedPage('all')">كل الصفحات</button>
                             <button type="button" class="lock-page-chip" data-page="reader" onclick="toggleLockedPage('reader')">المصحف</button>
@@ -1466,19 +1563,19 @@
     </div>
 
     <nav class="mobile-bottom-nav" aria-label="التنقل">
-        <button type="button" class="mobile-nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <button type="button" class="mobile-nav-btn active" data-tab="home" data-nav-target="home" onclick="switchTab('home')">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
             <span>الرئيسية</span>
         </button>
-        <button type="button" class="mobile-nav-btn" data-tab="reader" onclick="switchTab('reader')">
+        <button type="button" class="mobile-nav-btn" data-tab="reader" data-nav-target="reader" onclick="switchTab('reader')">
             <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
             <span>المصحف</span>
         </button>
-        <button type="button" class="mobile-nav-btn" data-tab="listen" onclick="switchTab('listen')">
+        <button type="button" class="mobile-nav-btn" data-tab="listen" data-nav-target="listen" onclick="switchTab('listen')">
             <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
             <span>الاستماع</span>
         </button>
-        <button type="button" class="mobile-nav-btn" data-tab="settings" onclick="switchTab('settings')">
+        <button type="button" class="mobile-nav-btn" data-tab="settings" data-nav-target="settings" onclick="switchTab('settings')">
             <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
             <span>الإعدادات</span>
         </button>
@@ -1668,6 +1765,7 @@
         let activeAyahNum = null;
         let selectedRating = Number(localStorage.getItem('user_rating_6') || 0);
         let activeModSession = null;
+        let previewVisitorLock = false;
         let isMaintenanceActive = false;
         let maintenanceMessageText = 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
         let currentMaintenanceEndsAt = null;
@@ -1695,6 +1793,40 @@
             el.classList.add('show');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 3800);
+        }
+
+        function resolveAdminColorRole(session) {
+            if (!session) return null;
+            if (session.role_key === 'owner') return 'owner';
+            const combined = `${session.role_key || ''} ${session.role_label || ''}`.toLowerCase();
+            if (combined.includes('مسؤول عام') || combined.includes('general') || combined.includes('عام') || combined.includes('نائب') || combined.includes('admin')) {
+                return 'general';
+            }
+            return 'moderator';
+        }
+
+        function syncAdminDrawerRoleTheme() {
+            const panel = document.getElementById('adminDrawer');
+            if (!panel) return;
+            const roleTheme = resolveAdminColorRole(activeModSession);
+            if (roleTheme) panel.setAttribute('data-admin-role', roleTheme);
+            else panel.removeAttribute('data-admin-role');
+        }
+
+        function toggleVisitorLockPreview() {
+            previewVisitorLock = !previewVisitorLock;
+            const btn = document.getElementById('previewVisitorLockBtn');
+            if (btn) btn.textContent = previewVisitorLock ? 'إيقاف معاينة الزائر' : 'معاينة قفل الزائر';
+            refreshPageLockViews();
+            if (previewVisitorLock) {
+                const firstLocked = ['reader', 'listen', 'rating'].find(t => isPageLockedForVisitor(t));
+                if (firstLocked) {
+                    document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
+                    const map = { reader: 'pageReader', listen: 'pageListen', rating: 'pageRating' };
+                    document.getElementById(map[firstLocked]).classList.add('active-page');
+                }
+            }
+            showAppNotice(previewVisitorLock ? 'وضع معاينة قفل الزوار مفعّل' : 'تم إيقاف معاينة قفل الزوار');
         }
 
         function openAppPromptModal({ title, description, fields = [], confirmText = 'تأكيد', danger = false }) {
@@ -2290,9 +2422,11 @@
 
         function isPageLockedForVisitor(tabName) {
             if (!isMaintenanceActive) return false;
-            if (activeModSession && activeModSession.role_key === 'owner') return false;
             if (!Array.isArray(lockedPages) || !lockedPages.length) return false;
-            return lockedPages.includes('all') || lockedPages.includes(tabName);
+            const matchesLock = lockedPages.includes('all') || lockedPages.includes(tabName);
+            if (!matchesLock) return false;
+            if (activeModSession?.role_key === 'owner' && !previewVisitorLock) return false;
+            return true;
         }
 
         function renderLockedPagesChips() {
@@ -2311,9 +2445,30 @@
                 else lockedPages.push(key);
             }
             renderLockedPagesChips();
+            refreshPageLockViews();
         }
 
         function refreshPageLockViews() {
+            const pageNames = { reader: 'المصحف', listen: 'الاستماع', rating: 'التقييم' };
+            ['reader', 'listen', 'rating'].forEach(tab => {
+                const locked = isPageLockedForVisitor(tab);
+                document.querySelectorAll(`[data-nav-target="${tab}"]`).forEach(el => {
+                    el.classList.toggle('locked-nav', locked);
+                    el.setAttribute('aria-disabled', locked ? 'true' : 'false');
+                });
+                document.querySelectorAll(`[data-lock-badge="${tab}"]`).forEach(badge => {
+                    badge.style.display = locked ? 'inline-block' : 'none';
+                });
+            });
+
+            if (isPageLockedForVisitor('listen')) {
+                audioEl.pause();
+                setPlayIcon(false);
+            }
+            if (isPageLockedForVisitor('reader')) {
+                stopAyahAudio();
+            }
+
             [
                 { tab: 'reader', noticeId: 'pageLockNoticeReader', msgId: 'pageLockMsgReader', wrapId: 'readerContentWrap' },
                 { tab: 'listen', noticeId: 'pageLockNoticeListen', msgId: 'pageLockMsgListen', wrapId: 'listenContentWrap' },
@@ -2324,25 +2479,29 @@
                 const msgEl = document.getElementById(cfg.msgId);
                 const wrapEl = document.getElementById(cfg.wrapId);
                 if (noticeEl) noticeEl.style.display = locked ? 'block' : 'none';
-                if (msgEl && maintenanceMessageText) msgEl.textContent = maintenanceMessageText;
+                if (msgEl) msgEl.textContent = `${maintenanceMessageText} — صفحة ${pageNames[cfg.tab]} مقفلة حالياً.`;
                 if (wrapEl) wrapEl.style.display = locked ? 'none' : '';
             });
         }
 
         function applyModeratorDrawerPermissions() {
+            syncAdminDrawerRoleTheme();
             const show = (id, cond, disp = 'block') => {
                 const el = document.getElementById(id);
                 if (el) el.style.display = cond ? disp : 'none';
             };
 
             if (!activeModSession) {
+                previewVisitorLock = false;
                 show('modSessionBanner', false);
+                show('previewVisitorLockBtn', false);
                 show('modLoginBox', true, 'block');
                 ['secStats','secThemeUpdate','secMaintAnn','secDailyContent','secReciters','secModerators','secLogs','adminCommentsBtn','adminActionButtons'].forEach(id => show(id, false));
                 return;
             }
 
             const isOwner = activeModSession.role_key === 'owner';
+            show('previewVisitorLockBtn', isOwner, 'inline-flex');
             const isDemoted = activeModSession.status === 'demote';
             const allowed = Array.isArray(activeModSession.allowed_sections) ? activeModSession.allowed_sections : [];
             const canTheme = isOwner || allowed.includes('theme');
@@ -2435,6 +2594,7 @@
 
         function logoutModeratorSession() {
             activeModSession = null;
+            previewVisitorLock = false;
             moderatorsServerList = [];
             disableAdminMode(true);
             applyModeratorDrawerPermissions();
@@ -2611,6 +2771,8 @@
         }
 
         function openSurahPicker(context) {
+            if (context === 'reader' && isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة ولا يمكن فتحها حالياً'); return; }
+            if (context === 'listen' && isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة ولا يمكن فتحها حالياً'); return; }
             const sourceSurahs = context === 'listen' ? getFilteredSurahs() : surahsList;
             openAppSelectModal({
                 title: (context === 'listen' && showDownloadedOnly) ? 'السور المحمّلة' : 'اختر السورة',
@@ -2626,6 +2788,8 @@
         }
 
         function openReciterPicker(context) {
+            if (context === 'reader' && isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة ولا يمكن فتحها حالياً'); return; }
+            if (context === 'listen' && isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة ولا يمكن فتحها حالياً'); return; }
             const sourceReciters = context === 'listen' ? getFilteredReciters() : recitersList;
             openAppSelectModal({
                 title: (context === 'listen' && showDownloadedOnly) ? 'الشيوخ المحمّلون' : 'اختر القارئ',
@@ -2693,20 +2857,29 @@
         function closeUpdateIntro() { const o = document.getElementById('updateIntroOverlay'); if (!o) return; o.classList.remove('show'); setTimeout(() => o.style.display = 'none', 300); }
 
         function switchTab(tabName) {
-            if (isPageLockedForVisitor(tabName)) showAppNotice('هذه الصفحة مغلقة مؤقتاً أثناء الصيانة');
+            const pageNames = { reader: 'المصحف', listen: 'الاستماع', rating: 'التقييم' };
+            if (isPageLockedForVisitor(tabName)) {
+                showAppNotice(`عذراً، صفحة ${pageNames[tabName] || tabName} مغلقة حالياً ولا يمكن فتحها.`);
+                refreshPageLockViews();
+                return;
+            }
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
             const map = { home: 'pageHome', reader: 'pageReader', listen: 'pageListen', rating: 'pageRating', settings: 'pageSettings' };
             document.getElementById(map[tabName] || 'pageHome').classList.add('active-page');
             document.querySelectorAll('.sidebar-nav-btn, .mobile-nav-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName));
             refreshPageLockViews();
-            if (tabName === 'reader' && !isPageLockedForVisitor('reader')) loadReaderSurah(currentSurahId);
-            if (tabName === 'listen' && !isPageLockedForVisitor('listen')) initListenStudio();
-            if (tabName === 'rating' && !isPageLockedForVisitor('rating')) { renderRatingUI(); loadPublicComments(); }
+            if (tabName === 'reader') loadReaderSurah(currentSurahId);
+            if (tabName === 'listen') initListenStudio();
+            if (tabName === 'rating') { renderRatingUI(); loadPublicComments(); }
         }
 
         function handleHomeSearch(val, goReader) {
             const q = String(val || '').trim();
             if (!q) return;
+            if (isPageLockedForVisitor('reader')) {
+                if (goReader) showAppNotice('صفحة المصحف مغلقة حالياً ولا يمكن فتحها.');
+                return;
+            }
             const found = surahsList.find(s => norm(s.name).includes(norm(q)) || norm(s.en).includes(norm(q)) || String(s.id) === q);
             if (goReader && found) { currentSurahId = found.id; switchTab('reader'); }
             else if (goReader) switchTab('reader');
@@ -2777,7 +2950,11 @@
             });
         }
 
-        function initListenStudio() { syncDownloadedFilterButtons(); syncPlayerLabels(); }
+        function initListenStudio() {
+            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً ولا يمكن فتحها.'); return; }
+            syncDownloadedFilterButtons();
+            syncPlayerLabels();
+        }
         function stopAyahAudio() { activeAyahNum = null; ayahAudioEl.pause(); ayahAudioEl.currentTime = 0; document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah')); document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع'); }
 
         async function resolvePlayableSurahUrl(surahId, reciterObj) {
@@ -2793,6 +2970,7 @@
         }
 
         async function selectAndPlaySurah(surahId, autoPlay = true) {
+            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً ولا يمكن تشغيل التلاوة.'); return; }
             stopAyahAudio();
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
@@ -2803,6 +2981,7 @@
         }
 
         function changeReciter(idx, autoPlay = true) {
+            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً.'); return; }
             currentReciterIndex = Number(idx) || 0;
             savedReciterName = recitersList[currentReciterIndex]?.name || '';
             localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
@@ -2812,6 +2991,7 @@
         }
 
         function togglePlayPause() {
+            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً ولا يمكن تشغيل التلاوة.'); return; }
             if (!audioEl.src) { selectAndPlaySurah(currentSurahId, true); return; }
             if (audioEl.paused) { stopAyahAudio(); audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false)); }
             else { audioEl.pause(); setPlayIcon(false); }
@@ -2822,6 +3002,7 @@
             const s2 = document.getElementById('recorderPlayIconSvg'); if (s2) s2.innerHTML = path;
         }
         function playAdjacentSurah(step) {
+            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً.'); return; }
             const list = getFilteredSurahs().length ? getFilteredSurahs() : surahsList;
             const idx = Math.max(0, list.findIndex(s => s.id === Number(currentSurahId)));
             selectAndPlaySurah(list[(idx + step + list.length) % list.length].id, true);
@@ -2840,6 +3021,7 @@
         audioEl.addEventListener('ended', () => { setPlayIcon(false); playAdjacentSurah(1); });
 
         async function loadReaderSurah(surahId) {
+            if (isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة حالياً ولا يمكن فتحها.'); return; }
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             stopAyahAudio(); syncPlayerLabels();
@@ -2868,6 +3050,7 @@
         }
 
         function toggleAyahAudio(ayahNumInSurah) {
+            if (isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة حالياً.'); return; }
             if (activeAyahNum === ayahNumInSurah && !ayahAudioEl.paused) { stopAyahAudio(); return; }
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             if (!reciter.ayahEdition) { showAppNotice(`القارئ (${reciter.name}) يدعم تشغيل السورة كاملة عبر الشريط السفلي`); return; }
@@ -2903,6 +3086,7 @@
         }
 
         async function addComment() {
+            if (isPageLockedForVisitor('rating')) { showAppNotice('صفحة التقييم مغلقة حالياً ولا يمكن إرسال تعليق.'); return; }
             const input = document.getElementById('commentInput');
             const text = (input?.value || '').trim();
             if (!text) { showAppNotice('اكتب تعليقك قبل الإرسال'); return; }
@@ -3116,6 +3300,7 @@
 
         async function enableAdminCommentsMode() {
             if (!canManageCommentsUI()) { showAppNotice('لا تملك صلاحية إدارة التعليقات حالياً'); return; }
+            if (isPageLockedForVisitor('rating')) { showAppNotice('صفحة التقييم مغلقة حالياً ولا يمكن فتحها.'); return; }
             document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
             toggleAdminDrawer(false);
             switchTab('rating');
@@ -3151,6 +3336,7 @@
         updateHomeDownloadedLabel();
         renderDailyWidgets();
         renderAdminDailyContent();
+        refreshPageLockViews();
         loadGlobalSettings();
         setInterval(rotateDhikr, 15000);
         setInterval(updateMaintenanceEta, 1000);
