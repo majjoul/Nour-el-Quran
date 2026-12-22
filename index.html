@@ -1288,7 +1288,7 @@
                 </div>
                 <div id="ownerOnlyUpdateRow" class="admin-field-row" style="display:none;">
                     <span>اسم / رقم التحديث</span>
-                    <input type="text" id="adminUpdateLabel" class="admin-input" style="max-width:220px;" placeholder="التحديث الجديد">
+                    <input type="text" id="adminUpdateLabel" class="admin-input" style="max-width:220px;" placeholder="التحديث الجديد" oninput="syncMaintenanceDraft()">
                 </div>
             </div>
         </div>
@@ -1310,15 +1310,15 @@
                 <div id="modMaintBlock" style="display:none;">
                     <div class="admin-field-row">
                         <span>تنويه الصيانة</span>
-                        <input type="checkbox" id="adminMaintenanceToggle">
+                        <input type="checkbox" id="adminMaintenanceToggle" onchange="syncMaintenanceDraft()">
                     </div>
                     <div class="admin-field-row">
                         <span>رسالة الصيانة</span>
-                        <input type="text" id="adminMaintenanceMsg" class="admin-input" style="max-width:240px;" placeholder="رسالة الصيانة">
+                        <input type="text" id="adminMaintenanceMsg" class="admin-input" style="max-width:240px;" placeholder="رسالة الصيانة" oninput="syncMaintenanceDraft()">
                     </div>
                     <div class="admin-field-row">
                         <span>مدة المؤقت (دقائق)</span>
-                        <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="10080" value="0" style="width:110px;">
+                        <input type="number" id="adminMaintenanceMins" class="admin-input" min="0" max="10080" value="0" style="width:110px;" oninput="syncMaintenanceDraft()">
                     </div>
                     <div class="admin-field-row" style="flex-direction:column;align-items:stretch;">
                         <span>إغلاق الصفحات أثناء الصيانة</span>
@@ -1826,6 +1826,15 @@
                 text: (document.getElementById('adminAnnouncementInput')?.value || '').trim()
             };
             applyAnnouncementBanner();
+        }
+
+        function syncMaintenanceDraft() {
+            const active = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
+            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
+            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
+            const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد';
+            const endsAt = active && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null;
+            applyMaintenanceUI(active, msg || maintenanceMessageText, endsAt, upd);
         }
 
         function applyAnnouncementBanner() {
