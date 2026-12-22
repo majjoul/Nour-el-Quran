@@ -79,6 +79,35 @@
             padding-bottom: 92px;
         }
 
+        .announcement-banner {
+            display: none;
+            background: linear-gradient(90deg, var(--primary-deep), var(--primary));
+            color: #fff;
+            border-bottom: 2px solid var(--gold);
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 2300;
+        }
+        .announcement-banner.show {
+            display: flex;
+        }
+        .announcement-close-btn {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            padding: 2px 9px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
         .app-toast {
             position: fixed;
             top: 20px;
@@ -227,11 +256,6 @@
             font-weight: 600;
             cursor: pointer;
             text-align: right;
-            animation: optionSlideIn 0.24s ease backwards;
-        }
-        @keyframes optionSlideIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         .app-dropdown-option:hover {
             background: var(--primary-light);
@@ -241,11 +265,6 @@
             border-color: var(--gold);
             color: var(--primary);
             font-weight: 800;
-        }
-        .app-dropdown-option.picked-flash {
-            background: var(--primary);
-            color: #ffffff;
-            transform: scale(0.985);
         }
         .app-option-check {
             width: 20px;
@@ -258,8 +277,7 @@
             flex-shrink: 0;
             font-size: 0.74rem;
         }
-        .app-dropdown-option.active .app-option-check,
-        .app-dropdown-option.picked-flash .app-option-check {
+        .app-dropdown-option.active .app-option-check {
             border-color: var(--gold);
             background: var(--primary);
             color: #ffffff;
@@ -276,7 +294,6 @@
             border-radius: 12px;
             border: 2px solid rgba(0, 0, 0, 0.12);
             cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
         }
         .app-swatch-btn.selected {
             outline: 2.5px solid var(--gold);
@@ -398,12 +415,7 @@
             grid-template-columns: minmax(0, 1fr) 235px;
             min-height: calc(100vh - 78px);
         }
-
-        .main-workspace {
-            min-width: 0;
-            padding: 0 0 24px 0;
-        }
-
+        .main-workspace { min-width: 0; padding: 0 0 24px 0; }
         .desktop-sidebar {
             background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--primary-deep) 100%);
             color: #ffffff;
@@ -416,7 +428,6 @@
             top: 0;
             height: calc(100vh - 78px);
         }
-
         .sidebar-top-brand {
             text-align: center;
             padding-bottom: 14px;
@@ -432,31 +443,10 @@
             background: linear-gradient(135deg, var(--gold-soft), var(--gold));
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
         }
-        .sidebar-logo-ring img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 13px;
-            display: block;
-        }
-        .sidebar-brand-title {
-            font-family: 'Amiri', serif;
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: var(--gold-soft);
-            line-height: 1.2;
-        }
-        .sidebar-brand-sub {
-            font-size: 0.74rem;
-            color: rgba(255, 255, 255, 0.78);
-            margin-top: 2px;
-        }
-
-        .sidebar-nav-list {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+        .sidebar-logo-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; display: block; }
+        .sidebar-brand-title { font-family: 'Amiri', serif; font-size: 1.45rem; font-weight: 700; color: var(--gold-soft); }
+        .sidebar-brand-sub { font-size: 0.74rem; color: rgba(255, 255, 255, 0.78); margin-top: 2px; }
+        .sidebar-nav-list { display: flex; flex-direction: column; gap: 5px; }
         .sidebar-nav-btn {
             width: 100%;
             background: transparent;
@@ -472,34 +462,16 @@
             cursor: pointer;
             text-align: right;
         }
-        .sidebar-nav-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-            flex-shrink: 0;
-        }
-        .sidebar-nav-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #ffffff;
-        }
+        .sidebar-nav-btn svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+        .sidebar-nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
         .sidebar-nav-btn.active {
             background: var(--sidebar-active);
             color: #ffffff;
             font-weight: 700;
             box-shadow: inset 0 0 0 1px rgba(245, 223, 150, 0.25);
         }
-
-        .sidebar-footer-box {
-            text-align: center;
-            padding-top: 12px;
-            border-top: 1px solid rgba(255, 255, 255, 0.12);
-        }
-        .sidebar-theme-row {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: 10px;
-        }
+        .sidebar-footer-box { text-align: center; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+        .sidebar-theme-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; }
         .sidebar-mini-icon-btn {
             width: 30px;
             height: 30px;
@@ -512,12 +484,7 @@
             justify-content: center;
             cursor: pointer;
         }
-        .sidebar-quote {
-            font-family: 'Amiri', serif;
-            font-size: 0.95rem;
-            color: rgba(255, 255, 255, 0.82);
-            line-height: 1.5;
-        }
+        .sidebar-quote { font-family: 'Amiri', serif; font-size: 0.95rem; color: rgba(255, 255, 255, 0.82); line-height: 1.5; }
 
         .hero-banner {
             position: relative;
@@ -537,14 +504,7 @@
                 linear-gradient(180deg, rgba(10, 24, 20, 0.58) 0%, rgba(10, 24, 20, 0.72) 68%, var(--bg-color) 100%),
                 url("file_00000000e42881f4a38bc4c2f27942a2.png");
         }
-
-        .hero-top-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .hero-top-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
         .hero-pill-group {
             display: inline-flex;
             align-items: center;
@@ -567,16 +527,7 @@
             padding: 2px 5px;
             border-radius: 999px;
         }
-        .hero-pill-btn:hover {
-            color: var(--gold-soft);
-        }
-
-        .hero-center-block {
-            text-align: center;
-            max-width: 720px;
-            margin: 12px auto 0;
-            width: 100%;
-        }
+        .hero-center-block { text-align: center; max-width: 720px; margin: 12px auto 0; width: 100%; }
         .hero-main-title {
             font-family: 'Amiri', serif;
             font-size: 2.5rem;
@@ -585,16 +536,8 @@
             text-shadow: 0 3px 14px rgba(0, 0, 0, 0.5);
             line-height: 1.25;
         }
-        .hero-main-title span {
-            color: var(--gold-soft);
-        }
-        .hero-subtitle {
-            color: rgba(255, 255, 255, 0.94);
-            font-size: 0.95rem;
-            margin: 4px 0 14px;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-        }
-
+        .hero-main-title span { color: var(--gold-soft); }
+        .hero-subtitle { color: rgba(255, 255, 255, 0.94); font-size: 0.95rem; margin: 4px 0 14px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); }
         .hero-search-wrap {
             max-width: 560px;
             margin: 0 auto;
@@ -607,36 +550,12 @@
             gap: 10px;
             box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
         }
-        [data-theme="dark"] .hero-search-wrap {
-            background: rgba(24, 42, 36, 0.95);
-        }
-        .hero-search-wrap svg {
-            width: 18px;
-            height: 18px;
-            fill: var(--text-muted);
-            flex-shrink: 0;
-        }
-        .hero-search-wrap input {
-            width: 100%;
-            border: none;
-            outline: none;
-            background: transparent;
-            color: var(--text-main);
-            font-size: 0.9rem;
-        }
+        [data-theme="dark"] .hero-search-wrap { background: rgba(24, 42, 36, 0.95); }
+        .hero-search-wrap svg { width: 18px; height: 18px; fill: var(--text-muted); flex-shrink: 0; }
+        .hero-search-wrap input { width: 100%; border: none; outline: none; background: transparent; color: var(--text-main); font-size: 0.9rem; }
 
-        .home-content-container {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 14px 22px 10px;
-        }
-
-        .quick-cards-row {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 16px;
-        }
+        .home-content-container { max-width: 1080px; margin: 0 auto; padding: 14px 22px 10px; }
+        .quick-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
         .feature-card {
             border-radius: 14px;
             padding: 13px 14px;
@@ -649,24 +568,12 @@
             box-shadow: 0 6px 16px rgba(15, 42, 35, 0.06);
             text-align: right;
         }
-        .feature-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 22px rgba(15, 42, 35, 0.11);
-        }
+        .feature-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15, 42, 35, 0.11); }
         .feature-card-mushaf { background: linear-gradient(135deg, #f3e9f7 0%, #faf6fc 100%); }
         .feature-card-listen { background: linear-gradient(135deg, #e7f0fb 0%, #f5f9fe 100%); }
         .feature-card-fav { background: linear-gradient(135deg, #fbf3dc 0%, #fefaf0 100%); }
-        [data-theme="dark"] .feature-card {
-            background: var(--card-bg);
-            border-color: var(--border-color);
-        }
-
-        .feature-card-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-        }
+        [data-theme="dark"] .feature-card { background: var(--card-bg); border-color: var(--border-color); }
+        .feature-card-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
         .feature-icon-box {
             width: 36px;
             height: 36px;
@@ -677,40 +584,14 @@
             justify-content: center;
             flex-shrink: 0;
             color: var(--primary);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
         }
-        [data-theme="dark"] .feature-icon-box {
-            background: var(--primary-light);
-        }
-        .feature-icon-box svg {
-            width: 19px;
-            height: 19px;
-            fill: currentColor;
-        }
-        .feature-card-title {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-        .feature-card-sub {
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            margin-top: 2px;
-        }
-        .feature-card-arrow {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 700;
-        }
+        [data-theme="dark"] .feature-icon-box { background: var(--primary-light); }
+        .feature-icon-box svg { width: 19px; height: 19px; fill: currentColor; }
+        .feature-card-title { font-size: 0.92rem; font-weight: 800; color: var(--text-main); }
+        .feature-card-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 2px; }
+        .feature-card-arrow { color: var(--text-muted); font-size: 0.95rem; font-weight: 700; }
 
-        .daily-split-grid {
-            display: grid;
-            grid-template-columns: 310px minmax(0, 1fr);
-            gap: 14px;
-            align-items: stretch;
-        }
-
+        .daily-split-grid { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 14px; align-items: stretch; }
         .dhikr-panel {
             background: linear-gradient(160deg, #efe7d4 0%, #f8f4ea 100%);
             border: 1px solid rgba(184, 149, 66, 0.25);
@@ -720,33 +601,11 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
-            overflow: hidden;
         }
-        [data-theme="dark"] .dhikr-panel {
-            background: var(--card-bg);
-            border-color: var(--border-color);
-        }
-        .dhikr-panel-title {
-            text-align: center;
-            font-family: 'Amiri', serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #6f5319;
-            margin-bottom: 10px;
-        }
-        [data-theme="dark"] .dhikr-panel-title {
-            color: var(--gold-soft);
-        }
-        .dhikr-panel-text {
-            font-family: 'Amiri', serif;
-            font-size: 1.12rem;
-            line-height: 1.75;
-            color: var(--text-main);
-            text-align: center;
-            margin-bottom: 12px;
-            transition: opacity 0.35s ease;
-        }
+        [data-theme="dark"] .dhikr-panel { background: var(--card-bg); border-color: var(--border-color); }
+        .dhikr-panel-title { text-align: center; font-family: 'Amiri', serif; font-size: 1.15rem; font-weight: 700; color: #6f5319; margin-bottom: 10px; }
+        [data-theme="dark"] .dhikr-panel-title { color: var(--gold-soft); }
+        .dhikr-panel-text { font-family: 'Amiri', serif; font-size: 1.12rem; line-height: 1.75; color: var(--text-main); text-align: center; margin-bottom: 12px; }
         .dhikr-copy-btn {
             background: rgba(255, 255, 255, 0.85);
             border: 1px solid rgba(184, 149, 66, 0.35);
@@ -756,15 +615,8 @@
             font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
         }
-        [data-theme="dark"] .dhikr-copy-btn {
-            background: var(--primary-light);
-            color: var(--gold-soft);
-        }
-
+        [data-theme="dark"] .dhikr-copy-btn { background: var(--primary-light); color: var(--gold-soft); }
         .verse-panel {
             background: linear-gradient(180deg, #fbf8f1 0%, #f4efe3 100%);
             border: 1px solid rgba(184, 149, 66, 0.25);
@@ -778,110 +630,22 @@
             text-align: center;
             cursor: pointer;
         }
-        [data-theme="dark"] .verse-panel {
-            background: var(--card-bg);
-            border-color: var(--border-color);
-        }
-        .verse-panel-label {
-            font-family: 'Amiri', serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #6f5319;
-            margin-bottom: 8px;
-        }
-        [data-theme="dark"] .verse-panel-label {
-            color: var(--gold-soft);
-        }
-        .verse-panel-ayah {
-            font-family: 'Amiri', serif;
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: var(--text-main);
-            line-height: 1.75;
-            margin-bottom: 6px;
-        }
-        .verse-panel-ref {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            font-weight: 600;
-        }
+        [data-theme="dark"] .verse-panel { background: var(--card-bg); border-color: var(--border-color); }
+        .verse-panel-label { font-family: 'Amiri', serif; font-size: 1.15rem; font-weight: 700; color: #6f5319; margin-bottom: 8px; }
+        [data-theme="dark"] .verse-panel-label { color: var(--gold-soft); }
+        .verse-panel-ayah { font-family: 'Amiri', serif; font-size: 1.9rem; font-weight: 700; color: var(--text-main); line-height: 1.75; margin-bottom: 6px; }
+        .verse-panel-ref { font-size: 0.88rem; color: var(--text-muted); font-weight: 600; }
 
-        .listen-studio-grid {
-            display: grid;
-            grid-template-columns: 290px minmax(0, 1fr);
-            gap: 16px;
-            align-items: start;
-        }
-        .listen-side-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            padding: 14px;
-            box-shadow: var(--shadow);
-        }
-        .listen-side-title {
-            font-family: 'Amiri', serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-        .listen-reciters-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
-            gap: 8px;
-        }
-        .reciter-chip-btn {
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 9px 10px;
-            color: var(--text-main);
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            text-align: center;
-        }
-        .reciter-chip-btn.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--gold);
-        }
-        .listen-surah-mini-list {
-            max-height: 380px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .listen-surah-mini-item {
-            width: 100%;
-            border: 1px solid transparent;
-            background: transparent;
-            color: var(--text-main);
-            border-radius: 10px;
-            padding: 8px 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: right;
-        }
-        .listen-surah-mini-item:hover {
-            background: var(--primary-light);
-        }
-        .listen-surah-mini-item.active {
-            background: var(--primary-light);
-            border-color: var(--gold);
-            color: var(--primary);
-            font-weight: 800;
-        }
+        .listen-studio-grid { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+        .listen-side-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 14px; box-shadow: var(--shadow); }
+        .listen-side-title { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .listen-reciters-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; }
+        .reciter-chip-btn { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 9px 10px; color: var(--text-main); font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; }
+        .reciter-chip-btn.active { background: var(--primary); color: #ffffff; border-color: var(--gold); }
+        .listen-surah-mini-list { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+        .listen-surah-mini-item { width: 100%; border: 1px solid transparent; background: transparent; color: var(--text-main); border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: right; }
+        .listen-surah-mini-item:hover { background: var(--primary-light); }
+        .listen-surah-mini-item.active { background: var(--primary-light); border-color: var(--gold); color: var(--primary); font-weight: 800; }
 
         .digital-recorder-hero {
             position: relative;
@@ -903,39 +667,11 @@
             color: #ffffff;
             margin-bottom: 14px;
         }
-        .recorder-meta-col {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            min-width: 0;
-        }
-        .recorder-artwork-box {
-            width: 76px;
-            height: 76px;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid var(--gold-soft);
-            flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        }
-        .recorder-artwork-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .recorder-sheikh-badge {
-            font-size: 0.82rem;
-            color: var(--gold-soft);
-            font-weight: 700;
-            margin-bottom: 2px;
-        }
-        .recorder-surah-heading {
-            font-family: 'Amiri', serif;
-            font-size: 1.85rem;
-            font-weight: 700;
-            line-height: 1.25;
-        }
+        .recorder-meta-col { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .recorder-artwork-box { width: 76px; height: 76px; border-radius: 18px; overflow: hidden; border: 2px solid var(--gold-soft); flex-shrink: 0; }
+        .recorder-artwork-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .recorder-sheikh-badge { font-size: 0.82rem; color: var(--gold-soft); font-weight: 700; margin-bottom: 2px; }
+        .recorder-surah-heading { font-family: 'Amiri', serif; font-size: 1.85rem; font-weight: 700; line-height: 1.25; }
         .recorder-controls-panel {
             background: rgba(10, 26, 21, 0.56);
             backdrop-filter: blur(8px);
@@ -947,41 +683,10 @@
             gap: 12px;
             flex-wrap: wrap;
         }
-        .recorder-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: rgba(255, 255, 255, 0.14);
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-        .recorder-btn.active-filter {
-            background: var(--gold-soft);
-            color: #142620;
-            box-shadow: 0 0 0 2px rgba(214, 178, 76, 0.55);
-        }
-        .recorder-btn.primary-play {
-            width: 48px;
-            height: 48px;
-            background: var(--gold);
-            color: #142620;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-        }
-        .recorder-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
-        }
-        .recorder-btn.primary-play svg {
-            width: 22px;
-            height: 22px;
-            fill: currentColor;
-        }
-
+        .recorder-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.14); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .recorder-btn.active-filter { background: var(--gold-soft); color: #142620; box-shadow: 0 0 0 2px rgba(214, 178, 76, 0.55); }
+        .recorder-btn.primary-play { width: 48px; height: 48px; background: var(--gold); color: #142620; }
+        .recorder-btn svg { width: 20px; height: 20px; fill: currentColor; }
         .dl-svg-icon-btn {
             width: 40px;
             height: 40px;
@@ -993,29 +698,12 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 4px 12px rgba(12, 38, 31, 0.18);
             flex-shrink: 0;
         }
-        .dl-svg-icon-btn:hover {
-            transform: translateY(-1px);
-        }
-        .dl-svg-icon-btn.cached {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-        .dl-svg-icon-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 2.2;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
+        .dl-svg-icon-btn.cached { background: var(--primary-light); color: var(--primary); }
+        .dl-svg-icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
-        .mobile-listen-pickers {
-            display: none;
-        }
+        .mobile-listen-pickers { display: none; }
 
         .bottom-player-bar {
             position: fixed;
@@ -1037,375 +725,93 @@
             background: linear-gradient(90deg, #101f1b 0%, #172b25 50%, #101f1b 100%);
             border-top-color: var(--border-color);
         }
+        .player-track-info { display: flex; align-items: center; gap: 12px; min-width: 195px; }
+        .player-reciter-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; }
+        .player-track-title { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
+        .player-track-sub { font-size: 0.75rem; color: var(--text-muted); }
+        .player-center-controls { flex: 1; max-width: 640px; display: flex; flex-direction: column; gap: 6px; }
+        .player-buttons-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+        .player-icon-btn { background: transparent; border: none; color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 5px; border-radius: 50%; }
+        .player-icon-btn.active-filter { background: var(--primary); color: #ffffff; }
+        .player-icon-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .player-main-play-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--primary); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+        .player-main-play-btn svg { width: 17px; height: 17px; fill: currentColor; }
+        .player-scrubber-row { display: flex; align-items: center; gap: 10px; font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+        .player-range { flex: 1; height: 4px; accent-color: var(--primary); cursor: pointer; }
+        .player-right-tools { display: flex; align-items: center; gap: 10px; min-width: 145px; justify-content: flex-end; }
+        .player-volume-range { width: 76px; height: 4px; accent-color: var(--primary); cursor: pointer; }
 
-        .player-track-info {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 195px;
-        }
-        .player-reciter-avatar {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 2px solid var(--gold);
-            flex-shrink: 0;
-        }
-        .player-track-title {
-            font-size: 0.9rem;
-            font-weight: 800;
-            color: var(--text-main);
-            line-height: 1.25;
-        }
-        .player-track-sub {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
+        .page-section { display: none; }
+        .page-section.active-page { display: block; animation: fadeInPage 0.25s ease; }
+        @keyframes fadeInPage { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        .inner-page-container { max-width: 1040px; margin: 18px auto; padding: 0 20px; }
+        .card-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+        .ayah-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 15px; padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow); }
+        .ayah-card.playing-ayah { border-color: var(--gold); background: var(--primary-light); }
+        .ayah-ar { font-family: 'Amiri', serif; font-size: var(--arabic-font-size); line-height: 2.2; color: var(--text-main); margin-bottom: 10px; text-align: right; }
+        .ayah-en { font-size: var(--trans-font-size); color: var(--text-muted); direction: ltr; text-align: left; border-top: 1px dashed var(--border-color); padding-top: 8px; }
 
-        .player-center-controls {
-            flex: 1;
-            max-width: 640px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .player-buttons-row {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-        }
-        .player-icon-btn {
-            background: transparent;
-            border: none;
-            color: var(--text-main);
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 5px;
-            border-radius: 50%;
-        }
-        .player-icon-btn.active-filter {
-            background: var(--primary);
-            color: #ffffff;
-        }
-        .player-icon-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
-        }
-        .player-main-play-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: none;
-            background: var(--primary);
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(21, 63, 52, 0.28);
-        }
-        .player-main-play-btn svg {
-            width: 17px;
-            height: 17px;
-            fill: currentColor;
-        }
+        .action-pill-btn { background: var(--primary); color: #ffffff; border: none; border-radius: 9px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .action-pill-btn.secondary { background: var(--primary-light); color: var(--primary); }
+        .action-pill-btn.danger { background: #c0392b; color: #ffffff; }
+        .pill-submit-btn { background: linear-gradient(135deg, var(--primary), var(--primary-deep)); color: #ffffff; border: 1px solid var(--gold); padding: 11px 16px; border-radius: 12px; font-weight: 700; cursor: pointer; width: 100%; }
 
-        .player-scrubber-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            font-weight: 700;
-        }
-        .player-range {
-            flex: 1;
-            height: 4px;
-            appearance: none;
-            background: rgba(21, 63, 52, 0.2);
-            border-radius: 999px;
-            outline: none;
-            cursor: pointer;
-            accent-color: var(--primary);
-        }
+        .stars-row { display: flex; justify-content: center; gap: 8px; margin: 12px 0 6px; }
+        .star-btn { background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-muted); width: 40px; height: 40px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .star-btn.active { background: var(--primary-light); border-color: var(--gold); color: var(--gold); }
+        .comment-textarea { width: 100%; min-height: 88px; padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--surface); color: var(--text-main); margin-bottom: 10px; outline: none; }
+        .comment-item { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
+        .comment-item.pinned { border-color: var(--gold); background: var(--primary-light); }
+        .admin-reply-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--card-bg); border-right: 3px solid var(--gold); font-size: 0.84rem; }
 
-        .player-right-tools {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 145px;
-            justify-content: flex-end;
-        }
-        .player-volume-range {
-            width: 76px;
-            height: 4px;
-            appearance: none;
-            background: rgba(21, 63, 52, 0.22);
-            border-radius: 999px;
-            outline: none;
-            cursor: pointer;
-            accent-color: var(--primary);
-        }
-
-        .page-section {
-            display: none;
-        }
-        .page-section.active-page {
-            display: block;
-            animation: fadeInPage 0.25s ease;
-        }
-        @keyframes fadeInPage {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .inner-page-container {
-            max-width: 1040px;
-            margin: 18px auto;
-            padding: 0 20px;
-        }
-        .card-box {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px;
-            box-shadow: var(--shadow);
-            margin-bottom: 14px;
-        }
-        .ayah-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 15px;
-            padding: 18px;
-            margin-bottom: 12px;
-            box-shadow: var(--shadow);
-        }
-        .ayah-card.playing-ayah {
-            border-color: var(--gold);
-            background: var(--primary-light);
-        }
-        .ayah-ar {
-            font-family: 'Amiri', serif;
-            font-size: var(--arabic-font-size);
-            line-height: 2.2;
-            color: var(--text-main);
-            margin-bottom: 10px;
-            text-align: right;
-        }
-        .ayah-en {
-            font-size: var(--trans-font-size);
-            color: var(--text-muted);
-            direction: ltr;
-            text-align: left;
-            border-top: 1px dashed var(--border-color);
-            padding-top: 8px;
-        }
-
-        .action-pill-btn {
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
-            border-radius: 9px;
-            padding: 6px 12px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .action-pill-btn.secondary {
-            background: var(--primary-light);
-            color: var(--primary);
-        }
-        .pill-submit-btn {
-            background: linear-gradient(135deg, var(--primary), var(--primary-deep));
-            color: #ffffff;
-            border: 1px solid var(--gold);
-            padding: 11px 16px;
-            border-radius: 12px;
-            font-weight: 700;
-            cursor: pointer;
-            width: 100%;
-        }
-
-        .stars-row {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            margin: 12px 0 6px;
-        }
-        .star-btn {
-            background: var(--bg-color);
-            border: 1px solid var(--border-color);
-            color: var(--text-muted);
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .star-btn.active {
-            background: var(--primary-light);
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-        .comment-textarea {
-            width: 100%;
-            min-height: 88px;
-            padding: 12px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--surface);
-            color: var(--text-main);
-            margin-bottom: 10px;
-            outline: none;
-        }
-        .comment-item {
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 8px;
-        }
-
-        .admin-drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.45);
-            z-index: 3200;
-            display: none;
-            backdrop-filter: blur(3px);
-        }
+        .admin-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 3200; display: none; backdrop-filter: blur(3px); }
         .admin-drawer-panel {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            max-width: 760px;
+            max-width: 820px;
             margin: 0 auto;
             background: var(--card-bg);
             border-top: 2px solid var(--gold);
             border-radius: 22px 22px 0 0;
-            padding: 18px 20px 26px;
-            max-height: 84vh;
+            padding: 18px 20px 28px;
+            max-height: 88vh;
             overflow-y: auto;
             z-index: 3201;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
             transform: translateY(100%);
             transition: transform 0.28s ease;
         }
-        .admin-drawer-panel.show {
-            transform: translateY(0);
-        }
-        .admin-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.9rem;
-        }
-        .admin-input {
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-            border-radius: 9px;
-            padding: 6px 10px;
-            color: var(--text-main);
-            font-size: 0.84rem;
-            outline: none;
-        }
-        .locked-pages-chips {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 8px;
-        }
-        .lock-page-chip {
-            border: 1px solid var(--border-color);
-            background: var(--surface);
-            color: var(--text-main);
-            border-radius: 999px;
-            padding: 5px 11px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .lock-page-chip.active {
-            background: var(--primary);
-            color: #ffffff;
-            border-color: var(--gold);
-        }
-        .page-lock-banner {
-            background: var(--card-bg);
-            border: 1.5px solid var(--gold);
-            border-radius: 16px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: var(--shadow);
-        }
-        .mod-login-box {
-            background: var(--surface);
-            border: 1px solid var(--border-color);
-            border-radius: 14px;
-            padding: 12px;
-            margin-bottom: 12px;
-        }
-        .mod-session-badge {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: var(--primary-light);
-            border: 1px solid var(--gold);
-            border-radius: 12px;
-            padding: 9px 12px;
-            margin-bottom: 12px;
-            font-size: 0.84rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
+        .admin-drawer-panel.show { transform: translateY(0); }
+        .admin-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 0.9rem; }
+        .admin-input { background: var(--surface); border: 1px solid var(--border-color); border-radius: 9px; padding: 7px 10px; color: var(--text-main); font-size: 0.84rem; outline: none; }
+        .admin-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+        .admin-stat-card { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; text-align: center; }
+        .admin-stat-num { font-size: 1.25rem; font-weight: 800; color: var(--primary); }
+        .admin-stat-label { font-size: 0.72rem; color: var(--text-muted); }
+        .locked-pages-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .lock-page-chip { border: 1px solid var(--border-color); background: var(--surface); color: var(--text-main); border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+        .lock-page-chip.active { background: var(--primary); color: #ffffff; border-color: var(--gold); }
+        .page-lock-banner { background: var(--card-bg); border: 1.5px solid var(--gold); border-radius: 16px; padding: 20px; text-align: center; box-shadow: var(--shadow); }
+        .mod-login-box { background: var(--surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+        .mod-session-badge { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--primary-light); border: 1px solid var(--gold); border-radius: 12px; padding: 9px 12px; margin-bottom: 12px; font-size: 0.84rem; font-weight: 700; color: var(--primary); }
+
+        .admin-sub-box { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; width: 100%; }
+        .mod-card-item { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+        .status-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: var(--primary-light); color: var(--primary); }
+        .status-badge.warn { background: #fef3c7; color: #92400e; }
+        .status-badge.danger { background: #fee2e2; color: #991b1b; }
+        .log-item { font-size: 0.8rem; padding: 6px 8px; border-bottom: 1px dashed var(--border-color); display: flex; justify-content: space-between; gap: 8px; }
 
         .mobile-top-bar, .mobile-bottom-nav { display: none; }
-
         @media (max-width: 920px) {
             body { padding-bottom: 132px; }
             .app-shell { grid-template-columns: 1fr; min-height: auto; }
             .desktop-sidebar { display: none; }
-            .mobile-top-bar {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                padding: 10px 14px;
-                background: var(--sidebar-bg);
-                color: #ffffff;
-                position: sticky;
-                top: 0;
-                z-index: 2200;
-            }
-            .mobile-top-brand {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                font-family: 'Amiri', serif;
-                font-size: 1.25rem;
-                font-weight: 700;
-                color: var(--gold-soft);
-            }
-            .mobile-top-brand img {
-                width: 30px;
-                height: 30px;
-                border-radius: 8px;
-                object-fit: cover;
-            }
+            .mobile-top-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--sidebar-bg); color: #ffffff; position: sticky; top: 0; z-index: 2200; }
+            .mobile-top-brand { display: flex; align-items: center; gap: 8px; font-family: 'Amiri', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold-soft); }
+            .mobile-top-brand img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
             .hero-banner { min-height: 220px; padding: 14px 14px 22px; }
             .hero-main-title { font-size: 1.95rem; }
             .home-content-container { padding: 12px 14px; }
@@ -1413,62 +819,30 @@
             .daily-split-grid { grid-template-columns: 1fr; }
             .listen-studio-grid { grid-template-columns: 1fr; }
             .listen-desktop-only { display: none; }
-            .mobile-listen-pickers {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 10px;
-                margin-top: 12px;
-            }
-            .digital-recorder-hero {
-                flex-direction: column;
-                align-items: stretch;
-                text-align: center;
-                margin-bottom: 0;
-            }
-            .recorder-meta-col { justify-content: center; }
-            .recorder-controls-panel { justify-content: center; }
+            .mobile-listen-pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+            .digital-recorder-hero { flex-direction: column; align-items: stretch; text-align: center; margin-bottom: 0; }
+            .recorder-meta-col, .recorder-controls-panel { justify-content: center; }
             .verse-panel-ayah { font-size: 1.55rem; }
             .bottom-player-bar { bottom: 58px; height: 68px; padding: 0 12px; gap: 10px; }
             .player-right-tools { display: none; }
             .player-track-info { min-width: auto; }
-            .mobile-bottom-nav {
-                display: flex;
-                position: fixed;
-                bottom: 0;
-                left: 0;
-                right: 0;
-                height: 58px;
-                background: var(--card-bg);
-                border-top: 1px solid var(--border-color);
-                z-index: 2600;
-                justify-content: space-around;
-                align-items: center;
-                padding: 0 4px;
-            }
-            .mobile-nav-btn {
-                background: none;
-                border: none;
-                color: var(--text-muted);
-                font-size: 0.68rem;
-                font-weight: 700;
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 2px;
-                cursor: pointer;
-                padding: 4px 4px;
-                white-space: nowrap;
-            }
+            .mobile-bottom-nav { display: flex; position: fixed; bottom: 0; left: 0; right: 0; height: 58px; background: var(--card-bg); border-top: 1px solid var(--border-color); z-index: 2600; justify-content: space-around; align-items: center; padding: 0 4px; }
+            .mobile-nav-btn { background: none; border: none; color: var(--text-muted); font-size: 0.68rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 4px; white-space: nowrap; }
             .mobile-nav-btn.active { color: var(--primary); }
             .mobile-nav-btn svg { width: 18px; height: 18px; fill: currentColor; }
+            .admin-stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
-
         @media (max-width: 560px) {
             .mobile-listen-pickers { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body data-theme="light">
+
+    <div id="announcementBanner" class="announcement-banner" role="status">
+        <span id="announcementBannerText"></span>
+        <button type="button" class="announcement-close-btn" onclick="dismissAnnouncementBanner()">إغلاق</button>
+    </div>
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
 
@@ -1837,7 +1211,7 @@
                             <button type="button" class="action-pill-btn secondary" onclick="openUpdateIntro()">عرض</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
-                            <span>لوحة الإدارة (حسب صلاحية الحساب في Supabase)</span>
+                            <span>لوحة الإدارة (حسب صلاحية الحساب)</span>
                             <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">فتح الإدارة</button>
                         </div>
                     </div>
@@ -1910,6 +1284,26 @@
             <button type="button" class="action-pill-btn" onclick="loginModeratorByCode()">فحص الدخول</button>
         </div>
 
+        <!-- إحصائيات سريعة للإداريين -->
+        <div id="adminStatsGrid" class="admin-stats-grid" style="display:none;">
+            <div class="admin-stat-card">
+                <div class="admin-stat-num" id="statCommentsCount">0</div>
+                <div class="admin-stat-label">التعليقات</div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-num" id="statAvgRating">0.0</div>
+                <div class="admin-stat-label">متوسط التقييم / 6</div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-num" id="statCustomReciters">0</div>
+                <div class="admin-stat-label">شيوخ مضافون</div>
+            </div>
+            <div class="admin-stat-card">
+                <div class="admin-stat-num" id="statActiveMods">0</div>
+                <div class="admin-stat-label">مشرفون نشطون</div>
+            </div>
+        </div>
+
         <div id="modThemeRow" class="admin-row" style="display:none;">
             <span>لون التطبيق الرئيسي</span>
             <button type="button" class="app-select-trigger" style="width:auto;min-width:130px;" onclick="openAppColorModal()">
@@ -1927,6 +1321,17 @@
                 <span class="app-select-arrow">▾</span>
             </button>
         </div>
+
+        <!-- إشعار عام -->
+        <div id="modAnnouncementRow" class="admin-row" style="display:none;flex-direction:column;align-items:stretch;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:700;color:var(--primary);">شريط التنبيه العام للزوار</span>
+                <input type="checkbox" id="adminAnnouncementToggle">
+            </div>
+            <input type="text" id="adminAnnouncementInput" class="admin-input" placeholder="مثال: لا تنس قراءة سورة الكهف اليوم">
+            <button type="button" class="action-pill-btn secondary" style="align-self:flex-start;" onclick="saveAnnouncementSetting()">تطبيق التنبيه</button>
+        </div>
+
         <div id="modMaintToggleRow" class="admin-row" style="display:none;">
             <span>تنويه الصيانة</span>
             <input type="checkbox" id="adminMaintenanceToggle">
@@ -1949,6 +1354,26 @@
             </div>
         </div>
 
+        <!-- إدارة آية اليوم والذكر اليومي -->
+        <div id="modDailyContentRow" class="admin-row" style="display:none;flex-direction:column;align-items:stretch;gap:8px;">
+            <strong style="color:var(--primary);">إدارة "آية اليوم" و"الذكر اليومي"</strong>
+            <div class="admin-sub-box">
+                <div style="display:grid;grid-template-columns:1.5fr 1fr auto;gap:6px;">
+                    <input type="text" id="newVerseTextInput" class="admin-input" placeholder="نص الآية">
+                    <input type="text" id="newVerseRefInput" class="admin-input" placeholder="السورة والآية">
+                    <button type="button" class="action-pill-btn" onclick="addDailyVerseAdmin()">إضافة</button>
+                </div>
+                <div id="adminVersesList" style="font-size:0.78rem;max-height:110px;overflow-y:auto;"></div>
+            </div>
+            <div class="admin-sub-box">
+                <div style="display:grid;grid-template-columns:1fr auto;gap:6px;">
+                    <input type="text" id="newDhikrTextInput" class="admin-input" placeholder="نص الذكر الجديد">
+                    <button type="button" class="action-pill-btn" onclick="addDailyDhikrAdmin()">إضافة</button>
+                </div>
+                <div id="adminAdhkarList" style="font-size:0.78rem;max-height:110px;overflow-y:auto;"></div>
+            </div>
+        </div>
+
         <div id="ownerOnlyUpdateRow" class="admin-row" style="display:none;">
             <span>اسم / رقم التحديث</span>
             <input type="text" id="adminUpdateLabel" class="admin-input" placeholder="التحديث الجديد">
@@ -1956,18 +1381,45 @@
 
         <div id="ownerOnlyRecitersRow" class="admin-row" style="display:none;flex-direction:column;align-items:stretch;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-weight:700;color:var(--primary);">إضافة شيخ عبر الرابط الصوتي</span>
-                <button type="button" class="action-pill-btn secondary" onclick="toggleAddReciterForm()">+ إضافة شيخ</button>
+                <span style="font-weight:700;color:var(--primary);">إدارة الشيوخ والروابط الصوتية (إضافة / تعديل / حذف)</span>
+                <button type="button" class="action-pill-btn secondary" onclick="toggleAddReciterForm()">إظهار/إخفاء</button>
             </div>
-            <div id="addReciterBox" style="display:flex;background:var(--surface);border:1px solid var(--border-color);border-radius:12px;padding:10px;flex-direction:column;gap:8px;">
+            <div id="addReciterBox" class="admin-sub-box">
                 <input type="text" id="newReciterNameInput" class="admin-input" placeholder="اسم الشيخ (مثال: عبد الباسط عبد الصمد)">
                 <input type="url" id="newReciterUrlInput" class="admin-input" style="direction:ltr;text-align:left;" placeholder="رابط مجلد الصوت (مثال: https://server7.mp3quran.net/basit/)">
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" class="action-pill-btn" onclick="stageCustomReciter()">إضافة للقائمة</button>
+                    <button type="button" class="action-pill-btn" id="saveReciterFormBtn" onclick="stageCustomReciter()">إضافة للقائمة</button>
+                    <button type="button" class="action-pill-btn secondary" id="cancelEditReciterBtn" style="display:none;" onclick="cancelEditReciter()">إلغاء التعديل</button>
                     <button type="button" class="action-pill-btn secondary" onclick="resetCustomReciters()">استعادة الافتراضي</button>
                 </div>
                 <div id="customRecitersPreview" style="font-size:0.8rem;color:var(--text-main);line-height:1.7;"></div>
             </div>
+        </div>
+
+        <!-- قائمة المشرفين للمالك فقط + العقوبات + الفصل -->
+        <div id="ownerModeratorsSection" class="admin-row" style="display:none;flex-direction:column;align-items:stretch;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="color:var(--primary);">قائمة المشرفين (للمالك فقط)</strong>
+                <button type="button" class="action-pill-btn secondary" onclick="loadModeratorsList()">تحديث</button>
+            </div>
+            <div class="admin-sub-box" id="addModeratorMiniForm">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;">
+                    <input type="text" id="newModCodeInput" class="admin-input" placeholder="مُعرّف المشرف">
+                    <input type="text" id="newModLabelInput" class="admin-input" placeholder="الرتبة/الاسم">
+                    <input type="password" id="newModPassInput" class="admin-input" placeholder="كلمة المرور">
+                    <button type="button" class="action-pill-btn" onclick="addModeratorLocalOrRpc()">إضافة</button>
+                </div>
+            </div>
+            <div id="moderatorsListWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <!-- سجل التغييرات للمالك فقط -->
+        <div id="ownerActivityLogSection" class="admin-row" style="display:none;flex-direction:column;align-items:stretch;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="color:var(--primary);">سجل التغييرات (للمالك فقط)</strong>
+                <button type="button" class="action-pill-btn secondary" onclick="clearActivityLog()">مسح السجل</button>
+            </div>
+            <div id="activityLogList" class="admin-sub-box" style="max-height:160px;overflow-y:auto;"></div>
         </div>
 
         <div id="adminActionButtons" style="display:none;grid-template-columns:1fr;gap:10px;margin-top:14px;">
@@ -1990,20 +1442,16 @@
                 <button type="button" class="player-icon-btn" onclick="playAdjacentSurah(-1)" title="السورة السابقة">
                     <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
                 </button>
-
                 <button type="button" class="player-main-play-btn" id="mainPlayToggle" onclick="togglePlayPause()" title="تشغيل / إيقاف">
                     <svg id="playIconSvg" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </button>
-
                 <button type="button" class="player-icon-btn" onclick="playAdjacentSurah(1)" title="السورة التالية">
                     <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                 </button>
-
                 <button type="button" class="player-icon-btn" id="barDownloadedToggleBtn" onclick="toggleDownloadedOnlyMode()" title="السور والشيوخ المحمّلين فقط" aria-label="السور والشيوخ المحمّلين فقط">
                     <svg viewBox="0 0 24 24"><path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-6 2v2h12v-2H6z"/></svg>
                 </button>
             </div>
-
             <div class="player-scrubber-row">
                 <span id="playerCurrentTime">0:00</span>
                 <input type="range" id="playerSeekBar" class="player-range" min="0" max="100" value="0" step="0.1" oninput="seekToPercent(this.value)">
@@ -2177,8 +1625,9 @@
 
         let stagedCustomReciters = [];
         let recitersList = [...defaultRecitersList];
+        let editingReciterIndex = -1;
 
-        const versesPool = [
+        const defaultVersesPool = [
             { ayah: '" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "', ref: "سورة الرعد • الآية 28" },
             { ayah: '" فَإِنَّ مَعَ الْعُسْرِ يُسْرًا * إِنَّ مَعَ الْعُسْرِ يُسْرًا "', ref: "سورة الشرح • الآيتان 5–6" },
             { ayah: '" وَقُل رَّبِّ زِدْنِي عِلْمًا "', ref: "سورة طه • الآية 114" },
@@ -2187,8 +1636,7 @@
             { ayah: '" رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ "', ref: "سورة البقرة • الآية 201" },
             { ayah: '" وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا "', ref: "سورة الطلاق • الآية 2" }
         ];
-
-        const adhkarPool = [
+        const defaultAdhkarPool = [
             "سبحان الله وبحمده، سبحان الله العظيم",
             "لا إله إلا الله وحده لا شريك له",
             "أستغفر الله العظيم الذي لا إله إلا هو، الحي القيوم، وأتوب إليه",
@@ -2196,6 +1644,15 @@
             "لا حول ولا قوة إلا بالله العلي العظيم",
             "سبحان الله والحمد لله ولا إله إلا الله والله أكبر"
         ];
+
+        let versesPool = JSON.parse(localStorage.getItem('nour_daily_verses_v1') || 'null') || [...defaultVersesPool];
+        let adhkarPool = JSON.parse(localStorage.getItem('nour_daily_adhkar_v1') || 'null') || [...defaultAdhkarPool];
+
+        // بيانات محلية مساعدة لردود الإدارة / التثبيت / سجل التغييرات / التنبيه العام / المشرفين
+        let commentMetaMap = JSON.parse(localStorage.getItem('nour_comment_meta_v1') || '{}');
+        let activityLogs = JSON.parse(localStorage.getItem('nour_activity_logs_v1') || '[]');
+        let announcementState = JSON.parse(localStorage.getItem('nour_announcement_v1') || '{"active":false,"text":""}');
+        let moderatorsLocalList = JSON.parse(localStorage.getItem('nour_moderators_v1') || '[]');
 
         const SUPABASE_URL = "https://fcxztqcmjpqzdqecncxu.supabase.co";
         const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZjeHp0cWNtanBxemRxZWNuY3h1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY0NjI0OTYsImV4cCI6MjExMjAzODQ5Nn0.yPeFv0HZ_uyuT8xwnxiutVIpI9WZM9KkMhGNaU1dxyE";
@@ -2234,17 +1691,9 @@
         const SESSION_AYAH_CACHE = 'nour-el-quran-session-ayah-v1';
 
         const escapeHtml = (str) => String(str ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-
-        const norm = (s) => String(s ?? '')
-            .normalize('NFD')
-            .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '')
-            .replace(/[ٱأإآ]/g, 'ا')
-            .toLowerCase();
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/[ٱأإآ]/g, 'ا').toLowerCase();
 
         function showAppNotice(msg) {
             const el = document.getElementById('appToast');
@@ -2253,6 +1702,311 @@
             el.classList.add('show');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+        }
+
+        function logActivity(actionText) {
+            const actor = activeModSession ? activeModSession.mod_code : 'admin';
+            const timeLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' });
+            activityLogs.unshift({ actor, actionText, timeLabel });
+            activityLogs = activityLogs.slice(0, 60);
+            localStorage.setItem('nour_activity_logs_v1', JSON.stringify(activityLogs));
+            renderActivityLog();
+        }
+
+        function renderActivityLog() {
+            const wrap = document.getElementById('activityLogList');
+            if (!wrap) return;
+            if (!activityLogs.length) {
+                wrap.innerHTML = '<div style="font-size:0.78rem;color:var(--text-muted);text-align:center;">لا توجد تغييرات مسجلة بعد</div>';
+                return;
+            }
+            wrap.innerHTML = activityLogs.map(item => `
+                <div class="log-item">
+                    <span><strong>${escapeHtml(item.actor)}:</strong> ${escapeHtml(item.actionText)}</span>
+                    <span style="color:var(--text-muted);white-space:nowrap;">${escapeHtml(item.timeLabel)}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearActivityLog() {
+            activityLogs = [];
+            localStorage.setItem('nour_activity_logs_v1', '[]');
+            renderActivityLog();
+            showAppNotice('تم مسح سجل التغييرات');
+        }
+
+        function applyAnnouncementBanner() {
+            const bar = document.getElementById('announcementBanner');
+            const textEl = document.getElementById('announcementBannerText');
+            const toggle = document.getElementById('adminAnnouncementToggle');
+            const input = document.getElementById('adminAnnouncementInput');
+            if (toggle) toggle.checked = Boolean(announcementState.active);
+            if (input && document.activeElement !== input) input.value = announcementState.text || '';
+            if (!bar || !textEl) return;
+            const dismissed = sessionStorage.getItem('nour_ann_dismissed') === announcementState.text;
+            if (announcementState.active && announcementState.text && !dismissed) {
+                textEl.textContent = announcementState.text;
+                bar.classList.add('show');
+            } else {
+                bar.classList.remove('show');
+            }
+        }
+
+        function dismissAnnouncementBanner() {
+            sessionStorage.setItem('nour_ann_dismissed', announcementState.text || '');
+            document.getElementById('announcementBanner')?.classList.remove('show');
+        }
+
+        function saveAnnouncementSetting() {
+            const active = Boolean(document.getElementById('adminAnnouncementToggle')?.checked);
+            const text = (document.getElementById('adminAnnouncementInput')?.value || '').trim();
+            announcementState = { active, text };
+            localStorage.setItem('nour_announcement_v1', JSON.stringify(announcementState));
+            sessionStorage.removeItem('nour_ann_dismissed');
+            applyAnnouncementBanner();
+            logActivity(active ? `تفعيل التنبيه العام: ${text}` : 'إيقاف التنبيه العام');
+            showAppNotice('تم تحديث التنبيه العام');
+        }
+
+        function renderAdminDailyContent() {
+            const vList = document.getElementById('adminVersesList');
+            const dList = document.getElementById('adminAdhkarList');
+            if (vList) {
+                vList.innerHTML = versesPool.map((v, i) => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--border-color);">
+                        <span>${escapeHtml(v.ayah)} <small style="color:var(--text-muted);">(${escapeHtml(v.ref)})</small></span>
+                        <button type="button" class="action-pill-btn secondary" onclick="removeDailyVerseAdmin(${i})">حذف</button>
+                    </div>
+                `).join('');
+            }
+            if (dList) {
+                dList.innerHTML = adhkarPool.map((d, i) => `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-bottom:1px dashed var(--border-color);">
+                        <span>${escapeHtml(d)}</span>
+                        <button type="button" class="action-pill-btn secondary" onclick="removeDailyDhikrAdmin(${i})">حذف</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function addDailyVerseAdmin() {
+            const ayah = (document.getElementById('newVerseTextInput')?.value || '').trim();
+            const ref = (document.getElementById('newVerseRefInput')?.value || '').trim();
+            if (!ayah || !ref) { showAppNotice('اكتب نص الآية والمرجع'); return; }
+            versesPool.unshift({ ayah: `" ${ayah} "`, ref });
+            localStorage.setItem('nour_daily_verses_v1', JSON.stringify(versesPool));
+            document.getElementById('newVerseTextInput').value = '';
+            document.getElementById('newVerseRefInput').value = '';
+            verseIdx = 0;
+            document.getElementById('dailyVerseText').textContent = versesPool[0].ayah;
+            document.getElementById('dailyVerseRef').textContent = versesPool[0].ref;
+            renderAdminDailyContent();
+            logActivity(`إضافة آية اليوم: ${ref}`);
+            showAppNotice('تمت إضافة الآية');
+        }
+
+        function removeDailyVerseAdmin(idx) {
+            if (versesPool.length <= 1) { showAppNotice('يجب إبقاء آية واحدة على الأقل'); return; }
+            versesPool.splice(idx, 1);
+            localStorage.setItem('nour_daily_verses_v1', JSON.stringify(versesPool));
+            verseIdx = 0;
+            document.getElementById('dailyVerseText').textContent = versesPool[0].ayah;
+            document.getElementById('dailyVerseRef').textContent = versesPool[0].ref;
+            renderAdminDailyContent();
+            logActivity('حذف آية من آية اليوم');
+        }
+
+        function addDailyDhikrAdmin() {
+            const txt = (document.getElementById('newDhikrTextInput')?.value || '').trim();
+            if (!txt) { showAppNotice('اكتب نص الذكر أولاً'); return; }
+            adhkarPool.unshift(txt);
+            localStorage.setItem('nour_daily_adhkar_v1', JSON.stringify(adhkarPool));
+            document.getElementById('newDhikrTextInput').value = '';
+            dhikrIdx = 0;
+            document.getElementById('dhikrText').textContent = adhkarPool[0];
+            renderAdminDailyContent();
+            logActivity('إضافة ذكر يومي جديد');
+            showAppNotice('تمت إضافة الذكر');
+        }
+
+        function removeDailyDhikrAdmin(idx) {
+            if (adhkarPool.length <= 1) { showAppNotice('يجب إبقاء ذكر واحد على الأقل'); return; }
+            adhkarPool.splice(idx, 1);
+            localStorage.setItem('nour_daily_adhkar_v1', JSON.stringify(adhkarPool));
+            dhikrIdx = 0;
+            document.getElementById('dhikrText').textContent = adhkarPool[0];
+            renderAdminDailyContent();
+            logActivity('حذف ذكر يومي');
+        }
+
+        // ====== إدارة المشرفين للمالك + العقوبات + الفصل ======
+        const PENALTY_TYPES = [
+            { value: 'warning', label: 'تنبيه رسمي' },
+            { value: 'freeze_perms', label: 'تجميد مؤقت للصلاحيات' },
+            { value: 'restrict_publish', label: 'تقييد الحفظ/النشر مؤقتاً' },
+            { value: 'demote', label: 'تخفيض الرتبة أو الصلاحيات' },
+            { value: 'suspend', label: 'إيقاف الحساب مؤقتاً' }
+        ];
+
+        function getPenaltyStatusLabel(status) {
+            const map = {
+                active: { text: 'نشط', cls: '' },
+                warning: { text: 'منبّه', cls: 'warn' },
+                freeze_perms: { text: 'تجميد صلاحيات', cls: 'warn' },
+                restrict_publish: { text: 'تقييد نشر', cls: 'warn' },
+                demote: { text: 'تخفيض رتبة', cls: 'warn' },
+                suspend: { text: 'موقوف مؤقتاً', cls: 'danger' },
+                dismissed: { text: 'مفصول', cls: 'danger' }
+            };
+            return map[status] || map.active;
+        }
+
+        function persistModeratorsList() {
+            localStorage.setItem('nour_moderators_v1', JSON.stringify(moderatorsLocalList));
+            updateAdminStatsUI();
+            renderModeratorsList();
+        }
+
+        async function loadModeratorsList() {
+            if (supabaseClient && activeModSession?.role_key === 'owner') {
+                try {
+                    const { data } = await supabaseClient.rpc('list_moderators_owner', {
+                        p_mod_code: activeModSession.mod_code,
+                        p_password: activeModSession.password
+                    });
+                    if (Array.isArray(data)) {
+                        moderatorsLocalList = data.map(m => ({
+                            mod_code: m.mod_code,
+                            role_label: m.role_label || m.role_key || 'مشرف',
+                            status: m.status || 'active',
+                            penalty_reason: m.penalty_reason || '',
+                            penalty_until: m.penalty_until || null
+                        }));
+                        persistModeratorsList();
+                        return;
+                    }
+                } catch (_) {}
+            }
+            renderModeratorsList();
+            updateAdminStatsUI();
+        }
+
+        function addModeratorLocalOrRpc() {
+            const mod_code = (document.getElementById('newModCodeInput')?.value || '').trim();
+            const role_label = (document.getElementById('newModLabelInput')?.value || '').trim() || 'مشرف';
+            const pass = (document.getElementById('newModPassInput')?.value || '').trim();
+            if (!mod_code) { showAppNotice('أدخل مُعرّف المشرف'); return; }
+            if (moderatorsLocalList.some(m => m.mod_code === mod_code)) {
+                showAppNotice('هذا المشرف موجود بالفعل');
+                return;
+            }
+            moderatorsLocalList.push({
+                mod_code,
+                role_label,
+                hasPass: Boolean(pass),
+                status: 'active',
+                penalty_reason: '',
+                penalty_until: null
+            });
+            document.getElementById('newModCodeInput').value = '';
+            document.getElementById('newModLabelInput').value = '';
+            document.getElementById('newModPassInput').value = '';
+            persistModeratorsList();
+            logActivity(`إضافة المشرف: ${mod_code} (${role_label})`);
+            showAppNotice(`تمت إضافة المشرف ${mod_code}`);
+        }
+
+        function renderModeratorsList() {
+            const wrap = document.getElementById('moderatorsListWrap');
+            if (!wrap) return;
+            if (!moderatorsLocalList.length) {
+                wrap.innerHTML = '<div style="font-size:0.8rem;color:var(--text-muted);text-align:center;">لا يوجد مشرفون مضافون في القائمة بعد.</div>';
+                return;
+            }
+            wrap.innerHTML = moderatorsLocalList.map((m, idx) => {
+                const st = getPenaltyStatusLabel(m.status);
+                const penaltyInfo = m.penalty_reason
+                    ? `<div style="font-size:0.76rem;color:var(--text-muted);">السبب: ${escapeHtml(m.penalty_reason)}${m.penalty_until ? ` • حتى: ${escapeHtml(m.penalty_until)}` : ''}</div>`
+                    : '';
+                return `
+                    <div class="mod-card-item">
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                            <div>
+                                <strong>${escapeHtml(m.mod_code)}</strong>
+                                <span style="font-size:0.8rem;color:var(--text-muted);"> (${escapeHtml(m.role_label)})</span>
+                            </div>
+                            <span class="status-badge ${st.cls}">${st.text}</span>
+                        </div>
+                        ${penaltyInfo}
+                        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                            <button type="button" class="action-pill-btn secondary" onclick="openPenaltyPicker(${idx})">تطبيق عقاب</button>
+                            ${m.status !== 'active' ? `<button type="button" class="action-pill-btn" onclick="restoreModerator(${idx})">رفع العقوبة / تفعيل</button>` : ''}
+                            ${m.status !== 'dismissed' ? `<button type="button" class="action-pill-btn danger" onclick="dismissModerator(${idx})">فصل</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openPenaltyPicker(modIdx) {
+            const mod = moderatorsLocalList[modIdx];
+            if (!mod) return;
+            openAppSelectModal({
+                title: `اختيار عقوبة للمشرف: ${mod.mod_code}`,
+                searchable: false,
+                selectedValue: '',
+                items: PENALTY_TYPES,
+                onSelect: (penaltyKey) => {
+                    const reason = prompt(`اكتب سبب العقوبة للمشرف (${mod.mod_code}):`, 'مخالفة التعليمات الإدارية') || '';
+                    const duration = prompt('المدة (مثال: 24 ساعة / 3 أيام / مفتوح):', '24 ساعة') || '';
+                    moderatorsLocalList[modIdx].status = penaltyKey;
+                    moderatorsLocalList[modIdx].penalty_reason = reason.trim();
+                    moderatorsLocalList[modIdx].penalty_until = duration.trim();
+                    persistModeratorsList();
+                    const pObj = PENALTY_TYPES.find(x => x.value === penaltyKey);
+                    logActivity(`عقاب (${pObj?.label || penaltyKey}) للمشرف ${mod.mod_code}`);
+                    showAppNotice(`تم تطبيق العقوبة على ${mod.mod_code}`);
+                }
+            });
+        }
+
+        function restoreModerator(modIdx) {
+            const mod = moderatorsLocalList[modIdx];
+            if (!mod) return;
+            mod.status = 'active';
+            mod.penalty_reason = '';
+            mod.penalty_until = null;
+            persistModeratorsList();
+            logActivity(`رفع العقوبة وإعادة تفعيل المشرف ${mod.mod_code}`);
+            showAppNotice(`تمت إعادة تفعيل ${mod.mod_code}`);
+        }
+
+        function dismissModerator(modIdx) {
+            const mod = moderatorsLocalList[modIdx];
+            if (!mod) return;
+            const reason = prompt(`تأكيد فصل المشرف (${mod.mod_code})؟ اكتب سبب الفصل:`, 'إنهاء مهمة الإشراف');
+            if (reason === null) return;
+            mod.status = 'dismissed';
+            mod.penalty_reason = reason.trim() || 'فصل من الإشراف';
+            mod.penalty_until = 'دائم';
+            persistModeratorsList();
+            logActivity(`فصل المشرف ${mod.mod_code} من الوظيفة`);
+            showAppNotice(`تم فصل المشرف ${mod.mod_code}`);
+        }
+
+        function updateAdminStatsUI(commentsRows) {
+            const cEl = document.getElementById('statCommentsCount');
+            const rEl = document.getElementById('statAvgRating');
+            const sEl = document.getElementById('statCustomReciters');
+            const mEl = document.getElementById('statActiveMods');
+            if (sEl) sEl.textContent = String(stagedCustomReciters.length);
+            if (mEl) mEl.textContent = String(moderatorsLocalList.filter(x => x.status !== 'dismissed').length);
+            if (Array.isArray(commentsRows)) {
+                if (cEl) cEl.textContent = String(commentsRows.length);
+                const rated = commentsRows.map(x => Number(x.rating)).filter(n => n > 0);
+                const avg = rated.length ? (rated.reduce((a, b) => a + b, 0) / rated.length).toFixed(1) : '0.0';
+                if (rEl) rEl.textContent = avg;
+            }
         }
 
         function getSurahAudioUrl(surahId, reciterObj) {
@@ -2274,10 +2028,8 @@
         }
 
         function syncDownloadedFilterButtons() {
-            const recBtn = document.getElementById('recorderDownloadedToggleBtn');
-            const barBtn = document.getElementById('barDownloadedToggleBtn');
-            if (recBtn) recBtn.classList.toggle('active-filter', showDownloadedOnly);
-            if (barBtn) barBtn.classList.toggle('active-filter', showDownloadedOnly);
+            document.getElementById('recorderDownloadedToggleBtn')?.classList.toggle('active-filter', showDownloadedOnly);
+            document.getElementById('barDownloadedToggleBtn')?.classList.toggle('active-filter', showDownloadedOnly);
         }
 
         function toggleDownloadedOnlyMode() {
@@ -2294,9 +2046,7 @@
 
         function persistOfflineMeta() {
             localStorage.setItem('nour_offline_audio_meta_v1', JSON.stringify(offlineAudioMeta));
-            if (showDownloadedOnly && !offlineAudioMeta.length) {
-                showDownloadedOnly = false;
-            }
+            if (showDownloadedOnly && !offlineAudioMeta.length) showDownloadedOnly = false;
             syncDownloadedFilterButtons();
             refreshOfflineCacheButtons();
             updateHomeDownloadedLabel();
@@ -2331,14 +2081,9 @@
             const surah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const cached = isSurahCachedOffline(surah.id, reciter.name);
-
-            const listenBtn = document.getElementById('offlineSaveSurahBtn');
-            const readerBtn = document.getElementById('offlineSaveSurahReaderBtn');
+            setDownloadBtnIconState(document.getElementById('offlineSaveSurahBtn'), cached);
+            setDownloadBtnIconState(document.getElementById('offlineSaveSurahReaderBtn'), cached);
             const statusEl = document.getElementById('offlineCacheStatusText');
-
-            setDownloadBtnIconState(listenBtn, cached);
-            setDownloadBtnIconState(readerBtn, cached);
-
             if (statusEl) {
                 const uniqueSurahs = new Set(offlineAudioMeta.map(x => Number(x.surahId))).size;
                 const uniqueReciters = new Set(offlineAudioMeta.map(x => String(x.reciterName || '').trim())).size;
@@ -2352,12 +2097,7 @@
             const surah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const audioUrl = getSurahAudioUrl(surah.id, reciter);
-
-            if (!('caches' in window)) {
-                showAppNotice('المتصفح لا يدعم التخزين بدون نت');
-                return;
-            }
-
+            if (!('caches' in window)) { showAppNotice('المتصفح لا يدعم التخزين بدون نت'); return; }
             try {
                 const cache = await caches.open(OFFLINE_AUDIO_CACHE);
                 if (isSurahCachedOffline(surah.id, reciter.name)) {
@@ -2369,24 +2109,14 @@
                     showAppNotice(`تمت إزالة سورة ${surah.name} والشيخ ${reciter.name} من المحمّل`);
                     return;
                 }
-
                 showAppNotice(`جاري تحميل سورة ${surah.name} بصوت ${reciter.name}...`);
                 const resp = await fetch(audioUrl);
-                if (!resp || !resp.ok) {
-                    showAppNotice('تعذر تحميل ملف الصوت');
-                    return;
-                }
+                if (!resp || !resp.ok) { showAppNotice('تعذر تحميل ملف الصوت'); return; }
                 await cache.put(audioUrl, resp);
                 offlineAudioMeta = offlineAudioMeta.filter(
                     item => !(Number(item.surahId) === surah.id && String(item.reciterName).trim() === reciter.name.trim())
                 );
-                offlineAudioMeta.unshift({
-                    surahId: surah.id,
-                    surahName: surah.name,
-                    reciterName: reciter.name,
-                    url: audioUrl,
-                    savedAt: Date.now()
-                });
+                offlineAudioMeta.unshift({ surahId: surah.id, surahName: surah.name, reciterName: reciter.name, url: audioUrl, savedAt: Date.now() });
                 persistOfflineMeta();
                 showAppNotice(`تم حفظ سورة ${surah.name} والشيخ ${reciter.name}`);
             } catch (_) {
@@ -2395,11 +2125,7 @@
         }
 
         async function clearAllOfflineAudioCache() {
-            if ('caches' in window) {
-                try {
-                    await caches.delete(OFFLINE_AUDIO_CACHE);
-                } catch (_) {}
-            }
+            if ('caches' in window) { try { await caches.delete(OFFLINE_AUDIO_CACHE); } catch (_) {} }
             offlineAudioMeta = [];
             showDownloadedOnly = false;
             persistOfflineMeta();
@@ -2408,9 +2134,7 @@
 
         function normalizeLockedPages(raw) {
             let arr = raw;
-            if (typeof arr === 'string') {
-                try { arr = JSON.parse(arr); } catch (_) { arr = []; }
-            }
+            if (typeof arr === 'string') { try { arr = JSON.parse(arr); } catch (_) { arr = []; } }
             if (!Array.isArray(arr)) return [];
             const valid = ['all', 'reader', 'listen', 'rating'];
             return [...new Set(arr.map(x => String(x || '').trim().toLowerCase()).filter(x => valid.includes(x)))];
@@ -2425,35 +2149,28 @@
 
         function renderLockedPagesChips() {
             document.querySelectorAll('#lockedPagesChips .lock-page-chip').forEach(btn => {
-                const p = btn.getAttribute('data-page');
-                const active = lockedPages.includes(p);
-                btn.classList.toggle('active', active);
+                btn.classList.toggle('active', lockedPages.includes(btn.getAttribute('data-page')));
             });
         }
 
         function toggleLockedPage(pageKey) {
             const key = String(pageKey || '').trim().toLowerCase();
             if (!key) return;
-            if (key === 'all') {
-                lockedPages = lockedPages.includes('all') ? [] : ['all'];
-            } else {
+            if (key === 'all') lockedPages = lockedPages.includes('all') ? [] : ['all'];
+            else {
                 lockedPages = lockedPages.filter(x => x !== 'all');
-                if (lockedPages.includes(key)) {
-                    lockedPages = lockedPages.filter(x => x !== key);
-                } else {
-                    lockedPages.push(key);
-                }
+                if (lockedPages.includes(key)) lockedPages = lockedPages.filter(x => x !== key);
+                else lockedPages.push(key);
             }
             renderLockedPagesChips();
         }
 
         function refreshPageLockViews() {
-            const configs = [
+            [
                 { tab: 'reader', noticeId: 'pageLockNoticeReader', msgId: 'pageLockMsgReader', wrapId: 'readerContentWrap' },
                 { tab: 'listen', noticeId: 'pageLockNoticeListen', msgId: 'pageLockMsgListen', wrapId: 'listenContentWrap' },
                 { tab: 'rating', noticeId: 'pageLockNoticeRating', msgId: 'pageLockMsgRating', wrapId: 'ratingContentWrap' }
-            ];
-            configs.forEach(cfg => {
+            ].forEach(cfg => {
                 const locked = isPageLockedForVisitor(cfg.tab);
                 const noticeEl = document.getElementById(cfg.noticeId);
                 const msgEl = document.getElementById(cfg.msgId);
@@ -2465,44 +2182,20 @@
         }
 
         function applyModeratorDrawerPermissions() {
-            const banner = document.getElementById('modSessionBanner');
-            const bannerText = document.getElementById('modSessionText');
-            const loginBox = document.getElementById('modLoginBox');
-
-            const themeRow = document.getElementById('modThemeRow');
-            const modeRow = document.getElementById('modModeRow');
-            const maintToggleRow = document.getElementById('modMaintToggleRow');
-            const maintMsgRow = document.getElementById('modMaintMsgRow');
-            const maintMinsRow = document.getElementById('modMaintMinsRow');
-            const lockPagesRow = document.getElementById('modLockPagesRow');
-
-            const updateRow = document.getElementById('ownerOnlyUpdateRow');
-            const recitersRow = document.getElementById('ownerOnlyRecitersRow');
-            const commentsBtn = document.getElementById('adminCommentsBtn');
-            const actionBtns = document.getElementById('adminActionButtons');
+            const show = (id, cond, disp = 'flex') => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = cond ? disp : 'none';
+            };
 
             if (!activeModSession) {
-                if (banner) banner.style.display = 'none';
-                if (loginBox) loginBox.style.display = 'block';
-
-                if (themeRow) themeRow.style.display = 'none';
-                if (modeRow) modeRow.style.display = 'none';
-                if (maintToggleRow) maintToggleRow.style.display = 'none';
-                if (maintMsgRow) maintMsgRow.style.display = 'none';
-                if (maintMinsRow) maintMinsRow.style.display = 'none';
-                if (lockPagesRow) lockPagesRow.style.display = 'none';
-                if (updateRow) updateRow.style.display = 'none';
-                if (recitersRow) recitersRow.style.display = 'none';
-                if (commentsBtn) commentsBtn.style.display = 'none';
-                if (actionBtns) actionBtns.style.display = 'none';
+                show('modSessionBanner', false);
+                show('modLoginBox', true, 'block');
+                ['adminStatsGrid','modThemeRow','modModeRow','modAnnouncementRow','modMaintToggleRow','modMaintMsgRow','modMaintMinsRow','modLockPagesRow','modDailyContentRow','ownerOnlyUpdateRow','ownerOnlyRecitersRow','ownerModeratorsSection','ownerActivityLogSection','adminCommentsBtn','adminActionButtons'].forEach(id => show(id, false));
                 return;
             }
 
             const isOwner = activeModSession.role_key === 'owner';
-            const allowed = Array.isArray(activeModSession.allowed_sections)
-                ? activeModSession.allowed_sections
-                : [];
-
+            const allowed = Array.isArray(activeModSession.allowed_sections) ? activeModSession.allowed_sections : [];
             const canTheme = isOwner || allowed.includes('theme');
             const canMaint = isOwner || allowed.includes('maintenance');
             const canUpdate = isOwner || allowed.includes('update');
@@ -2510,30 +2203,36 @@
             const canComments = isOwner || allowed.includes('comments');
             const canSaveAnything = canTheme || canMaint || canUpdate || canReciters;
 
-            if (banner) banner.style.display = 'flex';
-            if (bannerText) {
-                bannerText.textContent = `${activeModSession.mod_code} • ${activeModSession.role_label || activeModSession.role_key}`;
-            }
-            if (loginBox) loginBox.style.display = 'none';
+            show('modSessionBanner', true);
+            const bannerText = document.getElementById('modSessionText');
+            if (bannerText) bannerText.textContent = `${activeModSession.mod_code} • ${activeModSession.role_label || activeModSession.role_key}`;
+            show('modLoginBox', false);
+            show('adminStatsGrid', true, 'grid');
+            show('modThemeRow', canTheme);
+            show('modModeRow', canTheme);
+            show('modAnnouncementRow', canTheme || canMaint);
+            show('modMaintToggleRow', canMaint);
+            show('modMaintMsgRow', canMaint);
+            show('modMaintMinsRow', canMaint);
+            show('modLockPagesRow', canMaint);
+            show('modDailyContentRow', canTheme || isOwner);
+            show('ownerOnlyUpdateRow', canUpdate);
+            show('ownerOnlyRecitersRow', canReciters);
+            show('ownerModeratorsSection', isOwner);
+            show('ownerActivityLogSection', isOwner);
+            show('adminCommentsBtn', canComments, 'inline-flex');
 
-            if (themeRow) themeRow.style.display = canTheme ? 'flex' : 'none';
-            if (modeRow) modeRow.style.display = canTheme ? 'flex' : 'none';
-            if (maintToggleRow) maintToggleRow.style.display = canMaint ? 'flex' : 'none';
-            if (maintMsgRow) maintMsgRow.style.display = canMaint ? 'flex' : 'none';
-            if (maintMinsRow) maintMinsRow.style.display = canMaint ? 'flex' : 'none';
-            if (lockPagesRow) lockPagesRow.style.display = canMaint ? 'flex' : 'none';
-
-            if (updateRow) updateRow.style.display = canUpdate ? 'flex' : 'none';
-            if (recitersRow) recitersRow.style.display = canReciters ? 'flex' : 'none';
-            if (commentsBtn) commentsBtn.style.display = canComments ? 'inline-flex' : 'none';
-
+            const actionBtns = document.getElementById('adminActionButtons');
             if (actionBtns) {
                 actionBtns.style.display = (canSaveAnything || canComments) ? 'grid' : 'none';
                 actionBtns.style.gridTemplateColumns = (canSaveAnything && canComments) ? '1fr 1fr' : '1fr';
             }
-            const saveBtn = document.getElementById('saveAdminSettingsBtn');
-            if (saveBtn) saveBtn.style.display = canSaveAnything ? 'block' : 'none';
+            show('saveAdminSettingsBtn', canSaveAnything, 'block');
             renderLockedPagesChips();
+            renderAdminDailyContent();
+            renderActivityLog();
+            if (isOwner) loadModeratorsList();
+            updateAdminStatsUI();
         }
 
         async function loginModeratorByCode() {
@@ -2541,28 +2240,19 @@
             const passEl = document.getElementById('modPasswordInput');
             const modCode = (codeEl?.value || '').trim();
             const password = (passEl?.value || '').trim();
-
-            if (!modCode || !password) {
-                showAppNotice('أدخل المُعرّف وكلمة المرور');
-                return;
-            }
-            if (!supabaseClient) {
-                showAppNotice('تعذر الاتصال بقاعدة البيانات');
-                return;
-            }
+            if (!modCode || !password) { showAppNotice('أدخل المُعرّف وكلمة المرور'); return; }
+            if (!supabaseClient) { showAppNotice('تعذر الاتصال بقاعدة البيانات'); return; }
 
             const { data, error } = await supabaseClient.rpc('moderator_login', {
                 p_mod_code: modCode,
                 p_password: password
             });
-
             if (error || !data?.ok) {
                 activeModSession = null;
                 applyModeratorDrawerPermissions();
                 showAppNotice(data?.error || error?.message || 'المُعرّف أو كلمة المرور غير صحيحة');
                 return;
             }
-
             activeModSession = {
                 mod_code: data.mod_code,
                 password,
@@ -2570,19 +2260,15 @@
                 role_label: data.role_label,
                 allowed_sections: Array.isArray(data.allowed_sections) ? data.allowed_sections : []
             };
-
             if (passEl) passEl.value = '';
             applyModeratorDrawerPermissions();
             refreshPageLockViews();
+            logActivity('تسجيل دخول إلى لوحة الإدارة');
             showAppNotice(`تم التحقق بنجاح (${activeModSession.role_label || activeModSession.role_key})`);
         }
 
         function logoutModeratorSession() {
             activeModSession = null;
-            const codeEl = document.getElementById('modCodeInput');
-            const passEl = document.getElementById('modPasswordInput');
-            if (codeEl) codeEl.value = '';
-            if (passEl) passEl.value = '';
             disableAdminMode(true);
             applyModeratorDrawerPermissions();
             refreshPageLockViews();
@@ -2600,34 +2286,16 @@
 
         function normalizeRecitersArray(raw) {
             let arr = raw;
-            if (typeof arr === 'string') {
-                try {
-                    arr = JSON.parse(arr);
-                } catch (_) {
-                    arr = [];
-                }
-            }
+            if (typeof arr === 'string') { try { arr = JSON.parse(arr); } catch (_) { arr = []; } }
             if (!Array.isArray(arr)) return [];
-
-            return arr
-                .map(item => {
-                    if (!item || typeof item !== 'object') return null;
-                    const name = String(item.name || item.reciter_name || item.title || '').trim();
-                    const rawUrl = String(item.baseUrl || item.base_url || item.url || '').trim();
-                    const baseUrl = sanitizeBaseUrl(rawUrl);
-
-                    if (!name || !baseUrl) return null;
-                    if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) return null;
-                    if (defaultRecitersList.some(r => r.name.trim() === name)) return null;
-
-                    return {
-                        name,
-                        baseUrl,
-                        ayahEdition: item.ayahEdition || null,
-                        isCustom: true
-                    };
-                })
-                .filter(Boolean);
+            return arr.map(item => {
+                if (!item || typeof item !== 'object') return null;
+                const name = String(item.name || item.reciter_name || item.title || '').trim();
+                const baseUrl = sanitizeBaseUrl(String(item.baseUrl || item.base_url || item.url || '').trim());
+                if (!name || !baseUrl || !/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) return null;
+                if (defaultRecitersList.some(r => r.name.trim() === name)) return null;
+                return { name, baseUrl, ayahEdition: item.ayahEdition || null, isCustom: true };
+            }).filter(Boolean);
         }
 
         function updateRecitersEverywhere(customArr) {
@@ -2639,16 +2307,13 @@
                 else merged.push(c);
             });
             recitersList = merged;
-
             if (savedReciterName) {
                 const idxByName = recitersList.findIndex(r => r.name.trim() === savedReciterName.trim());
                 if (idxByName >= 0) currentReciterIndex = idxByName;
             }
-            if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) {
-                currentReciterIndex = 0;
-            }
-
+            if (currentReciterIndex < 0 || currentReciterIndex >= recitersList.length) currentReciterIndex = 0;
             renderStagedRecitersPreview();
+            updateAdminStatsUI();
             syncPlayerLabels();
             refreshOfflineCacheButtons();
         }
@@ -2671,53 +2336,73 @@
                 .map((r, i) => `
                     <span style="display:inline-flex;align-items:center;gap:6px;background:var(--card-bg);border:1px solid var(--gold);padding:4px 10px;border-radius:10px;margin:2px;font-weight:700;">
                         <span>${escapeHtml(r.name)}</span>
-                        <button type="button" style="border:none;background:none;color:#c0392b;cursor:pointer;font-size:1rem;font-weight:800;line-height:1;" onclick="deleteStagedReciter(${i})" title="حذف الشيخ">×</button>
+                        <button type="button" style="border:none;background:none;color:var(--primary);cursor:pointer;font-size:0.78rem;font-weight:800;" onclick="editStagedReciter(${i})" title="تعديل">تعديل</button>
+                        <button type="button" style="border:none;background:none;color:#c0392b;cursor:pointer;font-size:1rem;font-weight:800;line-height:1;" onclick="deleteStagedReciter(${i})" title="حذف">×</button>
                     </span>
                 `).join('');
         }
+
+        window.editStagedReciter = function (index) {
+            const r = stagedCustomReciters[index];
+            if (!r) return;
+            editingReciterIndex = index;
+            document.getElementById('newReciterNameInput').value = r.name;
+            document.getElementById('newReciterUrlInput').value = r.baseUrl;
+            document.getElementById('saveReciterFormBtn').textContent = 'تحديث بيانات الشيخ';
+            document.getElementById('cancelEditReciterBtn').style.display = 'inline-flex';
+        };
+
+        window.cancelEditReciter = function () {
+            editingReciterIndex = -1;
+            document.getElementById('newReciterNameInput').value = '';
+            document.getElementById('newReciterUrlInput').value = '';
+            document.getElementById('saveReciterFormBtn').textContent = 'إضافة للقائمة';
+            document.getElementById('cancelEditReciterBtn').style.display = 'none';
+        };
 
         window.stageCustomReciter = function () {
             const nameEl = document.getElementById('newReciterNameInput');
             const urlEl = document.getElementById('newReciterUrlInput');
             const name = (nameEl?.value || '').trim();
             const baseUrl = sanitizeBaseUrl(urlEl?.value || '');
-
-            if (!name) {
-                showAppNotice('اكتب اسم الشيخ أولاً');
-                nameEl?.focus();
+            if (!name || !/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) {
+                showAppNotice('أدخل اسماً ورابطاً صحيحاً يبدأ بـ https');
                 return;
             }
-            if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(baseUrl)) {
-                showAppNotice('الرابط لازم يكون صحيح ويبدأ بـ https');
-                urlEl?.focus();
+            const nextList = [...stagedCustomReciters];
+            if (editingReciterIndex >= 0 && nextList[editingReciterIndex]) {
+                nextList[editingReciterIndex] = { name, baseUrl, ayahEdition: null, isCustom: true };
+                cancelEditReciter();
+                updateRecitersEverywhere(nextList);
+                logActivity(`تعديل الشيخ: ${name}`);
+                showAppNotice(`تم تحديث "${name}" — اضغط "حفظ للجميع" لاعتماده`);
                 return;
             }
             if (defaultRecitersList.some(r => r.name.trim() === name)) {
                 showAppNotice('هذا الشيخ موجود أصلاً');
                 return;
             }
-
-            const nextList = stagedCustomReciters.filter(x => x.name.trim() !== name);
-            nextList.push({ name, baseUrl, ayahEdition: null, isCustom: true });
-            updateRecitersEverywhere(nextList);
-
-            if (nameEl) nameEl.value = '';
-            if (urlEl) urlEl.value = '';
-            showAppNotice(`تمت إضافة "${name}" للقائمة — اضغط "حفظ للجميع" لاعتماده للعامة`);
+            const filtered = nextList.filter(x => x.name.trim() !== name);
+            filtered.push({ name, baseUrl, ayahEdition: null, isCustom: true });
+            updateRecitersEverywhere(filtered);
+            nameEl.value = '';
+            urlEl.value = '';
+            logActivity(`إضافة الشيخ: ${name}`);
+            showAppNotice(`تمت إضافة "${name}" — اضغط "حفظ للجميع" لاعتماده للعامة`);
         };
 
         window.deleteStagedReciter = function (index) {
             const removed = stagedCustomReciters[index];
-            const nextList = stagedCustomReciters.filter((_, i) => i !== index);
-            updateRecitersEverywhere(nextList);
-            if (removed) {
-                showAppNotice(`تم حذف "${removed.name}" — اضغط "حفظ للجميع" لتحديث قاعدة البيانات`);
-            }
+            updateRecitersEverywhere(stagedCustomReciters.filter((_, i) => i !== index));
+            if (removed) logActivity(`حذف الشيخ: ${removed.name}`);
+            showAppNotice(`تم حذف "${removed?.name || ''}" — اضغط "حفظ للجميع"`);
         };
 
         window.resetCustomReciters = function () {
+            cancelEditReciter();
             updateRecitersEverywhere([]);
-            showAppNotice('تمت استعادة القائمة الافتراضية — اضغط "حفظ للجميع" لتحديث قاعدة البيانات');
+            logActivity('استعادة قائمة الشيوخ الافتراضية');
+            showAppNotice('تمت استعادة القائمة الافتراضية');
         };
 
         function openAppSelectModal({ title, items, selectedValue, searchable, onSelect }) {
@@ -2729,10 +2414,7 @@
             const searchWrap = document.getElementById('appSelectSearchWrap');
             const searchInput = document.getElementById('appSelectSearchInput');
             searchWrap.style.display = searchable ? 'block' : 'none';
-            if (searchable && searchInput) {
-                searchInput.value = '';
-                setTimeout(() => searchInput.focus(), 60);
-            }
+            if (searchable && searchInput) { searchInput.value = ''; setTimeout(() => searchInput.focus(), 60); }
             renderAppSelectOptions(items, selectedValue);
             const modal = document.getElementById('appSelectModal');
             modal.classList.remove('closing');
@@ -2742,31 +2424,18 @@
         function renderAppSelectOptions(items, selectedValue) {
             const list = document.getElementById('appSelectList');
             list.innerHTML = '';
-            if (!items.length) {
-                list.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">لا توجد عناصر مطابقة</div>';
-                return;
-            }
-            items.forEach((item, idx) => {
+            if (!items.length) { list.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">لا توجد عناصر مطابقة</div>'; return; }
+            items.forEach((item) => {
                 const isSelected = String(item.value) === String(selectedValue);
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `app-dropdown-option ${isSelected ? 'active' : ''}`;
-                btn.style.animationDelay = `${Math.min(idx * 18, 180)}ms`;
-                btn.innerHTML = `
-                    <span>${escapeHtml(item.label)}</span>
-                    <span class="app-option-check">${isSelected ? '✓' : ''}</span>
-                `;
+                btn.innerHTML = `<span>${escapeHtml(item.label)}</span><span class="app-option-check">${isSelected ? '✓' : ''}</span>`;
                 btn.addEventListener('click', () => {
                     if (isClosingSelect) return;
                     isClosingSelect = true;
-                    btn.classList.add('picked-flash');
                     const callback = currentPickerOnSelect;
-                    setTimeout(() => {
-                        closeAppSelectModal();
-                        if (typeof callback === 'function') {
-                            callback(item.value);
-                        }
-                    }, 170);
+                    setTimeout(() => { closeAppSelectModal(); if (typeof callback === 'function') callback(item.value); }, 120);
                 });
                 list.appendChild(btn);
             });
@@ -2774,21 +2443,14 @@
 
         function filterAppSelectOptions(query) {
             const q = norm(String(query || '').trim());
-            const filtered = !q
-                ? currentPickerItems
-                : currentPickerItems.filter(i => norm(i.label).includes(q) || norm(i.searchMeta || '').includes(q));
-            renderAppSelectOptions(filtered, window._currentPickerSelectedVal ?? '');
+            renderAppSelectOptions(!q ? currentPickerItems : currentPickerItems.filter(i => norm(i.label).includes(q) || norm(i.searchMeta || '').includes(q)), window._currentPickerSelectedVal ?? '');
         }
 
         function closeAppSelectModal() {
             const modal = document.getElementById('appSelectModal');
             if (!modal.classList.contains('open')) return;
             modal.classList.add('closing');
-            setTimeout(() => {
-                modal.classList.remove('open');
-                modal.classList.remove('closing');
-                isClosingSelect = false;
-            }, 210);
+            setTimeout(() => { modal.classList.remove('open'); modal.classList.remove('closing'); isClosingSelect = false; }, 190);
         }
 
         function openSurahPicker(context) {
@@ -2797,21 +2459,11 @@
                 title: (context === 'listen' && showDownloadedOnly) ? 'السور المحمّلة' : 'اختر السورة',
                 searchable: true,
                 selectedValue: currentSurahId,
-                items: sourceSurahs.map(s => ({
-                    value: s.id,
-                    label: `${s.id}. سورة ${s.name} (${s.verses} آية)`,
-                    searchMeta: `${s.en} ${s.type}`
-                })),
+                items: sourceSurahs.map(s => ({ value: s.id, label: `${s.id}. سورة ${s.name} (${s.verses} آية)`, searchMeta: `${s.en} ${s.type}` })),
                 onSelect: (val) => {
                     const id = Number(val);
-                    const surah = surahsList.find(s => s.id === id);
-                    if (context === 'reader') {
-                        loadReaderSurah(id);
-                        selectAndPlaySurah(id, false);
-                    } else {
-                        selectAndPlaySurah(id, true);
-                    }
-                    if (surah) showAppNotice(`تم اختيار سورة ${surah.name}`);
+                    if (context === 'reader') { loadReaderSurah(id); selectAndPlaySurah(id, false); }
+                    else selectAndPlaySurah(id, true);
                 }
             });
         }
@@ -2824,17 +2476,9 @@
                 selectedValue: currentReciterIndex,
                 items: sourceReciters.map((r) => {
                     const realIdx = recitersList.findIndex(item => item.name === r.name);
-                    return {
-                        value: realIdx >= 0 ? realIdx : 0,
-                        label: r.name
-                    };
+                    return { value: realIdx >= 0 ? realIdx : 0, label: r.name };
                 }),
-                onSelect: (val) => {
-                    const idx = Number(val);
-                    const reciter = recitersList[idx];
-                    changeReciter(idx, context === 'listen');
-                    if (reciter) showAppNotice(`تم اختيار القارئ: ${reciter.name}`);
-                }
+                onSelect: (val) => changeReciter(Number(val), context === 'listen')
             });
         }
 
@@ -2843,10 +2487,7 @@
                 title: 'الوضع العام للجميع',
                 searchable: false,
                 selectedValue: adminGlobalMode,
-                items: [
-                    { value: 'light', label: 'نهاري' },
-                    { value: 'dark', label: 'ليلي' }
-                ],
+                items: [{ value: 'light', label: 'نهاري' }, { value: 'dark', label: 'ليلي' }],
                 onSelect: (val) => {
                     adminGlobalMode = val;
                     document.getElementById('adminModeLabel').textContent = val === 'dark' ? 'ليلي' : 'نهاري';
@@ -2856,22 +2497,16 @@
         }
 
         function openAppColorModal() {
-            const hexInput = document.getElementById('appHexInput');
-            if (hexInput) hexInput.value = adminGlobalColor;
+            document.getElementById('appHexInput').value = adminGlobalColor;
             highlightSwatch(adminGlobalColor);
             document.getElementById('appColorModal').classList.add('open');
         }
-
-        function closeAppColorModal() {
-            document.getElementById('appColorModal').classList.remove('open');
-        }
-
+        function closeAppColorModal() { document.getElementById('appColorModal').classList.remove('open'); }
         function highlightSwatch(hex) {
             document.querySelectorAll('#appColorSwatches .app-swatch-btn').forEach(btn => {
                 btn.classList.toggle('selected', btn.getAttribute('data-hex')?.toLowerCase() === String(hex).toLowerCase());
             });
         }
-
         function pickSwatchColor(val) {
             const cleaned = String(val || '').trim();
             if (!/^#[0-9A-Fa-f]{6}$/.test(cleaned)) return;
@@ -2882,162 +2517,71 @@
             highlightSwatch(cleaned);
         }
 
-        function setThemeMode(mode) {
-            const safeMode = mode === 'dark' ? 'dark' : 'light';
-            document.body.setAttribute('data-theme', safeMode);
-            localStorage.setItem('nour_theme_v2', safeMode);
-        }
-
-        function toggleTheme() {
-            const cur = document.body.getAttribute('data-theme');
-            setThemeMode(cur === 'dark' ? 'light' : 'dark');
-        }
-
-        function setArabicFontSize(px) {
-            currentArabicSize = Math.min(36, Math.max(18, Number(px) || 24));
-            document.documentElement.style.setProperty('--arabic-font-size', currentArabicSize + 'px');
-            const readout = document.getElementById('fontSizeReadout');
-            if (readout) readout.textContent = currentArabicSize + 'px';
-        }
-
-        function adjustArabicFontStep(delta) {
-            if (delta === 0) setArabicFontSize(24);
-            else setArabicFontSize(currentArabicSize + delta);
-        }
-
-        function updateTranslationVisibility() {
-            const checked = document.getElementById('toggleTransCheck')?.checked ?? true;
-            document.querySelectorAll('.ayah-en').forEach(el => {
-                el.style.display = checked ? 'block' : 'none';
-            });
-        }
+        function setThemeMode(mode) { const s = mode === 'dark' ? 'dark' : 'light'; document.body.setAttribute('data-theme', s); localStorage.setItem('nour_theme_v2', s); }
+        function toggleTheme() { setThemeMode(document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+        function setArabicFontSize(px) { currentArabicSize = Math.min(36, Math.max(18, Number(px) || 24)); document.documentElement.style.setProperty('--arabic-font-size', currentArabicSize + 'px'); const r = document.getElementById('fontSizeReadout'); if (r) r.textContent = currentArabicSize + 'px'; }
+        function adjustArabicFontStep(delta) { setArabicFontSize(delta === 0 ? 24 : currentArabicSize + delta); }
+        function updateTranslationVisibility() { const c = document.getElementById('toggleTransCheck')?.checked ?? true; document.querySelectorAll('.ayah-en').forEach(el => el.style.display = c ? 'block' : 'none'); }
 
         function openUpdateIntro() {
             const overlay = document.getElementById('updateIntroOverlay');
-            const step0 = document.getElementById('introStep0');
-            const step1 = document.getElementById('introStep1');
-            const badge = document.getElementById('introVersionText');
-            if (!overlay || !step0 || !step1) return;
-            if (badge) badge.textContent = currentUpdateLabel || 'التحديث الجديد';
-            step0.classList.add('active');
-            step1.classList.remove('active');
+            document.getElementById('introVersionText').textContent = currentUpdateLabel || 'التحديث الجديد';
+            document.getElementById('introStep0').classList.add('active');
+            document.getElementById('introStep1').classList.remove('active');
             overlay.style.display = 'flex';
             requestAnimationFrame(() => overlay.classList.add('show'));
-            setTimeout(() => {
-                step0.classList.remove('active');
-                step1.classList.add('active');
-            }, 1400);
-            setTimeout(() => closeUpdateIntro(), 3100);
+            setTimeout(() => { document.getElementById('introStep0').classList.remove('active'); document.getElementById('introStep1').classList.add('active'); }, 1400);
+            setTimeout(closeUpdateIntro, 3100);
         }
-
-        function closeUpdateIntro() {
-            const overlay = document.getElementById('updateIntroOverlay');
-            if (!overlay) return;
-            overlay.classList.remove('show');
-            setTimeout(() => overlay.style.display = 'none', 300);
-        }
+        function closeUpdateIntro() { const o = document.getElementById('updateIntroOverlay'); if (!o) return; o.classList.remove('show'); setTimeout(() => o.style.display = 'none', 300); }
 
         function switchTab(tabName) {
-            if (isPageLockedForVisitor(tabName)) {
-                showAppNotice('هذه الصفحة مغلقة مؤقتاً أثناء الصيانة');
-            }
-
+            if (isPageLockedForVisitor(tabName)) showAppNotice('هذه الصفحة مغلقة مؤقتاً أثناء الصيانة');
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active-page'));
-            const map = {
-                home: 'pageHome',
-                reader: 'pageReader',
-                listen: 'pageListen',
-                rating: 'pageRating',
-                settings: 'pageSettings'
-            };
-            const targetId = map[tabName] || 'pageHome';
-            document.getElementById(targetId).classList.add('active-page');
-
-            document.querySelectorAll('.sidebar-nav-btn, .mobile-nav-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
-            });
-
+            const map = { home: 'pageHome', reader: 'pageReader', listen: 'pageListen', rating: 'pageRating', settings: 'pageSettings' };
+            document.getElementById(map[tabName] || 'pageHome').classList.add('active-page');
+            document.querySelectorAll('.sidebar-nav-btn, .mobile-nav-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName));
             refreshPageLockViews();
-
             if (tabName === 'reader' && !isPageLockedForVisitor('reader')) loadReaderSurah(currentSurahId);
             if (tabName === 'listen' && !isPageLockedForVisitor('listen')) initListenStudio();
-            if (tabName === 'rating' && !isPageLockedForVisitor('rating')) {
-                renderRatingUI();
-                loadPublicComments();
-            }
+            if (tabName === 'rating' && !isPageLockedForVisitor('rating')) { renderRatingUI(); loadPublicComments(); }
         }
 
         function handleHomeSearch(val, goReader) {
             const q = String(val || '').trim();
             if (!q) return;
-            const found = surahsList.find(s =>
-                norm(s.name).includes(norm(q)) ||
-                norm(s.en).includes(norm(q)) ||
-                String(s.id) === q
-            );
-            if (goReader && found) {
-                currentSurahId = found.id;
-                switchTab('reader');
-            } else if (goReader) {
-                switchTab('reader');
-            }
+            const found = surahsList.find(s => norm(s.name).includes(norm(q)) || norm(s.en).includes(norm(q)) || String(s.id) === q);
+            if (goReader && found) { currentSurahId = found.id; switchTab('reader'); }
+            else if (goReader) switchTab('reader');
         }
 
         function rotateDhikr() {
             const el = document.getElementById('dhikrText');
-            if (!el) return;
+            if (!el || !adhkarPool.length) return;
             el.style.opacity = 0;
-            setTimeout(() => {
-                dhikrIdx = (dhikrIdx + 1) % adhkarPool.length;
-                el.textContent = adhkarPool[dhikrIdx];
-                el.style.opacity = 1;
-            }, 250);
+            setTimeout(() => { dhikrIdx = (dhikrIdx + 1) % adhkarPool.length; el.textContent = adhkarPool[dhikrIdx]; el.style.opacity = 1; }, 250);
         }
-
-        function copyCurrentDhikr() {
-            const txt = document.getElementById('dhikrText')?.textContent || '';
-            navigator.clipboard?.writeText(txt).then(() => showAppNotice('تم نسخ الذكر')).catch(() => {});
-        }
-
-        function cycleDailyVerse() {
-            verseIdx = (verseIdx + 1) % versesPool.length;
-            document.getElementById('dailyVerseText').textContent = versesPool[verseIdx].ayah;
-            document.getElementById('dailyVerseRef').textContent = versesPool[verseIdx].ref;
-        }
+        function copyCurrentDhikr() { navigator.clipboard?.writeText(document.getElementById('dhikrText')?.textContent || '').then(() => showAppNotice('تم نسخ الذكر')).catch(() => {}); }
+        function cycleDailyVerse() { if (!versesPool.length) return; verseIdx = (verseIdx + 1) % versesPool.length; document.getElementById('dailyVerseText').textContent = versesPool[verseIdx].ayah; document.getElementById('dailyVerseRef').textContent = versesPool[verseIdx].ref; }
 
         function syncPlayerLabels() {
             const surah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const surahLabelText = `${surah.id}. سورة ${surah.name} (${surah.verses} آية)`;
-
             document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
             document.getElementById('playerReciterTitle').textContent = `الشيخ: ${reciter.name}`;
             document.getElementById('readerSurahLabel').textContent = surahLabelText;
             document.getElementById('readerReciterLabel').textContent = reciter.name;
-
-            const lSurah = document.getElementById('listenSurahLabel');
-            const lReciter = document.getElementById('listenReciterLabel');
-            if (lSurah) lSurah.textContent = surahLabelText;
-            if (lReciter) lReciter.textContent = reciter.name;
-
-            const rSheikh = document.getElementById('recorderSheikhName');
-            const rSurah = document.getElementById('recorderSurahName');
-            if (rSheikh) rSheikh.textContent = `الشيخ: ${reciter.name}`;
-            if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
-
+            const lSurah = document.getElementById('listenSurahLabel'); if (lSurah) lSurah.textContent = surahLabelText;
+            const lReciter = document.getElementById('listenReciterLabel'); if (lReciter) lReciter.textContent = reciter.name;
+            const rSheikh = document.getElementById('recorderSheikhName'); if (rSheikh) rSheikh.textContent = `الشيخ: ${reciter.name}`;
+            const rSurah = document.getElementById('recorderSurahName'); if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
             const visibleSurahs = getFilteredSurahs();
             const visibleReciters = getFilteredReciters();
-
-            const surahsPanelTitle = document.getElementById('listenSurahsPanelTitle');
-            if (surahsPanelTitle) {
-                surahsPanelTitle.textContent = showDownloadedOnly
-                    ? `السور المحمّلة (${visibleSurahs.length})`
-                    : `السور (${visibleSurahs.length})`;
-            }
-
+            const pTitle = document.getElementById('listenSurahsPanelTitle');
+            if (pTitle) pTitle.textContent = showDownloadedOnly ? `السور المحمّلة (${visibleSurahs.length})` : `السور (${visibleSurahs.length})`;
             const badge = document.getElementById('listenRecitersCountBadge');
             if (badge) badge.textContent = String(visibleReciters.length);
-
             renderListenRecitersStrip();
             renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
             refreshOfflineCacheButtons();
@@ -3048,21 +2592,14 @@
             const strip = document.getElementById('listenRecitersStrip');
             if (!strip) return;
             const visibleReciters = getFilteredReciters();
-            strip.innerHTML = '';
-            if (!visibleReciters.length) {
-                strip.innerHTML = '<div style="font-size:0.82rem;color:var(--text-muted);">لا يوجد شيوخ محمّلون حالياً.</div>';
-                return;
-            }
+            strip.innerHTML = visibleReciters.length ? '' : '<div style="font-size:0.82rem;color:var(--text-muted);">لا يوجد شيوخ محمّلون حالياً.</div>';
             visibleReciters.forEach((r) => {
                 const realIdx = recitersList.findIndex(item => item.name === r.name);
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `reciter-chip-btn ${realIdx === currentReciterIndex ? 'active' : ''}`;
                 btn.textContent = r.name;
-                btn.addEventListener('click', () => {
-                    changeReciter(realIdx, true);
-                    showAppNotice(`الشيخ: ${r.name}`);
-                });
+                btn.addEventListener('click', () => changeReciter(realIdx, true));
                 strip.appendChild(btn);
             });
         }
@@ -3071,41 +2608,20 @@
             const list = document.getElementById('listenSurahsMiniList');
             if (!list) return;
             const q = norm(String(filterText || '').trim());
-            const baseSurahs = getFilteredSurahs();
-            const items = !q
-                ? baseSurahs
-                : baseSurahs.filter(s => norm(s.name).includes(q) || norm(s.en).includes(q) || String(s.id) === q);
-
-            list.innerHTML = '';
-            if (!items.length) {
-                list.innerHTML = '<div style="padding:12px;text-align:center;font-size:0.82rem;color:var(--text-muted);">لا توجد سور محمّلة مطابقة.</div>';
-                return;
-            }
+            const items = !q ? getFilteredSurahs() : getFilteredSurahs().filter(s => norm(s.name).includes(q) || norm(s.en).includes(q) || String(s.id) === q);
+            list.innerHTML = items.length ? '' : '<div style="padding:12px;text-align:center;font-size:0.82rem;color:var(--text-muted);">لا توجد سور محمّلة مطابقة.</div>';
             items.forEach(s => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `listen-surah-mini-item ${s.id === Number(currentSurahId) ? 'active' : ''}`;
                 btn.innerHTML = `<span>${s.id}. سورة ${escapeHtml(s.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} آية</span>`;
-                btn.addEventListener('click', () => {
-                    selectAndPlaySurah(s.id, true);
-                    showAppNotice(`سورة ${s.name}`);
-                });
+                btn.addEventListener('click', () => selectAndPlaySurah(s.id, true));
                 list.appendChild(btn);
             });
         }
 
-        function initListenStudio() {
-            syncDownloadedFilterButtons();
-            syncPlayerLabels();
-        }
-
-        function stopAyahAudio() {
-            activeAyahNum = null;
-            ayahAudioEl.pause();
-            ayahAudioEl.currentTime = 0;
-            document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah'));
-            document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع');
-        }
+        function initListenStudio() { syncDownloadedFilterButtons(); syncPlayerLabels(); }
+        function stopAyahAudio() { activeAyahNum = null; ayahAudioEl.pause(); ayahAudioEl.currentTime = 0; document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah')); document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع'); }
 
         async function resolvePlayableSurahUrl(surahId, reciterObj) {
             const remoteUrl = getSurahAudioUrl(surahId, reciterObj);
@@ -3113,10 +2629,7 @@
                 try {
                     const cache = await caches.open(OFFLINE_AUDIO_CACHE);
                     const cachedResp = await cache.match(remoteUrl);
-                    if (cachedResp) {
-                        const blob = await cachedResp.blob();
-                        return URL.createObjectURL(blob);
-                    }
+                    if (cachedResp) return URL.createObjectURL(await cachedResp.blob());
                 } catch (_) {}
             }
             return remoteUrl;
@@ -3128,78 +2641,37 @@
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             syncPlayerLabels();
-
             audioEl.src = await resolvePlayableSurahUrl(surah.id, reciter);
-            if (autoPlay) {
-                audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
-            }
+            if (autoPlay) audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
         }
 
         function changeReciter(idx, autoPlay = true) {
             currentReciterIndex = Number(idx) || 0;
-            const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            savedReciterName = reciter ? reciter.name : '';
+            savedReciterName = recitersList[currentReciterIndex]?.name || '';
             localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
             if (savedReciterName) localStorage.setItem('nour_reciter_name', savedReciterName);
-            if (autoPlay || !audioEl.paused || audioEl.src) {
-                selectAndPlaySurah(currentSurahId, true);
-            } else {
-                syncPlayerLabels();
-            }
+            if (autoPlay || !audioEl.paused || audioEl.src) selectAndPlaySurah(currentSurahId, true);
+            else syncPlayerLabels();
         }
 
         function togglePlayPause() {
-            if (!audioEl.src) {
-                selectAndPlaySurah(currentSurahId, true);
-                return;
-            }
-            if (audioEl.paused) {
-                stopAyahAudio();
-                audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false));
-            } else {
-                audioEl.pause();
-                setPlayIcon(false);
-            }
+            if (!audioEl.src) { selectAndPlaySurah(currentSurahId, true); return; }
+            if (audioEl.paused) { stopAyahAudio(); audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false)); }
+            else { audioEl.pause(); setPlayIcon(false); }
         }
-
         function setPlayIcon(playing) {
-            const path = playing
-                ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'
-                : '<path d="M8 5v14l11-7z"/>';
-
-            const svg = document.getElementById('playIconSvg');
-            if (svg) svg.innerHTML = path;
-
-            const recSvg = document.getElementById('recorderPlayIconSvg');
-            if (recSvg) recSvg.innerHTML = path;
+            const path = playing ? '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+            const s1 = document.getElementById('playIconSvg'); if (s1) s1.innerHTML = path;
+            const s2 = document.getElementById('recorderPlayIconSvg'); if (s2) s2.innerHTML = path;
         }
-
         function playAdjacentSurah(step) {
-            const pool = getFilteredSurahs();
-            const list = pool.length ? pool : surahsList;
-            const idx = list.findIndex(s => s.id === Number(currentSurahId));
-            const safeIdx = idx >= 0 ? idx : 0;
-            const nextIdx = (safeIdx + step + list.length) % list.length;
-            selectAndPlaySurah(list[nextIdx].id, true);
+            const list = getFilteredSurahs().length ? getFilteredSurahs() : surahsList;
+            const idx = Math.max(0, list.findIndex(s => s.id === Number(currentSurahId)));
+            selectAndPlaySurah(list[(idx + step + list.length) % list.length].id, true);
         }
-
-        function seekToPercent(val) {
-            if (audioEl.duration) {
-                audioEl.currentTime = (Number(val) / 100) * audioEl.duration;
-            }
-        }
-
-        function toggleMuteAudio() {
-            audioEl.muted = !audioEl.muted;
-            showAppNotice(audioEl.muted ? 'تم كتم الصوت' : 'تم تشغيل الصوت');
-        }
-
-        function formatSec(sec) {
-            if (!sec || isNaN(sec)) return '0:00';
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60);
-            return `${m}:${String(s).padStart(2, '0')}`;
-        }
+        function seekToPercent(val) { if (audioEl.duration) audioEl.currentTime = (Number(val) / 100) * audioEl.duration; }
+        function toggleMuteAudio() { audioEl.muted = !audioEl.muted; showAppNotice(audioEl.muted ? 'تم كتم الصوت' : 'تم تشغيل الصوت'); }
+        function formatSec(sec) { if (!sec || isNaN(sec)) return '0:00'; return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`; }
 
         audioEl.addEventListener('timeupdate', () => {
             if (audioEl.duration) {
@@ -3208,127 +2680,57 @@
                 document.getElementById('playerTotalTime').textContent = formatSec(audioEl.duration);
             }
         });
-
-        audioEl.addEventListener('ended', () => {
-            setPlayIcon(false);
-            playAdjacentSurah(1);
-        });
+        audioEl.addEventListener('ended', () => { setPlayIcon(false); playAdjacentSurah(1); });
 
         async function loadReaderSurah(surahId) {
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
-            stopAyahAudio();
-            syncPlayerLabels();
-
+            stopAyahAudio(); syncPlayerLabels();
             document.getElementById('readerSurahHeading').textContent = `سورة ${surah.name}`;
             document.getElementById('readerSurahMeta').textContent = `${surah.verses} آيات • ${surah.type}`;
-
             const listEl = document.getElementById('ayahsList');
             listEl.innerHTML = '<div class="card-box">جاري تحميل الآيات...</div>';
-
             try {
                 const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah.id}/editions/quran-simple,en.sahih`);
                 const json = await res.json();
                 const arAyahs = json.data[0].ayahs;
                 const enAyahs = json.data[1].ayahs;
                 currentReaderAyahs = arAyahs;
-
                 listEl.innerHTML = arAyahs.map((a, i) => `
                     <div class="ayah-card" id="ayah-card-${a.numberInSurah}">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                             <span style="font-weight:700;color:var(--primary);">الآية ${a.numberInSurah}</span>
-                            <div style="display:flex;gap:6px;">
-                                <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
-                            </div>
+                            <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
                         </div>
                         <div class="ayah-ar">${escapeHtml(a.text)}</div>
                         <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || '')}</div>
                     </div>
                 `).join('');
                 updateTranslationVisibility();
-            } catch (_) {
-                listEl.innerHTML = '<div class="card-box">تعذر تحميل الآيات حالياً.</div>';
-            }
+            } catch (_) { listEl.innerHTML = '<div class="card-box">تعذر تحميل الآيات حالياً.</div>'; }
         }
 
         function toggleAyahAudio(ayahNumInSurah) {
-            if (activeAyahNum === ayahNumInSurah && !ayahAudioEl.paused) {
-                stopAyahAudio();
-                return;
-            }
+            if (activeAyahNum === ayahNumInSurah && !ayahAudioEl.paused) { stopAyahAudio(); return; }
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            if (!reciter.ayahEdition) {
-                showAppNotice(`القارئ (${reciter.name}) يدعم تشغيل السورة كاملة عبر الشريط السفلي`);
-                return;
-            }
+            if (!reciter.ayahEdition) { showAppNotice(`القارئ (${reciter.name}) يدعم تشغيل السورة كاملة عبر الشريط السفلي`); return; }
             const ayahObj = currentReaderAyahs.find(x => Number(x.numberInSurah) === Number(ayahNumInSurah));
             if (!ayahObj) return;
-
-            audioEl.pause();
-            setPlayIcon(false);
-            stopAyahAudio();
-
+            audioEl.pause(); setPlayIcon(false); stopAyahAudio();
             activeAyahNum = Number(ayahNumInSurah);
-            const card = document.getElementById(`ayah-card-${activeAyahNum}`);
-            const btn = document.getElementById(`ayah-play-btn-${activeAyahNum}`);
-            if (card) card.classList.add('playing-ayah');
-            if (btn) btn.textContent = 'إيقاف';
-
+            document.getElementById(`ayah-card-${activeAyahNum}`)?.classList.add('playing-ayah');
+            const btn = document.getElementById(`ayah-play-btn-${activeAyahNum}`); if (btn) btn.textContent = 'إيقاف';
             ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${reciter.ayahEdition}/${ayahObj.number}.mp3`;
-            ayahAudioEl.play().catch(() => {
-                stopAyahAudio();
-                showAppNotice('تعذر تشغيل صوت الآية حالياً');
-            });
+            ayahAudioEl.play().catch(() => { stopAyahAudio(); showAppNotice('تعذر تشغيل صوت الآية حالياً'); });
         }
-
         ayahAudioEl.addEventListener('ended', stopAyahAudio);
         ayahAudioEl.addEventListener('error', stopAyahAudio);
-
-        async function cacheSelectedAyahAudio(ayahUrl) {
-            if (!('caches' in window) || !ayahUrl) return;
-            try {
-                const cache = await caches.open(SESSION_AYAH_CACHE);
-                await cache.add(ayahUrl);
-            } catch (_) {}
-        }
-
-        async function clearSessionAyahCache() {
-            if (!('caches' in window)) return;
-            try {
-                await caches.delete(SESSION_AYAH_CACHE);
-            } catch (_) {}
-        }
-
-        function attachSessionAyahCacheToAudio() {
-            if (!ayahAudioEl || ayahAudioEl._sessionCacheBound) return;
-            ayahAudioEl._sessionCacheBound = true;
-
-            ayahAudioEl.addEventListener('play', () => {
-                if (ayahAudioEl.src) {
-                    cacheSelectedAyahAudio(ayahAudioEl.src);
-                }
-            });
-
-            window.addEventListener('pagehide', () => {
-                clearSessionAyahCache();
-            });
-
-            document.addEventListener('visibilitychange', () => {
-                if (document.visibilityState === 'hidden') {
-                    clearSessionAyahCache();
-                }
-            });
-        }
-
-        attachSessionAyahCacheToAudio();
 
         function searchAyahs(query) {
             const q = norm(String(query || '').trim());
             let count = 0;
             document.querySelectorAll('#ayahsList .ayah-card').forEach(card => {
-                const ar = norm(card.querySelector('.ayah-ar')?.textContent || '');
-                const en = norm(card.querySelector('.ayah-en')?.textContent || '');
-                const match = !q || ar.includes(q) || en.includes(q);
+                const match = !q || norm(card.querySelector('.ayah-ar')?.textContent || '').includes(q) || norm(card.querySelector('.ayah-en')?.textContent || '').includes(q);
                 card.style.display = match ? '' : 'none';
                 if (match && q) count++;
             });
@@ -3336,47 +2738,21 @@
             if (counter) counter.textContent = q ? `عدد الآيات المطابقة: ${count}` : '';
         }
 
-        function setRating(stars) {
-            selectedRating = stars;
-            localStorage.setItem('user_rating_6', String(stars));
-            renderRatingUI();
-        }
-
+        function setRating(stars) { selectedRating = stars; localStorage.setItem('user_rating_6', String(stars)); renderRatingUI(); }
         function renderRatingUI() {
-            document.querySelectorAll('#starsContainer .star-btn').forEach(btn => {
-                btn.classList.toggle('active', Number(btn.getAttribute('data-star')) <= selectedRating);
-            });
-            const sumEl = document.getElementById('currentRatingSummary');
-            const lblEl = document.getElementById('ratingTextLabel');
-            if (sumEl) sumEl.textContent = selectedRating ? `${selectedRating} من 6 نجوم` : 'لم يتم التقييم بعد';
-            if (lblEl) lblEl.textContent = selectedRating ? `تقييمك المختار: ${selectedRating} / 6` : 'اختر تقييمك من 1 إلى 6';
+            document.querySelectorAll('#starsContainer .star-btn').forEach(btn => btn.classList.toggle('active', Number(btn.getAttribute('data-star')) <= selectedRating));
+            document.getElementById('currentRatingSummary').textContent = selectedRating ? `${selectedRating} من 6 نجوم` : 'لم يتم التقييم بعد';
+            document.getElementById('ratingTextLabel').textContent = selectedRating ? `تقييمك المختار: ${selectedRating} / 6` : 'اختر تقييمك من 1 إلى 6';
         }
 
         async function addComment() {
             const input = document.getElementById('commentInput');
             const text = (input?.value || '').trim();
-            if (!text && !selectedRating) {
-                showAppNotice('اختر تقييماً أو اكتب تعليقاً أولاً');
-                return;
-            }
-            if (!text) {
-                showAppNotice('اكتب تعليقك قبل الإرسال');
-                return;
-            }
-            if (!supabaseClient) {
-                showAppNotice('تعذر الاتصال بقاعدة البيانات');
-                return;
-            }
+            if (!text) { showAppNotice('اكتب تعليقك قبل الإرسال'); return; }
+            if (!supabaseClient) { showAppNotice('تعذر الاتصال بقاعدة البيانات'); return; }
             const dateLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' });
-            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{
-                rating: selectedRating || null,
-                comment_text: text,
-                created_label: dateLabel
-            }]);
-            if (error) {
-                showAppNotice('تعذر الإرسال: ' + (error.message || 'خطأ'));
-                return;
-            }
+            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{ rating: selectedRating || null, comment_text: text, created_label: dateLabel }]);
+            if (error) { showAppNotice('تعذر الإرسال: ' + (error.message || 'خطأ')); return; }
             input.value = '';
             await loadPublicComments();
             showAppNotice('تم إرسال التعليق بنجاح');
@@ -3384,43 +2760,65 @@
 
         function canManageComments() {
             if (!activeModSession) return false;
-            const allowed = Array.isArray(activeModSession.allowed_sections)
-                ? activeModSession.allowed_sections
-                : [];
+            const allowed = Array.isArray(activeModSession.allowed_sections) ? activeModSession.allowed_sections : [];
             return allowed.includes('comments') || activeModSession.role_key === 'owner';
+        }
+
+        function togglePinComment(commentId) {
+            if (!canManageComments()) return;
+            commentMetaMap[commentId] = commentMetaMap[commentId] || {};
+            commentMetaMap[commentId].pinned = !commentMetaMap[commentId].pinned;
+            localStorage.setItem('nour_comment_meta_v1', JSON.stringify(commentMetaMap));
+            logActivity(commentMetaMap[commentId].pinned ? 'تثبيت تعليق' : 'إلغاء تثبيت تعليق');
+            loadPublicComments();
+        }
+
+        function replyToCommentAdmin(commentId) {
+            if (!canManageComments()) return;
+            const current = commentMetaMap[commentId]?.reply || '';
+            const reply = prompt('اكتب رد الإدارة على هذا التعليق:', current);
+            if (reply === null) return;
+            commentMetaMap[commentId] = commentMetaMap[commentId] || {};
+            commentMetaMap[commentId].reply = reply.trim();
+            localStorage.setItem('nour_comment_meta_v1', JSON.stringify(commentMetaMap));
+            logActivity('الرد على تعليق زائر');
+            loadPublicComments();
         }
 
         async function loadPublicComments() {
             const listEl = document.getElementById('commentsList');
             const countEl = document.getElementById('commentsCountBadge');
             if (!supabaseClient || !listEl) return;
-
-            const { data, error } = await supabaseClient
-                .from(COMMENTS_TABLE)
-                .select('*')
-                .order('created_at', { ascending: false });
-
-            if (error) {
-                listEl.textContent = 'تعذر تحميل التعليقات';
-                return;
-            }
-            const rows = data || [];
+            const { data, error } = await supabaseClient.from(COMMENTS_TABLE).select('*').order('created_at', { ascending: false });
+            if (error) { listEl.textContent = 'تعذر تحميل التعليقات'; return; }
+            let rows = data || [];
+            updateAdminStatsUI(rows);
             if (countEl) countEl.textContent = String(rows.length);
-            if (!rows.length) {
-                listEl.textContent = 'لا توجد تعليقات بعد.';
-                return;
-            }
+            if (!rows.length) { listEl.textContent = 'لا توجد تعليقات بعد.'; return; }
+
+            // عرض المثبّت أولاً
+            rows = [...rows].sort((a, b) => Number(Boolean(commentMetaMap[b.id]?.pinned)) - Number(Boolean(commentMetaMap[a.id]?.pinned)));
+
             listEl.innerHTML = rows.map(c => {
-                const delBtn = canManageComments()
-                    ? `<button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin('${escapeHtml(c.id)}')">حذف</button>`
+                const meta = commentMetaMap[c.id] || {};
+                const actions = canManageComments()
+                    ? `<div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        <button type="button" class="action-pill-btn secondary" onclick="togglePinComment('${escapeHtml(c.id)}')">${meta.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+                        <button type="button" class="action-pill-btn secondary" onclick="replyToCommentAdmin('${escapeHtml(c.id)}')">رد</button>
+                        <button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin('${escapeHtml(c.id)}')">حذف</button>
+                       </div>`
+                    : '';
+                const replyBox = meta.reply
+                    ? `<div class="admin-reply-box"><strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(meta.reply)}</div>`
                     : '';
                 return `
-                    <div class="comment-item">
-                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;">
-                            <span>${c.rating ? `★ ${escapeHtml(c.rating)}/6` : 'بدون تقييم'} • ${escapeHtml(c.created_label || '')}</span>
-                            ${delBtn}
+                    <div class="comment-item ${meta.pinned ? 'pinned' : ''}">
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;gap:8px;flex-wrap:wrap;">
+                            <span>${meta.pinned ? '📌 مثبت • ' : ''}${c.rating ? `★ ${escapeHtml(c.rating)}/6` : 'بدون تقييم'} • ${escapeHtml(c.created_label || '')}</span>
+                            ${actions}
                         </div>
                         <div style="font-size:0.92rem;line-height:1.65;">${escapeHtml(c.comment_text)}</div>
+                        ${replyBox}
                     </div>
                 `;
             }).join('');
@@ -3430,7 +2828,6 @@
             const panel = document.getElementById('adminDrawer');
             const backdrop = document.getElementById('adminBackdrop');
             if (!panel || !backdrop) return;
-
             if (show) {
                 applyModeratorDrawerPermissions();
                 renderStagedRecitersPreview();
@@ -3448,157 +2845,60 @@
             if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
             currentMaintenanceEndsAt = endsAt || null;
             if (updLabel && String(updLabel).trim()) currentUpdateLabel = String(updLabel).trim();
-            if (rawLockedPages !== undefined) {
-                lockedPages = normalizeLockedPages(rawLockedPages);
-            }
-
-            const bar = document.getElementById('maintenancePillBar');
-            const pillText = document.getElementById('maintenancePillText');
-            const updBadge = document.getElementById('maintenanceUpdateBadge');
-            if (pillText) pillText.textContent = maintenanceMessageText;
-            if (updBadge) updBadge.textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : '';
-            if (bar) bar.classList.toggle('active', isMaintenanceActive);
-
-            const mToggle = document.getElementById('adminMaintenanceToggle');
-            const mMsg = document.getElementById('adminMaintenanceMsg');
-            const mUpd = document.getElementById('adminUpdateLabel');
-            if (mToggle) mToggle.checked = isMaintenanceActive;
-            if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || '';
-            if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
-
-            const mMins = document.getElementById('adminMaintenanceMins');
-            if (mMins && document.activeElement !== mMins) {
-                mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
-            }
-
-            renderLockedPagesChips();
-            refreshPageLockViews();
-            updateMaintenanceEta();
+            if (rawLockedPages !== undefined) lockedPages = normalizeLockedPages(rawLockedPages);
+            document.getElementById('maintenancePillText').textContent = maintenanceMessageText;
+            document.getElementById('maintenanceUpdateBadge').textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : '';
+            document.getElementById('maintenancePillBar').classList.toggle('active', isMaintenanceActive);
+            const mToggle = document.getElementById('adminMaintenanceToggle'); if (mToggle) mToggle.checked = isMaintenanceActive;
+            const mMsg = document.getElementById('adminMaintenanceMsg'); if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || '';
+            const mUpd = document.getElementById('adminUpdateLabel'); if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
+            const mMins = document.getElementById('adminMaintenanceMins'); if (mMins && document.activeElement !== mMins) mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
+            renderLockedPagesChips(); refreshPageLockViews(); updateMaintenanceEta();
         }
 
         function updateMaintenanceEta() {
             const timerEl = document.getElementById('maintenanceTimerBadge');
             if (!timerEl) return;
-            if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
-                timerEl.textContent = '';
-                return;
-            }
+            if (!isMaintenanceActive || !currentMaintenanceEndsAt) { timerEl.textContent = ''; return; }
             const diff = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
             if (diff > 0) {
-                const totalSec = Math.floor(diff / 1000);
-                const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
-                const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
-                const s = String(totalSec % 60).padStart(2, '0');
-                timerEl.textContent = `${h}:${m}:${s}`;
-            } else {
-                timerEl.textContent = '';
-                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, []);
-            }
+                const t = Math.floor(diff / 1000);
+                timerEl.textContent = `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+            } else { timerEl.textContent = ''; applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, []); }
         }
 
         async function loadGlobalSettings() {
-            let loaded = false;
-
-            if (supabaseClient) {
-                try {
-                    const { data, error } = await supabaseClient
-                        .from(SETTINGS_TABLE)
-                        .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters, locked_pages')
-                        .eq('id', 1)
-                        .maybeSingle();
-
-                    if (!error && data) {
-                        loaded = true;
-                        if (data.primary_color) {
-                            adminGlobalColor = data.primary_color;
-                            document.documentElement.style.setProperty('--primary-custom', data.primary_color);
-                            const dot = document.getElementById('adminColorDot');
-                            const lbl = document.getElementById('adminColorHexLabel');
-                            if (dot) dot.style.background = data.primary_color;
-                            if (lbl) lbl.textContent = data.primary_color.toUpperCase();
-                        }
-                        if (data.theme_mode) {
-                            adminGlobalMode = data.theme_mode;
-                            document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                            if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) {
-                                localStorage.setItem('nour_admin_mode', data.theme_mode);
-                                setThemeMode(data.theme_mode);
-                            }
-                        }
-                        updateRecitersEverywhere(data.custom_reciters ?? []);
-                        applyMaintenanceUI(
-                            data.maintenance_mode,
-                            data.maintenance_message,
-                            data.maintenance_ends_at,
-                            data.update_label,
-                            data.locked_pages ?? []
-                        );
-                    }
-                } catch (_) {}
-            }
-
-            if (!loaded) {
-                try {
-                    const endpoint = `${SUPABASE_URL}/rest/v1/${SETTINGS_TABLE}?id=eq.1&select=primary_color,theme_mode,maintenance_mode,maintenance_message,maintenance_ends_at,update_label,custom_reciters,locked_pages`;
-                    const res = await fetch(endpoint, {
-                        cache: 'no-store',
-                        headers: {
-                            apikey: SUPABASE_ANON_KEY,
-                            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
-                        }
-                    });
-                    if (res.ok) {
-                        const rows = await res.json();
-                        const data = Array.isArray(rows) ? rows[0] : null;
-                        if (data) {
-                            if (data.primary_color) {
-                                adminGlobalColor = data.primary_color;
-                                document.documentElement.style.setProperty('--primary-custom', data.primary_color);
-                                const dot = document.getElementById('adminColorDot');
-                                const lbl = document.getElementById('adminColorHexLabel');
-                                if (dot) dot.style.background = data.primary_color;
-                                if (lbl) lbl.textContent = data.primary_color.toUpperCase();
-                            }
-                            if (data.theme_mode) {
-                                adminGlobalMode = data.theme_mode;
-                                document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                                if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) {
-                                    localStorage.setItem('nour_admin_mode', data.theme_mode);
-                                    setThemeMode(data.theme_mode);
-                                }
-                            }
-                            updateRecitersEverywhere(data.custom_reciters ?? []);
-                            applyMaintenanceUI(
-                                data.maintenance_mode,
-                                data.maintenance_message,
-                                data.maintenance_ends_at,
-                                data.update_label,
-                                data.locked_pages ?? []
-                            );
-                        }
-                    }
-                } catch (_) {}
-            }
+            if (!supabaseClient) return;
+            try {
+                const { data } = await supabaseClient
+                    .from(SETTINGS_TABLE)
+                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters, locked_pages')
+                    .eq('id', 1).maybeSingle();
+                if (!data) return;
+                if (data.primary_color) {
+                    adminGlobalColor = data.primary_color;
+                    document.documentElement.style.setProperty('--primary-custom', data.primary_color);
+                    document.getElementById('adminColorDot').style.background = data.primary_color;
+                    document.getElementById('adminColorHexLabel').textContent = data.primary_color.toUpperCase();
+                }
+                if (data.theme_mode) {
+                    adminGlobalMode = data.theme_mode;
+                    document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                    if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) { localStorage.setItem('nour_admin_mode', data.theme_mode); setThemeMode(data.theme_mode); }
+                }
+                updateRecitersEverywhere(data.custom_reciters ?? []);
+                applyMaintenanceUI(data.maintenance_mode, data.maintenance_message, data.maintenance_ends_at, data.update_label, data.locked_pages ?? []);
+            } catch (_) {}
         }
 
         async function saveAdminSettings() {
-            if (!activeModSession) {
-                showAppNotice('سجّل الدخول بالمعرّف وكلمة المرور أولاً');
-                return;
-            }
-            if (!supabaseClient) {
-                showAppNotice('تعذر الاتصال بقاعدة البيانات');
-                return;
-            }
-
+            if (!activeModSession || !supabaseClient) { showAppNotice('سجّل الدخول أولاً'); return; }
             const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
             const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
             const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
             const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد';
-
             localStorage.setItem('nour_admin_mode', adminGlobalMode);
             setThemeMode(adminGlobalMode);
-
             const { data, error } = await supabaseClient.rpc('update_app_settings_mod', {
                 p_mod_code: activeModSession.mod_code,
                 p_password: activeModSession.password,
@@ -3611,26 +2911,18 @@
                 p_custom_reciters: stagedCustomReciters,
                 p_locked_pages: maint ? lockedPages : []
             });
-
-            if (error || !data?.ok) {
-                showAppNotice(data?.error || error?.message || 'تعذر حفظ التغييرات أو لا تملك الصلاحية');
-                return;
-            }
-
+            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حفظ التغييرات'); return; }
+            logActivity('حفظ إعدادات التطبيق العامة');
             await loadGlobalSettings();
             toggleAdminDrawer(false);
             showAppNotice('تم حفظ التغييرات بنجاح');
         }
 
         async function enableAdminCommentsMode() {
-            if (!canManageComments()) {
-                showAppNotice('هذا الحساب لا يملك صلاحية إدارة التعليقات');
-                return;
-            }
+            if (!canManageComments()) { showAppNotice('لا تملك صلاحية إدارة التعليقات'); return; }
             document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
             toggleAdminDrawer(false);
             switchTab('rating');
-            showAppNotice('تم تفعيل وضع إدارة التعليقات');
         }
 
         function disableAdminMode(silent = false) {
@@ -3640,63 +2932,40 @@
         }
 
         async function deleteCommentAdmin(commentId) {
-            if (!canManageComments() || !supabaseClient) {
-                showAppNotice('لا تملك صلاحية حذف التعليقات');
-                return;
-            }
-
+            if (!canManageComments() || !supabaseClient) return;
             const { data, error } = await supabaseClient.rpc('delete_comment_mod', {
                 p_mod_code: activeModSession.mod_code,
                 p_password: activeModSession.password,
                 p_comment_id: String(commentId)
             });
-
-            if (error || !data?.ok) {
-                showAppNotice(data?.error || error?.message || 'تعذر حذف التعليق');
-                return;
-            }
-
+            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حذف التعليق'); return; }
             if (data.deleted) {
+                logActivity('حذف تعليق زائر');
                 await loadPublicComments();
                 showAppNotice('تم حذف التعليق بنجاح');
-            } else {
-                showAppNotice('لم يتم العثور على التعليق');
             }
         }
 
         const savedThemePref = localStorage.getItem('nour_theme_v2');
         if (savedThemePref) setThemeMode(savedThemePref);
         applyModeratorDrawerPermissions();
+        applyAnnouncementBanner();
         updateRecitersEverywhere([]);
         syncDownloadedFilterButtons();
         updateHomeDownloadedLabel();
+        if (versesPool[0]) {
+            document.getElementById('dailyVerseText').textContent = versesPool[0].ayah;
+            document.getElementById('dailyVerseRef').textContent = versesPool[0].ref;
+        }
+        if (adhkarPool[0]) document.getElementById('dhikrText').textContent = adhkarPool[0];
         loadGlobalSettings();
         setInterval(rotateDhikr, 4500);
         setInterval(updateMaintenanceEta, 1000);
-
-        function refreshSettings() {
-            const adminDrawer = document.getElementById('adminDrawer');
-            if (adminDrawer && adminDrawer.classList.contains('show')) return;
-            loadGlobalSettings();
-        }
-
-        supabaseClient?.channel('settings-live')
-            .on('postgres_changes',
-                { event: 'UPDATE', schema: 'public', table: 'app_settings' },
-                refreshSettings)
-            .subscribe();
-
-        setInterval(refreshSettings, 60000);
-        document.addEventListener('visibilitychange', () => {
-            if (!document.hidden) refreshSettings();
-        });
     </script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch((err) => {
-                    console.error('Service Worker registration failed:', err);
-                });
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
             });
         }
     </script>
