@@ -714,6 +714,11 @@
         .status-badge.danger { background: #fee2e2; color: #991b1b; }
         .log-item { font-size: 0.78rem; padding: 6px 4px; border-bottom: 1px dashed var(--border-color); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
+        .app-prompt-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+        .app-prompt-desc { font-size: 0.86rem; color: var(--text-muted); line-height: 1.55; }
+        .app-prompt-label { font-size: 0.8rem; font-weight: 700; color: var(--text-main); }
+        .app-prompt-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+
         .mobile-top-bar, .mobile-bottom-nav { display: none; }
         @media (max-width: 920px) {
             body { padding-bottom: 132px; }
@@ -765,6 +770,23 @@
                 <input id="appSelectSearchInput" type="search" class="app-dropdown-search" placeholder="ابحث داخل القائمة..." oninput="filterAppSelectOptions(this.value)">
             </div>
             <div id="appSelectList" class="app-dropdown-list"></div>
+        </div>
+    </div>
+
+    <div id="appPromptModal" class="app-modal-backdrop" style="z-index:4200;" onclick="closeAppPromptModal(null)">
+        <div class="app-dropdown-sheet" style="max-width:390px;" onclick="event.stopPropagation()">
+            <div class="app-dropdown-header">
+                <span id="appPromptTitle" class="app-dropdown-title">تأكيد الإجراء</span>
+                <button type="button" class="action-pill-btn secondary" onclick="closeAppPromptModal(null)">إغلاق</button>
+            </div>
+            <div class="app-prompt-body">
+                <div id="appPromptDesc" class="app-prompt-desc"></div>
+                <div id="appPromptFields" style="display:flex;flex-direction:column;gap:8px;"></div>
+                <div class="app-prompt-actions">
+                    <button type="button" class="action-pill-btn secondary" onclick="closeAppPromptModal(null)">إلغاء</button>
+                    <button type="button" id="appPromptConfirmBtn" class="action-pill-btn" onclick="submitAppPromptModal()">تأكيد</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -1635,6 +1657,8 @@
         let currentPickerItems = [];
         let currentPickerOnSelect = null;
         let isClosingSelect = false;
+        let activePromptResolver = null;
+        let activePromptFields = [];
 
         const OFFLINE_AUDIO_CACHE = 'nour-el-quran-offline-audio-v1';
 
@@ -1650,6 +1674,77 @@
             el.classList.add('show');
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => el.classList.remove('show'), 3800);
+        }
+
+        function openAppPromptModal({ title, description, fields = [], confirmText = 'تأكيد', danger = false }) {
+            return new Promise((resolve) => {
+                activePromptResolver = resolve;
+                activePromptFields = fields;
+                document.getElementById('appPromptTitle').textContent = title || 'تأكيد الإجراء';
+                const descEl = document.getElementById('appPromptDesc');
+                descEl.textContent = description || '';
+                descEl.style.display = description ? 'block' : 'none';
+
+                const fieldsWrap = document.getElementById('appPromptFields');
+                fieldsWrap.innerHTML = '';
+                fields.forEach((f, idx) => {
+                    const box = document.createElement('div');
+                    box.style.display = 'flex';
+                    box.style.flexDirection = 'column';
+                    box.style.gap = '4px';
+                    if (f.label) {
+                        const lbl = document.createElement('label');
+                        lbl.className = 'app-prompt-label';
+                        lbl.textContent = f.label;
+                        box.appendChild(lbl);
+                    }
+                    const inp = document.createElement('input');
+                    inp.type = 'text';
+                    inp.className = 'admin-input';
+                    inp.id = `appPromptField_${idx}`;
+                    inp.value = f.value ?? '';
+                    inp.placeholder = f.placeholder ?? '';
+                    inp.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter') {
+                            e.preventDefault();
+                            submitAppPromptModal();
+                        }
+                    });
+                    box.appendChild(inp);
+                    fieldsWrap.appendChild(box);
+                });
+
+                const confirmBtn = document.getElementById('appPromptConfirmBtn');
+                confirmBtn.textContent = confirmText;
+                confirmBtn.className = danger ? 'action-pill-btn danger' : 'action-pill-btn';
+
+                const modal = document.getElementById('appPromptModal');
+                modal.classList.remove('closing');
+                modal.classList.add('open');
+                setTimeout(() => {
+                    document.getElementById('appPromptField_0')?.focus();
+                }, 60);
+            });
+        }
+
+        function submitAppPromptModal() {
+            const values = activePromptFields.map((_, idx) => document.getElementById(`appPromptField_${idx}`)?.value ?? '');
+            closeAppPromptModal(activePromptFields.length === 1 ? values[0] : values);
+        }
+
+        function closeAppPromptModal(result) {
+            const modal = document.getElementById('appPromptModal');
+            const resolver = activePromptResolver;
+            activePromptResolver = null;
+            activePromptFields = [];
+            if (modal && modal.classList.contains('open')) {
+                modal.classList.add('closing');
+                setTimeout(() => {
+                    modal.classList.remove('open');
+                    modal.classList.remove('closing');
+                }, 180);
+            }
+            if (typeof resolver === 'function') resolver(result);
         }
 
         function toggleAccordion(groupId) {
@@ -1978,9 +2073,19 @@
                 selectedValue: '',
                 items: PENALTY_TYPES,
                 onSelect: async (penaltyKey) => {
-                    const reason = prompt(`اكتب سبب العقوبة للمشرف (${mod.mod_code}):`, 'مخالفة التعليمات الإدارية') || '';
-                    const duration = prompt('المدة (مثال: 24 ساعة / 3 أيام / مفتوح):', '24 ساعة') || '';
-                    const ok = await setModStatusOnServer(mod.mod_code, penaltyKey, reason.trim(), duration.trim());
+                    const res = await openAppPromptModal({
+                        title: `تطبيق عقوبة على ${mod.mod_code}`,
+                        description: 'حدد سبب العقوبة ومدتها ليتم حفظها في سجل الإدارة.',
+                        confirmText: 'تطبيق العقوبة',
+                        fields: [
+                            { label: 'سبب العقوبة', value: 'مخالفة التعليمات الإدارية', placeholder: 'اكتب السبب' },
+                            { label: 'المدة', value: '24 ساعة', placeholder: 'مثال: 24 ساعة / 3 أيام / مفتوح' }
+                        ]
+                    });
+                    if (!Array.isArray(res)) return;
+                    const reason = String(res[0] || '').trim();
+                    const duration = String(res[1] || '').trim();
+                    const ok = await setModStatusOnServer(mod.mod_code, penaltyKey, reason, duration);
                     if (ok) showAppNotice(`تم تطبيق العقوبة على ${mod.mod_code} في الخادم`);
                 }
             });
@@ -1996,9 +2101,17 @@
         async function dismissModerator(modIdx) {
             const mod = moderatorsServerList[modIdx];
             if (!mod) return;
-            const reason = prompt(`تأكيد فصل المشرف (${mod.mod_code})؟ اكتب سبب الفصل:`, 'إنهاء مهمة الإشراف');
+            const reason = await openAppPromptModal({
+                title: `تأكيد فصل المشرف (${mod.mod_code})`,
+                description: 'سيتم إيقاف صلاحيات هذا المشرف فوراً. اكتب سبب الفصل للتأكيد:',
+                confirmText: 'تأكيد الفصل',
+                danger: true,
+                fields: [
+                    { label: 'سبب الفصل', value: 'إنهاء مهمة الإشراف', placeholder: 'سبب الفصل' }
+                ]
+            });
             if (reason === null) return;
-            const ok = await setModStatusOnServer(mod.mod_code, 'dismissed', reason.trim() || 'فصل من الإشراف', 'دائم');
+            const ok = await setModStatusOnServer(mod.mod_code, 'dismissed', String(reason || '').trim() || 'فصل من الإشراف', 'دائم');
             if (ok) showAppNotice(`تم فصل المشرف ${mod.mod_code}`);
         }
 
@@ -2786,13 +2899,20 @@
 
         async function replyToCommentAdmin(commentId, currentReply = '') {
             if (!canManageCommentsUI() || !supabaseClient) { showAppNotice('لا تملك صلاحية الرد على التعليقات حالياً'); return; }
-            const reply = prompt('اكتب رد الإدارة على هذا التعليق (اتركه فارغاً لحذف الرد):', currentReply ?? '');
+            const reply = await openAppPromptModal({
+                title: 'رد الإدارة على التعليق',
+                description: 'اترك الحقل فارغاً لحذف الرد الحالي.',
+                confirmText: 'حفظ الرد',
+                fields: [
+                    { label: 'نص الرد', value: currentReply ?? '', placeholder: 'اكتب رد الإدارة...' }
+                ]
+            });
             if (reply === null) return;
             const { data, error } = await supabaseClient.rpc('reply_comment_mod', {
                 p_mod_code: activeModSession.mod_code,
                 p_password: activeModSession.password,
                 p_comment_id: String(commentId),
-                p_reply: reply.trim()
+                p_reply: String(reply || '').trim()
             });
             if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حفظ الرد'); return; }
             await loadPublicComments();
