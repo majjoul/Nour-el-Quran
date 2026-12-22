@@ -660,7 +660,6 @@
         .comment-item.pinned { border-color: var(--gold); background: var(--primary-light); }
         .admin-reply-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--card-bg); border-right: 3px solid var(--gold); font-size: 0.84rem; }
 
-        /* ألوان رتب لوحة الإدارة: المالك ذهبي، المشرف بنفسجي، المسؤول العام والرتب الثانية أزرق */
         .admin-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 3200; display: none; backdrop-filter: blur(3px); }
         .admin-drawer-panel {
             --role-accent: var(--gold);
@@ -1772,6 +1771,8 @@
         let currentMaintenanceEndsAt = null;
         let currentUpdateLabel = 'التحديث الجديد';
         let lockedPages = [];
+        let introShownForCurrentMaintCycle = false;
+        let maintenanceRealtimeChannel = null;
         let showDownloadedOnly = false;
         let offlineAudioMeta = JSON.parse(localStorage.getItem('nour_offline_audio_meta_v1') || '[]');
         let currentPickerItems = [];
@@ -2119,7 +2120,7 @@
         function addDailyDhikrAdmin() {
             if (!activeModSession) { showAppNotice('سجّل الدخول أولاً'); return; }
             const txt = (document.getElementById('newDhikrTextInput')?.value || '').trim();
-            if (!txt) { showAppNotice('اكتب نص الذكر أولاً'); return; }
+            if (!txt) { showAppNotice('اكتب نص الذكر الجديد أولاً'); return; }
             adhkarPool.unshift(txt);
             document.getElementById('newDhikrTextInput').value = '';
             dhikrIdx = 0;
@@ -3246,6 +3247,9 @@
         }
 
         function applyMaintenanceUI(active, msg, endsAt, updLabel, rawLockedPages, persist = true) {
+            if (active && endsAt) {
+                introShownForCurrentMaintCycle = false;
+            }
             isMaintenanceActive = Boolean(active);
             if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
             currentMaintenanceEndsAt = endsAt || null;
@@ -3265,12 +3269,24 @@
         function updateMaintenanceEta() {
             const timerEl = document.getElementById('maintenanceTimerBadge');
             if (!timerEl) return;
-            if (!isMaintenanceActive || !currentMaintenanceEndsAt) { timerEl.textContent = ''; return; }
+            if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
+                timerEl.textContent = '';
+                refreshPageLockViews();
+                return;
+            }
             const diff = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
             if (diff > 0) {
                 const t = Math.floor(diff / 1000);
                 timerEl.textContent = `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-            } else { timerEl.textContent = ''; applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, []); }
+                refreshPageLockViews();
+            } else {
+                timerEl.textContent = '';
+                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, []);
+                if (!introShownForCurrentMaintCycle) {
+                    introShownForCurrentMaintCycle = true;
+                    openUpdateIntro();
+                }
+            }
         }
 
         async function loadGlobalSettings() {
@@ -3317,6 +3333,21 @@
                     );
                 }
             } catch (_) {}
+        }
+
+        function subscribeMaintenanceRealtime() {
+            if (!supabaseClient || maintenanceRealtimeChannel) return;
+            maintenanceRealtimeChannel = supabaseClient
+                .channel('nour-app-settings-live')
+                .on(
+                    'postgres_changes',
+                    { event: '*', schema: 'public', table: SETTINGS_TABLE, filter: 'id=eq.1' },
+                    async () => {
+                        await loadGlobalSettings();
+                        refreshPageLockViews();
+                    }
+                )
+                .subscribe();
         }
 
         async function saveAdminSettings() {
@@ -3409,6 +3440,7 @@
         hydrateMaintenanceLocalSnapshot();
         refreshPageLockViews();
         loadGlobalSettings();
+        subscribeMaintenanceRealtime();
         setInterval(rotateDhikr, 15000);
         setInterval(updateMaintenanceEta, 1000);
     </script>
