@@ -1,10 +1,11 @@
-const CACHE_NAME = "app-cache-v2";
+const CACHE_NAME = "app-cache-v3";
 const STATIC_ASSETS = [
-  "/",
-  "/index.html",
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./app.js"
 ];
 
-// تثبيت الـ Service Worker وتخزين الملفات الأساسية
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -14,7 +15,6 @@ self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-// تفعيل النسخة الجديدة وحذف الكاش القديم فوراً
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -28,14 +28,12 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-// استراتيجية Network First لطلبات الصفحات والملفات، وتجاوز طلبات API وSupabase
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
   if (request.method !== "GET") return;
 
-  // لا تتدخل في طلبات Supabase أو APIs الخارجية
   if (
     url.hostname.includes("supabase.co") ||
     url.pathname.startsWith("/api/")
@@ -56,8 +54,57 @@ self.addEventListener("fetch", (event) => {
       })
       .catch(() => {
         return caches.match(request).then((cached) => {
-          return cached || caches.match("/index.html");
+          return cached || caches.match("./index.html");
         });
       })
+  );
+});
+
+// استقبال إشعار Web Push وعرضه
+self.addEventListener("push", (event) => {
+  let payload = {
+    title: "نور القرآن | مواقيت الصلاة",
+    body: "حان الآن موعد الصلاة",
+    url: "./"
+  };
+
+  if (event.data) {
+    try {
+      const parsed = event.data.json();
+      payload = { ...payload, ...parsed };
+    } catch (_) {
+      payload.body = event.data.text() || payload.body;
+    }
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: "https://majjoul.github.io/Nour-el-Quran/icon-512.png",
+      badge: "https://majjoul.github.io/Nour-el-Quran/icon-512.png",
+      dir: "rtl",
+      lang: "ar",
+      data: { url: payload.url || "./" }
+    })
+  );
+});
+
+// فتح التطبيق أو التركيز عليه عند الضغط على الإشعار
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = event.notification.data?.url || "./";
+
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((clientList) => {
+      for (const client of clientList) {
+        if ("focus" in client) {
+          return client.focus();
+        }
+      }
+      if (clients.openWindow) {
+        return clients.openWindow(targetUrl);
+      }
+      return undefined;
+    })
   );
 });
