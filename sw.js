@@ -1,4 +1,6 @@
-const CACHE_NAME = "app-cache-v3";
+const CACHE_NAME = "app-cache-v4";
+const AUDIO_CACHE_NAME = "quran-audio-v1";
+
 const STATIC_ASSETS = [
   "./",
   "./index.html",
@@ -20,13 +22,24 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && key !== AUDIO_CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     )
   );
   self.clients.claim();
 });
+
+function isAudioRequest(request, url) {
+  const dest = request.destination;
+  return (
+    dest === "audio" ||
+    /\.(mp3|ogg|m4a|aac|wav)(\?.*)?$/i.test(url.pathname) ||
+    url.hostname.includes("mp3quran") ||
+    url.hostname.includes("everyayah") ||
+    url.hostname.includes("quranicaudio")
+  );
+}
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;
@@ -41,6 +54,36 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // حالة ملفات الصوت (تشغيل السور بأصوات الشيوخ بدون نت)
+  if (isAudioRequest(request, url)) {
+    event.respondWith(
+      caches.open(AUDIO_CACHE_NAME).then(async (audioCache) => {
+        const cachedAudio = await audioCache.match(request, { ignoreSearch: true });
+        if (cachedAudio) {
+          return cachedAudio;
+        }
+
+        try {
+          const networkResponse = await fetch(request);
+          // نخزّن الاستجابات الناجحة (200) أو الشفافة (opaque) للملفات الصوتية
+          if (
+            networkResponse &&
+            (networkResponse.status === 200 || networkResponse.type === "opaque")
+          ) {
+            audioCache.put(request, networkResponse.clone()).catch(() => {});
+          }
+          return networkResponse;
+        } catch (err) {
+          const fallback = await audioCache.match(request, { ignoreSearch: true });
+          if (fallback) return fallback;
+          throw err;
+        }
+      })
+    );
+    return;
+  }
+
+  // حالة الملفات الثابتة والصفحات
   event.respondWith(
     fetch(request)
       .then((response) => {
