@@ -3451,5 +3451,24 @@
             });
         }
     </script>
+    <script>
+// بطاقة "الإعدادات" الرابعة في الرئيسية
+(() => {
+  const row = document.querySelector('.quick-cards-row');
+  const rating = row?.querySelector('.feature-card-fav');
+  if (!rating) return;
+  const card = rating.cloneNode(true);
+  card.className = 'feature-card';
+  card.dataset.navTarget = 'settings';
+  card.onclick = () => switchTab('settings');
+  card.querySelector('.feature-card-title').textContent = 'الإعدادات';
+  card.querySelector('.feature-card-sub').textContent = 'إعدادات التطبيق';
+  card.querySelector('.locked-tag')?.remove();
+  card.querySelector('.feature-icon-box').innerHTML =
+    document.querySelector('.mobile-nav-btn[data-tab="settings"] svg').outerHTML;
+  card.querySelector('svg').style.fill = 'currentColor';
+  row.insertBefore(card, rating);
+})();
+</script>
 </body>
 </html>
