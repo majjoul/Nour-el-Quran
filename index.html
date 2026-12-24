@@ -82,7 +82,7 @@
             overflow-x: hidden;
         }
 
-        /* خلفية المسجد الناعمة خلف الواجهة */
+        /* خلفية المسجد واضحة وناعمة خلف الواجهة */
         body::before {
             content: "";
             position: fixed;
@@ -91,13 +91,27 @@
             background-size: cover;
             background-position: center bottom;
             background-repeat: no-repeat;
-            opacity: 0.1;
+            opacity: 0.28;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                color-mix(in srgb, var(--bg-color) 62%, transparent) 0%,
+                color-mix(in srgb, var(--bg-color) 78%, transparent) 55%,
+                color-mix(in srgb, var(--bg-color) 88%, transparent) 100%
+            );
             pointer-events: none;
             z-index: 0;
         }
 
         [data-theme="dark"] body::before {
-            opacity: 0.08;
+            opacity: 0.22;
         }
 
         .app-shell,
@@ -399,14 +413,44 @@
         .home-stage {
             max-width: 780px;
             margin: 0 auto;
-            padding: 18px 20px 14px;
+            padding: 16px 20px 14px;
             position: relative;
         }
+
+        /* قوس علوي ناعم يبرز الجزء العلوي مع خلفية المسجد */
+        .home-hero-arch {
+            position: relative;
+            border-radius: 26px 26px 120px 120px / 22px 22px 42px 42px;
+            padding: 12px 16px 20px;
+            margin-bottom: 14px;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.72) 0%, rgba(247, 241, 231, 0.55) 100%);
+            border: 1px solid rgba(212, 167, 74, 0.28);
+            box-shadow: 0 10px 26px rgba(22, 36, 56, 0.06);
+            overflow: hidden;
+        }
+        [data-theme="dark"] .home-hero-arch {
+            background: linear-gradient(180deg, rgba(25, 37, 51, 0.78) 0%, rgba(14, 21, 29, 0.62) 100%);
+        }
+        .home-hero-arch::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--mosque-bg-url);
+            background-size: cover;
+            background-position: center top;
+            opacity: 0.24;
+            pointer-events: none;
+        }
+        .home-hero-arch > * {
+            position: relative;
+            z-index: 1;
+        }
+
         .home-top-bar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .home-icon-circle-btn {
             width: 38px;
@@ -419,10 +463,10 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
         }
         .home-icon-circle-btn svg { width: 20px; height: 20px; fill: currentColor; }
-        .home-title-block { text-align: center; margin-bottom: 16px; }
+        .home-title-block { text-align: center; margin-bottom: 8px; }
         .home-main-title {
             font-family: 'Amiri', serif;
             font-size: 2.35rem;
@@ -436,12 +480,32 @@
             margin-top: 2px;
         }
 
+        /* إزالة الخلفية السوداء عن صورة المصحف في الجزء العلوي */
+        .hero-mushaf-showcase {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 4px;
+        }
+        .hero-mushaf-img {
+            width: 148px;
+            height: 108px;
+            object-fit: contain;
+            mix-blend-mode: lighten;
+            filter: contrast(1.08) drop-shadow(0 6px 14px rgba(22, 36, 56, 0.14));
+            pointer-events: none;
+        }
+        [data-theme="dark"] .hero-mushaf-img {
+            mix-blend-mode: screen;
+            filter: contrast(1.05) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+        }
+
         .continue-reading-card {
             width: 100%;
-            border: 1px solid rgba(212, 167, 74, 0.28);
+            border: 1px solid rgba(212, 167, 74, 0.32);
             border-radius: 20px;
             padding: 14px 16px;
-            background: linear-gradient(120deg, #f3e4cf 0%, #fbf5eb 55%, #f5e9d8 100%);
+            background: linear-gradient(120deg, rgba(243, 228, 207, 0.92) 0%, rgba(251, 245, 235, 0.92) 55%, rgba(245, 233, 216, 0.92) 100%);
             box-shadow: var(--shadow);
             display: flex;
             align-items: center;
@@ -453,34 +517,27 @@
             position: relative;
             overflow: hidden;
         }
-        .continue-reading-card::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image: var(--mosque-bg-url);
-            background-size: cover;
-            background-position: center;
-            opacity: 0.08;
-            pointer-events: none;
-        }
-        .continue-reading-card > * {
-            position: relative;
-            z-index: 1;
-        }
         [data-theme="dark"] .continue-reading-card {
-            background: linear-gradient(120deg, #213044 0%, #192533 100%);
+            background: linear-gradient(120deg, rgba(33, 48, 68, 0.92) 0%, rgba(25, 37, 51, 0.92) 100%);
         }
         .continue-reading-card.locked-nav { opacity: 0.65; border-color: #c0392b; }
         .continue-card-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+
+        /* صورة المصحف بدون خلفية سوداء داخل بطاقة أكمل القراءة */
         .continue-mushaf-thumb {
-            width: 72px;
-            height: 58px;
-            border-radius: 14px;
-            object-fit: cover;
-            border: 1px solid rgba(212, 167, 74, 0.45);
-            background: #232323;
+            width: 82px;
+            height: 62px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: transparent;
+            mix-blend-mode: lighten;
+            filter: contrast(1.08);
             flex-shrink: 0;
         }
+        [data-theme="dark"] .continue-mushaf-thumb {
+            mix-blend-mode: screen;
+        }
+
         .continue-kicker { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
         .continue-surah-title { font-family: 'Amiri', serif; font-size: 1.42rem; font-weight: 700; color: var(--primary); line-height: 1.25; }
         .continue-ayah-sub { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
@@ -488,7 +545,7 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.78);
             color: var(--primary);
             display: inline-flex;
             align-items: center;
@@ -499,9 +556,12 @@
         }
         [data-theme="dark"] .continue-arrow-circle { background: var(--primary-light); }
 
+        /* خلفية المسجد لبطاقة آية اليوم */
         .daily-verse-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(255, 253, 249, 0.84) 0%, rgba(247, 241, 231, 0.88) 100%);
+            border: 1px solid rgba(212, 167, 74, 0.34);
             border-radius: 20px;
             padding: 18px 20px;
             box-shadow: var(--shadow);
@@ -509,19 +569,37 @@
             cursor: pointer;
             margin-bottom: 14px;
         }
+        .daily-verse-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--mosque-bg-url);
+            background-size: cover;
+            background-position: center;
+            opacity: 0.26;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .daily-verse-card > * {
+            position: relative;
+            z-index: 1;
+        }
+        [data-theme="dark"] .daily-verse-card {
+            background: linear-gradient(180deg, rgba(25, 37, 51, 0.86) 0%, rgba(16, 24, 34, 0.9) 100%);
+        }
         .daily-verse-label { font-size: 0.9rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
         .daily-verse-ayah { font-family: 'Amiri', serif; font-size: 1.75rem; font-weight: 700; color: var(--text-main); line-height: 1.8; margin-bottom: 6px; }
         .daily-verse-ref { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
 
         .daily-dhikr-card {
-            background: linear-gradient(180deg, #f6ead9 0%, #fbf5ec 100%);
+            background: linear-gradient(180deg, rgba(246, 234, 217, 0.92) 0%, rgba(251, 245, 236, 0.92) 100%);
             border: 1px solid var(--border-color);
             border-radius: 20px;
             padding: 16px 20px;
             box-shadow: var(--shadow);
             text-align: center;
         }
-        [data-theme="dark"] .daily-dhikr-card { background: var(--card-bg); }
+        [data-theme="dark"] .daily-dhikr-card { background: rgba(25, 37, 51, 0.92); }
         .daily-dhikr-label { font-size: 0.88rem; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
         .daily-dhikr-text { font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700; color: var(--text-main); line-height: 1.75; margin-bottom: 10px; }
         .dhikr-mini-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
@@ -1093,6 +1171,7 @@
             .mobile-top-brand img { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
             .home-stage { padding: 14px 14px 10px; }
             .home-main-title { font-size: 2rem; }
+            .hero-mushaf-img { width: 132px; height: 96px; }
             .daily-verse-ayah { font-size: 1.48rem; }
             .listen-studio-grid { grid-template-columns: 1fr; }
             .listen-desktop-only { display: none; }
@@ -1199,18 +1278,24 @@
         <main class="main-workspace">
             <section id="pageHome" class="page-section active-page">
                 <div class="home-stage">
-                    <div class="home-top-bar">
-                        <button type="button" class="home-icon-circle-btn" onclick="switchTab('settings')" title="الإعدادات" aria-label="الإعدادات">
-                            <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-                        </button>
-                        <button type="button" class="home-icon-circle-btn" onclick="toggleAdminDrawer(true)" title="الإدارة" aria-label="الإدارة">
-                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                        </button>
-                    </div>
+                    <div class="home-hero-arch">
+                        <div class="home-top-bar">
+                            <button type="button" class="home-icon-circle-btn" onclick="switchTab('settings')" title="الإعدادات" aria-label="الإعدادات">
+                                <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+                            </button>
+                            <button type="button" class="home-icon-circle-btn" onclick="toggleAdminDrawer(true)" title="الإدارة" aria-label="الإدارة">
+                                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            </button>
+                        </div>
 
-                    <div class="home-title-block">
-                        <h1 class="home-main-title">نور القرآن</h1>
-                        <p class="home-main-subtitle">مع القرآن .. حياة أجمل</p>
+                        <div class="home-title-block">
+                            <h1 class="home-main-title">نور القرآن</h1>
+                            <p class="home-main-subtitle">مع القرآن .. حياة أجمل</p>
+                        </div>
+
+                        <div class="hero-mushaf-showcase">
+                            <img class="hero-mushaf-img" src="Icon-215.png" alt="المصحف الشريف">
+                        </div>
                     </div>
 
                     <div id="maintenancePillBar" class="maintenance-pill-bar" role="status">
@@ -3752,7 +3837,7 @@
                 refreshPageLockViews();
             } else {
                 timerEl.textContent = '';
-                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, []);
+                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, [], true);
                 if (!introShownForCurrentMaintCycle) {
                     introShownForCurrentMaintCycle = true;
                     openUpdateIntro();
@@ -3760,171 +3845,144 @@
             }
         }
 
-        async function loadGlobalSettings() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters, locked_pages, announcement_active, announcement_text, daily_verses, daily_adhkar')
-                    .eq('id', 1).maybeSingle();
-                if (error || !data) return;
-                if (data.primary_color) {
-                    adminGlobalColor = data.primary_color;
-                    document.documentElement.style.setProperty('--primary-custom', data.primary_color);
-                    document.getElementById('adminColorDot').style.background = data.primary_color;
-                    document.getElementById('adminColorHexLabel').textContent = data.primary_color.toUpperCase();
-                }
-                if (data.theme_mode) {
-                    adminGlobalMode = data.theme_mode;
-                    document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                    if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) { localStorage.setItem('nour_admin_mode', data.theme_mode); setThemeMode(data.theme_mode); }
-                }
-                announcementState = {
-                    active: Boolean(data.announcement_active),
-                    text: String(data.announcement_text || '')
-                };
-                versesPool = normalizeDailyVerses(data.daily_verses);
-                adhkarPool = normalizeDailyAdhkar(data.daily_adhkar);
-                verseIdx = 0;
-                dhikrIdx = 0;
-                applyAnnouncementBanner();
-                renderDailyWidgets();
-                renderAdminDailyContent();
-                updateRecitersEverywhere(data.custom_reciters ?? []);
+        function applySettingsRecord(row) {
+            if (!row) return;
+            const theme = row.theme_mode === 'dark' ? 'dark' : 'light';
+            const color = /^#[0-9A-Fa-f]{6}$/.test(row.primary_color || '') ? row.primary_color : '#162438';
+            const upd = (row.update_label || '').trim() || 'التحديث الجديد';
+            const hasActiveField = typeof row.maintenance_active === 'boolean';
+            const endsAt = row.maintenance_ends_at || null;
+            const active = hasActiveField ? row.maintenance_active : Boolean(endsAt && new Date(endsAt).getTime() > Date.now());
+            const msg = (row.maintenance_message || '').trim() || 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
+            const nextLockedPages = normalizeLockedPages(row.locked_pages);
 
-                const hasServerMaintCols = ('maintenance_mode' in data) || ('locked_pages' in data);
-                if (hasServerMaintCols) {
-                    applyMaintenanceUI(
-                        Boolean(data.maintenance_mode),
-                        data.maintenance_message,
-                        data.maintenance_ends_at,
-                        data.update_label,
-                        data.locked_pages ?? [],
-                        true
-                    );
-                }
-            } catch (_) {}
+            announcementState = {
+                active: Boolean(row.announcement_active),
+                text: String(row.announcement_text || '').trim()
+            };
+            applyAnnouncementBanner();
+
+            versesPool = normalizeDailyVerses(row.daily_verses);
+            adhkarPool = normalizeDailyAdhkar(row.daily_adhkar);
+            renderDailyWidgets();
+            renderAdminDailyContent();
+
+            adminGlobalMode = theme; adminGlobalColor = color;
+            setThemeMode(theme);
+            document.documentElement.style.setProperty('--primary-custom', color);
+            document.getElementById('adminColorDot').style.background = color;
+            document.getElementById('adminColorHexLabel').textContent = color.toUpperCase();
+            document.getElementById('adminModeLabel').textContent = theme === 'dark' ? 'ليلي' : 'نهاري';
+            highlightSwatch(color);
+            updateRecitersEverywhere(row.custom_reciters);
+            applyMaintenanceUI(active, msg, endsAt, upd, nextLockedPages, true);
         }
 
-        function subscribeMaintenanceRealtime() {
+        async function loadGlobalSettingsFromServer() {
+            if (!supabaseClient) return;
+            const { data } = await supabaseClient.from(SETTINGS_TABLE).select('*').eq('id', 'default').maybeSingle();
+            if (data) applySettingsRecord(data);
+            else refreshPageLockViews();
+        }
+
+        function subscribeToGlobalSettingsRealtime() {
             if (!supabaseClient || maintenanceRealtimeChannel) return;
             maintenanceRealtimeChannel = supabaseClient
-                .channel('nour-app-settings-live')
-                .on(
-                    'postgres_changes',
-                    { event: '*', schema: 'public', table: SETTINGS_TABLE, filter: 'id=eq.1' },
-                    async () => {
-                        await loadGlobalSettings();
-                        refreshPageLockViews();
-                    }
-                )
+                .channel('public-app-settings-sync')
+                .on('postgres_changes', { event: '*', schema: 'public', table: SETTINGS_TABLE, filter: 'id=eq.default' }, (payload) => {
+                    if (payload?.new) applySettingsRecord(payload.new);
+                })
                 .subscribe();
         }
 
         async function saveAdminSettings() {
             if (!activeModSession) { showAppNotice('سجّل الدخول أولاً'); return; }
             if (!supabaseClient) { showAppNotice('تعذر الاتصال بقاعدة البيانات'); return; }
-            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
-            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
+            const isOwner = activeModSession.role_key === 'owner';
+            const allowed = Array.isArray(activeModSession.allowed_sections) ? activeModSession.allowed_sections : [];
+            const canTheme = isOwner || allowed.includes('theme');
+            const canMaint = isOwner || (activeModSession.status !== 'demote' && allowed.includes('maintenance'));
+            const canUpdate = isOwner || (activeModSession.status !== 'demote' && allowed.includes('update'));
+            const canReciters = isOwner || (activeModSession.status !== 'demote' && allowed.includes('reciters'));
+
+            const maintActive = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
+            const maintMsg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim() || 'تنويه: التطبيق قيد الصيانة والتحسين حالياً';
             const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
-            const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد';
-            const annActive = Boolean(document.getElementById('adminAnnouncementToggle')?.checked);
-            const annText = (document.getElementById('adminAnnouncementInput')?.value || '').trim();
-            const finalLockedPages = maint ? [...lockedPages] : [];
+            const endsAt = maintActive && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null;
+            const updLabel = (document.getElementById('adminUpdateLabel')?.value || '').trim() || 'التحديث الجديد';
 
-            applyMaintenanceUI(
-                maint,
-                msg || maintenanceMessageText,
-                maint && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null,
-                upd,
-                finalLockedPages,
-                true
-            );
+            const payload = {
+                theme_mode: canTheme ? adminGlobalMode : undefined,
+                primary_color: canTheme ? adminGlobalColor : undefined,
+                announcement_active: (canTheme || canMaint) ? Boolean(announcementState.active) : undefined,
+                announcement_text: (canTheme || canMaint) ? (announcementState.text || '') : undefined,
+                daily_verses: canTheme ? versesPool : undefined,
+                daily_adhkar: canTheme ? adhkarPool : undefined,
+                maintenance_active: canMaint ? maintActive : undefined,
+                maintenance_message: canMaint ? maintMsg : undefined,
+                maintenance_ends_at: canMaint ? endsAt : undefined,
+                locked_pages: canMaint ? lockedPages : undefined,
+                update_label: canUpdate ? updLabel : undefined,
+                custom_reciters: canReciters ? stagedCustomReciters : undefined
+            };
+            Object.keys(payload).forEach(k => payload[k] === undefined && delete payload[k]);
 
-            localStorage.setItem('nour_admin_mode', adminGlobalMode);
-            setThemeMode(adminGlobalMode);
-
-            const { data, error } = await supabaseClient.rpc('update_app_settings_mod', {
+            const { data, error } = await supabaseClient.rpc('save_app_settings_mod', {
                 p_mod_code: activeModSession.mod_code,
                 p_password: activeModSession.password,
-                p_color: adminGlobalColor,
-                p_mode: adminGlobalMode,
-                p_maintenance_mode: maint,
-                p_maintenance_message: msg,
-                p_maintenance_minutes: maint ? mins : 0,
-                p_update_label: upd,
-                p_custom_reciters: stagedCustomReciters,
-                p_locked_pages: finalLockedPages,
-                p_announcement_active: annActive,
-                p_announcement_text: annText,
-                p_daily_verses: versesPool,
-                p_daily_adhkar: adhkarPool
+                p_payload: payload
             });
-            if (error || !data?.ok) {
-                showAppNotice(data?.error || error?.message || 'تعذر حفظ التغييرات في الخادم — تحقق من دالة RPC في Supabase');
-                return;
-            }
-            await loadGlobalSettings();
-            if (activeModSession.role_key === 'owner') {
-                await refreshActivityLogFromServer();
-            }
-            showAppNotice('تم حفظ جميع الإعدادات للجميع');
+            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر الحفظ'); return; }
+            if (data.settings) applySettingsRecord(data.settings);
+            if (activeModSession.role_key === 'owner') refreshActivityLogFromServer();
+            showAppNotice('تم الحفظ للجميع بنجاح');
         }
 
         function enableAdminCommentsMode() {
-            if (!canManageCommentsUI()) { showAppNotice('ليس لديك صلاحية إدارة التعليقات'); return; }
-            toggleAdminDrawer(false);
-            switchTab('rating');
-            document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
-            loadPublicComments();
-            showAppNotice('تم تفعيل وضع إدارة التعليقات');
+            if (!canManageCommentsUI()) { showAppNotice('لا تملك صلاحية إدارة التعليقات حالياً'); return; }
+            toggleAdminDrawer(false); switchTab('rating');
+            document.getElementById('exitAdminCommentsBtn').style.display = 'inline-flex';
+            loadPublicComments(); showAppNotice('تم تفعيل إدارة التعليقات');
         }
         function disableAdminMode(silent = false) {
-            const b = document.getElementById('exitAdminCommentsBtn'); if (b) b.style.display = 'none';
+            document.getElementById('exitAdminCommentsBtn').style.display = 'none';
             loadPublicComments();
             if (!silent) showAppNotice('تم الخروج من وضع الإدارة');
         }
-        async function deleteCommentAdmin(id) {
-            if (!canManageCommentsUI() || !supabaseClient) { showAppNotice('ليس لديك صلاحية حذف التعليقات'); return; }
+        async function deleteCommentAdmin(commentId) {
+            if (!canManageCommentsUI() || !supabaseClient) { showAppNotice('لا تملك صلاحية حذف التعليقات حالياً'); return; }
             const { data, error } = await supabaseClient.rpc('delete_comment_mod', {
                 p_mod_code: activeModSession.mod_code,
                 p_password: activeModSession.password,
-                p_comment_id: String(id)
+                p_comment_id: String(commentId)
             });
-            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حذف التعليق'); return; }
-            await loadPublicComments();
-            showAppNotice('تم حذف التعليق');
+            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر الحذف'); return; }
+            await loadPublicComments(); showAppNotice('تم حذف التعليق');
         }
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeAppSelectModal();
-                closeAppColorModal();
-                closeAppPromptModal(null);
-                toggleAdminDrawer(false);
-            }
-        });
-
-        window.addEventListener('DOMContentLoaded', async () => {
+        function initializeApp() {
+            buildWaveformBars();
+            hydrateMaintenanceLocalSnapshot();
             setThemeMode(localStorage.getItem('nour_theme_v2') || 'light');
             setArabicFontSize(26);
             renderLastReadCard();
             renderDailyWidgets();
             renderAdminDailyContent();
             renderStagedRecitersPreview();
-            buildWaveformBars();
-            syncDownloadedFilterButtons();
             syncPlayerLabels();
             renderRatingUI();
-            applyModeratorDrawerPermissions();
-            hydrateMaintenanceLocalSnapshot();
             refreshPageLockViews();
-            setInterval(updateMaintenanceEta, 1000);
-            await loadGlobalSettings();
-            subscribeMaintenanceRealtime();
+            loadReaderSurah(currentSurahId);
             loadPublicComments();
-            if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-        });
+            loadGlobalSettingsFromServer();
+            subscribeToGlobalSettingsRealtime();
+            setInterval(() => { updateMaintenanceEta(); }, 1000);
+            setInterval(rotateDhikr, 9000);
+            setInterval(() => { if (!supabaseClient) return; loadGlobalSettingsFromServer(); }, 25000);
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeApp);
+        else initializeApp();
     </script>
 </body>
 </html>
