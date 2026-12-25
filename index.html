@@ -326,9 +326,9 @@
             font-weight: 700;
         }
 
-        .app-shell { display: grid; grid-template-columns: minmax(0, 1fr) 235px; min-height: calc(100vh - 78px); }
+        .app-shell { display: grid; grid-template-columns: minmax(0, 1fr) 235px; min-height: calc(100vh - 78px); width: 100%; max-width: 100%; }
         html[dir="ltr"] .app-shell { grid-template-columns: 235px minmax(0, 1fr); }
-        .main-workspace { min-width: 0; padding: 0 0 24px 0; }
+        .main-workspace { min-width: 0; width: 100%; max-width: 100%; padding: 0 0 24px 0; }
         .desktop-sidebar {
             background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--primary-deep) 100%);
             color: #ffffff;
@@ -458,7 +458,7 @@
         .hero-search-wrap svg { width: 18px; height: 18px; fill: var(--text-muted); flex-shrink: 0; }
         .hero-search-wrap input { width: 100%; border: none; outline: none; background: transparent; color: var(--text-main); font-size: 0.9rem; }
 
-        .home-content-container { max-width: 1080px; margin: 0 auto; padding: 14px 22px 10px; }
+        .home-content-container { max-width: 100%; width: 100%; margin: 0 auto; padding: 14px 22px 10px; }
         .quick-cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
         .feature-card {
             border-radius: 14px;
@@ -665,11 +665,11 @@
         .player-right-tools { display: flex; align-items: center; gap: 10px; min-width: 145px; justify-content: flex-end; }
         .player-volume-range { width: 76px; height: 4px; accent-color: var(--primary); cursor: pointer; }
 
-        .page-section { display: none; }
+        .page-section { display: none; width: 100%; max-width: 100%; }
         .page-section.active-page { display: block; animation: fadeInPage 0.25s ease; }
         @keyframes fadeInPage { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        .inner-page-container { max-width: 1040px; margin: 18px auto; padding: 0 20px; }
-        .card-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
+        .inner-page-container { width: 100%; max-width: 100%; margin: 0; padding: 16px 20px; }
+        .card-box { width: 100%; max-width: 100%; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
         .ayah-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 15px; padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow); }
         .ayah-card.playing-ayah { border-color: var(--gold); background: var(--primary-light); }
         .ayah-ar { font-family: 'Amiri', serif; font-size: var(--arabic-font-size); line-height: 2.2; color: var(--text-main); margin-bottom: 10px; text-align: right; direction: rtl; }
@@ -861,7 +861,7 @@
         .mobile-top-bar, .mobile-bottom-nav { display: none; }
         @media (max-width: 920px) {
             body { padding-bottom: 132px; }
-            .app-shell { grid-template-columns: 1fr; min-height: auto; }
+            .app-shell { grid-template-columns: 1fr; min-height: auto; width: 100%; max-width: 100%; }
             .desktop-sidebar { display: none; }
             .mobile-top-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--sidebar-bg); color: #ffffff; position: sticky; top: 0; z-index: 2200; }
             .mobile-top-brand { display: flex; align-items: center; gap: 8px; font-family: 'Amiri', serif; font-size: 1.25rem; font-weight: 700; color: var(--gold-soft); }
@@ -887,8 +887,8 @@
         }
         @media (max-width: 560px) {
             .mobile-listen-pickers { grid-template-columns: 1fr; }
-            .inner-page-container { padding: 0 12px; }
-            .card-box { padding: 14px; }
+            .inner-page-container { padding: 12px; width: 100%; max-width: 100%; }
+            .card-box { padding: 14px; width: 100%; max-width: 100%; }
             .settings-row { flex-direction: column; align-items: stretch; gap: 8px; }
             .settings-row-label { flex: none; }
             .settings-row-control { justify-content: space-between; width: 100%; }
@@ -2293,6 +2293,11 @@
                 || key;
         }
 
+        function setTextSafe(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
         function formatSurahOptionLabel(surah) {
             if (!surah) return '';
             if (currentAppLang === 'ar') {
@@ -2314,19 +2319,19 @@
             document.documentElement.setAttribute('lang', target);
             document.documentElement.setAttribute('dir', langObj.dir);
 
-            document.getElementById('topLangLabel').textContent = t('langLabel');
-            document.getElementById('topLangPickerBtn').textContent = `${langObj.nativeName} ▾`;
-            document.getElementById('settingsCurrentLangValue').textContent = langObj.nativeName;
-            document.getElementById('settingsLangLabel').textContent = t('settingsLangLabel');
+            setTextSafe('topLangLabel', t('langLabel'));
+            setTextSafe('topLangPickerBtn', `${langObj.nativeName} ▾`);
+            setTextSafe('settingsCurrentLangValue', langObj.nativeName);
+            setTextSafe('settingsLangLabel', t('settingsLangLabel'));
 
-            document.getElementById('mobileBrandName').textContent = t('appName');
-            document.getElementById('mobileThemeBtn').textContent = t('themeBtn');
-            document.getElementById('mobileAdminBtn').textContent = t('adminBtn');
+            setTextSafe('mobileBrandName', t('appName'));
+            setTextSafe('mobileThemeBtn', t('themeBtn'));
+            setTextSafe('mobileAdminBtn', t('adminBtn'));
 
-            document.getElementById('sidebarBrandTitle').textContent = t('appName');
-            document.getElementById('sidebarBrandSub').textContent = t('brandSub');
-            document.getElementById('sidebarQuote').textContent = t('sidebarQuote');
-            document.getElementById('introAppTitle').textContent = t('appName');
+            setTextSafe('sidebarBrandTitle', t('appName'));
+            setTextSafe('sidebarBrandSub', t('brandSub'));
+            setTextSafe('sidebarQuote', t('sidebarQuote'));
+            setTextSafe('introAppTitle', t('appName'));
 
             document.querySelectorAll('.nav-label-home').forEach(el => el.textContent = t('navHome'));
             document.querySelectorAll('.nav-label-reader').forEach(el => el.textContent = t('navReader'));
@@ -2334,61 +2339,67 @@
             document.querySelectorAll('.nav-label-rating').forEach(el => el.textContent = t('navRating'));
             document.querySelectorAll('.nav-label-settings').forEach(el => el.textContent = t('navSettings'));
 
-            document.getElementById('heroMainTitle').innerHTML = `${escapeHtml(t('heroTitleMain'))} <span>${escapeHtml(t('heroTitleAccent'))}</span>`;
-            document.getElementById('heroSubtitle').textContent = t('heroSubtitle');
-            document.getElementById('homeSearchInput').placeholder = t('homeSearchPlaceholder');
+            const heroTitleEl = document.getElementById('heroMainTitle');
+            if (heroTitleEl) heroTitleEl.innerHTML = `${escapeHtml(t('heroTitleMain'))} <span>${escapeHtml(t('heroTitleAccent'))}</span>`;
+            setTextSafe('heroSubtitle', t('heroSubtitle'));
+            const homeSearchEl = document.getElementById('homeSearchInput');
+            if (homeSearchEl) homeSearchEl.placeholder = t('homeSearchPlaceholder');
 
-            document.getElementById('cardMushafTitle').textContent = t('navReader');
-            document.getElementById('cardMushafSub').textContent = t('cardMushafSub');
-            document.getElementById('cardListenTitle').textContent = t('navListen');
-            document.getElementById('cardRatingTitle').textContent = t('navRating');
-            document.getElementById('cardRatingSub').textContent = t('cardRatingSub');
+            setTextSafe('cardMushafTitle', t('navReader'));
+            setTextSafe('cardMushafSub', t('cardMushafSub'));
+            setTextSafe('cardListenTitle', t('navListen'));
+            setTextSafe('cardRatingTitle', t('navRating'));
+            setTextSafe('cardRatingSub', t('cardRatingSub'));
 
-            document.getElementById('dhikrPanelTitle').textContent = t('dhikrTitle');
-            document.getElementById('copyDhikrBtn').textContent = t('copyDhikr');
-            document.getElementById('nextDhikrBtn').textContent = t('nextDhikr');
-            document.getElementById('dailyVerseLabel').textContent = t('dailyVerseLabel');
+            setTextSafe('dhikrPanelTitle', t('dhikrTitle'));
+            setTextSafe('copyDhikrBtn', t('copyDhikr'));
+            setTextSafe('nextDhikrBtn', t('nextDhikr'));
+            setTextSafe('dailyVerseLabel', t('dailyVerseLabel'));
 
-            document.getElementById('announcementCloseBtn').textContent = t('closeBtn');
-            document.getElementById('appSelectCloseBtn').textContent = t('closeBtn');
-            document.getElementById('appSelectSearchInput').placeholder = t('pickerSearchPlaceholder');
-            document.getElementById('appPromptCloseBtn').textContent = t('closeBtn');
-            document.getElementById('appPromptCancelBtn').textContent = t('closeBtn');
+            setTextSafe('announcementCloseBtn', t('closeBtn'));
+            setTextSafe('appSelectCloseBtn', t('closeBtn'));
+            const selectSearchEl = document.getElementById('appSelectSearchInput');
+            if (selectSearchEl) selectSearchEl.placeholder = t('pickerSearchPlaceholder');
+            setTextSafe('appPromptCloseBtn', t('closeBtn'));
+            setTextSafe('appPromptCancelBtn', t('closeBtn'));
 
-            document.getElementById('ayahSearchInput').placeholder = t('ayahSearchPlaceholder');
-            document.getElementById('listenSurahSearchBtn').textContent = t('searchShort');
-            document.getElementById('listenRecitersHeadingLabel').textContent = t('recitersHeading');
-            document.getElementById('listenReciterListBtn').textContent = t('listShort');
-            document.getElementById('listenSurahFilterInput').placeholder = t('surahFilterPlaceholder');
-            document.getElementById('offlineDownloadCardTitle').textContent = t('offlineCardTitle');
-            document.getElementById('clearOfflineBtn').textContent = t('clearOfflineBtn');
+            const ayahSearchEl = document.getElementById('ayahSearchInput');
+            if (ayahSearchEl) ayahSearchEl.placeholder = t('ayahSearchPlaceholder');
+            setTextSafe('listenSurahSearchBtn', t('searchShort'));
+            setTextSafe('listenRecitersHeadingLabel', t('recitersHeading'));
+            setTextSafe('listenReciterListBtn', t('listShort'));
+            const surahFilterEl = document.getElementById('listenSurahFilterInput');
+            if (surahFilterEl) surahFilterEl.placeholder = t('surahFilterPlaceholder');
+            setTextSafe('offlineDownloadCardTitle', t('offlineCardTitle'));
+            setTextSafe('clearOfflineCacheBtn', t('clearOfflineBtn'));
 
-            document.getElementById('ratingPageHeading').textContent = t('ratingHeading');
-            document.getElementById('currentRatingPrefix').textContent = t('currentRatingPrefix');
-            document.getElementById('commentsCountPrefix').textContent = t('commentsCountPrefix');
-            document.getElementById('commentInput').placeholder = t('commentPlaceholder');
-            document.getElementById('submitCommentBtn').textContent = t('submitCommentBtn');
-            document.getElementById('visitorCommentsHeading').textContent = t('visitorCommentsHeading');
-            document.getElementById('exitAdminCommentsBtn').textContent = t('exitAdminCommentsBtn');
+            setTextSafe('ratingPageHeading', t('ratingHeading'));
+            setTextSafe('currentRatingPrefix', t('currentRatingPrefix'));
+            setTextSafe('commentsCountPrefix', t('commentsCountPrefix'));
+            const commentInputEl = document.getElementById('commentInput');
+            if (commentInputEl) commentInputEl.placeholder = t('commentPlaceholder');
+            setTextSafe('submitCommentBtn', t('submitCommentBtn'));
+            setTextSafe('visitorCommentsHeading', t('visitorCommentsHeading'));
+            setTextSafe('exitAdminCommentsBtn', t('exitAdminCommentsBtn'));
 
-            document.getElementById('settingsPageHeading').textContent = t('settingsHeading');
-            document.getElementById('settingsThemeLabel').textContent = t('settingsThemeLabel');
-            document.getElementById('settingsThemeToggleBtn').textContent = t('settingsThemeBtn');
-            document.getElementById('settingsFontLabel').textContent = t('settingsFontLabel');
-            document.getElementById('settingsTransLabel').textContent = t('settingsTransLabel');
-            document.getElementById('settingsIntroLabel').textContent = t('settingsIntroLabel');
-            document.getElementById('settingsIntroBtn').textContent = t('settingsIntroBtn');
-            document.getElementById('settingsAdminLabel').textContent = t('settingsAdminLabel');
-            document.getElementById('settingsAdminBtn').textContent = t('settingsAdminBtn');
+            setTextSafe('settingsPageHeading', t('settingsHeading'));
+            setTextSafe('settingsThemeLabel', t('settingsThemeLabel'));
+            setTextSafe('settingsThemeToggleBtn', t('settingsThemeBtn'));
+            setTextSafe('settingsFontLabel', t('settingsFontLabel'));
+            setTextSafe('settingsTransLabel', t('settingsTransLabel'));
+            setTextSafe('settingsIntroLabel', t('settingsIntroLabel'));
+            setTextSafe('settingsIntroShowBtn', t('settingsIntroBtn'));
+            setTextSafe('settingsAdminLabel', t('settingsAdminLabel'));
+            setTextSafe('settingsAdminOpenBtn', t('settingsAdminBtn'));
 
             syncPlayerLabels();
             renderRatingUI();
 
             const activeSurah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
             if (document.getElementById('pageReader')?.classList.contains('active-page') && activeSurah) {
-                document.getElementById('readerSurahHeading').textContent = formatSurahDisplayName(activeSurah);
+                setTextSafe('readerSurahHeading', formatSurahDisplayName(activeSurah));
                 const typeLabel = activeSurah.type === 'مكية' ? t('meccan') : t('medinan');
-                document.getElementById('readerSurahMeta').textContent = `${activeSurah.verses} ${t('ayahsPlural')} • ${typeLabel}`;
+                setTextSafe('readerSurahMeta', `${activeSurah.verses} ${t('ayahsPlural')} • ${typeLabel}`);
             }
 
             if (announce) {
@@ -3775,20 +3786,18 @@
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
             const surahLabelText = formatSurahOptionLabel(surah);
             const surahTitleText = formatSurahDisplayName(surah);
-            document.getElementById('playerSurahTitle').textContent = surahTitleText;
-            document.getElementById('playerReciterTitle').textContent = `${t('reciterPrefix')} ${reciter.name}`;
-            document.getElementById('readerSurahLabel').textContent = surahLabelText;
-            document.getElementById('readerReciterLabel').textContent = reciter.name;
-            const lSurah = document.getElementById('listenSurahLabel'); if (lSurah) lSurah.textContent = surahLabelText;
-            const lReciter = document.getElementById('listenReciterLabel'); if (lReciter) lReciter.textContent = reciter.name;
-            const rSheikh = document.getElementById('recorderSheikhName'); if (rSheikh) rSheikh.textContent = `${t('reciterPrefix')} ${reciter.name}`;
-            const rSurah = document.getElementById('recorderSurahName'); if (rSurah) rSurah.textContent = surahTitleText;
+            setTextSafe('playerSurahTitle', surahTitleText);
+            setTextSafe('playerReciterTitle', `${t('reciterPrefix')} ${reciter.name}`);
+            setTextSafe('readerSurahLabel', surahLabelText);
+            setTextSafe('readerReciterLabel', reciter.name);
+            setTextSafe('listenSurahLabel', surahLabelText);
+            setTextSafe('listenReciterLabel', reciter.name);
+            setTextSafe('recorderSheikhName', `${t('reciterPrefix')} ${reciter.name}`);
+            setTextSafe('recorderSurahName', surahTitleText);
             const visibleSurahs = getFilteredSurahs();
             const visibleReciters = getFilteredReciters();
-            const pTitle = document.getElementById('listenSurahsPanelTitle');
-            if (pTitle) pTitle.textContent = `${t('navListen')} (${visibleSurahs.length})`;
-            const badge = document.getElementById('listenRecitersCountBadge');
-            if (badge) badge.textContent = String(visibleReciters.length);
+            setTextSafe('listenSurahsPanelTitle', `${t('navListen')} (${visibleSurahs.length})`);
+            setTextSafe('listenRecitersCountBadge', String(visibleReciters.length));
             renderListenRecitersStrip();
             renderListenSurahsList(document.getElementById('listenSurahFilterInput')?.value || '');
             refreshOfflineCacheButtons();
@@ -3910,306 +3919,360 @@
             stopAyahAudio();
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
-            syncPlayerLabels();
-            document.getElementById('readerSurahHeading').textContent = formatSurahDisplayName(surah);
+            setTextSafe('readerSurahHeading', formatSurahDisplayName(surah));
             const typeLabel = surah.type === 'مكية' ? t('meccan') : t('medinan');
-            document.getElementById('readerSurahMeta').textContent = `${surah.verses} ${t('ayahsPlural')} • ${typeLabel}`;
+            setTextSafe('readerSurahMeta', `${surah.verses} ${t('ayahsPlural')} • ${typeLabel}`);
+            syncPlayerLabels();
             const listEl = document.getElementById('ayahsList');
             listEl.innerHTML = `<div class="card-box">${escapeHtml(t('loadingAyahs'))}</div>`;
+            document.getElementById('ayahSearchInput').value = '';
+            document.getElementById('searchResultCount').textContent = '';
             try {
-                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah.id}/editions/quran-uthmani,en.sahih`);
-                const data = await res.json();
-                const arAyahs = data.data[0].ayahs || [];
-                const enAyahs = data.data[1].ayahs || [];
-                currentReaderAyahs = arAyahs.map((a, idx) => ({ numInSurah: a.numberInSurah, globalNum: a.number, arText: a.text, enText: enAyahs[idx]?.text || '' }));
-                renderAyahCards(currentReaderAyahs);
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah.id}/editions/quran-uthmani,en.asad`);
+                const json = await res.json();
+                const arAyahs = json.data[0]?.ayahs || [];
+                const enAyahs = json.data[1]?.ayahs || [];
+                currentReaderAyahs = arAyahs.map((a, idx) => ({ numberInSurah: a.numberInSurah, textAr: a.text, textEn: enAyahs[idx]?.text || '' }));
+                renderReaderAyahs(currentReaderAyahs);
             } catch (_) { listEl.innerHTML = `<div class="card-box">${escapeHtml(t('failedAyahs'))}</div>`; }
         }
 
-        function renderAyahCards(list) {
-            const container = document.getElementById('ayahsList');
+        function renderReaderAyahs(ayahs) {
             const showTrans = document.getElementById('toggleTransCheck')?.checked ?? true;
-            container.innerHTML = '';
-            list.forEach(a => {
-                const card = document.createElement('div');
-                card.className = `ayah-card ${activeAyahNum === a.numInSurah ? 'playing-ayah' : ''}`;
-                card.id = `ayah-card-${a.numInSurah}`;
-                card.innerHTML = `
+            document.getElementById('ayahsList').innerHTML = ayahs.map(a => `
+                <div class="ayah-card ${activeAyahNum === a.numberInSurah ? 'playing-ayah' : ''}" id="ayahCard_${a.numberInSurah}">
                     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                        <span style="font-size:0.82rem;color:var(--primary);font-weight:700;">${escapeHtml(t('ayahLabel'))} ${a.numInSurah}</span>
-                        <button type="button" class="action-pill-btn secondary ayah-play-btn" onclick="togglePlayAyah(${a.numInSurah}, ${a.globalNum})">${activeAyahNum === a.numInSurah ? escapeHtml(t('stopBtn')) : escapeHtml(t('listenBtn'))}</button>
+                        <span style="font-size:0.82rem;color:var(--primary);font-weight:700;">${escapeHtml(t('ayahLabel'))} ${a.numberInSurah}</span>
+                        <button type="button" class="action-pill-btn secondary ayah-play-btn" id="ayahPlayBtn_${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">${activeAyahNum === a.numberInSurah ? escapeHtml(t('stopBtn')) : escapeHtml(t('listenBtn'))}</button>
                     </div>
-                    <div class="ayah-ar">${escapeHtml(a.arText)}</div>
-                    <div class="ayah-en" style="display:${showTrans ? 'block' : 'none'};">${escapeHtml(a.enText)}</div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function togglePlayAyah(numInSurah, globalNum) {
-            if (isPageLockedForVisitor('reader')) { showAppNotice(maintenanceMessageText); return; }
-            if (activeAyahNum === numInSurah) { stopAyahAudio(); return; }
-            audioEl.pause(); setPlayIcon(false); stopAyahAudio();
-            activeAyahNum = numInSurah;
-            const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            const edition = reciter.ayahEdition || 'ar.alafasy';
-            ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${edition}/${globalNum}.mp3`;
-            const card = document.getElementById(`ayah-card-${numInSurah}`);
-            if (card) { card.classList.add('playing-ayah'); const btn = card.querySelector('.ayah-play-btn'); if (btn) btn.textContent = t('stopBtn'); }
-            ayahAudioEl.play().catch(() => stopAyahAudio());
-        }
-        ayahAudioEl.addEventListener('ended', stopAyahAudio);
-
-        function searchAyahs(query) {
-            const q = norm(String(query || '').trim());
-            const countEl = document.getElementById('searchResultCount');
-            if (!q) { renderAyahCards(currentReaderAyahs); if (countEl) countEl.textContent = ''; return; }
-            const filtered = currentReaderAyahs.filter(a => norm(a.arText).includes(q) || norm(a.enText).includes(q));
-            renderAyahCards(filtered);
-            if (countEl) countEl.textContent = `${t('searchMatchesPrefix')} ${filtered.length}`;
-        }
-
-        function setRating(star) { selectedRating = Number(star); localStorage.setItem('user_rating_6', String(selectedRating)); renderRatingUI(); }
-        function renderRatingUI() {
-            document.querySelectorAll('#starsContainer .star-btn').forEach(btn => btn.classList.toggle('active', Number(btn.getAttribute('data-star')) <= selectedRating));
-            const label = document.getElementById('ratingTextLabel');
-            const summary = document.getElementById('currentRatingSummary');
-            if (label) label.textContent = selectedRating ? `${t('selectedRatingPrefix')} ${selectedRating} / 6` : t('ratingPrompt');
-            if (summary) summary.textContent = selectedRating ? `${selectedRating} / 6 ★` : t('notRatedYet');
-        }
-
-        async function addComment() {
-            if (isPageLockedForVisitor('rating')) { showAppNotice(maintenanceMessageText); return; }
-            const input = document.getElementById('commentInput');
-            const txt = (input?.value || '').trim();
-            if (!txt) { showAppNotice(t('commentPlaceholder')); return; }
-            if (!supabaseClient) return;
-            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert({ content: txt, rating: selectedRating || null, pinned: false, admin_reply: null });
-            if (!error) { input.value = ''; await loadPublicComments(); }
-        }
-
-        async function loadPublicComments() {
-            const listEl = document.getElementById('commentsList');
-            if (!supabaseClient) return;
-            const { data } = await supabaseClient.from(COMMENTS_TABLE).select('*').order('pinned', { ascending: false }).order('created_at', { ascending: false }).limit(60);
-            const rows = data || [];
-            document.getElementById('commentsCountBadge').textContent = String(rows.length);
-            updateAdminStatsUI(rows);
-            if (!rows.length) { listEl.innerHTML = `<div style="color:var(--text-muted);text-align:center;">${escapeHtml(t('noCommentsYet'))}</div>`; return; }
-            const canManageComments = Boolean(activeModSession);
-            listEl.innerHTML = rows.map(c => `
-                <div class="comment-item ${c.pinned ? 'pinned' : ''}">
-                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-                        <strong>${c.rating ? `${c.rating} / 6 ★` : '★'}</strong>
-                        <span style="font-size:0.75rem;color:var(--text-muted);">${c.created_at ? new Date(c.created_at).toLocaleDateString('ar-EG-u-ca-gregory') : ''}</span>
-                    </div>
-                    <div>${escapeHtml(c.content)}</div>
-                    ${c.admin_reply ? `<div class="admin-reply-box"><strong>${escapeHtml(t('adminBtn'))}:</strong> ${escapeHtml(c.admin_reply)}</div>` : ''}
-                    ${canManageComments ? `<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-                        <button type="button" class="action-pill-btn secondary" onclick="togglePinComment('${escapeHtml(String(c.id))}', ${!c.pinned})">${c.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
-                        <button type="button" class="action-pill-btn secondary" onclick="replyComment('${escapeHtml(String(c.id))}')">رد</button>
-                        <button type="button" class="action-pill-btn secondary" onclick="deleteComment('${escapeHtml(String(c.id))}')">حذف</button>
-                    </div>` : ''}
+                    <div class="ayah-ar">${escapeHtml(a.textAr)}</div>
+                    <div class="ayah-en" style="display:${showTrans ? 'block' : 'none'};">${escapeHtml(a.textEn)}</div>
                 </div>
             `).join('');
         }
 
-        function enableAdminCommentsMode() { if (!activeModSession) { showAppNotice('سجّل الدخول أولاً'); return; } document.getElementById('exitAdminCommentsBtn').style.display = 'inline-flex'; toggleAdminDrawer(false); switchTab('rating'); }
-        function disableAdminMode(silent = false) { const b = document.getElementById('exitAdminCommentsBtn'); if (b) b.style.display = 'none'; if (!silent) loadPublicComments(); }
-        async function togglePinComment(id, nextPinned) { if (!activeModSession || !supabaseClient) return; await supabaseClient.from(COMMENTS_TABLE).update({ pinned: nextPinned }).eq('id', id); loadPublicComments(); }
-        async function replyComment(id) {
-            if (!activeModSession || !supabaseClient) return;
-            const reply = await openAppPromptModal({
-                title: 'رد الإدارة على التعليق',
-                description: 'اكتب الرد الذي سيظهر أسفل تعليق الزائر.',
-                confirmText: 'حفظ الرد',
-                fields: [{ label: 'نص الرد', value: '', placeholder: 'اكتب الرد هنا...' }]
-            });
-            if (reply === null) return;
-            await supabaseClient.from(COMMENTS_TABLE).update({ admin_reply: String(reply || '').trim() }).eq('id', id);
+        function searchAyahs(query) {
+            const q = String(query || '').trim();
+            if (!q) { document.getElementById('searchResultCount').textContent = ''; renderReaderAyahs(currentReaderAyahs); return; }
+            const filtered = currentReaderAyahs.filter(a => norm(a.textAr).includes(norm(q)) || a.textEn.toLowerCase().includes(q.toLowerCase()));
+            document.getElementById('searchResultCount').textContent = `${t('searchMatchesPrefix')} ${filtered.length}`;
+            renderReaderAyahs(filtered);
+        }
+
+        function toggleAyahAudio(ayahNum) {
+            if (isPageLockedForVisitor('reader')) { showAppNotice(maintenanceMessageText); return; }
+            if (activeAyahNum === ayahNum && !ayahAudioEl.paused) { stopAyahAudio(); return; }
+            audioEl.pause();
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const edition = reciter.ayahEdition || 'ar.alafasy';
+            stopAyahAudio();
+            activeAyahNum = ayahNum;
+            document.getElementById(`ayahCard_${ayahNum}`)?.classList.add('playing-ayah');
+            const btn = document.getElementById(`ayahPlayBtn_${ayahNum}`);
+            if (btn) btn.textContent = t('stopBtn');
+            ayahAudioEl.src = `https://cdn.alquran.cloud/media/audio/ayah/${edition}/${currentSurahId}:${ayahNum}`;
+            ayahAudioEl.play().catch(() => stopAyahAudio());
+        }
+        ayahAudioEl.addEventListener('ended', stopAyahAudio);
+
+        function setRating(stars) { selectedRating = Number(stars) || 0; localStorage.setItem('user_rating_6', String(selectedRating)); renderRatingUI(); }
+        function renderRatingUI() {
+            document.querySelectorAll('#starsContainer .star-btn').forEach(btn => btn.classList.toggle('active', Number(btn.dataset.star) <= selectedRating));
+            document.getElementById('currentRatingSummary').textContent = selectedRating ? `${selectedRating} / 6 ${t('starsUnit')}` : t('notRatedYet');
+            document.getElementById('ratingTextLabel').textContent = selectedRating ? `${t('selectedRatingPrefix')} ${selectedRating} / 6` : t('ratingPrompt');
+        }
+
+        function toggleAdminDrawer(open) {
+            const backdrop = document.getElementById('adminBackdrop');
+            const drawer = document.getElementById('adminDrawer');
+            const shouldOpen = open !== undefined ? open : !drawer.classList.contains('show');
+            if (shouldOpen) {
+                applyModeratorDrawerPermissions();
+                backdrop.style.display = 'block';
+                setTimeout(() => drawer.classList.add('show'), 10);
+            } else {
+                drawer.classList.remove('show');
+                setTimeout(() => backdrop.style.display = 'none', 280);
+            }
+        }
+
+        function isCommentModerationAllowed() {
+            if (!activeModSession) return false;
+            if (activeModSession.role_key === 'owner') return true;
+            if (['freeze_perms', 'suspend', 'dismissed'].includes(activeModSession.status)) return false;
+            return Array.isArray(activeModSession.allowed_sections) && activeModSession.allowed_sections.includes('comments');
+        }
+
+        function enableAdminCommentsMode() {
+            if (!isCommentModerationAllowed()) { showAppNotice('لا تملك صلاحية إدارة التعليقات'); return; }
+            document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
+            toggleAdminDrawer(false);
+            switchTab('rating');
             loadPublicComments();
         }
+        function disableAdminMode(silent = false) {
+            document.getElementById('exitAdminCommentsBtn').style.display = 'none';
+            if (!silent) loadPublicComments();
+        }
+
+        async function addComment() {
+            if (isPageLockedForVisitor('rating')) { showAppNotice(maintenanceMessageText); return; }
+            if (!supabaseClient) return;
+            const text = (document.getElementById('commentInput').value || '').trim();
+            if (!text && !selectedRating) { showAppNotice(t('ratingPrompt')); return; }
+            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{ rating: selectedRating || 5, comment_text: text || `تقييم ${selectedRating} من 6` }]);
+            if (error) { showAppNotice(error.message); return; }
+            document.getElementById('commentInput').value = '';
+            loadPublicComments();
+        }
+
+        async function loadPublicComments() {
+            const listEl = document.getElementById('commentsList');
+            if (!listEl || !supabaseClient) return;
+            listEl.innerHTML = escapeHtml(t('loadingComments'));
+            const { data, error } = await supabaseClient.from(COMMENTS_TABLE).select('*').order('is_pinned', { ascending: false }).order('created_at', { ascending: false });
+            if (error) { listEl.innerHTML = escapeHtml(error.message); return; }
+            const rows = data || [];
+            updateAdminStatsUI(rows);
+            document.getElementById('commentsCountBadge').textContent = rows.length;
+            if (!rows.length) { listEl.innerHTML = escapeHtml(t('noCommentsYet')); return; }
+            const canModComments = isCommentModerationAllowed();
+            listEl.innerHTML = rows.map(row => {
+                const modControls = canModComments ? `
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+                        <button type="button" class="action-pill-btn secondary" onclick="togglePinComment(${row.id}, ${!row.is_pinned})">${row.is_pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+                        <button type="button" class="action-pill-btn secondary" onclick="replyToComment(${row.id}, '${escapeHtml(row.admin_reply || '')}')">رد</button>
+                        <button type="button" class="action-pill-btn danger" onclick="deleteComment(${row.id})">حذف</button>
+                    </div>` : '';
+                return `
+                    <div class="comment-item ${row.is_pinned ? 'pinned' : ''}">
+                        <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:4px;">
+                            <span>${row.is_pinned ? '📌 ' : ''}★ ${row.rating || 5} / 6</span>
+                            <span>${row.created_at ? new Date(row.created_at).toLocaleDateString('ar-EG-u-ca-gregory') : ''}</span>
+                        </div>
+                        <div>${escapeHtml(row.comment_text)}</div>
+                        ${row.admin_reply ? `<div class="admin-reply-box"><strong>رد الإدارة:</strong> ${escapeHtml(row.admin_reply)}</div>` : ''}
+                        ${modControls}
+                    </div>`;
+            }).join('');
+        }
+
+        async function togglePinComment(id, nextPinned) {
+            if (!isCommentModerationAllowed() || !supabaseClient) return;
+            await supabaseClient.rpc('admin_set_comment_pin', {
+                p_mod_code: activeModSession.mod_code,
+                p_password: activeModSession.password,
+                p_comment_id: id,
+                p_is_pinned: nextPinned
+            });
+            loadPublicComments();
+        }
+
+        async function replyToComment(id, currentReply) {
+            if (!isCommentModerationAllowed() || !supabaseClient) return;
+            const reply = await openAppPromptModal({
+                title: 'الرد الإداري على التعليق',
+                description: 'اكتب رد الإدارة الذي سيظهر أسفل تعليق الزائر.',
+                confirmText: 'حفظ الرد',
+                fields: [{ label: 'نص الرد', value: currentReply || '', placeholder: 'اكتب رد الإدارة...' }]
+            });
+            if (reply === null) return;
+            await supabaseClient.rpc('admin_set_comment_reply', {
+                p_mod_code: activeModSession.mod_code,
+                p_password: activeModSession.password,
+                p_comment_id: id,
+                p_reply: reply
+            });
+            loadPublicComments();
+        }
+
         async function deleteComment(id) {
-            if (!activeModSession || !supabaseClient) return;
+            if (!isCommentModerationAllowed() || !supabaseClient) return;
             const ok = await openAppPromptModal({
-                title: 'حذف التعليق',
-                description: 'هل أنت متأكد من حذف هذا التعليق نهائياً؟',
-                confirmText: 'حذف',
+                title: 'تأكيد حذف التعليق',
+                description: 'هل تريد حذف هذا التعليق نهائياً من قاعدة البيانات؟',
+                confirmText: 'حذف التعليق',
                 danger: true,
                 fields: []
             });
             if (ok === null) return;
-            await supabaseClient.from(COMMENTS_TABLE).delete().eq('id', id);
+            await supabaseClient.rpc('admin_delete_comment', {
+                p_mod_code: activeModSession.mod_code,
+                p_password: activeModSession.password,
+                p_comment_id: id
+            });
             loadPublicComments();
         }
 
-        function toggleAdminDrawer(open) {
-            const drawer = document.getElementById('adminDrawer');
-            const backdrop = document.getElementById('adminBackdrop');
-            if (open) {
-                applyModeratorDrawerPermissions();
-                backdrop.style.display = 'block';
-                requestAnimationFrame(() => drawer.classList.add('show'));
-            } else {
-                drawer.classList.remove('show');
-                setTimeout(() => backdrop.style.display = 'none', 260);
-            }
-        }
-
-        function applyMaintenanceUI(active, msg, endsAt, updateLabel, nextLockedPages, triggerIntroIfNewCycle = false) {
-            const prevActive = isMaintenanceActive;
+        function applyMaintenanceUI(active, message, endsAt, updateLabel, nextLockedPages, showIntroIfNeeded = false) {
+            const wasInactive = !isMaintenanceActive;
             isMaintenanceActive = Boolean(active);
-            maintenanceMessageText = (msg && String(msg).trim()) || t('maintDefaultMsg');
+            maintenanceMessageText = (message && String(message).trim()) || t('maintDefaultMsg');
             currentMaintenanceEndsAt = endsAt || null;
-            currentUpdateLabel = (updateLabel && String(updateLabel).trim()) || 'التحديث الجديد';
+            if (updateLabel && String(updateLabel).trim()) currentUpdateLabel = String(updateLabel).trim();
             if (Array.isArray(nextLockedPages)) lockedPages = normalizeLockedPages(nextLockedPages);
 
-            const bar = document.getElementById('maintenancePillBar');
-            const pillText = document.getElementById('maintenancePillText');
-            const updBadge = document.getElementById('maintenanceUpdateBadge');
-            if (bar) bar.classList.toggle('active', isMaintenanceActive);
-            if (pillText) pillText.textContent = maintenanceMessageText;
-            if (updBadge) updBadge.textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : '';
-
-            const tEl = document.getElementById('adminMaintenanceToggle');
-            const mEl = document.getElementById('adminMaintenanceMsg');
-            const uEl = document.getElementById('adminUpdateLabel');
-            if (tEl) tEl.checked = isMaintenanceActive;
-            if (mEl && document.activeElement !== mEl) mEl.value = maintenanceMessageText;
-            if (uEl && document.activeElement !== uEl) uEl.value = currentUpdateLabel;
+            const toggle = document.getElementById('adminMaintenanceToggle');
+            const msgInp = document.getElementById('adminMaintenanceMsg');
+            const updInp = document.getElementById('adminUpdateLabel');
+            if (toggle) toggle.checked = isMaintenanceActive;
+            if (msgInp && document.activeElement !== msgInp) msgInp.value = maintenanceMessageText;
+            if (updInp && document.activeElement !== updInp) updInp.value = currentUpdateLabel;
 
             renderLockedPagesChips();
             refreshPageLockViews();
-            updateMaintenanceCountdown();
             persistMaintenanceLocalSnapshot();
 
-            if (!prevActive && isMaintenanceActive) introShownForCurrentMaintCycle = false;
-            if (isMaintenanceActive && triggerIntroIfNewCycle && !introShownForCurrentMaintCycle) {
-                introShownForCurrentMaintCycle = true;
-                openUpdateIntro();
+            const bar = document.getElementById('maintenancePillBar');
+            const textEl = document.getElementById('maintenancePillText');
+            const updBadge = document.getElementById('maintenanceUpdateBadge');
+            if (isMaintenanceActive) {
+                if (bar) bar.classList.add('active');
+                if (textEl) textEl.textContent = maintenanceMessageText;
+                if (updBadge) updBadge.textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : '';
+                startMaintenanceCountdown(currentMaintenanceEndsAt);
+                if (showIntroIfNeeded && wasInactive && !introShownForCurrentMaintCycle) {
+                    introShownForCurrentMaintCycle = true;
+                    openUpdateIntro();
+                }
+            } else {
+                if (bar) bar.classList.remove('active');
+                const tBadge = document.getElementById('maintenanceTimerBadge');
+                if (tBadge) tBadge.textContent = '';
+                introShownForCurrentMaintCycle = false;
+                if (window._maintInterval) clearInterval(window._maintInterval);
             }
         }
 
-        function updateMaintenanceCountdown() {
+        function startMaintenanceCountdown(endsAtIso) {
+            if (window._maintInterval) clearInterval(window._maintInterval);
             const badge = document.getElementById('maintenanceTimerBadge');
             if (!badge) return;
-            if (!isMaintenanceActive || !currentMaintenanceEndsAt) { badge.textContent = ''; return; }
-            const remMs = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
-            if (remMs <= 0) {
-                badge.textContent = '00:00';
-                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, [], false);
-                return;
+            if (!endsAtIso) { badge.textContent = ''; return; }
+            const tick = () => {
+                const rem = new Date(endsAtIso).getTime() - Date.now();
+                if (rem <= 0) {
+                    badge.textContent = '00:00';
+                    clearInterval(window._maintInterval);
+                    applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, [], false);
+                    return;
+                }
+                const totalSec = Math.floor(rem / 1000);
+                const h = Math.floor(totalSec / 3600);
+                const m = Math.floor((totalSec % 3600) / 60);
+                const s = totalSec % 60;
+                badge.textContent = h > 0 ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+            };
+            tick();
+            window._maintInterval = setInterval(tick, 1000);
+        }
+
+        function applySettingsRowToApp(row) {
+            if (!row) return;
+            if (row.theme_mode) {
+                adminGlobalMode = row.theme_mode;
+                document.getElementById('adminModeLabel').textContent = row.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
+                setThemeMode(row.theme_mode);
             }
-            const totalSec = Math.floor(remMs / 1000);
-            const h = Math.floor(totalSec / 3600);
-            const m = Math.floor((totalSec % 3600) / 60);
-            const s = totalSec % 60;
-            badge.textContent = h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            if (row.primary_color && /^#[0-9A-Fa-f]{6}$/.test(row.primary_color)) {
+                adminGlobalColor = row.primary_color;
+                document.documentElement.style.setProperty('--primary-custom', row.primary_color);
+                const metaTheme = document.getElementById('metaThemeColor');
+                if (metaTheme) metaTheme.setAttribute('content', row.primary_color);
+                document.getElementById('adminColorDot').style.background = row.primary_color;
+                document.getElementById('adminColorHexLabel').textContent = row.primary_color.toUpperCase();
+            }
+            if (row.custom_reciters !== undefined) updateRecitersEverywhere(row.custom_reciters);
+            if (row.daily_verses !== undefined) { versesPool = normalizeDailyVerses(row.daily_verses); verseIdx = 0; renderDailyWidgets(); renderAdminDailyContent(); }
+            if (row.daily_adhkar !== undefined) { adhkarPool = normalizeDailyAdhkar(row.daily_adhkar); dhikrIdx = 0; renderDailyWidgets(); renderAdminDailyContent(); }
+            if (row.announcement_active !== undefined || row.announcement_text !== undefined) {
+                announcementState = { active: Boolean(row.announcement_active), text: String(row.announcement_text || '') };
+                applyAnnouncementBanner();
+            }
+            applyMaintenanceUI(Boolean(row.maintenance_active), row.maintenance_message, row.maintenance_ends_at, row.update_label, row.locked_pages, true);
         }
 
         async function saveAdminSettings() {
-            if (!activeModSession) { showAppNotice('سجّل الدخول أولاً'); return; }
-            if (activeModSession.status === 'freeze_perms' || activeModSession.status === 'restrict_publish' || activeModSession.status === 'suspend' || activeModSession.status === 'dismissed') {
-                showAppNotice(`حسابك مقيد (${getPenaltyStatusLabel(activeModSession.status).text})`);
+            if (!activeModSession || !supabaseClient) { showAppNotice('سجّل الدخول أولاً'); return; }
+            if (['freeze_perms', 'suspend', 'dismissed'].includes(activeModSession.status)) {
+                showAppNotice(`حسابك مقيد حالياً (${getPenaltyStatusLabel(activeModSession.status).text})`);
                 return;
             }
+
             const isOwner = activeModSession.role_key === 'owner';
-            const isDemoted = activeModSession.status === 'demote';
             const allowed = Array.isArray(activeModSession.allowed_sections) ? activeModSession.allowed_sections : [];
             const canTheme = isOwner || allowed.includes('theme');
-            const canMaint = isOwner || (!isDemoted && allowed.includes('maintenance'));
-            const canUpdate = isOwner || (!isDemoted && allowed.includes('update'));
-            const canReciters = isOwner || (!isDemoted && allowed.includes('reciters'));
+            const canMaint = isOwner || allowed.includes('maintenance');
+            const canUpdate = isOwner || allowed.includes('update');
+            const canReciters = isOwner || allowed.includes('reciters');
 
-            const maintActive = canMaint ? Boolean(document.getElementById('adminMaintenanceToggle')?.checked) : isMaintenanceActive;
-            const maintMsg = canMaint ? ((document.getElementById('adminMaintenanceMsg')?.value || '').trim() || maintenanceMessageText) : maintenanceMessageText;
-            const maintMins = canMaint ? Number(document.getElementById('adminMaintenanceMins')?.value || 0) : 0;
-            const endsAt = maintActive && maintMins > 0 ? new Date(Date.now() + maintMins * 60000).toISOString() : null;
-            const updLabel = canUpdate ? ((document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد') : currentUpdateLabel;
-            const nextColor = canTheme ? adminGlobalColor : adminGlobalColor;
-            const nextMode = canTheme ? adminGlobalMode : adminGlobalMode;
-            const nextLockedPages = canMaint ? normalizeLockedPages(lockedPages) : lockedPages;
-            const nextAnnouncement = {
-                active: canTheme || canMaint ? Boolean(document.getElementById('adminAnnouncementToggle')?.checked) : announcementState.active,
-                text: canTheme || canMaint ? ((document.getElementById('adminAnnouncementInput')?.value || '').trim()) : announcementState.text
-            };
+            const maintActive = canMaint ? Boolean(document.getElementById('adminMaintenanceToggle').checked) : isMaintenanceActive;
+            const maintMsg = canMaint ? ((document.getElementById('adminMaintenanceMsg').value || '').trim() || maintenanceMessageText) : maintenanceMessageText;
+            const mins = canMaint ? Math.max(0, Number(document.getElementById('adminMaintenanceMins').value || 0)) : 0;
+            const endsAt = maintActive && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null;
+            const updLabel = canUpdate ? ((document.getElementById('adminUpdateLabel').value || '').trim() || 'التحديث الجديد') : currentUpdateLabel;
+            const annActive = (canTheme || canMaint) ? Boolean(document.getElementById('adminAnnouncementToggle')?.checked) : announcementState.active;
+            const annText = (canTheme || canMaint) ? ((document.getElementById('adminAnnouncementInput')?.value || '').trim()) : announcementState.text;
 
-            if (!supabaseClient) { showAppNotice('تعذر الاتصال بقاعدة البيانات'); return; }
-            const { data, error } = await supabaseClient.rpc('save_admin_settings_by_mod', {
+            const payload = {
                 p_mod_code: activeModSession.mod_code,
                 p_password: activeModSession.password,
-                p_theme_color: nextColor,
-                p_theme_mode: nextMode,
-                p_maintenance_active: maintActive,
-                p_maintenance_message: maintMsg,
-                p_maintenance_ends_at: endsAt,
-                p_update_label: updLabel,
-                p_locked_pages: nextLockedPages,
-                p_custom_reciters: canReciters ? stagedCustomReciters : undefined,
-                p_announcement: nextAnnouncement,
-                p_daily_verses: canTheme ? versesPool : undefined,
-                p_daily_adhkar: canTheme ? adhkarPool : undefined
-            });
-            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حفظ الإعدادات'); return; }
+                p_theme_mode: canTheme ? adminGlobalMode : null,
+                p_primary_color: canTheme ? adminGlobalColor : null,
+                p_maintenance_active: canMaint ? maintActive : null,
+                p_maintenance_message: canMaint ? maintMsg : null,
+                p_maintenance_ends_at: canMaint ? endsAt : null,
+                p_update_label: canUpdate ? updLabel : null,
+                p_locked_pages: canMaint ? lockedPages : null,
+                p_custom_reciters: canReciters ? stagedCustomReciters : null,
+                p_daily_verses: canTheme ? versesPool : null,
+                p_daily_adhkar: canTheme ? adhkarPool : null,
+                p_announcement_active: (canTheme || canMaint) ? annActive : null,
+                p_announcement_text: (canTheme || canMaint) ? annText : null
+            };
 
-            if (canTheme) {
-                pickSwatchColor(nextColor);
-                setThemeMode(nextMode);
-                renderDailyWidgets();
+            const { data, error } = await supabaseClient.rpc('save_app_settings_by_role', payload);
+            if (error || !data?.ok) {
+                showAppNotice(data?.error || error?.message || 'تعذر حفظ الإعدادات');
+                return;
             }
-            if (canReciters) updateRecitersEverywhere(stagedCustomReciters);
-            announcementState = nextAnnouncement;
-            applyAnnouncementBanner();
-            applyMaintenanceUI(maintActive, maintMsg, endsAt, updLabel, nextLockedPages, maintActive);
-            if (activeModSession.role_key === 'owner') {
-                await refreshActivityLogFromServer();
-            }
-            toggleAdminDrawer(false);
-            showAppNotice('تم حفظ الإعدادات للجميع');
+            if (data.settings) applySettingsRowToApp(data.settings);
+            if (isOwner) await refreshActivityLogFromServer();
+            showAppNotice('تم حفظ التغييرات في الخادم للجميع');
         }
 
-        function applySettingsRow(row) {
-            if (!row) return;
-            if (row.theme_color) pickSwatchColor(row.theme_color);
-            if (row.theme_mode) { adminGlobalMode = row.theme_mode; setThemeMode(row.theme_mode); document.getElementById('adminModeLabel').textContent = row.theme_mode === 'dark' ? 'ليلي' : 'نهاري'; }
-            if (Array.isArray(row.custom_reciters)) updateRecitersEverywhere(row.custom_reciters);
-            if (row.announcement && typeof row.announcement === 'object') {
-                announcementState = { active: Boolean(row.announcement.active), text: String(row.announcement.text || '') };
-            }
-            applyAnnouncementBanner();
-            versesPool = normalizeDailyVerses(row.daily_verses);
-            adhkarPool = normalizeDailyAdhkar(row.daily_adhkar);
-            renderDailyWidgets();
-            renderAdminDailyContent();
-            const parsedLocked = normalizeLockedPages(row.locked_pages);
-            applyMaintenanceUI(Boolean(row.maintenance_active), row.maintenance_message, row.maintenance_ends_at, row.update_label, parsedLocked, Boolean(row.maintenance_active));
-        }
-
-        async function loadGlobalSettingsFromServer() {
+        async function loadAppSettingsAndSubscribe() {
             if (!supabaseClient) return;
-            const { data } = await supabaseClient.from(SETTINGS_TABLE).select('*').eq('id', 'global').maybeSingle();
-            if (data) applySettingsRow(data);
+            const { data } = await supabaseClient.from(SETTINGS_TABLE).select('*').eq('id', 1).single();
+            if (data) applySettingsRowToApp(data);
+            if (!maintenanceRealtimeChannel) {
+                maintenanceRealtimeChannel = supabaseClient
+                    .channel('nour-app-settings-live')
+                    .on('postgres_changes', { event: '*', schema: 'public', table: SETTINGS_TABLE }, (payload) => {
+                        if (payload?.new) applySettingsRowToApp(payload.new);
+                    })
+                    .subscribe();
+            }
         }
 
-        function subscribeRealtimeSettings() {
-            if (!supabaseClient || maintenanceRealtimeChannel) return;
-            maintenanceRealtimeChannel = supabaseClient
-                .channel('nour-global-settings-sync')
-                .on('postgres_changes', { event: '*', schema: 'public', table: SETTINGS_TABLE, filter: 'id=eq.global' }, (payload) => { if (payload?.new) applySettingsRow(payload.new); })
-                .subscribe();
+        function initRegisterServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+            }
         }
 
-        window.addEventListener('DOMContentLoaded', async () => {
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('nour_theme_v2') || 'light';
+            setThemeMode(savedTheme);
+            setArabicFontSize(24);
             hydrateMaintenanceLocalSnapshot();
-            setThemeMode(localStorage.getItem('nour_theme_v2') || 'light');
             renderDailyWidgets();
-            renderAdminDailyContent();
-            renderStagedRecitersPreview();
-            refreshPageLockViews();
+            updateRecitersEverywhere([]);
             applyAppLanguage(currentAppLang, false);
-            await loadGlobalSettingsFromServer();
-            subscribeRealtimeSettings();
-            setInterval(updateMaintenanceCountdown, 1000);
+            applyModeratorDrawerPermissions();
+            renderRatingUI();
+            loadAppSettingsAndSubscribe();
+            initRegisterServiceWorker();
         });
     </script>
 </body>
