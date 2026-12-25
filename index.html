@@ -145,7 +145,7 @@
             justify-content: space-between;
             gap: 8px;
             cursor: pointer;
-            text-align: right;
+            text-align: start;
         }
         .app-select-trigger:hover { border-color: var(--gold); background: var(--primary-light); }
         .app-select-arrow { color: var(--primary); font-size: 0.85rem; flex-shrink: 0; }
@@ -218,7 +218,7 @@
             font-size: 0.92rem;
             font-weight: 600;
             cursor: pointer;
-            text-align: right;
+            text-align: start;
         }
         .app-dropdown-option:hover { background: var(--primary-light); }
         .app-dropdown-option.active { background: var(--primary-light); border-color: var(--gold); color: var(--primary); font-weight: 800; }
@@ -300,6 +300,7 @@
         }
 
         .app-shell { display: grid; grid-template-columns: minmax(0, 1fr) 235px; min-height: calc(100vh - 78px); }
+        html[dir="ltr"] .app-shell { grid-template-columns: 235px minmax(0, 1fr); }
         .main-workspace { min-width: 0; padding: 0 0 24px 0; }
         .desktop-sidebar {
             background: linear-gradient(180deg, var(--sidebar-bg) 0%, var(--primary-deep) 100%);
@@ -308,11 +309,12 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-right: 1px solid rgba(242, 213, 141, 0.22);
+            border-inline-start: 1px solid rgba(242, 213, 141, 0.22);
             position: sticky;
             top: 0;
             height: calc(100vh - 78px);
         }
+        html[dir="ltr"] .desktop-sidebar { order: -1; }
         .sidebar-top-brand { text-align: center; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 14px; }
         .sidebar-logo-ring {
             width: 56px;
@@ -340,7 +342,7 @@
             font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            text-align: right;
+            text-align: start;
         }
         .sidebar-nav-btn svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
         .sidebar-nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
@@ -441,7 +443,7 @@
             cursor: pointer;
             border: 1px solid var(--border-color);
             box-shadow: 0 6px 16px rgba(94, 63, 33, 0.06);
-            text-align: right;
+            text-align: start;
             position: relative;
         }
         .feature-card:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(94, 63, 33, 0.11); }
@@ -539,7 +541,7 @@
         .reciter-chip-btn { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 9px 10px; color: var(--text-main); font-size: 0.82rem; font-weight: 700; cursor: pointer; text-align: center; }
         .reciter-chip-btn.active { background: var(--primary); color: #ffffff; border-color: var(--gold); }
         .listen-surah-mini-list { max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
-        .listen-surah-mini-item { width: 100%; border: 1px solid transparent; background: transparent; color: var(--text-main); border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: right; }
+        .listen-surah-mini-item { width: 100%; border: 1px solid transparent; background: transparent; color: var(--text-main); border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: start; }
         .listen-surah-mini-item:hover { background: var(--primary-light); }
         .listen-surah-mini-item.active { background: var(--primary-light); border-color: var(--gold); color: var(--primary); font-weight: 800; }
 
@@ -644,7 +646,7 @@
         .card-box { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); margin-bottom: 14px; }
         .ayah-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 15px; padding: 18px; margin-bottom: 12px; box-shadow: var(--shadow); }
         .ayah-card.playing-ayah { border-color: var(--gold); background: var(--primary-light); }
-        .ayah-ar { font-family: 'Amiri', serif; font-size: var(--arabic-font-size); line-height: 2.2; color: var(--text-main); margin-bottom: 10px; text-align: right; }
+        .ayah-ar { font-family: 'Amiri', serif; font-size: var(--arabic-font-size); line-height: 2.2; color: var(--text-main); margin-bottom: 10px; text-align: right; direction: rtl; }
         .ayah-en { font-size: var(--trans-font-size); color: var(--text-muted); direction: ltr; text-align: left; border-top: 1px dashed var(--border-color); padding-top: 8px; }
 
         .action-pill-btn { background: var(--primary); color: #ffffff; border: none; border-radius: 9px; padding: 7px 12px; font-size: 0.78rem; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; }
@@ -658,7 +660,7 @@
         .comment-textarea { width: 100%; min-height: 88px; padding: 12px; border-radius: 12px; border: 1px solid var(--border-color); background: var(--surface); color: var(--text-main); margin-bottom: 10px; outline: none; }
         .comment-item { background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 8px; }
         .comment-item.pinned { border-color: var(--gold); background: var(--primary-light); }
-        .admin-reply-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--card-bg); border-right: 3px solid var(--gold); font-size: 0.84rem; }
+        .admin-reply-box { margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: var(--card-bg); border-inline-start: 3px solid var(--gold); font-size: 0.84rem; }
 
         .admin-drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); z-index: 3200; display: none; backdrop-filter: blur(3px); }
         .admin-drawer-panel {
@@ -754,7 +756,7 @@
             font-weight: 400;
             letter-spacing: 0.1px;
             cursor: pointer;
-            text-align: right;
+            text-align: start;
         }
         .admin-accordion-trigger:hover { background: var(--primary-light); }
         .admin-accordion-body { display: none; padding: 10px 13px 13px; border-top: 1px solid var(--border-color); background: var(--card-bg); font-weight: 300; }
@@ -866,7 +868,7 @@
 
     <div id="announcementBanner" class="announcement-banner" role="status">
         <span id="announcementBannerText"></span>
-        <button type="button" class="announcement-close-btn" onclick="dismissAnnouncementBanner()">غلق</button>
+        <button type="button" class="announcement-close-btn" id="announcementCloseBtn" onclick="dismissAnnouncementBanner()">غلق</button>
     </div>
 
     <div id="appToast" class="app-toast" role="status" aria-live="polite"></div>
@@ -875,7 +877,7 @@
         <div class="app-dropdown-sheet" onclick="event.stopPropagation()">
             <div class="app-dropdown-header">
                 <span id="appSelectTitle" class="app-dropdown-title">اختر</span>
-                <button type="button" class="action-pill-btn secondary" onclick="closeAppSelectModal()">غلق</button>
+                <button type="button" class="action-pill-btn secondary" id="appSelectCloseBtn" onclick="closeAppSelectModal()">غلق</button>
             </div>
             <div id="appSelectSearchWrap" class="app-dropdown-search-wrap" style="display:none;">
                 <input id="appSelectSearchInput" type="search" class="app-dropdown-search" placeholder="ابحث داخل القائمة..." oninput="filterAppSelectOptions(this.value)">
@@ -888,13 +890,13 @@
         <div class="app-dropdown-sheet" style="max-width:390px;" onclick="event.stopPropagation()">
             <div class="app-dropdown-header">
                 <span id="appPromptTitle" class="app-dropdown-title">تأكيد الإجراء</span>
-                <button type="button" class="action-pill-btn secondary" onclick="closeAppPromptModal(null)">غلق</button>
+                <button type="button" class="action-pill-btn secondary" id="appPromptCloseBtn" onclick="closeAppPromptModal(null)">غلق</button>
             </div>
             <div class="app-prompt-body">
                 <div id="appPromptDesc" class="app-prompt-desc"></div>
                 <div id="appPromptFields" style="display:flex;flex-direction:column;gap:8px;"></div>
                 <div class="app-prompt-actions">
-                    <button type="button" class="action-pill-btn secondary" onclick="closeAppPromptModal(null)">غلق</button>
+                    <button type="button" class="action-pill-btn secondary" id="appPromptCancelBtn" onclick="closeAppPromptModal(null)">غلق</button>
                     <button type="button" id="appPromptConfirmBtn" class="action-pill-btn" onclick="submitAppPromptModal()">تأكيد</button>
                 </div>
             </div>
@@ -931,7 +933,7 @@
                 <div class="intro-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             </div>
             <div class="intro-step" id="introStep1">
-                <div class="intro-app-heading">نور القرآن</div>
+                <div class="intro-app-heading" id="introAppTitle">نور القرآن</div>
                 <div class="intro-version-badge" id="introVersionText">التحديث الجديد</div>
             </div>
         </div>
@@ -940,11 +942,11 @@
     <div class="mobile-top-bar">
         <div class="mobile-top-brand">
             <img src="https://majjoul.github.io/Nour-el-Quran/icon-512.png" alt="نور القرآن">
-            <span>نور القرآن</span>
+            <span id="mobileBrandName">نور القرآن</span>
         </div>
         <div style="display:flex;gap:8px;">
-            <button type="button" class="action-pill-btn secondary" onclick="toggleTheme()">الوضع</button>
-            <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">الإدارة</button>
+            <button type="button" class="action-pill-btn secondary" id="mobileThemeBtn" onclick="toggleTheme()">الوضع</button>
+            <button type="button" class="action-pill-btn" id="mobileAdminBtn" onclick="toggleAdminDrawer(true)">الإدارة</button>
         </div>
     </div>
 
@@ -954,21 +956,21 @@
                 <header class="hero-banner">
                     <div class="hero-top-controls">
                         <div class="hero-pill-group">
-                            <span>لغة</span>
-                            <button type="button" class="hero-pill-btn" onclick="showAppNotice('الواجهة العربية مفعّلة والترجمة الإنجليزية متاحة في المصحف')">العربية / EN</button>
+                            <span id="topLangLabel">لغة</span>
+                            <button type="button" class="hero-pill-btn" id="topLangPickerBtn" onclick="openAppLanguagePicker()">العربية ▾</button>
                         </div>
                         <div class="hero-pill-group">
-                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(-2)">A</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(-2)">A-</button>
                             <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(0)">A</button>
-                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A</button>
-                            <button type="button" class="hero-pill-btn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">◐</button>
-                            <button type="button" class="hero-pill-btn" onclick="toggleAdminDrawer(true)" title="الإدارة والمظهر">⚙</button>
+                            <button type="button" class="hero-pill-btn" onclick="adjustArabicFontStep(2)">A+</button>
+                            <button type="button" class="hero-pill-btn" id="heroThemeBtn" onclick="toggleTheme()" title="تبديل الوضع الليلي/النهاري">◐</button>
+                            <button type="button" class="hero-pill-btn" id="heroAdminBtn" onclick="toggleAdminDrawer(true)" title="الإدارة والمظهر">⚙</button>
                         </div>
                     </div>
 
                     <div class="hero-center-block">
-                        <h1 class="hero-main-title">نُور <span>القُرْآن</span></h1>
-                        <p class="hero-subtitle">اقرأ .. استمع .. احفظ .. وارتقِ بروحك</p>
+                        <h1 class="hero-main-title" id="heroMainTitle">نُور <span>القُرْآن</span></h1>
+                        <p class="hero-subtitle" id="heroSubtitle">اقرأ .. استمع .. احفظ .. وارتقِ بروحك</p>
 
                         <div class="hero-search-wrap">
                             <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
@@ -1002,8 +1004,8 @@
                                     <svg viewBox="0 0 24 24"><path d="M21 5c-1.11-.35-2.33-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1z"/></svg>
                                 </div>
                                 <div>
-                                    <div class="feature-card-title">المصحف</div>
-                                    <div class="feature-card-sub">114 سورة • قراءة وترجمة</div>
+                                    <div class="feature-card-title" id="cardMushafTitle">المصحف</div>
+                                    <div class="feature-card-sub" id="cardMushafSub">114 سورة • قراءة وترجمة</div>
                                     <span class="locked-tag" data-lock-badge="reader" style="display:none;">مغلق للصيانة</span>
                                 </div>
                             </div>
@@ -1016,7 +1018,7 @@
                                     <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
                                 </div>
                                 <div>
-                                    <div class="feature-card-title">الاستماع</div>
+                                    <div class="feature-card-title" id="cardListenTitle">الاستماع</div>
                                     <div class="feature-card-sub" id="homeDownloadedSub">تلاوات وتحميل السور والشيوخ</div>
                                     <span class="locked-tag" data-lock-badge="listen" style="display:none;">مغلق للصيانة</span>
                                 </div>
@@ -1030,8 +1032,8 @@
                                     <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
                                 </div>
                                 <div>
-                                    <div class="feature-card-title">التقييم</div>
-                                    <div class="feature-card-sub">آراء الزوار والتقييم</div>
+                                    <div class="feature-card-title" id="cardRatingTitle">التقييم</div>
+                                    <div class="feature-card-sub" id="cardRatingSub">آراء الزوار والتقييم</div>
                                     <span class="locked-tag" data-lock-badge="rating" style="display:none;">مغلق للصيانة</span>
                                 </div>
                             </div>
@@ -1041,16 +1043,16 @@
 
                     <div class="daily-split-grid">
                         <div class="dhikr-panel">
-                            <div class="dhikr-panel-title">الذِكر اليوم</div>
+                            <div class="dhikr-panel-title" id="dhikrPanelTitle">الذِكر اليوم</div>
                             <div class="dhikr-panel-text" id="dhikrText">سبحان الله وبحمده، سبحان الله العظيم</div>
                             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                                <button type="button" class="dhikr-copy-btn" onclick="copyCurrentDhikr()">نسخ الذكر</button>
-                                <button type="button" class="dhikr-copy-btn" onclick="rotateDhikr()">ذكر آخر</button>
+                                <button type="button" class="dhikr-copy-btn" id="copyDhikrBtn" onclick="copyCurrentDhikr()">نسخ الذكر</button>
+                                <button type="button" class="dhikr-copy-btn" id="nextDhikrBtn" onclick="rotateDhikr()">ذكر آخر</button>
                             </div>
                         </div>
 
                         <div class="verse-panel" onclick="cycleDailyVerse()" title="اضغط لتغيير الآية">
-                            <div class="verse-panel-label">آية اليوم</div>
+                            <div class="verse-panel-label" id="dailyVerseLabel">آية اليوم</div>
                             <div class="verse-panel-ayah" id="dailyVerseText">" أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ "</div>
                             <div class="verse-panel-ref" id="dailyVerseRef">سورة الرعد • آية رقم 28</div>
                         </div>
@@ -1061,9 +1063,9 @@
             <section id="pageReader" class="page-section">
                 <div class="inner-page-container">
                     <div id="pageLockNoticeReader" class="page-lock-banner" style="display:none;margin-bottom:14px;">
-                        <h3 style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة المصحف مغلقة ولا يمكن فتحها حالياً</h3>
+                        <h3 id="lockReaderTitle" style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة المصحف مغلقة ولا يمكن فتحها حالياً</h3>
                         <p id="pageLockMsgReader" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">نعمل حالياً على تحسين التجربة، سنعود قريباً.</p>
-                        <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
+                        <button type="button" class="action-pill-btn" id="lockReaderBackBtn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
                     <div id="readerContentWrap">
@@ -1108,16 +1110,16 @@
             <section id="pageListen" class="page-section">
                 <div class="inner-page-container">
                     <div id="pageLockNoticeListen" class="page-lock-banner" style="display:none;margin-bottom:14px;">
-                        <h3 style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة الاستماع مغلقة ولا يمكن فتحها حالياً</h3>
+                        <h3 id="lockListenTitle" style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة الاستماع مغلقة ولا يمكن فتحها حالياً</h3>
                         <p id="pageLockMsgListen" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">نعمل حالياً على تحسين التلاوات، سنعود قريباً.</p>
-                        <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
+                        <button type="button" class="action-pill-btn" id="lockListenBackBtn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
                     <div id="listenContentWrap" class="listen-studio-grid">
                         <aside class="listen-side-card listen-desktop-only">
                             <div class="listen-side-title">
                                 <span id="listenSurahsPanelTitle">السور (114)</span>
-                                <button type="button" class="action-pill-btn secondary" onclick="openSurahPicker('listen')">بحث</button>
+                                <button type="button" class="action-pill-btn secondary" id="listenSurahSearchBtn" onclick="openSurahPicker('listen')">بحث</button>
                             </div>
                             <input
                                 id="listenSurahFilterInput"
@@ -1133,8 +1135,8 @@
                         <div>
                             <div class="listen-side-card listen-desktop-only" style="margin-bottom:14px;">
                                 <div class="listen-side-title">
-                                    <span>الشيوخ والقراء (<span id="listenRecitersCountBadge">9</span>)</span>
-                                    <button type="button" class="action-pill-btn secondary" onclick="openReciterPicker('listen')">قائمة</button>
+                                    <span><span id="listenRecitersHeadingLabel">الشيوخ والقراء</span> (<span id="listenRecitersCountBadge">9</span>)</span>
+                                    <button type="button" class="action-pill-btn secondary" id="listenReciterListBtn" onclick="openReciterPicker('listen')">قائمة</button>
                                 </div>
                                 <div id="listenRecitersStrip" class="listen-reciters-strip"></div>
                             </div>
@@ -1171,14 +1173,14 @@
 
                             <div class="card-box" style="margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
                                 <div>
-                                    <strong style="color:var(--primary);font-size:0.95rem;">تحميل السور والشيوخ</strong>
+                                    <strong style="color:var(--primary);font-size:0.95rem;" id="offlineDownloadCardTitle">تحميل السور والشيوخ</strong>
                                     <div id="offlineCacheStatusText" style="font-size:0.78rem;color:var(--text-muted);">اضغط أيقونة التحميل لحفظ السورة والشيخ للاستماع بدون نت</div>
                                 </div>
                                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                                     <button type="button" id="offlineSaveSurahBtn" class="dl-svg-icon-btn" onclick="toggleOfflineCacheCurrentSurah()" aria-label="تحميل السورة والشيخ">
                                         <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
                                     </button>
-                                    <button type="button" class="action-pill-btn secondary" onclick="clearAllOfflineAudioCache()">مسح المحمّل</button>
+                                    <button type="button" class="action-pill-btn secondary" id="clearOfflineCacheBtn" onclick="clearAllOfflineAudioCache()">مسح المحمّل</button>
                                 </div>
                             </div>
 
@@ -1200,17 +1202,17 @@
             <section id="pageRating" class="page-section">
                 <div class="inner-page-container">
                     <div id="pageLockNoticeRating" class="page-lock-banner" style="display:none;margin-bottom:14px;">
-                        <h3 style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة التقييم والتعليقات مغلقة ولا يمكن فتحها حالياً</h3>
+                        <h3 id="lockRatingTitle" style="color:#c0392b;font-family:'Amiri',serif;font-size:1.55rem;margin-bottom:6px;">صفحة التقييم والتعليقات مغلقة ولا يمكن فتحها حالياً</h3>
                         <p id="pageLockMsgRating" style="color:var(--text-muted);font-size:0.9rem;margin-bottom:14px;">نعمل حالياً على تحسين الخدمة، سنعود قريباً.</p>
-                        <button type="button" class="action-pill-btn" onclick="switchTab('home')">العودة للرئيسية</button>
+                        <button type="button" class="action-pill-btn" id="lockRatingBackBtn" onclick="switchTab('home')">العودة للرئيسية</button>
                     </div>
 
                     <div id="ratingContentWrap">
                         <div class="card-box">
-                            <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;text-align:center;margin-bottom:6px;">تقييم التطبيق والتعليقات</h2>
+                            <h2 id="ratingPageHeading" style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;text-align:center;margin-bottom:6px;">تقييم التطبيق والتعليقات</h2>
                             <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:8px;">
-                                <span>تقييمك الحالي: <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
-                                <span>عدد التعليقات: <strong id="commentsCountBadge">0</strong></span>
+                                <span><span id="currentRatingPrefix">تقييمك الحالي:</span> <strong id="currentRatingSummary">لم يتم التقييم بعد</strong></span>
+                                <span><span id="commentsCountPrefix">عدد التعليقات:</span> <strong id="commentsCountBadge">0</strong></span>
                             </div>
                             <div class="stars-row" id="starsContainer">
                                 <button type="button" class="star-btn" data-star="1" onclick="setRating(1)">★</button>
@@ -1227,7 +1229,7 @@
 
                         <div class="card-box">
                             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                                <h3 style="color:var(--primary);">تعليقات الزوار</h3>
+                                <h3 id="visitorCommentsHeading" style="color:var(--primary);">تعليقات الزوار</h3>
                                 <button type="button" id="exitAdminCommentsBtn" class="action-pill-btn secondary" style="display:none;" onclick="disableAdminMode()">خروج من الإدارة</button>
                             </div>
                             <div id="commentsList">جاري تحميل التعليقات...</div>
@@ -1239,26 +1241,33 @@
             <section id="pageSettings" class="page-section">
                 <div class="inner-page-container">
                     <div class="card-box">
-                        <h2 style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;margin-bottom:12px;">إعدادات التطبيق والإدارة</h2>
-                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
-                            <span>الوضع الليلي / النهاري</span>
-                            <button type="button" class="action-pill-btn" onclick="toggleTheme()">تبديل الوضع</button>
+                        <h2 id="settingsPageHeading" style="font-family:'Amiri',serif;color:var(--primary);font-size:1.6rem;margin-bottom:12px;">إعدادات التطبيق والإدارة</h2>
+                        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                            <span id="settingsLangLabel">لغة التطبيق</span>
+                            <button type="button" class="app-select-trigger" style="width:auto;min-width:165px;" onclick="openAppLanguagePicker()">
+                                <span id="settingsCurrentLangValue">العربية</span>
+                                <span class="app-select-arrow">▾</span>
+                            </button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
-                            <span>حجم خط المصحف (<span id="fontSizeReadout">24px</span>)</span>
+                            <span id="settingsThemeLabel">الوضع الليلي / النهاري</span>
+                            <button type="button" class="action-pill-btn" id="settingsThemeToggleBtn" onclick="toggleTheme()">تبديل الوضع</button>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
+                            <span><span id="settingsFontLabel">حجم خط المصحف</span> (<span id="fontSizeReadout">24px</span>)</span>
                             <input type="range" min="18" max="36" value="24" oninput="setArabicFontSize(this.value)">
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
-                            <span>عرض الترجمة الإنجليزية</span>
+                            <span id="settingsTransLabel">عرض الترجمة الإنجليزية</span>
                             <input type="checkbox" id="toggleTransCheck" checked onchange="updateTranslationVisibility()">
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-color);">
-                            <span>شاشة تقديم التحديث</span>
-                            <button type="button" class="action-pill-btn secondary" onclick="openUpdateIntro()">عرض</button>
+                            <span id="settingsIntroLabel">شاشة تقديم التحديث</span>
+                            <button type="button" class="action-pill-btn secondary" id="settingsIntroShowBtn" onclick="openUpdateIntro()">عرض</button>
                         </div>
                         <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;">
-                            <span>لوحة الإدارة (حسب صلاحية الحساب)</span>
-                            <button type="button" class="action-pill-btn" onclick="toggleAdminDrawer(true)">فتح الإدارة</button>
+                            <span id="settingsAdminLabel">لوحة الإدارة (حسب صلاحية الحساب)</span>
+                            <button type="button" class="action-pill-btn" id="settingsAdminOpenBtn" onclick="toggleAdminDrawer(true)">فتح الإدارة</button>
                         </div>
                     </div>
                 </div>
@@ -1271,30 +1280,30 @@
                     <div class="sidebar-logo-ring">
                         <img src="https://majjoul.github.io/Nour-el-Quran/icon-512.png" alt="نور القرآن">
                     </div>
-                    <div class="sidebar-brand-title">نور القرآن</div>
-                    <div class="sidebar-brand-sub">مع القرآن .. حياة أجمل</div>
+                    <div class="sidebar-brand-title" id="sidebarBrandTitle">نور القرآن</div>
+                    <div class="sidebar-brand-sub" id="sidebarBrandSub">مع القرآن .. حياة أجمل</div>
                 </div>
 
                 <nav class="sidebar-nav-list">
                     <button type="button" class="sidebar-nav-btn active" data-tab="home" data-nav-target="home" onclick="switchTab('home')">
                         <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-                        <span>الرئيسية</span>
+                        <span class="nav-label-home">الرئيسية</span>
                     </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="reader" data-nav-target="reader" onclick="switchTab('reader')">
                         <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-                        <span>المصحف</span>
+                        <span class="nav-label-reader">المصحف</span>
                     </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="listen" data-nav-target="listen" onclick="switchTab('listen')">
                         <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
-                        <span>الاستماع</span>
+                        <span class="nav-label-listen">الاستماع</span>
                     </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="rating" data-nav-target="rating" onclick="switchTab('rating')">
                         <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                        <span>التقييم</span>
+                        <span class="nav-label-rating">التقييم</span>
                     </button>
                     <button type="button" class="sidebar-nav-btn" data-tab="settings" data-nav-target="settings" onclick="switchTab('settings')">
                         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
-                        <span>الإعدادات</span>
+                        <span class="nav-label-settings">الإعدادات</span>
                     </button>
                 </nav>
             </div>
@@ -1304,7 +1313,7 @@
                     <button type="button" class="sidebar-mini-icon-btn" onclick="setThemeMode('light')" title="الوضع النهاري">☀</button>
                     <button type="button" class="sidebar-mini-icon-btn" onclick="setThemeMode('dark')" title="الوضع الليلي">☾</button>
                 </div>
-                <div class="sidebar-quote">اللهم اجعل القرآن نوراً في قلوبنا</div>
+                <div class="sidebar-quote" id="sidebarQuote">اللهم اجعل القرآن نوراً في قلوبنا</div>
             </div>
         </aside>
     </div>
@@ -1565,19 +1574,19 @@
     <nav class="mobile-bottom-nav" aria-label="التنقل">
         <button type="button" class="mobile-nav-btn active" data-tab="home" data-nav-target="home" onclick="switchTab('home')">
             <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <span>الرئيسية</span>
+            <span class="nav-label-home">الرئيسية</span>
         </button>
         <button type="button" class="mobile-nav-btn" data-tab="reader" data-nav-target="reader" onclick="switchTab('reader')">
             <svg viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-            <span>المصحف</span>
+            <span class="nav-label-reader">المصحف</span>
         </button>
         <button type="button" class="mobile-nav-btn" data-tab="listen" data-nav-target="listen" onclick="switchTab('listen')">
             <svg viewBox="0 0 24 24"><path d="M12 1c-4.97 0-9 4.03-9 9v7c0 1.66 1.34 3 3 3h3v-8H5v-2c0-3.87 3.13-7 7-7s7 3.13 7 7v2h-4v8h3c1.66 0 3-1.34 3-3v-7c0-4.97-4.03-9-9-9z"/></svg>
-            <span>الاستماع</span>
+            <span class="nav-label-listen">الاستماع</span>
         </button>
         <button type="button" class="mobile-nav-btn" data-tab="settings" data-nav-target="settings" onclick="switchTab('settings')">
             <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z"/></svg>
-            <span>الإعدادات</span>
+            <span class="nav-label-settings">الإعدادات</span>
         </button>
     </nav>
 
@@ -1586,6 +1595,766 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
+        const SUPPORTED_LANGUAGES = [
+            { code: 'ar', nativeName: 'العربية', dir: 'rtl' },
+            { code: 'en', nativeName: 'English', dir: 'ltr' },
+            { code: 'fr', nativeName: 'Français', dir: 'ltr' },
+            { code: 'ja', nativeName: '日本語', dir: 'ltr' },
+            { code: 'zh', nativeName: '中文', dir: 'ltr' },
+            { code: 'de', nativeName: 'Deutsch', dir: 'ltr' },
+            { code: 'ru', nativeName: 'Русский', dir: 'ltr' },
+            { code: 'vi', nativeName: 'Tiếng Việt', dir: 'ltr' }
+        ];
+
+        const UI_TRANSLATIONS = {
+            ar: {
+                appName: 'نور القرآن',
+                brandSub: 'مع القرآن .. حياة أجمل',
+                sidebarQuote: 'اللهم اجعل القرآن نوراً في قلوبنا',
+                langLabel: 'لغة',
+                heroTitleMain: 'نُور',
+                heroTitleAccent: 'القُرْآن',
+                heroSubtitle: 'اقرأ .. استمع .. احفظ .. وارتقِ بروحك',
+                homeSearchPlaceholder: 'ابحث عن سورة (اسم أو رقم) أو انتقل للمصحف...',
+                navHome: 'الرئيسية',
+                navReader: 'المصحف',
+                navListen: 'الاستماع',
+                navRating: 'التقييم',
+                navSettings: 'الإعدادات',
+                cardMushafSub: '114 سورة • قراءة وترجمة',
+                cardListenSubDefault: 'تلاوات وتحميل السور والشيوخ',
+                cardRatingSub: 'آراء الزوار والتقييم',
+                dhikrTitle: 'الذِكر اليوم',
+                copyDhikr: 'نسخ الذكر',
+                nextDhikr: 'ذكر آخر',
+                dailyVerseLabel: 'آية اليوم',
+                closeBtn: 'غلق',
+                themeBtn: 'الوضع',
+                adminBtn: 'الإدارة',
+                pickerTitleLang: 'اختر اللغة',
+                pickerTitleSurah: 'اختر السورة',
+                pickerTitleReciter: 'اختر القارئ',
+                pickerSearchPlaceholder: 'ابحث داخل القائمة...',
+                pickerEmpty: 'لا توجد عناصر مطابقة',
+                surahPrefix: 'سورة',
+                ayahsUnit: 'آية',
+                ayahsPlural: 'آيات',
+                meccan: 'مكية',
+                medinan: 'مدنية',
+                reciterPrefix: 'الشيخ:',
+                ayahLabel: 'الآية',
+                listenBtn: 'استماع',
+                stopBtn: 'إيقاف',
+                loadingAyahs: 'جاري تحميل الآيات...',
+                failedAyahs: 'تعذر تحميل الآيات حالياً.',
+                ayahSearchPlaceholder: 'ابحث عن كلمة في السورة الحالية (عربي أو إنجليزي)...',
+                searchMatchesPrefix: 'عدد الآيات المطابقة:',
+                recitersHeading: 'الشيوخ والقراء',
+                searchShort: 'بحث',
+                listShort: 'قائمة',
+                surahFilterPlaceholder: 'ابحث عن سورة...',
+                offlineCardTitle: 'تحميل السور والشيوخ',
+                offlineCardHint: 'اضغط أيقونة التحميل لحفظ السورة والشيخ للاستماع بدون نت',
+                clearOfflineBtn: 'مسح المحمّل',
+                ratingHeading: 'تقييم التطبيق والتعليقات',
+                currentRatingPrefix: 'تقييمك الحالي:',
+                notRatedYet: 'لم يتم التقييم بعد',
+                starsUnit: 'نجوم',
+                commentsCountPrefix: 'عدد التعليقات:',
+                ratingPrompt: 'اختر تقييمك من 1 إلى 6',
+                selectedRatingPrefix: 'تقييمك المختار:',
+                commentPlaceholder: 'اكتب تعليقك أو اقتراحك هنا...',
+                submitCommentBtn: 'إرسال التقييم والتعليق',
+                visitorCommentsHeading: 'تعليقات الزوار',
+                exitAdminCommentsBtn: 'خروج من الإدارة',
+                loadingComments: 'جاري تحميل التعليقات...',
+                noCommentsYet: 'لا توجد تعليقات بعد.',
+                settingsHeading: 'إعدادات التطبيق والإدارة',
+                settingsLangLabel: 'لغة التطبيق',
+                settingsThemeLabel: 'الوضع الليلي / النهاري',
+                settingsThemeBtn: 'تبديل الوضع',
+                settingsFontLabel: 'حجم خط المصحف',
+                settingsTransLabel: 'عرض الترجمة الإنجليزية',
+                settingsIntroLabel: 'شاشة تقديم التحديث',
+                settingsIntroBtn: 'عرض',
+                settingsAdminLabel: 'لوحة الإدارة (حسب صلاحية الحساب)',
+                settingsAdminBtn: 'فتح الإدارة',
+                copiedNotice: 'تم نسخ الذكر',
+                mutedNotice: 'تم كتم الصوت',
+                unmutedNotice: 'تم تشغيل الصوت',
+                langChangedNotice: 'تم تغيير لغة التطبيق إلى',
+                maintDefaultMsg: 'تنويه: التطبيق قيد الصيانة والتحسين حالياً'
+            },
+            en: {
+                appName: 'Nour el Quran',
+                brandSub: 'With Quran .. A Better Life',
+                sidebarQuote: 'O Allah, make the Quran light in our hearts',
+                langLabel: 'Lang',
+                heroTitleMain: 'NOUR',
+                heroTitleAccent: 'EL QURAN',
+                heroSubtitle: 'Read .. Listen .. Memorize .. Elevate Your Soul',
+                homeSearchPlaceholder: 'Search a surah (name or number) or open Mushaf...',
+                navHome: 'Home',
+                navReader: 'Mushaf',
+                navListen: 'Listen',
+                navRating: 'Rating',
+                navSettings: 'Settings',
+                cardMushafSub: '114 Surahs • Read & Translate',
+                cardListenSubDefault: 'Recitations & offline surahs/reciters',
+                cardRatingSub: 'Visitor reviews & ratings',
+                dhikrTitle: 'Daily Dhikr',
+                copyDhikr: 'Copy Dhikr',
+                nextDhikr: 'Next Dhikr',
+                dailyVerseLabel: 'Verse of the Day',
+                closeBtn: 'Close',
+                themeBtn: 'Theme',
+                adminBtn: 'Admin',
+                pickerTitleLang: 'Select Language',
+                pickerTitleSurah: 'Select Surah',
+                pickerTitleReciter: 'Select Reciter',
+                pickerSearchPlaceholder: 'Search list...',
+                pickerEmpty: 'No matching items',
+                surahPrefix: 'Surah',
+                ayahsUnit: 'Ayah',
+                ayahsPlural: 'Ayahs',
+                meccan: 'Meccan',
+                medinan: 'Medinan',
+                reciterPrefix: 'Reciter:',
+                ayahLabel: 'Ayah',
+                listenBtn: 'Listen',
+                stopBtn: 'Stop',
+                loadingAyahs: 'Loading ayahs...',
+                failedAyahs: 'Unable to load ayahs right now.',
+                ayahSearchPlaceholder: 'Search a word in current surah (Arabic or English)...',
+                searchMatchesPrefix: 'Matching ayahs:',
+                recitersHeading: 'Reciters',
+                searchShort: 'Search',
+                listShort: 'List',
+                surahFilterPlaceholder: 'Search surah...',
+                offlineCardTitle: 'Download Surahs & Reciters',
+                offlineCardHint: 'Tap download icon to save surah & reciter for offline listening',
+                clearOfflineBtn: 'Clear Saved',
+                ratingHeading: 'App Rating & Comments',
+                currentRatingPrefix: 'Your rating:',
+                notRatedYet: 'Not rated yet',
+                starsUnit: 'stars',
+                commentsCountPrefix: 'Comments:',
+                ratingPrompt: 'Choose your rating from 1 to 6',
+                selectedRatingPrefix: 'Selected rating:',
+                commentPlaceholder: 'Write your comment or suggestion here...',
+                submitCommentBtn: 'Submit Rating & Comment',
+                visitorCommentsHeading: 'Visitor Comments',
+                exitAdminCommentsBtn: 'Exit Admin',
+                loadingComments: 'Loading comments...',
+                noCommentsYet: 'No comments yet.',
+                settingsHeading: 'App Settings & Administration',
+                settingsLangLabel: 'App Language',
+                settingsThemeLabel: 'Dark / Light Mode',
+                settingsThemeBtn: 'Switch Mode',
+                settingsFontLabel: 'Mushaf Font Size',
+                settingsTransLabel: 'Show English Translation',
+                settingsIntroLabel: 'Update Intro Screen',
+                settingsIntroBtn: 'Show',
+                settingsAdminLabel: 'Admin Panel (Role-based)',
+                settingsAdminBtn: 'Open Admin',
+                copiedNotice: 'Dhikr copied',
+                mutedNotice: 'Audio muted',
+                unmutedNotice: 'Audio unmuted',
+                langChangedNotice: 'App language changed to',
+                maintDefaultMsg: 'Notice: App is currently under maintenance'
+            },
+            fr: {
+                appName: 'Nour el Quran',
+                brandSub: 'Avec le Coran .. Une vie plus belle',
+                sidebarQuote: 'Ô Allah, fais du Coran une lumière dans nos cœurs',
+                langLabel: 'Langue',
+                heroTitleMain: 'NOUR',
+                heroTitleAccent: 'EL QURAN',
+                heroSubtitle: 'Lire .. Écouter .. Mémoriser .. Élever son âme',
+                homeSearchPlaceholder: 'Rechercher une sourate (nom ou numéro)...',
+                navHome: 'Accueil',
+                navReader: 'Mushaf',
+                navListen: 'Écoute',
+                navRating: 'Avis',
+                navSettings: 'Paramètres',
+                cardMushafSub: '114 Sourates • Lecture et traduction',
+                cardListenSubDefault: 'Récitations et téléchargement hors ligne',
+                cardRatingSub: 'Avis et notes des visiteurs',
+                dhikrTitle: 'Dhikr du jour',
+                copyDhikr: 'Copier',
+                nextDhikr: 'Suivant',
+                dailyVerseLabel: 'Verset du jour',
+                closeBtn: 'Fermer',
+                themeBtn: 'Thème',
+                adminBtn: 'Admin',
+                pickerTitleLang: 'Choisir la langue',
+                pickerTitleSurah: 'Choisir une sourate',
+                pickerTitleReciter: 'Choisir un récitateur',
+                pickerSearchPlaceholder: 'Rechercher...',
+                pickerEmpty: 'Aucun résultat',
+                surahPrefix: 'Sourate',
+                ayahsUnit: 'verset',
+                ayahsPlural: 'versets',
+                meccan: 'Mecquoise',
+                medinan: 'Médinoise',
+                reciterPrefix: 'Récitateur :',
+                ayahLabel: 'Verset',
+                listenBtn: 'Écouter',
+                stopBtn: 'Arrêter',
+                loadingAyahs: 'Chargement des versets...',
+                failedAyahs: 'Impossible de charger les versets.',
+                ayahSearchPlaceholder: 'Rechercher un mot dans la sourate...',
+                searchMatchesPrefix: 'Versets correspondants :',
+                recitersHeading: 'Récitateurs',
+                searchShort: 'Chercher',
+                listShort: 'Liste',
+                surahFilterPlaceholder: 'Chercher une sourate...',
+                offlineCardTitle: 'Télécharger sourates et récitateurs',
+                offlineCardHint: 'Appuyez sur télécharger pour écouter hors ligne',
+                clearOfflineBtn: 'Effacer',
+                ratingHeading: 'Note et commentaires',
+                currentRatingPrefix: 'Votre note :',
+                notRatedYet: 'Pas encore noté',
+                starsUnit: 'étoiles',
+                commentsCountPrefix: 'Commentaires :',
+                ratingPrompt: 'Choisissez une note de 1 à 6',
+                selectedRatingPrefix: 'Note choisie :',
+                commentPlaceholder: 'Écrivez votre commentaire ou suggestion...',
+                submitCommentBtn: 'Envoyer la note et le commentaire',
+                visitorCommentsHeading: 'Commentaires des visiteurs',
+                exitAdminCommentsBtn: 'Quitter Admin',
+                loadingComments: 'Chargement des commentaires...',
+                noCommentsYet: 'Aucun commentaire pour le moment.',
+                settingsHeading: 'Paramètres et administration',
+                settingsLangLabel: 'Langue de l’application',
+                settingsThemeLabel: 'Mode sombre / clair',
+                settingsThemeBtn: 'Changer',
+                settingsFontLabel: 'Taille de police du Mushaf',
+                settingsTransLabel: 'Afficher la traduction anglaise',
+                settingsIntroLabel: 'Écran de mise à jour',
+                settingsIntroBtn: 'Afficher',
+                settingsAdminLabel: 'Panneau d’administration',
+                settingsAdminBtn: 'Ouvrir Admin',
+                copiedNotice: 'Dhikr copié',
+                mutedNotice: 'Son coupé',
+                unmutedNotice: 'Son activé',
+                langChangedNotice: 'Langue changée en',
+                maintDefaultMsg: 'Avis : Application en cours de maintenance'
+            },
+            ja: {
+                appName: 'Nour el Quran',
+                brandSub: 'クルアーンとともに .. より豊かな人生へ',
+                sidebarQuote: 'アッラーよ、クルアーンを私たちの心の光としてください',
+                langLabel: '言語',
+                heroTitleMain: 'NOUR',
+                heroTitleAccent: 'EL QURAN',
+                heroSubtitle: '読む .. 聴く .. 覚える .. 魂を高める',
+                homeSearchPlaceholder: 'スーラを検索（名前または番号）...',
+                navHome: 'ホーム',
+                navReader: 'ムスハフ',
+                navListen: '聴く',
+                navRating: '評価',
+                navSettings: '設定',
+                cardMushafSub: '全114スーラ • 閲覧と翻訳',
+                cardListenSubDefault: '朗誦とオフライン保存',
+                cardRatingSub: '訪問者の感想と評価',
+                dhikrTitle: '今日のズィクル',
+                copyDhikr: 'コピー',
+                nextDhikr: '次へ',
+                dailyVerseLabel: '今日の節',
+                closeBtn: '閉じる',
+                themeBtn: '表示',
+                adminBtn: '管理',
+                pickerTitleLang: '言語を選択',
+                pickerTitleSurah: 'スーラを選択',
+                pickerTitleReciter: '朗誦者を選択',
+                pickerSearchPlaceholder: 'リストを検索...',
+                pickerEmpty: '一致する項目がありません',
+                surahPrefix: 'スーラ',
+                ayahsUnit: '節',
+                ayahsPlural: '節',
+                meccan: 'マッカ啓示',
+                medinan: 'マディーナ啓示',
+                reciterPrefix: '朗誦者：',
+                ayahLabel: '節',
+                listenBtn: '再生',
+                stopBtn: '停止',
+                loadingAyahs: '節を読み込み中...',
+                failedAyahs: '節を読み込めませんでした。',
+                ayahSearchPlaceholder: '現在のスーラ内の単語を検索...',
+                searchMatchesPrefix: '一致する節：',
+                recitersHeading: '朗誦者一覧',
+                searchShort: '検索',
+                listShort: '一覧',
+                surahFilterPlaceholder: 'スーラを検索...',
+                offlineCardTitle: 'スーラと朗誦者の保存',
+                offlineCardHint: 'ダウンロードアイコンでオフライン再生用に保存',
+                clearOfflineBtn: '保存を削除',
+                ratingHeading: 'アプリ評価とコメント',
+                currentRatingPrefix: '現在の評価：',
+                notRatedYet: '未評価',
+                starsUnit: '星',
+                commentsCountPrefix: 'コメント数：',
+                ratingPrompt: '1〜6の評価を選択してください',
+                selectedRatingPrefix: '選択した評価：',
+                commentPlaceholder: 'コメントやご意見を入力してください...',
+                submitCommentBtn: '評価とコメントを送信',
+                visitorCommentsHeading: '訪問者のコメント',
+                exitAdminCommentsBtn: '管理終了',
+                loadingComments: 'コメントを読み込み中...',
+                noCommentsYet: 'まだコメントはありません。',
+                settingsHeading: 'アプリ設定と管理',
+                settingsLangLabel: '表示言語',
+                settingsThemeLabel: 'ダーク / ライトモード',
+                settingsThemeBtn: '切替',
+                settingsFontLabel: 'ムスハフの文字サイズ',
+                settingsTransLabel: '英語訳を表示',
+                settingsIntroLabel: 'アップデート画面',
+                settingsIntroBtn: '表示',
+                settingsAdminLabel: '管理パネル',
+                settingsAdminBtn: '開く',
+                copiedNotice: 'コピーしました',
+                mutedNotice: 'ミュートにしました',
+                unmutedNotice: 'ミュートを解除しました',
+                langChangedNotice: '言語を変更しました：',
+                maintDefaultMsg: 'お知らせ：現在メンテナンス中です'
+            },
+            zh: {
+                appName: 'Nour el Quran',
+                brandSub: '伴随古兰经 .. 更美好的生活',
+                sidebarQuote: '真主啊，求您让古兰经成为我们心中的光明',
+                langLabel: '语言',
+                heroTitleMain: 'NOUR',
+                heroTitleAccent: 'EL QURAN',
+                heroSubtitle: '诵读 .. 聆听 .. 记诵 .. 升华心灵',
+                homeSearchPlaceholder: '搜索章名或编号，或前往古兰经...',
+                navHome: '首页',
+                navReader: '古兰经',
+                navListen: '聆听',
+                navRating: '评价',
+                navSettings: '设置',
+                cardMushafSub: '114章 • 诵读与翻译',
+                cardListenSubDefault: '诵读与离线下载',
+                cardRatingSub: '访客评论与评分',
+                dhikrTitle: '每日赞念',
+                copyDhikr: '复制',
+                nextDhikr: '下一条',
+                dailyVerseLabel: '每日经文',
+                closeBtn: '关闭',
+                themeBtn: '模式',
+                adminBtn: '管理',
+                pickerTitleLang: '选择语言',
+                pickerTitleSurah: '选择章节',
+                pickerTitleReciter: '选择诵读者',
+                pickerSearchPlaceholder: '在列表中搜索...',
+                pickerEmpty: '无匹配项目',
+                surahPrefix: '第',
+                ayahsUnit: '节',
+                ayahsPlural: '节',
+                meccan: '麦加章',
+                medinan: '麦地那章',
+                reciterPrefix: '诵读者：',
+                ayahLabel: '第',
+                listenBtn: '聆听',
+                stopBtn: '停止',
+                loadingAyahs: '正在加载经文...',
+                failedAyahs: '暂时无法加载经文。',
+                ayahSearchPlaceholder: '在当前章中搜索词句（阿拉伯语或英语）...',
+                searchMatchesPrefix: '匹配经文数：',
+                recitersHeading: '诵读者列表',
+                searchShort: '搜索',
+                listShort: '列表',
+                surahFilterPlaceholder: '搜索章节...',
+                offlineCardTitle: '下载章节与诵读者',
+                offlineCardHint: '点击下载图标可离线收听',
+                clearOfflineBtn: '清除已下载',
+                ratingHeading: '应用评分与评论',
+                currentRatingPrefix: '当前评分：',
+                notRatedYet: '尚未评分',
+                starsUnit: '星',
+                commentsCountPrefix: '评论数：',
+                ratingPrompt: '请选择 1 到 6 的评分',
+                selectedRatingPrefix: '已选评分：',
+                commentPlaceholder: '在此输入您的评论或建议...',
+                submitCommentBtn: '提交评分与评论',
+                visitorCommentsHeading: '访客评论',
+                exitAdminCommentsBtn: '退出管理',
+                loadingComments: '正在加载评论...',
+                noCommentsYet: '暂无评论。',
+                settingsHeading: '应用设置与管理',
+                settingsLangLabel: '应用语言',
+                settingsThemeLabel: '深色 / 浅色模式',
+                settingsThemeBtn: '切换模式',
+                settingsFontLabel: '古兰经字体大小',
+                settingsTransLabel: '显示英文翻译',
+                settingsIntroLabel: '更新欢迎界面',
+                settingsIntroBtn: '显示',
+                settingsAdminLabel: '管理面板',
+                settingsAdminBtn: '打开管理',
+                copiedNotice: '已复制',
+                mutedNotice: '已静音',
+                unmutedNotice: '已取消静音',
+                langChangedNotice: '语言已切换为',
+                maintDefaultMsg: '提示：应用当前正在维护中'
+            },
+            de: {
+                appName: 'Nour el Quran',
+                brandSub: 'Mit dem Quran .. Ein schöneres Leben',
+                sidebarQuote: 'Allah, mache den Quran zum Licht in unseren Herzen',
+                langLabel: 'Sprache',
+                heroTitleMain: 'NOUR',
+                heroTitleAccent: 'EL QURAN',
+                heroSubtitle: 'Lesen .. Hören .. Auswendiglernen .. Erheben',
+                homeSearchPlaceholder: 'Sure suchen (Name oder Nummer)...',
+                navHome: 'Start',
+                navReader: 'Mushaf',
+                navListen: 'Hören',
+                navRating: 'Bewertung',
+                navSettings: 'Einstellungen',
+                cardMushafSub: '114 Suren • Lesen & Übersetzung',
+                cardListenSubDefault: 'Rezitationen & Offline-Download',
+                cardRatingSub: 'Bewertungen & Kommentare',
+                dhikrTitle: 'Tages-Dhikr',
+                copyDhikr: 'Kopieren',
+                nextDhikr: 'Nächster',
+                dailyVerseLabel: 'Vers des Tages',
+                closeBtn: 'Schließen',
+                themeBtn: 'Modus',
+                adminBtn: 'Admin',
+                pickerTitleLang: 'Sprache wählen',
+                pickerTitleSurah: 'Sure wählen',
+                pickerTitleReciter: 'Rezitator wählen',
+                pickerSearchPlaceholder: 'Liste durchsuchen...',
+                pickerEmpty: 'Keine Treffer',
+                surahPrefix: 'Sure',
+                ayahsUnit: 'Vers',
+                ayahsPlural: 'Verse',
+                meccan: 'Mekkanisch',
+                medinan: 'Medinensisch',
+                reciterPrefix: 'Rezitator:',
+                ayahLabel: 'Vers',
+                listenBtn: 'Hören',
+                stopBtn: 'Stopp',
+                loadingAyahs: 'Verse werden geladen...',
+                failedAyahs: 'Verse konnten nicht geladen werden.',
+                ayahSearchPlaceholder: 'Wort in aktueller Sure suchen...',
+                searchMatchesPrefix: 'Passende Verse:',
+                recitersHeading: 'Rezitatoren',
+                searchShort: 'Suche',
+                listShort: 'Liste',
+                surahFilterPlaceholder: 'Sure suchen...',
+                offlineCardTitle: 'Suren & Rezitatoren laden',
+                offlineCardHint: 'Download-Symbol tippen für Offline-Wiedergabe',
+                clearOfflineBtn: 'Löschen',
+                ratingHeading: 'App-Bewertung & Kommentare',
+                currentRatingPrefix: 'Ihre Bewertung:',
+                notRatedYet: 'Noch nicht bewertet',
+                starsUnit: 'Sterne',
+                commentsCountPrefix: 'Kommentare:',
+                ratingPrompt: 'Wählen Sie eine Bewertung von 1 bis 6',
+                selectedRatingPrefix: 'Gewählte Bewertung:',
+                commentPlaceholder: 'Kommentar oder Vorschlag schreiben...',
+                submitCommentBtn: 'Bewertung & Kommentar senden',
+                visitorCommentsHeading: 'Besucherkommentare',
+                exitAdminCommentsBtn: 'Admin beenden',
+                loadingComments: 'Kommentare werden geladen...',
+                noCommentsYet: 'Noch keine Kommentare.',
+                settingsHeading: 'Einstellungen & Verwaltung',
+                settingsLangLabel: 'App-Sprache',
+                settingsThemeLabel: 'Dunkel- / Hellmodus',
+                settingsThemeBtn: 'Wechseln',
+                settingsFontLabel: 'Schriftgröße des Mushaf',
+                settingsTransLabel: 'Englische Übersetzung anzeigen',
+                settingsIntroLabel: 'Update-Startbildschirm',
+                settingsIntroBtn: 'Anzeigen',
+                settingsAdminLabel: 'Admin-Bereich',
+                settingsAdminBtn: 'Öffnen',
+                copiedNotice: 'Kopiert',
+                mutedNotice: 'Stummgeschaltet',
+                unmutedNotice: 'Ton aktiviert',
+                langChangedNotice: 'Sprache geändert zu',
+                maintDefaultMsg: 'Hinweis: App befindet sich derzeit in Wartung'
+            },
+            ru: {
+                appName: 'Nour el Quran',
+                brandSub: 'С Кораном .. Жизнь светлее',
+                sidebarQuote: 'О Аллах, сделай Коран светом наших сердец',
+                langLabel: 'Язык',
+                heroTitleMain: 'NOUR',
+                heroTitleAccent: 'EL QURAN',
+                heroSubtitle: 'Читай .. Слушай .. Запоминай .. Возвышайся',
+                homeSearchPlaceholder: 'Поиск суры (название или номер)...',
+                navHome: 'Главная',
+                navReader: 'Мусхаф',
+                navListen: 'Слушать',
+                navRating: 'Оценка',
+                navSettings: 'Настройки',
+                cardMushafSub: '114 сур • Чтение и перевод',
+                cardListenSubDefault: 'Чтения и сохранение офлайн',
+                cardRatingSub: 'Отзывы и оценки гостей',
+                dhikrTitle: 'Зикр дня',
+                copyDhikr: 'Копировать',
+                nextDhikr: 'Другой',
+                dailyVerseLabel: 'Аят дня',
+                closeBtn: 'Закрыть',
+                themeBtn: 'Тема',
+                adminBtn: 'Админ',
+                pickerTitleLang: 'Выберите язык',
+                pickerTitleSurah: 'Выберите суру',
+                pickerTitleReciter: 'Выберите чтеца',
+                pickerSearchPlaceholder: 'Поиск по списку...',
+                pickerEmpty: 'Совпадений нет',
+                surahPrefix: 'Сура',
+                ayahsUnit: 'аят',
+                ayahsPlural: 'аятов',
+                meccan: 'Мекканская',
+                medinan: 'Мединская',
+                reciterPrefix: 'Чтец:',
+                ayahLabel: 'Аят',
+                listenBtn: 'Слушать',
+                stopBtn: 'Стоп',
+                loadingAyahs: 'Загрузка аятов...',
+                failedAyahs: 'Не удалось загрузить аяты.',
+                ayahSearchPlaceholder: 'Поиск слова в текущей суре...',
+                searchMatchesPrefix: 'Найдено аятов:',
+                recitersHeading: 'Чтецы',
+                searchShort: 'Поиск',
+                listShort: 'Список',
+                surahFilterPlaceholder: 'Найти суру...',
+                offlineCardTitle: 'Сохранение сур и чтецов',
+                offlineCardHint: 'Нажмите значок загрузки для прослушивания офлайн',
+                clearOfflineBtn: 'Очистить',
+                ratingHeading: 'Оценка приложения и отзывы',
+                currentRatingPrefix: 'Ваша оценка:',
+                notRatedYet: 'Ещё не оценено',
+                starsUnit: 'звёзд',
+                commentsCountPrefix: 'Комментариев:',
+                ratingPrompt: 'Выберите оценку от 1 до 6',
+                selectedRatingPrefix: 'Выбранная оценка:',
+                commentPlaceholder: 'Напишите комментарий или предложение...',
+                submitCommentBtn: 'Отправить оценку и отзыв',
+                visitorCommentsHeading: 'Отзывы посетителей',
+                exitAdminCommentsBtn: 'Выйти из админ-режима',
+                loadingComments: 'Загрузка отзывов...',
+                noCommentsYet: 'Отзывов пока нет.',
+                settingsHeading: 'Настройки и управление',
+                settingsLangLabel: 'Язык приложения',
+                settingsThemeLabel: 'Тёмная / светлая тема',
+                settingsThemeBtn: 'Сменить',
+                settingsFontLabel: 'Размер шрифта Мусхафа',
+                settingsTransLabel: 'Показывать английский перевод',
+                settingsIntroLabel: 'Экран обновления',
+                settingsIntroBtn: 'Показать',
+                settingsAdminLabel: 'Панель управления',
+                settingsAdminBtn: 'Открыть',
+                copiedNotice: 'Скопировано',
+                mutedNotice: 'Звук выключен',
+                unmutedNotice: 'Звук включён',
+                langChangedNotice: 'Язык изменён на',
+                maintDefaultMsg: 'Уведомление: Приложение на техническом обслуживании'
+            },
+            vi: {
+                appName: 'Nour el Quran',
+                brandSub: 'Cùng Kinh Qur’an .. Cuộc sống đẹp hơn',
+                sidebarQuote: 'Lạy Allah, xin biến Kinh Qur’an thành ánh sáng trong tim chúng con',
+                langLabel: 'Ngôn ngữ',
+                heroTitleMain: 'NOUR',
+                heroTitleAccent: 'EL QURAN',
+                heroSubtitle: 'Đọc .. Nghe .. Ghi nhớ .. Nâng tầm tâm hồn',
+                homeSearchPlaceholder: 'Tìm surah (tên hoặc số) hoặc mở Mushaf...',
+                navHome: 'Trang chủ',
+                navReader: 'Mushaf',
+                navListen: 'Nghe',
+                navRating: 'Đánh giá',
+                navSettings: 'Cài đặt',
+                cardMushafSub: '114 Surah • Đọc và dịch nghĩa',
+                cardListenSubDefault: 'Bài đọc và lưu nghe ngoại tuyến',
+                cardRatingSub: 'Ý kiến và đánh giá của khách',
+                dhikrTitle: 'Dhikr hôm nay',
+                copyDhikr: 'Sao chép',
+                nextDhikr: 'Tiếp theo',
+                dailyVerseLabel: 'Câu kinh hôm nay',
+                closeBtn: 'Đóng',
+                themeBtn: 'Giao diện',
+                adminBtn: 'Quản trị',
+                pickerTitleLang: 'Chọn ngôn ngữ',
+                pickerTitleSurah: 'Chọn Surah',
+                pickerTitleReciter: 'Chọn người đọc',
+                pickerSearchPlaceholder: 'Tìm trong danh sách...',
+                pickerEmpty: 'Không có mục phù hợp',
+                surahPrefix: 'Surah',
+                ayahsUnit: 'câu',
+                ayahsPlural: 'câu',
+                meccan: 'Makkah',
+                medinan: 'Madinah',
+                reciterPrefix: 'Người đọc:',
+                ayahLabel: 'Câu',
+                listenBtn: 'Nghe',
+                stopBtn: 'Dừng',
+                loadingAyahs: 'Đang tải các câu...',
+                failedAyahs: 'Không thể tải các câu lúc này.',
+                ayahSearchPlaceholder: 'Tìm từ trong surah hiện tại...',
+                searchMatchesPrefix: 'Số câu khớp:',
+                recitersHeading: 'Người đọc Kinh Qur’an',
+                searchShort: 'Tìm',
+                listShort: 'Danh sách',
+                surahFilterPlaceholder: 'Tìm surah...',
+                offlineCardTitle: 'Tải Surah và người đọc',
+                offlineCardHint: 'Nhấn biểu tượng tải để lưu nghe ngoại tuyến',
+                clearOfflineBtn: 'Xóa đã lưu',
+                ratingHeading: 'Đánh giá ứng dụng & bình luận',
+                currentRatingPrefix: 'Đánh giá của bạn:',
+                notRatedYet: 'Chưa đánh giá',
+                starsUnit: 'sao',
+                commentsCountPrefix: 'Bình luận:',
+                ratingPrompt: 'Chọn mức đánh giá từ 1 đến 6',
+                selectedRatingPrefix: 'Mức đã chọn:',
+                commentPlaceholder: 'Nhập bình luận hoặc góp ý của bạn...',
+                submitCommentBtn: 'Gửi đánh giá & bình luận',
+                visitorCommentsHeading: 'Bình luận của khách',
+                exitAdminCommentsBtn: 'Thoát quản trị',
+                loadingComments: 'Đang tải bình luận...',
+                noCommentsYet: 'Chưa có bình luận nào.',
+                settingsHeading: 'Cài đặt & quản trị',
+                settingsLangLabel: 'Ngôn ngữ ứng dụng',
+                settingsThemeLabel: 'Chế độ tối / sáng',
+                settingsThemeBtn: 'Đổi chế độ',
+                settingsFontLabel: 'Cỡ chữ Mushaf',
+                settingsTransLabel: 'Hiển thị bản dịch tiếng Anh',
+                settingsIntroLabel: 'Màn hình cập nhật',
+                settingsIntroBtn: 'Xem',
+                settingsAdminLabel: 'Bảng quản trị',
+                settingsAdminBtn: 'Mở',
+                copiedNotice: 'Đã sao chép',
+                mutedNotice: 'Đã tắt tiếng',
+                unmutedNotice: 'Đã bật tiếng',
+                langChangedNotice: 'Đã đổi ngôn ngữ sang',
+                maintDefaultMsg: 'Thông báo: Ứng dụng đang bảo trì'
+            }
+        };
+
+        let currentAppLang = localStorage.getItem('nour_app_lang') || 'ar';
+        if (!UI_TRANSLATIONS[currentAppLang]) currentAppLang = 'ar';
+
+        function t(key) {
+            return (UI_TRANSLATIONS[currentAppLang] && UI_TRANSLATIONS[currentAppLang][key])
+                || UI_TRANSLATIONS.ar[key]
+                || key;
+        }
+
+        function formatSurahOptionLabel(surah) {
+            if (!surah) return '';
+            if (currentAppLang === 'ar') {
+                return `${surah.id}. ${t('surahPrefix')} ${surah.name} (${surah.verses} ${t('ayahsUnit')})`;
+            }
+            return `${surah.id}. ${t('surahPrefix')} ${surah.en} (${surah.verses} ${t('ayahsPlural')})`;
+        }
+
+        function formatSurahDisplayName(surah) {
+            if (!surah) return '';
+            return currentAppLang === 'ar' ? `${t('surahPrefix')} ${surah.name}` : `${t('surahPrefix')} ${surah.en}`;
+        }
+
+        function applyAppLanguage(langCode, announce = false) {
+            const target = SUPPORTED_LANGUAGES.find(l => l.code === langCode) ? langCode : 'ar';
+            currentAppLang = target;
+            localStorage.setItem('nour_app_lang', target);
+            const langObj = SUPPORTED_LANGUAGES.find(l => l.code === target) || SUPPORTED_LANGUAGES[0];
+            document.documentElement.setAttribute('lang', target);
+            document.documentElement.setAttribute('dir', langObj.dir);
+
+            document.getElementById('topLangLabel').textContent = t('langLabel');
+            document.getElementById('topLangPickerBtn').textContent = `${langObj.nativeName} ▾`;
+            document.getElementById('settingsCurrentLangValue').textContent = langObj.nativeName;
+            document.getElementById('settingsLangLabel').textContent = t('settingsLangLabel');
+
+            document.getElementById('mobileBrandName').textContent = t('appName');
+            document.getElementById('mobileThemeBtn').textContent = t('themeBtn');
+            document.getElementById('mobileAdminBtn').textContent = t('adminBtn');
+
+            document.getElementById('sidebarBrandTitle').textContent = t('appName');
+            document.getElementById('sidebarBrandSub').textContent = t('brandSub');
+            document.getElementById('sidebarQuote').textContent = t('sidebarQuote');
+            document.getElementById('introAppTitle').textContent = t('appName');
+
+            document.querySelectorAll('.nav-label-home').forEach(el => el.textContent = t('navHome'));
+            document.querySelectorAll('.nav-label-reader').forEach(el => el.textContent = t('navReader'));
+            document.querySelectorAll('.nav-label-listen').forEach(el => el.textContent = t('navListen'));
+            document.querySelectorAll('.nav-label-rating').forEach(el => el.textContent = t('navRating'));
+            document.querySelectorAll('.nav-label-settings').forEach(el => el.textContent = t('navSettings'));
+
+            document.getElementById('heroMainTitle').innerHTML = `${escapeHtml(t('heroTitleMain'))} <span>${escapeHtml(t('heroTitleAccent'))}</span>`;
+            document.getElementById('heroSubtitle').textContent = t('heroSubtitle');
+            document.getElementById('homeSearchInput').placeholder = t('homeSearchPlaceholder');
+
+            document.getElementById('cardMushafTitle').textContent = t('navReader');
+            document.getElementById('cardMushafSub').textContent = t('cardMushafSub');
+            document.getElementById('cardListenTitle').textContent = t('navListen');
+            document.getElementById('cardRatingTitle').textContent = t('navRating');
+            document.getElementById('cardRatingSub').textContent = t('cardRatingSub');
+
+            document.getElementById('dhikrPanelTitle').textContent = t('dhikrTitle');
+            document.getElementById('copyDhikrBtn').textContent = t('copyDhikr');
+            document.getElementById('nextDhikrBtn').textContent = t('nextDhikr');
+            document.getElementById('dailyVerseLabel').textContent = t('dailyVerseLabel');
+
+            document.getElementById('announcementCloseBtn').textContent = t('closeBtn');
+            document.getElementById('appSelectCloseBtn').textContent = t('closeBtn');
+            document.getElementById('appSelectSearchInput').placeholder = t('pickerSearchPlaceholder');
+            document.getElementById('appPromptCloseBtn').textContent = t('closeBtn');
+            document.getElementById('appPromptCancelBtn').textContent = t('closeBtn');
+
+            document.getElementById('ayahSearchInput').placeholder = t('ayahSearchPlaceholder');
+            document.getElementById('listenSurahSearchBtn').textContent = t('searchShort');
+            document.getElementById('listenRecitersHeadingLabel').textContent = t('recitersHeading');
+            document.getElementById('listenReciterListBtn').textContent = t('listShort');
+            document.getElementById('listenSurahFilterInput').placeholder = t('surahFilterPlaceholder');
+            document.getElementById('offlineDownloadCardTitle').textContent = t('offlineCardTitle');
+            document.getElementById('clearOfflineBtn').textContent = t('clearOfflineBtn');
+
+            document.getElementById('ratingPageHeading').textContent = t('ratingHeading');
+            document.getElementById('currentRatingPrefix').textContent = t('currentRatingPrefix');
+            document.getElementById('commentsCountPrefix').textContent = t('commentsCountPrefix');
+            document.getElementById('commentInput').placeholder = t('commentPlaceholder');
+            document.getElementById('submitCommentBtn').textContent = t('submitCommentBtn');
+            document.getElementById('visitorCommentsHeading').textContent = t('visitorCommentsHeading');
+            document.getElementById('exitAdminCommentsBtn').textContent = t('exitAdminCommentsBtn');
+
+            document.getElementById('settingsPageHeading').textContent = t('settingsHeading');
+            document.getElementById('settingsThemeLabel').textContent = t('settingsThemeLabel');
+            document.getElementById('settingsThemeToggleBtn').textContent = t('settingsThemeBtn');
+            document.getElementById('settingsFontLabel').textContent = t('settingsFontLabel');
+            document.getElementById('settingsTransLabel').textContent = t('settingsTransLabel');
+            document.getElementById('settingsIntroLabel').textContent = t('settingsIntroLabel');
+            document.getElementById('settingsIntroBtn').textContent = t('settingsIntroBtn');
+            document.getElementById('settingsAdminLabel').textContent = t('settingsAdminLabel');
+            document.getElementById('settingsAdminBtn').textContent = t('settingsAdminBtn');
+
+            syncPlayerLabels();
+            renderRatingUI();
+
+            const activeSurah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
+            if (document.getElementById('pageReader')?.classList.contains('active-page') && activeSurah) {
+                document.getElementById('readerSurahHeading').textContent = formatSurahDisplayName(activeSurah);
+                const typeLabel = activeSurah.type === 'مكية' ? t('meccan') : t('medinan');
+                document.getElementById('readerSurahMeta').textContent = `${activeSurah.verses} ${t('ayahsPlural')} • ${typeLabel}`;
+            }
+
+            if (announce) {
+                showAppNotice(`${t('langChangedNotice')} ${langObj.nativeName}`);
+            }
+        }
+
+        function openAppLanguagePicker() {
+            openAppSelectModal({
+                title: t('pickerTitleLang'),
+                searchable: false,
+                selectedValue: currentAppLang,
+                items: SUPPORTED_LANGUAGES.map(l => ({ value: l.code, label: l.nativeName })),
+                onSelect: (val) => applyAppLanguage(String(val), true)
+            });
+        }
+
         const surahsList = [
             {id: 1, name: "الفاتحة", en: "Al-Fatihah", verses: 7, type: "مكية"},
             {id: 2, name: "البقرة", en: "Al-Baqarah", verses: 286, type: "مدنية"},
@@ -2384,7 +3153,9 @@
             if (!subEl) return;
             const uniqueSurahs = new Set(offlineAudioMeta.map(x => Number(x.surahId))).size;
             const uniqueReciters = new Set(offlineAudioMeta.map(x => String(x.reciterName || '').trim())).size;
-            subEl.textContent = offlineAudioMeta.length ? `${uniqueSurahs} سور • ${uniqueReciters} شيوخ محمّلين` : 'تلاوات وتحميل السور والشيوخ';
+            subEl.textContent = offlineAudioMeta.length
+                ? `${uniqueSurahs} ${t('ayahsPlural')} • ${uniqueReciters}`
+                : t('cardListenSubDefault');
         }
 
         function isSurahCachedOffline(surahId, reciterName) {
@@ -2412,8 +3183,8 @@
                 const uniqueSurahs = new Set(offlineAudioMeta.map(x => Number(x.surahId))).size;
                 const uniqueReciters = new Set(offlineAudioMeta.map(x => String(x.reciterName || '').trim())).size;
                 statusEl.textContent = cached
-                    ? `سورة ${surah.name} والشيخ ${reciter.name} ضمن المحمّل (${uniqueSurahs} سور • ${uniqueReciters} شيوخ)`
-                    : `المحمّل حالياً: ${uniqueSurahs} سور • ${uniqueReciters} شيوخ`;
+                    ? `${formatSurahDisplayName(surah)} • ${reciter.name} (${uniqueSurahs} • ${uniqueReciters})`
+                    : t('offlineCardHint');
             }
         }
 
@@ -2428,17 +3199,17 @@
                     await cache.delete(audioUrl);
                     offlineAudioMeta = offlineAudioMeta.filter(item => !(Number(item.surahId) === surah.id && String(item.reciterName).trim() === reciter.name.trim()));
                     persistOfflineMeta();
-                    showAppNotice(`تمت إزالة سورة ${surah.name} والشيخ ${reciter.name} من المحمّل`);
+                    showAppNotice(`تمت إزالة ${formatSurahDisplayName(surah)} (${reciter.name})`);
                     return;
                 }
-                showAppNotice(`جاري تحميل سورة ${surah.name} بصوت ${reciter.name}...`);
+                showAppNotice(`... ${formatSurahDisplayName(surah)} - ${reciter.name}`);
                 const resp = await fetch(audioUrl);
                 if (!resp || !resp.ok) { showAppNotice('تعذر تحميل ملف الصوت'); return; }
                 await cache.put(audioUrl, resp);
                 offlineAudioMeta = offlineAudioMeta.filter(item => !(Number(item.surahId) === surah.id && String(item.reciterName).trim() === reciter.name.trim()));
                 offlineAudioMeta.unshift({ surahId: surah.id, surahName: surah.name, reciterName: reciter.name, url: audioUrl, savedAt: Date.now() });
                 persistOfflineMeta();
-                showAppNotice(`تم حفظ سورة ${surah.name} والشيخ ${reciter.name}`);
+                showAppNotice(`✓ ${formatSurahDisplayName(surah)} - ${reciter.name}`);
             } catch (_) { showAppNotice('تعذر تحميل التلاوة حالياً'); }
         }
 
@@ -2447,7 +3218,7 @@
             offlineAudioMeta = [];
             showDownloadedOnly = false;
             persistOfflineMeta();
-            showAppNotice('تم مسح جميع السور والشيوخ المحمّلين');
+            showAppNotice(t('clearOfflineBtn'));
         }
 
         function normalizeLockedPages(raw) {
@@ -2487,7 +3258,7 @@
         }
 
         function refreshPageLockViews() {
-            const pageNames = { reader: 'المصحف', listen: 'الاستماع', rating: 'التقييم' };
+            const pageNames = { reader: t('navReader'), listen: t('navListen'), rating: t('navRating') };
             ['reader', 'listen', 'rating'].forEach(tab => {
                 const locked = isPageLockedForVisitor(tab);
                 document.querySelectorAll(`[data-nav-target="${tab}"]`).forEach(el => {
@@ -2516,7 +3287,7 @@
                 document.querySelectorAll('.sidebar-nav-btn, .mobile-nav-btn').forEach(btn => {
                     btn.classList.toggle('active', btn.getAttribute('data-tab') === 'home');
                 });
-                showAppNotice(`صفحة ${pageNames[currentTab]} مغلقة حالياً بسبب الصيانة`);
+                showAppNotice(`${pageNames[currentTab]} • ${maintenanceMessageText}`);
             }
 
             [
@@ -2529,7 +3300,7 @@
                 const msgEl = document.getElementById(cfg.msgId);
                 const wrapEl = document.getElementById(cfg.wrapId);
                 if (noticeEl) noticeEl.style.display = locked ? 'block' : 'none';
-                if (msgEl) msgEl.textContent = `${maintenanceMessageText} — صفحة ${pageNames[cfg.tab]} مقفلة حالياً.`;
+                if (msgEl) msgEl.textContent = `${maintenanceMessageText} — ${pageNames[cfg.tab]}`;
                 if (wrapEl) wrapEl.style.display = locked ? 'none' : '';
             });
         }
@@ -2791,7 +3562,7 @@
         function renderAppSelectOptions(items, selectedValue) {
             const list = document.getElementById('appSelectList');
             list.innerHTML = '';
-            if (!items.length) { list.innerHTML = '<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">لا توجد عناصر مطابقة</div>'; return; }
+            if (!items.length) { list.innerHTML = `<div style="padding:18px;text-align:center;color:var(--text-muted);font-size:0.86rem;">${escapeHtml(t('pickerEmpty'))}</div>`; return; }
             items.forEach((item) => {
                 const isSelected = String(item.value) === String(selectedValue);
                 const btn = document.createElement('button');
@@ -2821,14 +3592,14 @@
         }
 
         function openSurahPicker(context) {
-            if (context === 'reader' && isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة ولا يمكن فتحها حالياً'); return; }
-            if (context === 'listen' && isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة ولا يمكن فتحها حالياً'); return; }
+            if (context === 'reader' && isPageLockedForVisitor('reader')) { showAppNotice(maintenanceMessageText); return; }
+            if (context === 'listen' && isPageLockedForVisitor('listen')) { showAppNotice(maintenanceMessageText); return; }
             const sourceSurahs = context === 'listen' ? getFilteredSurahs() : surahsList;
             openAppSelectModal({
-                title: (context === 'listen' && showDownloadedOnly) ? 'السور المحمّلة' : 'اختر السورة',
+                title: t('pickerTitleSurah'),
                 searchable: true,
                 selectedValue: currentSurahId,
-                items: sourceSurahs.map(s => ({ value: s.id, label: `${s.id}. سورة ${s.name} (${s.verses} آية)`, searchMeta: `${s.en} ${s.type}` })),
+                items: sourceSurahs.map(s => ({ value: s.id, label: formatSurahOptionLabel(s), searchMeta: `${s.name} ${s.en} ${s.type}` })),
                 onSelect: (val) => {
                     const id = Number(val);
                     if (context === 'reader') { loadReaderSurah(id); selectAndPlaySurah(id, false); }
@@ -2838,11 +3609,11 @@
         }
 
         function openReciterPicker(context) {
-            if (context === 'reader' && isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة ولا يمكن فتحها حالياً'); return; }
-            if (context === 'listen' && isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة ولا يمكن فتحها حالياً'); return; }
+            if (context === 'reader' && isPageLockedForVisitor('reader')) { showAppNotice(maintenanceMessageText); return; }
+            if (context === 'listen' && isPageLockedForVisitor('listen')) { showAppNotice(maintenanceMessageText); return; }
             const sourceReciters = context === 'listen' ? getFilteredReciters() : recitersList;
             openAppSelectModal({
-                title: (context === 'listen' && showDownloadedOnly) ? 'الشيوخ المحمّلون' : 'اختر القارئ',
+                title: t('pickerTitleReciter'),
                 searchable: false,
                 selectedValue: currentReciterIndex,
                 items: sourceReciters.map((r) => {
@@ -2911,9 +3682,8 @@
         function closeUpdateIntro() { const o = document.getElementById('updateIntroOverlay'); if (!o) return; o.classList.remove('show'); setTimeout(() => o.style.display = 'none', 300); }
 
         function switchTab(tabName) {
-            const pageNames = { reader: 'المصحف', listen: 'الاستماع', rating: 'التقييم' };
             if (isPageLockedForVisitor(tabName)) {
-                showAppNotice(`عذراً، صفحة ${pageNames[tabName] || tabName} مغلقة حالياً ولا يمكن فتحها.`);
+                showAppNotice(maintenanceMessageText);
                 refreshPageLockViews();
                 return;
             }
@@ -2925,13 +3695,14 @@
             if (tabName === 'reader') loadReaderSurah(currentSurahId);
             if (tabName === 'listen') initListenStudio();
             if (tabName === 'rating') { renderRatingUI(); loadPublicComments(); }
+            if (tabName === 'settings') applyAppLanguage(currentAppLang, false);
         }
 
         function handleHomeSearch(val, goReader) {
             const q = String(val || '').trim();
             if (!q) return;
             if (isPageLockedForVisitor('reader')) {
-                if (goReader) showAppNotice('صفحة المصحف مغلقة حالياً ولا يمكن فتحها.');
+                if (goReader) showAppNotice(maintenanceMessageText);
                 return;
             }
             const found = surahsList.find(s => norm(s.name).includes(norm(q)) || norm(s.en).includes(norm(q)) || String(s.id) === q);
@@ -2945,25 +3716,26 @@
             el.style.opacity = 0;
             setTimeout(() => { dhikrIdx = (dhikrIdx + 1) % adhkarPool.length; el.textContent = adhkarPool[dhikrIdx]; el.style.opacity = 1; }, 250);
         }
-        function copyCurrentDhikr() { navigator.clipboard?.writeText(document.getElementById('dhikrText')?.textContent || '').then(() => showAppNotice('تم نسخ الذكر')).catch(() => {}); }
+        function copyCurrentDhikr() { navigator.clipboard?.writeText(document.getElementById('dhikrText')?.textContent || '').then(() => showAppNotice(t('copiedNotice'))).catch(() => {}); }
         function cycleDailyVerse() { if (!versesPool.length) return; verseIdx = (verseIdx + 1) % versesPool.length; renderDailyWidgets(); }
 
         function syncPlayerLabels() {
             const surah = surahsList.find(s => s.id === Number(currentSurahId)) || surahsList[0];
             const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            const surahLabelText = `${surah.id}. سورة ${surah.name} (${surah.verses} آية)`;
-            document.getElementById('playerSurahTitle').textContent = `سورة ${surah.name}`;
-            document.getElementById('playerReciterTitle').textContent = `الشيخ: ${reciter.name}`;
+            const surahLabelText = formatSurahOptionLabel(surah);
+            const surahTitleText = formatSurahDisplayName(surah);
+            document.getElementById('playerSurahTitle').textContent = surahTitleText;
+            document.getElementById('playerReciterTitle').textContent = `${t('reciterPrefix')} ${reciter.name}`;
             document.getElementById('readerSurahLabel').textContent = surahLabelText;
             document.getElementById('readerReciterLabel').textContent = reciter.name;
             const lSurah = document.getElementById('listenSurahLabel'); if (lSurah) lSurah.textContent = surahLabelText;
             const lReciter = document.getElementById('listenReciterLabel'); if (lReciter) lReciter.textContent = reciter.name;
-            const rSheikh = document.getElementById('recorderSheikhName'); if (rSheikh) rSheikh.textContent = `الشيخ: ${reciter.name}`;
-            const rSurah = document.getElementById('recorderSurahName'); if (rSurah) rSurah.textContent = `سورة ${surah.name}`;
+            const rSheikh = document.getElementById('recorderSheikhName'); if (rSheikh) rSheikh.textContent = `${t('reciterPrefix')} ${reciter.name}`;
+            const rSurah = document.getElementById('recorderSurahName'); if (rSurah) rSurah.textContent = surahTitleText;
             const visibleSurahs = getFilteredSurahs();
             const visibleReciters = getFilteredReciters();
             const pTitle = document.getElementById('listenSurahsPanelTitle');
-            if (pTitle) pTitle.textContent = showDownloadedOnly ? `السور المحمّلة (${visibleSurahs.length})` : `السور (${visibleSurahs.length})`;
+            if (pTitle) pTitle.textContent = `${t('navListen')} (${visibleSurahs.length})`;
             const badge = document.getElementById('listenRecitersCountBadge');
             if (badge) badge.textContent = String(visibleReciters.length);
             renderListenRecitersStrip();
@@ -2976,7 +3748,7 @@
             const strip = document.getElementById('listenRecitersStrip');
             if (!strip) return;
             const visibleReciters = getFilteredReciters();
-            strip.innerHTML = visibleReciters.length ? '' : '<div style="font-size:0.82rem;color:var(--text-muted);">لا يوجد شيوخ محمّلون حالياً.</div>';
+            strip.innerHTML = visibleReciters.length ? '' : `<div style="font-size:0.82rem;color:var(--text-muted);">${escapeHtml(t('pickerEmpty'))}</div>`;
             visibleReciters.forEach((r) => {
                 const realIdx = recitersList.findIndex(item => item.name === r.name);
                 const btn = document.createElement('button');
@@ -2993,23 +3765,29 @@
             if (!list) return;
             const q = norm(String(filterText || '').trim());
             const items = !q ? getFilteredSurahs() : getFilteredSurahs().filter(s => norm(s.name).includes(q) || norm(s.en).includes(q) || String(s.id) === q);
-            list.innerHTML = items.length ? '' : '<div style="padding:12px;text-align:center;font-size:0.82rem;color:var(--text-muted);">لا توجد سور محمّلة مطابقة.</div>';
+            list.innerHTML = items.length ? '' : `<div style="padding:12px;text-align:center;font-size:0.82rem;color:var(--text-muted);">${escapeHtml(t('pickerEmpty'))}</div>`;
             items.forEach(s => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = `listen-surah-mini-item ${s.id === Number(currentSurahId) ? 'active' : ''}`;
-                btn.innerHTML = `<span>${s.id}. سورة ${escapeHtml(s.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} آية</span>`;
+                btn.innerHTML = `<span>${s.id}. ${escapeHtml(formatSurahDisplayName(s))}</span><span style="font-size:0.75rem;color:var(--text-muted);">${s.verses} ${escapeHtml(t('ayahsUnit'))}</span>`;
                 btn.addEventListener('click', () => selectAndPlaySurah(s.id, true));
                 list.appendChild(btn);
             });
         }
 
         function initListenStudio() {
-            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً ولا يمكن فتحها.'); return; }
+            if (isPageLockedForVisitor('listen')) { showAppNotice(maintenanceMessageText); return; }
             syncDownloadedFilterButtons();
             syncPlayerLabels();
         }
-        function stopAyahAudio() { activeAyahNum = null; ayahAudioEl.pause(); ayahAudioEl.currentTime = 0; document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah')); document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = 'استماع'); }
+        function stopAyahAudio() {
+            activeAyahNum = null;
+            ayahAudioEl.pause();
+            ayahAudioEl.currentTime = 0;
+            document.querySelectorAll('.ayah-card').forEach(c => c.classList.remove('playing-ayah'));
+            document.querySelectorAll('.ayah-play-btn').forEach(b => b.textContent = t('listenBtn'));
+        }
 
         async function resolvePlayableSurahUrl(surahId, reciterObj) {
             const remoteUrl = getSurahAudioUrl(surahId, reciterObj);
@@ -3024,7 +3802,7 @@
         }
 
         async function selectAndPlaySurah(surahId, autoPlay = true) {
-            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً ولا يمكن تشغيل التلاوة.'); return; }
+            if (isPageLockedForVisitor('listen')) { showAppNotice(maintenanceMessageText); return; }
             stopAyahAudio();
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
@@ -3035,7 +3813,7 @@
         }
 
         function changeReciter(idx, autoPlay = true) {
-            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً.'); return; }
+            if (isPageLockedForVisitor('listen')) { showAppNotice(maintenanceMessageText); return; }
             currentReciterIndex = Number(idx) || 0;
             savedReciterName = recitersList[currentReciterIndex]?.name || '';
             localStorage.setItem('nour_reciter_idx', String(currentReciterIndex));
@@ -3045,7 +3823,7 @@
         }
 
         function togglePlayPause() {
-            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً ولا يمكن تشغيل التلاوة.'); return; }
+            if (isPageLockedForVisitor('listen')) { showAppNotice(maintenanceMessageText); return; }
             if (!audioEl.src) { selectAndPlaySurah(currentSurahId, true); return; }
             if (audioEl.paused) { stopAyahAudio(); audioEl.play().then(() => setPlayIcon(true)).catch(() => setPlayIcon(false)); }
             else { audioEl.pause(); setPlayIcon(false); }
@@ -3056,13 +3834,13 @@
             const s2 = document.getElementById('recorderPlayIconSvg'); if (s2) s2.innerHTML = path;
         }
         function playAdjacentSurah(step) {
-            if (isPageLockedForVisitor('listen')) { showAppNotice('صفحة الاستماع مغلقة حالياً.'); return; }
+            if (isPageLockedForVisitor('listen')) { showAppNotice(maintenanceMessageText); return; }
             const list = getFilteredSurahs().length ? getFilteredSurahs() : surahsList;
             const idx = Math.max(0, list.findIndex(s => s.id === Number(currentSurahId)));
             selectAndPlaySurah(list[(idx + step + list.length) % list.length].id, true);
         }
         function seekToPercent(val) { if (audioEl.duration) audioEl.currentTime = (Number(val) / 100) * audioEl.duration; }
-        function toggleMuteAudio() { audioEl.muted = !audioEl.muted; showAppNotice(audioEl.muted ? 'تم كتم الصوت' : 'تم تشغيل الصوت'); }
+        function toggleMuteAudio() { audioEl.muted = !audioEl.muted; showAppNotice(audioEl.muted ? t('mutedNotice') : t('unmutedNotice')); }
         function formatSec(sec) { if (!sec || isNaN(sec)) return '0:00'; return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, '0')}`; }
 
         audioEl.addEventListener('timeupdate', () => {
@@ -3075,384 +3853,282 @@
         audioEl.addEventListener('ended', () => { setPlayIcon(false); playAdjacentSurah(1); });
 
         async function loadReaderSurah(surahId) {
-            if (isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة حالياً ولا يمكن فتحها.'); return; }
+            if (isPageLockedForVisitor('reader')) { showAppNotice(maintenanceMessageText); return; }
             currentSurahId = Number(surahId);
             const surah = surahsList.find(s => s.id === currentSurahId) || surahsList[0];
             stopAyahAudio(); syncPlayerLabels();
-            document.getElementById('readerSurahHeading').textContent = `سورة ${surah.name}`;
-            document.getElementById('readerSurahMeta').textContent = `${surah.verses} آيات • ${surah.type}`;
-            const listEl = document.getElementById('ayahsList');
-            listEl.innerHTML = '<div class="card-box">جاري تحميل الآيات...</div>';
+            document.getElementById('readerSurahHeading').textContent = formatSurahDisplayName(surah);
+            const typeLabel = surah.type === 'مكية' ? t('meccan') : t('medinan');
+            document.getElementById('readerSurahMeta').textContent = `${surah.verses} ${t('ayahsPlural')} • ${typeLabel}`;
+            document.getElementById('ayahsList').innerHTML = `<div class="card-box" style="text-align:center;">${escapeHtml(t('loadingAyahs'))}</div>`;
             try {
-                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah.id}/editions/quran-simple,en.sahih`);
+                const res = await fetch(`https://api.alquran.cloud/v1/surah/${surah.id}/editions/quran-uthmani,en.asad`);
                 const json = await res.json();
                 const arAyahs = json.data[0].ayahs;
                 const enAyahs = json.data[1].ayahs;
-                currentReaderAyahs = arAyahs;
-                listEl.innerHTML = arAyahs.map((a, i) => `
-                    <div class="ayah-card" id="ayah-card-${a.numberInSurah}">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                            <span style="font-weight:700;color:var(--primary);">الآية ${a.numberInSurah}</span>
-                            <button type="button" class="action-pill-btn ayah-play-btn" id="ayah-play-btn-${a.numberInSurah}" onclick="toggleAyahAudio(${a.numberInSurah})">استماع</button>
-                        </div>
-                        <div class="ayah-ar">${escapeHtml(a.text)}</div>
-                        <div class="ayah-en">${escapeHtml(enAyahs[i]?.text || '')}</div>
-                    </div>
-                `).join('');
-                updateTranslationVisibility();
-            } catch (_) { listEl.innerHTML = '<div class="card-box">تعذر تحميل الآيات حالياً.</div>'; }
+                currentReaderAyahs = arAyahs.map((a, i) => ({ numberInSurah: a.numberInSurah, number: a.number, textAr: a.text, textEn: enAyahs[i]?.text || '' }));
+                renderAyahCards(currentReaderAyahs);
+            } catch (_) {
+                document.getElementById('ayahsList').innerHTML = `<div class="card-box" style="text-align:center;color:#c0392b;">${escapeHtml(t('failedAyahs'))}</div>`;
+            }
         }
 
-        function toggleAyahAudio(ayahNumInSurah) {
-            if (isPageLockedForVisitor('reader')) { showAppNotice('صفحة المصحف مغلقة حالياً.'); return; }
-            if (activeAyahNum === ayahNumInSurah && !ayahAudioEl.paused) { stopAyahAudio(); return; }
-            const reciter = recitersList[currentReciterIndex] || recitersList[0];
-            if (!reciter.ayahEdition) { showAppNotice(`القارئ (${reciter.name}) يدعم تشغيل السورة كاملة عبر الشريط السفلي`); return; }
-            const ayahObj = currentReaderAyahs.find(x => Number(x.numberInSurah) === Number(ayahNumInSurah));
-            if (!ayahObj) return;
-            audioEl.pause(); setPlayIcon(false); stopAyahAudio();
-            activeAyahNum = Number(ayahNumInSurah);
-            document.getElementById(`ayah-card-${activeAyahNum}`)?.classList.add('playing-ayah');
-            const btn = document.getElementById(`ayah-play-btn-${activeAyahNum}`); if (btn) btn.textContent = 'إيقاف';
-            ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${reciter.ayahEdition}/${ayahObj.number}.mp3`;
-            ayahAudioEl.play().catch(() => { stopAyahAudio(); showAppNotice('تعذر تشغيل صوت الآية حالياً'); });
+        function renderAyahCards(list) {
+            const container = document.getElementById('ayahsList');
+            const showEn = document.getElementById('toggleTransCheck')?.checked ?? true;
+            container.innerHTML = list.map(a => `
+                <div class="ayah-card ${activeAyahNum === a.numberInSurah ? 'playing-ayah' : ''}" id="ayahCard_${a.numberInSurah}">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                        <span style="background:var(--primary-light);color:var(--primary);padding:3px 10px;border-radius:999px;font-size:0.78rem;font-weight:700;">${escapeHtml(t('ayahLabel'))} ${a.numberInSurah}</span>
+                        <button type="button" class="action-pill-btn secondary ayah-play-btn" id="ayahPlayBtn_${a.numberInSurah}" onclick="togglePlayAyah(${a.numberInSurah}, ${a.number})">${activeAyahNum === a.numberInSurah ? escapeHtml(t('stopBtn')) : escapeHtml(t('listenBtn'))}</button>
+                    </div>
+                    <div class="ayah-ar">${escapeHtml(a.textAr)}</div>
+                    <div class="ayah-en" style="display:${showEn ? 'block' : 'none'};">${escapeHtml(a.textEn)}</div>
+                </div>
+            `).join('');
         }
-        ayahAudioEl.addEventListener('ended', stopAyahAudio);
-        ayahAudioEl.addEventListener('error', stopAyahAudio);
+
+        function togglePlayAyah(numInSurah, globalAyahNum) {
+            if (isPageLockedForVisitor('reader')) { showAppNotice(maintenanceMessageText); return; }
+            if (activeAyahNum === numInSurah) { stopAyahAudio(); return; }
+            audioEl.pause(); setPlayIcon(false); stopAyahAudio();
+            activeAyahNum = numInSurah;
+            const reciter = recitersList[currentReciterIndex] || recitersList[0];
+            const edition = reciter.ayahEdition || 'ar.alafasy';
+            document.getElementById(`ayahCard_${numInSurah}`)?.classList.add('playing-ayah');
+            const btn = document.getElementById(`ayahPlayBtn_${numInSurah}`); if (btn) btn.textContent = t('stopBtn');
+            ayahAudioEl.src = `https://cdn.islamic.network/quran/audio/128/${edition}/${globalAyahNum}.mp3`;
+            ayahAudioEl.play().catch(() => stopAyahAudio());
+            ayahAudioEl.onended = () => stopAyahAudio();
+        }
 
         function searchAyahs(query) {
-            const q = norm(String(query || '').trim());
-            let count = 0;
-            document.querySelectorAll('#ayahsList .ayah-card').forEach(card => {
-                const match = !q || norm(card.querySelector('.ayah-ar')?.textContent || '').includes(q) || norm(card.querySelector('.ayah-en')?.textContent || '').includes(q);
-                card.style.display = match ? '' : 'none';
-                if (match && q) count++;
-            });
-            const counter = document.getElementById('searchResultCount');
-            if (counter) counter.textContent = q ? `عدد الآيات المطابقة: ${count}` : '';
+            const q = norm(query.trim());
+            const countEl = document.getElementById('searchResultCount');
+            if (!q) { countEl.textContent = ''; renderAyahCards(currentReaderAyahs); return; }
+            const matches = currentReaderAyahs.filter(a => norm(a.textAr).includes(q) || norm(a.textEn).includes(q));
+            countEl.textContent = `${t('searchMatchesPrefix')} ${matches.length}`;
+            renderAyahCards(matches);
         }
 
-        function setRating(stars) { selectedRating = stars; localStorage.setItem('user_rating_6', String(stars)); renderRatingUI(); }
         function renderRatingUI() {
             document.querySelectorAll('#starsContainer .star-btn').forEach(btn => btn.classList.toggle('active', Number(btn.getAttribute('data-star')) <= selectedRating));
-            document.getElementById('currentRatingSummary').textContent = selectedRating ? `${selectedRating} من 6 نجوم` : 'لم يتم التقييم بعد';
-            document.getElementById('ratingTextLabel').textContent = selectedRating ? `تقييمك المختار: ${selectedRating} / 6` : 'اختر تقييمك من 1 إلى 6';
+            const sumEl = document.getElementById('currentRatingSummary');
+            if (sumEl) sumEl.textContent = selectedRating > 0 ? `${selectedRating} / 6 ${t('starsUnit')}` : t('notRatedYet');
+            const lbl = document.getElementById('ratingTextLabel');
+            if (lbl) lbl.textContent = selectedRating > 0 ? `${t('selectedRatingPrefix')} ${selectedRating} / 6` : t('ratingPrompt');
         }
-
-        async function addComment() {
-            if (isPageLockedForVisitor('rating')) { showAppNotice('صفحة التقييم مغلقة حالياً ولا يمكن إرسال تعليق.'); return; }
-            const input = document.getElementById('commentInput');
-            const text = (input?.value || '').trim();
-            if (!text) { showAppNotice('اكتب تعليقك قبل الإرسال'); return; }
-            if (!supabaseClient) { showAppNotice('تعذر الاتصال بقاعدة البيانات'); return; }
-            const dateLabel = new Date().toLocaleString('ar-EG-u-ca-gregory', { dateStyle: 'short', timeStyle: 'short' });
-            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{ rating: selectedRating || null, comment_text: text, created_label: dateLabel }]);
-            if (error) { showAppNotice('تعذر الإرسال: ' + (error.message || 'خطأ')); return; }
-            input.value = '';
-            await loadPublicComments();
-            showAppNotice('تم إرسال التعليق بنجاح');
-        }
-
-        function canManageCommentsUI() {
-            if (!activeModSession) return false;
-            if (activeModSession.role_key === 'owner') return true;
-            if (['freeze_perms', 'restrict_publish', 'demote', 'dismissed', 'suspend'].includes(activeModSession.status)) return false;
-            const allowed = Array.isArray(activeModSession.allowed_sections) ? activeModSession.allowed_sections : [];
-            return allowed.includes('comments');
-        }
-
-        async function togglePinComment(commentId, currentPinned) {
-            if (!canManageCommentsUI() || !supabaseClient) { showAppNotice('لا تملك صلاحية تعديل التعليقات حالياً'); return; }
-            const { data, error } = await supabaseClient.rpc('set_comment_pin_mod', {
-                p_mod_code: activeModSession.mod_code,
-                p_password: activeModSession.password,
-                p_comment_id: String(commentId),
-                p_is_pinned: !Boolean(currentPinned)
-            });
-            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر تحديث التثبيت'); return; }
-            await loadPublicComments();
-            showAppNotice(!currentPinned ? 'تم تثبيت التعليق للجميع' : 'تم إلغاء تثبيت التعليق');
-        }
-
-        async function replyToCommentAdmin(commentId, currentReply = '') {
-            if (!canManageCommentsUI() || !supabaseClient) { showAppNotice('لا تملك صلاحية الرد على التعليقات حالياً'); return; }
-            const reply = await openAppPromptModal({
-                title: 'رد الإدارة على التعليق',
-                description: 'اترك الحقل فارغاً لحذف الرد الحالي.',
-                confirmText: 'حفظ الرد',
-                fields: [
-                    { label: 'نص الرد', value: currentReply ?? '', placeholder: 'اكتب رد الإدارة...' }
-                ]
-            });
-            if (reply === null) return;
-            const { data, error } = await supabaseClient.rpc('reply_comment_mod', {
-                p_mod_code: activeModSession.mod_code,
-                p_password: activeModSession.password,
-                p_comment_id: String(commentId),
-                p_reply: String(reply || '').trim()
-            });
-            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حفظ الرد'); return; }
-            await loadPublicComments();
-            showAppNotice('تم حفظ رد الإدارة ونشره');
-        }
+        function setRating(stars) { selectedRating = Number(stars); localStorage.setItem('user_rating_6', String(selectedRating)); renderRatingUI(); }
 
         async function loadPublicComments() {
             const listEl = document.getElementById('commentsList');
-            const countEl = document.getElementById('commentsCountBadge');
-            if (!supabaseClient || !listEl) return;
-            const { data, error } = await supabaseClient.from(COMMENTS_TABLE).select('*').order('created_at', { ascending: false });
-            if (error) { listEl.textContent = 'تعذر تحميل التعليقات'; return; }
-            let rows = data || [];
+            if (!supabaseClient) return;
+            listEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);">${escapeHtml(t('loadingComments'))}</div>`;
+            const { data } = await supabaseClient.from(COMMENTS_TABLE).select('*').order('is_pinned', { ascending: false }).order('created_at', { ascending: false });
+            const rows = Array.isArray(data) ? data : [];
+            document.getElementById('commentsCountBadge').textContent = String(rows.length);
             updateAdminStatsUI(rows);
-            if (countEl) countEl.textContent = String(rows.length);
-            if (!rows.length) { listEl.textContent = 'لا توجد تعليقات بعد.'; return; }
-
-            rows = [...rows].sort((a, b) => Number(Boolean(b.is_pinned)) - Number(Boolean(a.is_pinned)));
-
-            listEl.innerHTML = rows.map(c => {
-                const isPinned = Boolean(c.is_pinned);
-                const replyText = String(c.admin_reply || '').trim();
-                const actions = canManageCommentsUI()
-                    ? `<div style="display:flex;gap:5px;flex-wrap:wrap;">
-                        <button type="button" class="action-pill-btn secondary" onclick="togglePinComment('${escapeHtml(c.id)}', ${isPinned})">${isPinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
-                        <button type="button" class="action-pill-btn secondary" data-reply="${escapeHtml(replyText)}" onclick="replyToCommentAdmin('${escapeHtml(c.id)}', this.dataset.reply)">رد</button>
-                        <button type="button" class="action-pill-btn secondary" onclick="deleteCommentAdmin('${escapeHtml(c.id)}')">حذف</button>
-                       </div>`
-                    : '';
-                const replyBox = replyText
-                    ? `<div class="admin-reply-box"><strong style="color:var(--primary);">رد الإدارة:</strong> ${escapeHtml(replyText)}</div>`
-                    : '';
-                return `
-                    <div class="comment-item ${isPinned ? 'pinned' : ''}">
-                        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;color:var(--text-muted);margin-bottom:6px;gap:8px;flex-wrap:wrap;">
-                            <span>${isPinned ? '📌 مثبت • ' : ''}${c.rating ? `★ ${escapeHtml(c.rating)}/6` : 'بدون تقييم'} • ${escapeHtml(c.created_label || '')}</span>
-                            ${actions}
-                        </div>
-                        <div style="font-size:0.92rem;line-height:1.65;">${escapeHtml(c.comment_text)}</div>
-                        ${replyBox}
+            if (!rows.length) { listEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);">${escapeHtml(t('noCommentsYet'))}</div>`; return; }
+            const canManageComments = Boolean(activeModSession) && (activeModSession.role_key === 'owner' || (Array.isArray(activeModSession.allowed_sections) && activeModSession.allowed_sections.includes('comments')));
+            listEl.innerHTML = rows.map(c => `
+                <div class="comment-item ${c.is_pinned ? 'pinned' : ''}">
+                    <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px;">
+                        <span>${'★'.repeat(Number(c.rating) || 0)} (${Number(c.rating) || 0}/6)${c.is_pinned ? ' • ★' : ''}</span>
+                        <span>${c.created_at ? new Date(c.created_at).toLocaleDateString('ar-EG-u-ca-gregory') : ''}</span>
                     </div>
-                `;
-            }).join('');
+                    <div style="font-size:0.92rem;line-height:1.6;">${escapeHtml(c.comment)}</div>
+                    ${c.admin_reply ? `<div class="admin-reply-box"><strong>${escapeHtml(t('adminBtn'))}:</strong> ${escapeHtml(c.admin_reply)}</div>` : ''}
+                    ${canManageComments ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;"><button type="button" class="action-pill-btn secondary" onclick="togglePinComment('${c.id}', ${Boolean(c.is_pinned)})">${c.is_pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button><button type="button" class="action-pill-btn secondary" onclick="replyToComment('${c.id}')">رد</button><button type="button" class="action-pill-btn secondary" onclick="deleteCommentById('${c.id}')">حذف</button></div>` : ''}
+                </div>
+            `).join('');
         }
 
-        async function toggleAdminDrawer(show) {
-            const panel = document.getElementById('adminDrawer');
+        async function addComment() {
+            if (isPageLockedForVisitor('rating')) { showAppNotice(maintenanceMessageText); return; }
+            const txt = document.getElementById('commentInput').value.trim();
+            if (!selectedRating) { showAppNotice(t('ratingPrompt')); return; }
+            if (!txt) { showAppNotice(t('commentPlaceholder')); return; }
+            const { error } = await supabaseClient.from(COMMENTS_TABLE).insert([{ rating: selectedRating, comment: txt, is_pinned: false, admin_reply: null }]);
+            if (!error) { document.getElementById('commentInput').value = ''; loadPublicComments(); }
+        }
+
+        function enableAdminCommentsMode() {
+            if (!activeModSession) { showAppNotice('سجّل الدخول أولاً'); return; }
+            toggleAdminDrawer(false);
+            switchTab('rating');
+            document.getElementById('exitAdminCommentsBtn').style.display = 'inline-flex';
+            loadPublicComments();
+        }
+        function disableAdminMode(silent = false) {
+            const btn = document.getElementById('exitAdminCommentsBtn');
+            if (btn) btn.style.display = 'none';
+            if (!silent) loadPublicComments();
+        }
+        async function togglePinComment(id, curr) { await supabaseClient.from(COMMENTS_TABLE).update({ is_pinned: !curr }).eq('id', id); loadPublicComments(); }
+        async function replyToComment(id) {
+            const reply = await openAppPromptModal({
+                title: 'الرد على تعليق الزائر',
+                description: 'سيظهر ردك أسفل التعليق لجميع الزوار.',
+                confirmText: 'حفظ الرد',
+                fields: [{ label: 'نص الرد', value: '', placeholder: 'اكتب ردك هنا...' }]
+            });
+            if (reply === null) return;
+            await supabaseClient.from(COMMENTS_TABLE).update({ admin_reply: String(reply || '').trim() || null }).eq('id', id);
+            loadPublicComments();
+        }
+        async function deleteCommentById(id) {
+            const confirmed = await openAppPromptModal({
+                title: 'تأكيد حذف التعليق',
+                description: 'هل أنت متأكد من حذف هذا التعليق نهائياً؟',
+                confirmText: 'حذف التعليق',
+                danger: true,
+                fields: []
+            });
+            if (confirmed === null) return;
+            await supabaseClient.from(COMMENTS_TABLE).delete().eq('id', id);
+            loadPublicComments();
+        }
+
+        function toggleAdminDrawer(open) {
+            const drawer = document.getElementById('adminDrawer');
             const backdrop = document.getElementById('adminBackdrop');
-            if (!panel || !backdrop) return;
-            if (show) {
+            if (open) {
                 applyModeratorDrawerPermissions();
                 renderStagedRecitersPreview();
+                renderAdminDailyContent();
                 backdrop.style.display = 'block';
-                setTimeout(() => { backdrop.style.opacity = '1'; panel.classList.add('show'); }, 10);
+                setTimeout(() => drawer.classList.add('show'), 10);
             } else {
-                panel.classList.remove('show');
-                backdrop.style.opacity = '0';
+                drawer.classList.remove('show');
                 setTimeout(() => backdrop.style.display = 'none', 260);
             }
         }
 
-        function applyMaintenanceUI(active, msg, endsAt, updLabel, rawLockedPages, persist = true) {
-            if (active && endsAt) {
-                introShownForCurrentMaintCycle = false;
+        function applyMaintenanceUI(active, message, endsAt, updateLabel, nextLockedPages, showIntroIfNeeded = true) {
+            const prevActive = isMaintenanceActive;
+            const prevEnd = currentMaintenanceEndsAt;
+            const expired = endsAt && new Date(endsAt).getTime() <= Date.now();
+            isMaintenanceActive = Boolean(active) && !expired;
+            maintenanceMessageText = (message && String(message).trim()) || t('maintDefaultMsg');
+            currentMaintenanceEndsAt = isMaintenanceActive ? (endsAt || null) : null;
+            if (updateLabel && String(updateLabel).trim()) currentUpdateLabel = String(updateLabel).trim();
+            if (Array.isArray(nextLockedPages)) lockedPages = normalizeLockedPages(nextLockedPages);
+            persistMaintenanceLocalSnapshot();
+
+            const bar = document.getElementById('maintenancePillBar');
+            if (bar) {
+                bar.classList.toggle('active', isMaintenanceActive);
+                document.getElementById('maintenancePillText').textContent = maintenanceMessageText;
+                document.getElementById('maintenanceUpdateBadge').textContent = currentUpdateLabel;
             }
-            isMaintenanceActive = Boolean(active);
-            if (msg && String(msg).trim()) maintenanceMessageText = String(msg).trim();
-            currentMaintenanceEndsAt = endsAt || null;
-            if (updLabel && String(updLabel).trim()) currentUpdateLabel = String(updLabel).trim();
-            if (rawLockedPages !== undefined) lockedPages = normalizeLockedPages(rawLockedPages);
-            document.getElementById('maintenancePillText').textContent = maintenanceMessageText;
-            document.getElementById('maintenanceUpdateBadge').textContent = currentUpdateLabel ? `• ${currentUpdateLabel}` : '';
-            document.getElementById('maintenancePillBar').classList.toggle('active', isMaintenanceActive);
-            const mToggle = document.getElementById('adminMaintenanceToggle'); if (mToggle) mToggle.checked = isMaintenanceActive;
-            const mMsg = document.getElementById('adminMaintenanceMsg'); if (mMsg && document.activeElement !== mMsg) mMsg.value = msg || '';
-            const mUpd = document.getElementById('adminUpdateLabel'); if (mUpd && document.activeElement !== mUpd) mUpd.value = currentUpdateLabel;
-            const mMins = document.getElementById('adminMaintenanceMins'); if (mMins && document.activeElement !== mMins) mMins.value = endsAt ? Math.max(0, Math.ceil((new Date(endsAt) - Date.now()) / 60000)) : 0;
-            if (persist) persistMaintenanceLocalSnapshot();
-            renderLockedPagesChips(); refreshPageLockViews(); updateMaintenanceEta();
+            const tInp = document.getElementById('adminMaintenanceToggle'); if (tInp) tInp.checked = isMaintenanceActive;
+            const mInp = document.getElementById('adminMaintenanceMsg'); if (mInp && document.activeElement !== mInp) mInp.value = maintenanceMessageText;
+            const uInp = document.getElementById('adminUpdateLabel'); if (uInp && document.activeElement !== uInp) uInp.value = currentUpdateLabel;
+            const minsInp = document.getElementById('adminMaintenanceMins');
+            if (minsInp && document.activeElement !== minsInp) minsInp.value = currentMaintenanceEndsAt ? Math.max(1, Math.ceil((new Date(currentMaintenanceEndsAt).getTime() - Date.now()) / 60000)) : 0;
+            renderLockedPagesChips();
+            refreshPageLockViews();
+
+            if (!isMaintenanceActive) { currentMaintenanceEndsAt = null; introShownForCurrentMaintCycle = false; }
+            else if (showIntroIfNeeded && (!prevActive || prevEnd !== currentMaintenanceEndsAt) && !introShownForCurrentMaintCycle) { introShownForCurrentMaintCycle = true; openUpdateIntro(); }
         }
 
-        function updateMaintenanceEta() {
-            const timerEl = document.getElementById('maintenanceTimerBadge');
-            if (!timerEl) return;
-            if (!isMaintenanceActive || !currentMaintenanceEndsAt) {
-                timerEl.textContent = '';
-                refreshPageLockViews();
-                return;
-            }
-            const diff = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
-            if (diff > 0) {
-                const t = Math.floor(diff / 1000);
-                timerEl.textContent = `${String(Math.floor(t / 3600)).padStart(2, '0')}:${String(Math.floor((t % 3600) / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-                refreshPageLockViews();
-            } else {
-                timerEl.textContent = '';
-                applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, []);
-                if (!introShownForCurrentMaintCycle) {
-                    introShownForCurrentMaintCycle = true;
-                    openUpdateIntro();
-                }
-            }
+        function updateMaintenanceTimerTick() {
+            const badge = document.getElementById('maintenanceTimerBadge');
+            if (!isMaintenanceActive || !currentMaintenanceEndsAt) { if (badge) badge.textContent = ''; return; }
+            const rem = new Date(currentMaintenanceEndsAt).getTime() - Date.now();
+            if (rem <= 0) { applyMaintenanceUI(false, maintenanceMessageText, null, currentUpdateLabel, [], false); return; }
+            const hrs = Math.floor(rem / 3600000);
+            const mins = Math.floor((rem % 3600000) / 60000);
+            const secs = Math.floor((rem % 60000) / 1000);
+            if (badge) badge.textContent = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         }
 
-        async function loadGlobalSettings() {
-            if (!supabaseClient) return;
-            try {
-                const { data, error } = await supabaseClient
-                    .from(SETTINGS_TABLE)
-                    .select('primary_color, theme_mode, maintenance_mode, maintenance_message, maintenance_ends_at, update_label, custom_reciters, locked_pages, announcement_active, announcement_text, daily_verses, daily_adhkar')
-                    .eq('id', 1).maybeSingle();
-                if (error || !data) return;
-                if (data.primary_color) {
-                    pickSwatchColor(data.primary_color);
-                }
-                if (data.theme_mode) {
-                    adminGlobalMode = data.theme_mode;
-                    document.getElementById('adminModeLabel').textContent = data.theme_mode === 'dark' ? 'ليلي' : 'نهاري';
-                    if (localStorage.getItem('nour_admin_mode') !== data.theme_mode) { localStorage.setItem('nour_admin_mode', data.theme_mode); setThemeMode(data.theme_mode); }
-                }
-                announcementState = {
-                    active: Boolean(data.announcement_active),
-                    text: String(data.announcement_text || '')
-                };
-                versesPool = normalizeDailyVerses(data.daily_verses);
-                adhkarPool = normalizeDailyAdhkar(data.daily_adhkar);
-                verseIdx = 0;
-                dhikrIdx = 0;
+        function applyServerSettingsRow(row) {
+            if (!row) return;
+            const mode = row.theme_mode === 'dark' ? 'dark' : 'light';
+            const color = /^#[0-9A-Fa-f]{6}$/.test(row.primary_color || '') ? row.primary_color : '#8c6239';
+            adminGlobalMode = mode; adminGlobalColor = color;
+            setThemeMode(mode); pickSwatchColor(color);
+            document.getElementById('adminModeLabel').textContent = mode === 'dark' ? 'ليلي' : 'نهاري';
+            if (Array.isArray(row.custom_reciters)) updateRecitersEverywhere(row.custom_reciters);
+            if (row.daily_verses !== undefined) versesPool = normalizeDailyVerses(row.daily_verses);
+            if (row.daily_adhkar !== undefined) adhkarPool = normalizeDailyAdhkar(row.daily_adhkar);
+            renderDailyWidgets();
+            renderAdminDailyContent();
+            if (row.announcement_active !== undefined || row.announcement_text !== undefined) {
+                announcementState = { active: Boolean(row.announcement_active), text: String(row.announcement_text || '').trim() };
                 applyAnnouncementBanner();
-                renderDailyWidgets();
-                renderAdminDailyContent();
-                updateRecitersEverywhere(data.custom_reciters ?? []);
-
-                const hasServerMaintCols = ('maintenance_mode' in data) || ('locked_pages' in data);
-                if (hasServerMaintCols) {
-                    applyMaintenanceUI(
-                        Boolean(data.maintenance_mode),
-                        data.maintenance_message,
-                        data.maintenance_ends_at,
-                        data.update_label,
-                        data.locked_pages ?? [],
-                        true
-                    );
-                }
-            } catch (_) {}
+            }
+            applyMaintenanceUI(Boolean(row.maintenance_active), row.maintenance_message || t('maintDefaultMsg'), row.maintenance_ends_at || null, row.update_label || 'التحديث الجديد', normalizeLockedPages(row.locked_pages), true);
         }
 
-        function subscribeMaintenanceRealtime() {
+        async function loadGlobalSettingsFromServer() {
+            if (!supabaseClient) return;
+            const { data } = await supabaseClient.from(SETTINGS_TABLE).select('*').eq('id', 1).maybeSingle();
+            if (data) applyServerSettingsRow(data);
+        }
+
+        function subscribeToGlobalSettingsRealtime() {
             if (!supabaseClient || maintenanceRealtimeChannel) return;
-            maintenanceRealtimeChannel = supabaseClient
-                .channel('nour-app-settings-live')
-                .on(
-                    'postgres_changes',
-                    { event: '*', schema: 'public', table: SETTINGS_TABLE, filter: 'id=eq.1' },
-                    async () => {
-                        await loadGlobalSettings();
-                        refreshPageLockViews();
-                    }
-                )
-                .subscribe();
+            maintenanceRealtimeChannel = supabaseClient.channel('nour-global-settings-channel').on('postgres_changes', { event: '*', schema: 'public', table: SETTINGS_TABLE, filter: 'id=eq.1' }, (payload) => { if (payload.new) applyServerSettingsRow(payload.new); }).subscribe();
         }
 
         async function saveAdminSettings() {
             if (!activeModSession) { showAppNotice('سجّل الدخول أولاً'); return; }
             if (!supabaseClient) { showAppNotice('تعذر الاتصال بقاعدة البيانات'); return; }
-            const maint = Boolean(document.getElementById('adminMaintenanceToggle')?.checked);
-            const msg = (document.getElementById('adminMaintenanceMsg')?.value || '').trim();
-            const mins = Number(document.getElementById('adminMaintenanceMins')?.value || 0);
-            const upd = (document.getElementById('adminUpdateLabel')?.value || '').trim() || currentUpdateLabel || 'التحديث الجديد';
-            const annActive = Boolean(document.getElementById('adminAnnouncementToggle')?.checked);
-            const annText = (document.getElementById('adminAnnouncementInput')?.value || '').trim();
-            const finalLockedPages = maint ? [...lockedPages] : [];
+            const isOwner = activeModSession.role_key === 'owner';
+            const isDemoted = activeModSession.status === 'demote';
+            const allowed = Array.isArray(activeModSession.allowed_sections) ? activeModSession.allowed_sections : [];
+            const canTheme = isOwner || allowed.includes('theme');
+            const canMaint = isOwner || (!isDemoted && allowed.includes('maintenance'));
+            const canUpdate = isOwner || (!isDemoted && allowed.includes('update'));
+            const canReciters = isOwner || (!isDemoted && allowed.includes('reciters'));
 
-            applyMaintenanceUI(
-                maint,
-                msg || maintenanceMessageText,
-                maint && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null,
-                upd,
-                finalLockedPages,
-                true
-            );
+            const active = canMaint ? Boolean(document.getElementById('adminMaintenanceToggle').checked) : isMaintenanceActive;
+            const msg = canMaint ? ((document.getElementById('adminMaintenanceMsg').value || '').trim() || t('maintDefaultMsg')) : maintenanceMessageText;
+            const mins = canMaint ? Number(document.getElementById('adminMaintenanceMins').value || 0) : 0;
+            const upd = canUpdate ? ((document.getElementById('adminUpdateLabel').value || '').trim() || 'التحديث الجديد') : currentUpdateLabel;
+            const endsAt = active && mins > 0 ? new Date(Date.now() + mins * 60000).toISOString() : null;
+            const nextLocks = canMaint ? normalizeLockedPages(lockedPages) : normalizeLockedPages(lockedPages);
 
-            localStorage.setItem('nour_admin_mode', adminGlobalMode);
-            setThemeMode(adminGlobalMode);
-
-            const { data, error } = await supabaseClient.rpc('update_app_settings_mod', {
+            const { data, error } = await supabaseClient.rpc('save_app_settings_by_role', {
                 p_mod_code: activeModSession.mod_code,
                 p_password: activeModSession.password,
-                p_color: adminGlobalColor,
-                p_mode: adminGlobalMode,
-                p_maintenance_mode: maint,
-                p_maintenance_message: msg,
-                p_maintenance_minutes: maint ? mins : 0,
-                p_update_label: upd,
-                p_custom_reciters: stagedCustomReciters,
-                p_locked_pages: finalLockedPages,
-                p_announcement_active: annActive,
-                p_announcement_text: annText,
-                p_daily_verses: versesPool,
-                p_daily_adhkar: adhkarPool
+                p_theme_mode: canTheme ? adminGlobalMode : null,
+                p_primary_color: canTheme ? adminGlobalColor : null,
+                p_maintenance_active: canMaint ? active : null,
+                p_maintenance_message: canMaint ? msg : null,
+                p_maintenance_ends_at: canMaint ? endsAt : null,
+                p_update_label: canUpdate ? upd : null,
+                p_custom_reciters: canReciters ? stagedCustomReciters : null,
+                p_locked_pages: canMaint ? nextLocks : null,
+                p_daily_verses: canTheme ? versesPool : null,
+                p_daily_adhkar: canTheme ? adhkarPool : null,
+                p_announcement_active: (canTheme || canMaint) ? Boolean(announcementState.active) : null,
+                p_announcement_text: (canTheme || canMaint) ? String(announcementState.text || '').trim() : null
             });
-            if (error || !data?.ok) {
-                showAppNotice(data?.error || error?.message || 'تعذر حفظ التغييرات في الخادم — تحقق من دالة RPC في Supabase');
-                return;
-            }
-            await loadGlobalSettings();
-            if (activeModSession.role_key === 'owner') await refreshActivityLogFromServer();
+
+            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حفظ الإعدادات'); return; }
+            if (data.row) applyServerSettingsRow(data.row);
+            if (isOwner) await refreshActivityLogFromServer();
+            showAppNotice('تم حفظ الإعدادات ونشرها لجميع الزوار');
             toggleAdminDrawer(false);
-            showAppNotice('تم حفظ التغييرات ونشرها لجميع الزوار');
         }
 
-        async function enableAdminCommentsMode() {
-            if (!canManageCommentsUI()) { showAppNotice('لا تملك صلاحية إدارة التعليقات حالياً'); return; }
-            if (isPageLockedForVisitor('rating')) { showAppNotice('صفحة التقييم مغلقة حالياً ولا يمكن فتحها.'); return; }
-            document.getElementById('exitAdminCommentsBtn').style.display = 'inline-block';
-            toggleAdminDrawer(false);
-            switchTab('rating');
+        function initApp() {
+            setThemeMode(localStorage.getItem('nour_theme_v2') || 'light');
+            pickSwatchColor('#8c6239');
+            hydrateMaintenanceLocalSnapshot();
+            renderDailyWidgets();
+            syncPlayerLabels();
+            renderRatingUI();
+            applyAppLanguage(currentAppLang, false);
+            setInterval(updateMaintenanceTimerTick, 1000);
+            loadGlobalSettingsFromServer();
+            subscribeToGlobalSettingsRealtime();
         }
-
-        function disableAdminMode(silent = false) {
-            document.getElementById('exitAdminCommentsBtn').style.display = 'none';
-            loadPublicComments();
-            if (!silent) showAppNotice('تم الخروج من وضع إدارة التعليقات');
-        }
-
-        async function deleteCommentAdmin(commentId) {
-            if (!canManageCommentsUI() || !supabaseClient) { showAppNotice('لا تملك صلاحية حذف التعليقات حالياً'); return; }
-            const { data, error } = await supabaseClient.rpc('delete_comment_mod', {
-                p_mod_code: activeModSession.mod_code,
-                p_password: activeModSession.password,
-                p_comment_id: String(commentId)
-            });
-            if (error || !data?.ok) { showAppNotice(data?.error || error?.message || 'تعذر حذف التعليق'); return; }
-            if (data.deleted) {
-                await loadPublicComments();
-                if (activeModSession.role_key === 'owner') await refreshActivityLogFromServer();
-                showAppNotice('تم حذف التعليق بنجاح');
-            }
-        }
-
-        pickSwatchColor('#8c6239');
-        const savedThemePref = localStorage.getItem('nour_theme_v2');
-        if (savedThemePref) setThemeMode(savedThemePref);
-        applyModeratorDrawerPermissions();
-        applyAnnouncementBanner();
-        updateRecitersEverywhere([]);
-        syncDownloadedFilterButtons();
-        updateHomeDownloadedLabel();
-        renderDailyWidgets();
-        renderAdminDailyContent();
-        hydrateMaintenanceLocalSnapshot();
-        refreshPageLockViews();
-        loadGlobalSettings();
-        subscribeMaintenanceRealtime();
-        setInterval(rotateDhikr, 15000);
-        setInterval(updateMaintenanceEta, 1000);
-    </script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
-        }
+        initApp();
     </script>
 </body>
 </html>
