@@ -1,4 +1,4 @@
-const CACHE_NAME = "app-cache-v5";
+const CACHE_NAME = "app-cache-v6";
 const AUDIO_CACHE_NAME = "nour-el-quran-offline-audio-v1";
 
 const STATIC_ASSETS = [
@@ -35,6 +35,7 @@ function isAudioRequest(request, url) {
   return (
     dest === "audio" ||
     /\.(mp3|ogg|m4a|aac|wav)(\?.*)?$/i.test(url.pathname) ||
+    url.hostname.includes("way2quran") ||
     url.hostname.includes("mp3quran") ||
     url.hostname.includes("everyayah") ||
     url.hostname.includes("quranicaudio")
